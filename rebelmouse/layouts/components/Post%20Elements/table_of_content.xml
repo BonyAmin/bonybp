@@ -1,0 +1,141 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="table_of_content" type="components_2" path="/Post Elements/">
+    <rm_component removable="false" type="table_of_content">
+      <interface removable="false">
+        <props_definitions>
+          <prop_definition name="title" friendly_name="Title" type="string" description="Heading text for the table of contents." default_value="Table of Contents"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="table_of_content">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="916c04ff-1e94-4ff5-9297-15fd8a22c11f" data-rm-collapsed="false" data-rm-current-child-index="2" data-rm-created-by="27385441" data-rm-created-on="Thu Jan 29 2026 09:34:53 GMT+0100 (West Africa Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <nav class="toc" aria-label="Table of contents">
+                  <h3 class="toc-title">Table of Contents</h3>
+                  <ul class="toc-list"/>
+                </nav>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const headingSelector = '.post_body-container h3';
+const excludedSelectors = ['.recirculation h3', '.newsletter_card h3'];
+
+function initTOC({ tocSelector = '.toc-list', offset = 80, smooth = true } = {}) {
+  const tocList = document.querySelector(tocSelector);
+  let headings = [...document.querySelectorAll(headingSelector)];
+
+  if (!tocList || !headings.length) return;
+  tocList.innerHTML = '';
+  //exclude recirculation and newsletter headings
+  headings = headings.filter(heading => {
+    return !excludedSelectors.some((sel) => heading.matches(sel))
+  })
+  // Build TOC
+  headings.forEach((heading, index) => {
+    if (!heading.id) {
+      heading.id = `section-${index + 1}`;
+    }
+
+    const li = document.createElement('li');
+    const item = document.createElement('span');
+
+    item.className = 'toc-item';
+    item.textContent = heading.textContent;
+
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      const top = heading.getBoundingClientRect().top + window.pageYOffset - offset;
+
+      window.scrollTo({
+        top,
+        behavior: smooth ? 'smooth' : 'auto',
+      });
+    });
+
+    li.appendChild(item);
+    tocList.appendChild(li);
+  });
+
+  // Active section handling
+  const tocItems = tocList.querySelectorAll('.toc-item');
+
+  window.addEventListener('scroll', () => {
+    let current = null;
+
+    headings.forEach((heading) => {
+      const rect = heading.getBoundingClientRect();
+      if (rect.top <= offset + 10) {
+        current = heading;
+      }
+    });
+
+    tocItems.forEach((item, i) => {
+      item.classList.toggle('active', headings[i] === current);
+    });
+  });
+}
+
+// init
+REBELMOUSE_STDLIB.createElementChangeListener(headingSelector, function () {
+  initTOC({
+    offset: 80, // match your fixed header height
+  });
+});
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.toc {
+  max-width: 280px;
+  padding: 16px 0 0;
+  font-size: 14px;
+  background-color: var(--cards-card-background-color);
+}
+.toc-title {
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--section-headline-section-headline-border-color);
+  margin-bottom: 24px;
+}
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc-list li {
+  margin-bottom: 12px;
+  text-transform: capitalize;
+}
+.toc-item {
+  cursor: pointer;
+  color: #555;
+  transition: color 0.2s ease;
+}
+.toc-item:hover {
+  color: #000;
+}
+.toc-item.active {
+  font-weight: 600;
+  color: var(--cards-card-author-text-color-link);
+}
+/* Mobile */
+@media (max-width: 768px) {
+  .toc {
+    position: relative;
+    max-width: 100%;
+    border-left: none;
+    border-top: 1px solid #eee;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

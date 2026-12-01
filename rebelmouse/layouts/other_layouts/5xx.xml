@@ -1,0 +1,12 @@
+<blocks data-rm-device-mode="desktop" data-rm-mode="select" data-rm-mouseover="true">
+  <block name="5xx" removable="false">
+    <call_block name="Top Bar"/>
+    <row data-rm-selected="true" data-rm-styles="true" margins="true" outer-paddings="true" style_row-wrapper_all_default_padding="100px 0">
+      <column data-rm-styles="true" desktop="12" mobile="12" style_column_all_default_text-align="center" tablet="12">
+        <heading data-rm-styles="true" style_headline-text_all_default_font-size="120px" style_headline-text_all_default_line-height="1" text="5xx"/>
+        <text><![CDATA[Internal Server Error]]></text>
+      </column>
+    </row>
+    <call_block name="Footer"/>
+  </block>
+</blocks>

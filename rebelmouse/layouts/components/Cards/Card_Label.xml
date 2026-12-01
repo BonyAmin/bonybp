@@ -1,0 +1,63 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Card_Label" type="components_2" path="/Cards/" previewUrl="https://assets.rbl.ms/66940712/origin.png">
+    <rm_component removable="false" type="Card Label">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition type="string" name="icon" friendly_name="Icon" description="Displays a check mark icon alongside the label or hides the icon entirely." default_value="none">
+            <dropdown removable="false">
+              <dropdown_item caption="Check Mark" value="check"/>
+              <dropdown_item caption="None" value="none"/>
+            </dropdown>
+            <preview_data value="check"/>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition type="inline_rich_text" grid_placement="1, 2, 6, 1" name="text" label="Text" description="Displays the text content of the label."/>
+        </slot_definitions>
+        <visual_preview>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160"&gt;&lt;rect width="240" height="160" fill="#FFFFFF"/&gt;&lt;rect width="240" height="160" rx="10" fill="#586878" opacity="0.16"/&gt;&lt;g transform="translate(0.0, 75.9)"&gt;&lt;rect x="7.6" y="2.1" width="17.4" height="3.9" rx="1" fill="#586878" opacity="0.60"/&gt;&lt;/g&gt;&lt;/svg&gt;</visual_preview>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins removable="false">
+        <skin name="outlined" description="Subtle skin." type="Card_Label">
+          <abtests>
+            <abtest name="Final DS" query-param="v" query-value="final" id="556d59a1-2b42-47bd-8749-c960257c42f5" data-rm-current-child-index="0" data-rm-created-by="27427234" data-rm-created-on="Fri May 22 2026 13:35:13 GMT-0300 (Argentina Standard Time)" data-rm-abtest-source="css:test" data-rm-abtest-source-modified-date="Thu, 07 May 2026 06:34:22 GMT" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <span class="card_label text-size-sm">
+                  <if condition="props.icon">
+                    <i class="icon-{{props.icon}}"/>
+                  </if>
+                  <slot name="text">
+                    <span>Add Text</span>
+                  </slot>
+                </span>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.card_label {
+  font-family: var(--font-family-font-primary);
+  font-style: normal;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  opacity: 0.6;
+  .icon-check {
+    &::before {
+      content: "✓";
+      margin-right: 8px;
+      font-weight: bold;
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

@@ -1,0 +1,46 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Events_SubSection_Layout">
+    <abtests>
+      <abtest id="eb5a3933-7788-4093-b26c-b1e75a28b390" name="Primary" query-param="test" query-value="1" data-rm-created-by="27385441" data-rm-created-on="Fri Dec 19 2025 00:19:27 GMT+0100 (West Africa Standard Time)">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <choose data-rm-collapsed="false">
+              <when test="page.section.about_html"/>
+              <otherwise>
+                <add_to_content name="sharing_texts.facebook_desc" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+                <add_to_content name="currentpage_meta_description" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+              </otherwise>
+            </choose>
+            <call_block name="Top Bar"/>
+            <call_block name="Events Filtering Container"/>
+            <call_block name="Footer"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="Events SubSection Layout | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="Events SubSection Layout"/>
+            <add_to_content name="sharing_texts.facebook_desc"/>
+            <add_to_content name="og.image_url"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[#event_categories {
+  display: none;
+}
+@media (min-width: 768px) {
+  .events__filters {
+    grid-template-columns: 1fr 1fr 1fr 90px;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

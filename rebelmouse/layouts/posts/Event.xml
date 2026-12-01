@@ -1,0 +1,372 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Event">
+    <abtests>
+      <abtest name="Untitled Test" query-param="event" query-value="2" data-rm-created-by="27385441" data-rm-created-on="Tue Dec 23 2025 13:34:32 GMT+0100 (West Africa Standard Time)" id="fdca37ad-8b69-4732-9345-7f6ad227fb46" data-rm-abtest-source="event:1" data-rm-abtest-source-modified-date="Tue, 14 Jan 2025 04:53:46 GMT" data-rm-show="true">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <call_block name="Top Bar"/>
+            <call_block name="CSS Articles"/>
+            <call_block name="CSS Generic Slideshow"/>
+            <element_wrapper custom-tag-name="" element_classes="container post-page-container wide wide module desktop-small-margin">
+              <breadcrumb all_element_order="home_page,section,subsection" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_section="show" layout_subsection="show"/>
+              <current_post layout_all_headline_tag="h1" layout_all_subheadline_tag="h2" all_element_order="photo_caption,photo_credit,snark_line" show_around_the_web="true" disable_a_tag="true" show_full_post_body="true" data-rm-advanced="true" use_smart_keep_reading="true" element_classes="post-event" all_share_buttons="Facebook,Twitter,Linkedin,Separator,Email,Tumblr,GooglePlus,Pinterest,Whatsapp,Reddit,CopyLink,Flipboard,SMS,Slack" layout_Linkedin="inactive" layout_Separator="inactive" layout_Tumblr="inactive" layout_GooglePlus="inactive" layout_Pinterest="inactive" layout_Whatsapp="inactive" layout_Reddit="inactive" layout_CopyLink="active" layout_Flipboard="inactive" layout_SMS="inactive" layout_Slack="inactive" layout_photo_credit="over" layout_photo_caption="over" use_tag_image_for_lead_media="true" layout_all_image_crop="16x9" layout_all_date_format="%b %d, %Y" layout_snark_line="bottom" data-rm-ecomerce="true">
+                <filters>
+                  <add_text as="homepage_coverline"><![CDATA[{% set months = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+                 "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12} %}
+
+{%
+  set event_date =  libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime).astimezone(libs.pytz.timezone('US/Eastern'))
+%}
+{% set event_date_utc = event_date.astimezone(libs.pytz.timezone('UTC')) %}
+
+<br>
+
+
+<script>
+  //  {{libs.datetime.datetime.strftime(libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime),'%Y-%m-%d %I:%M %p %Z')}}
+  //{{libs.datetime.datetime.strftime(event_date,'%Y-%m-%d %I:%M %p %Z')}}
+
+var event_date=new Date({{post.roar_specific_data.event_datetime*1000}});
+</script>
+{% if post.roar_specific_data.event_end_datetime %}
+{% set event_end_date =  libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_end_datetime).astimezone(libs.pytz.timezone('US/Eastern'))
+%}
+{% else %}
+{% set event_end_date =  libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime+3600).astimezone(libs.pytz.timezone('US/Eastern'))
+%}
+{% endif%}
+
+{% set current_time=libs.datetime.datetime.now().astimezone(libs.pytz.timezone('US/Eastern')) %}
+<!--,'%Y-%m-%d %I:%M %p %Z' qqq -->
+{%if context.query_params.event_date and post.roar_specific_data.event_rec_type%}
+{% set rec_post_date= context.query_params.event_date.split('-')%}
+{% set post_month = rec_post_date[0] %}
+{% set post_day = rec_post_date[1] %}
+{% set post_year = rec_post_date[2] %}
+{% set event_date= event_date.replace(year=post_year|int, month=months[post_month], day=post_day|int) %} 
+{% set event_end_date =  event_end_date.replace(year=post_year|int, month=months[post_month], day=post_day|int)%}
+{% endif%}
+
+
+{% set show_calendar =True  %}
+{% set show_cta =True %}
+
+{% if event_end_date.date() < current_time.date()%}
+  {% set show_cta =False  %}
+  {% set show_calendar =False %}
+{% elif event_end_date.date() == current_time.date()  %}
+    {% if post.roar_specific_data.event_full_day %}
+      {% set show_calendar =False %}
+    {% elif event_end_date.time() < current_time.time() %}
+      {% set show_cta= False  %}
+      {% set show_calendar =False %}
+    {% elif event_date.time() < current_time.time() and   event_end_date.time() > current_time.time()%}
+      {% set show_calendar =False %}
+    {% endif%}
+{% endif%}
+{% set location = post.roar_specific_data.event_location %}
+{% set headline = post.headline %}
+{% set category = post.roar_specific_data.event_category %}
+ <div class="post-event-card">
+	<div class="event-details">
+	   <div class="event-date-wrapper">
+		  <div class="event-date">
+        <div class="month">{{ post_month if post_month else libs.datetime.datetime.strftime(event_date,'%b') }}</div>
+        <div class="day">{{post_day if post_day else libs.datetime.datetime.strftime(event_date,'%d') }}</div>
+        <div class="year">{{post_year if post_year else libs.datetime.datetime.strftime(event_date,'%Y') }}</div>
+		  </div>
+	   </div>
+	   <div class="event-info">
+		  <div class="event-category text-article-cards-primary-tag">{{context.page.section.title}}</div>
+		  <div class="event-title text-medium">{{post.headline}}</div>
+	   </div>
+	   <div class="event-meta">
+		  <div class="time-and-calendar">
+			 <div class="text-extra-small"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <g clip-path="url(#clip0_10146_28027)">
+    <path d="M8 15.5002C6.51664 15.5002 5.0666 15.0604 3.83323 14.2363C2.59986 13.4122 1.63856 12.2408 1.07091 10.8704C0.50325 9.49993 0.354725 7.99193 0.644114 6.53707C0.933503 5.08221 1.64781 3.74584 2.6967 2.69695C3.7456 1.64805 5.08197 0.933747 6.53683 0.644358C7.99168 0.354969 9.49968 0.503494 10.8701 1.07115C12.2406 1.63881 13.4119 2.6001 14.236 3.83347C15.0601 5.06684 15.5 6.51689 15.5 8.00025C15.5 9.98937 14.7098 11.897 13.3033 13.3035C11.8968 14.7101 9.98913 15.5002 8 15.5002ZM8 1.50025C6.71442 1.50025 5.45772 1.88147 4.3888 2.5957C3.31988 3.30992 2.48676 4.32509 1.99479 5.5128C1.50282 6.70052 1.3741 8.00746 1.6249 9.26834C1.8757 10.5292 2.49477 11.6874 3.40381 12.5964C4.31285 13.5055 5.47104 14.1245 6.73192 14.3754C7.99279 14.6262 9.29973 14.4974 10.4874 14.0055C11.6752 13.5135 12.6903 12.6804 13.4046 11.6115C14.1188 10.5425 14.5 9.28583 14.5 8.00025C14.5 6.27634 13.8152 4.62304 12.5962 3.40405C11.3772 2.18507 9.72391 1.50025 8 1.50025Z" fill="#101820"></path>
+    <path d="M10.12 10.8302L7.64501 8.35524C7.59867 8.30852 7.56201 8.25312 7.53712 8.1922C7.51224 8.13128 7.49963 8.06605 7.50001 8.00024V4.00024H8.50001V7.79524L10.83 10.1202L10.12 10.8302Z" fill="#101820"></path>
+  </g>
+  <defs>
+    <clipPath id="clip0_10146_28027">
+      <rect width="16" height="16" fill="white" transform="translate(0 0.000244141)"></rect>
+    </clipPath>
+  </defs>
+</svg><span class="event-duration" data-start="{{libs.datetime.datetime.strftime(event_date, '%I:%M %p')}}" data-end="{{libs.datetime.datetime.strftime(event_end_date, '%I:%M %p')}}"> {% if post.roar_specific_data.event_full_day%}
+All Day
+{% else%}
+{{libs.datetime.datetime.strftime(event_date, '%I:%M %p')}} to {{libs.datetime.datetime.strftime(event_end_date, '%I:%M %p')}} EST
+{% endif%} </span></div>
+      {% if show_calendar %}
+			 <div class="add-to-calendar text-button-s">Add to Calendar</div>
+      {% endif %}
+      </div>
+      {% if location%}
+		  <div class="event-location text-extra-small"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <g clip-path="url(#clip0_10146_28041)">
+    <path d="M7.99999 15.5002C7.79115 15.4984 7.58498 15.453 7.3947 15.3669C7.20442 15.2808 7.03422 15.1559 6.89499 15.0002C5.06999 13.0002 1.99999 9.19524 1.99999 6.68024C1.97728 5.06541 2.59639 3.50758 3.72136 2.34885C4.84633 1.19013 6.38519 0.525257 7.99999 0.500244C9.61479 0.525257 11.1537 1.19013 12.2786 2.34885C13.4036 3.50758 14.0227 5.06541 14 6.68024C14 9.18024 10.93 12.9752 9.10499 15.0052C8.96532 15.16 8.79492 15.284 8.60466 15.3692C8.4144 15.4544 8.20847 15.4991 7.99999 15.5002ZM7.99999 1.50024C6.65083 1.52653 5.36708 2.08645 4.42991 3.05735C3.49275 4.02825 2.97857 5.331 2.99999 6.68024C2.99999 8.25024 4.73499 11.1102 7.63999 14.3352C7.68664 14.3836 7.74255 14.4221 7.80441 14.4484C7.86626 14.4747 7.93278 14.4883 7.99999 14.4883C8.0672 14.4883 8.13372 14.4747 8.19558 14.4484C8.25743 14.4221 8.31335 14.3836 8.35999 14.3352C11.265 11.1102 13 8.25024 13 6.68024C13.0214 5.331 12.5072 4.02825 11.5701 3.05735C10.6329 2.08645 9.34915 1.52653 7.99999 1.50024Z" fill="#101820"></path>
+    <path d="M8 9.50025C7.40666 9.50025 6.82664 9.3243 6.33329 8.99465C5.83994 8.66501 5.45543 8.19647 5.22836 7.6483C5.0013 7.10012 4.94189 6.49692 5.05765 5.91497C5.1734 5.33303 5.45912 4.79848 5.87868 4.37893C6.29824 3.95937 6.83279 3.67365 7.41473 3.55789C7.99667 3.44213 8.59987 3.50154 9.14805 3.72861C9.69623 3.95567 10.1648 4.34019 10.4944 4.83353C10.8241 5.32688 11 5.9069 11 6.50025C11 7.2959 10.6839 8.05896 10.1213 8.62157C9.55871 9.18418 8.79565 9.50025 8 9.50025ZM8 4.50025C7.60444 4.50025 7.21776 4.61754 6.88886 4.83731C6.55996 5.05707 6.30362 5.36943 6.15224 5.73488C6.00087 6.10033 5.96126 6.50246 6.03843 6.89043C6.1156 7.27839 6.30608 7.63475 6.58579 7.91446C6.86549 8.19416 7.22186 8.38465 7.60982 8.46182C7.99778 8.53899 8.39992 8.49938 8.76537 8.348C9.13082 8.19663 9.44318 7.94028 9.66294 7.61139C9.8827 7.28249 10 6.89581 10 6.50025C10 5.96981 9.78929 5.4611 9.41421 5.08603C9.03914 4.71096 8.53043 4.50025 8 4.50025Z" fill="#101820"></path>
+  </g>
+  <defs>
+    <clipPath id="clip0_10146_28041">
+      <rect width="16" height="16" fill="white" transform="translate(0 0.000244141)"></rect>
+    </clipPath>
+  </defs>
+</svg> {{location}}</div>
+		  {% endif%}
+	   </div>
+      
+       {% if post.roar_specific_data.event_cta_title and post.roar_specific_data.event_cta_link and show_cta%}
+        
+       <div class="event-cta">
+        <a class="btn event-cta-btn" href="{{post.roar_specific_data.event_cta_link}}">{{post.roar_specific_data.event_cta_title}} </a>
+       </div>
+       
+       {% endif%}
+	</div>
+</div>
+<script>
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+    const eventDateParam = getQueryParam("event_date");
+
+    if (eventDateParam) {
+        const eventDate = new Date(eventDateParam);
+
+        if (!isNaN(eventDate)) {
+            const month = eventDate.toLocaleString("default", { month: "short" });
+            const day = eventDate.getDate().toString().padStart(2, "0");
+            const year = eventDate.getFullYear();
+
+            document.querySelector(".event-date .month").textContent = month;
+            document.querySelector(".event-date .day").textContent = day;
+            document.querySelector(".event-date .year").textContent = year;
+        } else {
+            console.error("Invalid date format in query parameter.");
+        }
+    } else {
+        console.warn("No 'event_date' query parameter found.");
+    }
+    </script>]]></add_text>
+                </filters>
+              </current_post>
+            </element_wrapper>
+            <element_wrapper data-rm-friendly-name="container postpage-content" element_classes="container post-page-container wide container_with_sidebar wide module desktop-small-margin" data-rm-collapsed="false">
+              <row class="">
+                <column desktop="8" tablet="12" mobile="12" class="main-column">
+                  <element_wrapper element_classes="post-with-sticky-share">
+                    <current_post layout_all_headline_tag="h1" layout_all_subheadline_tag="h2" all_element_order="body" layout_body="bottom" disable_a_tag="true" show_full_post_body="true" data-rm-advanced="true" use_smart_keep_reading="true" element_classes="article post-body-wrap" all_share_buttons="Facebook,Twitter,Linkedin,Separator,Email,Tumblr,GooglePlus,Pinterest,Whatsapp,Reddit,CopyLink,Flipboard,SMS,Slack" layout_Linkedin="inactive" layout_Separator="inactive" layout_Tumblr="inactive" layout_GooglePlus="inactive" layout_Pinterest="inactive" layout_Whatsapp="inactive" layout_Reddit="inactive" layout_CopyLink="active" layout_Flipboard="inactive" layout_SMS="inactive" layout_Slack="inactive" use_tag_image_for_lead_media="true" layout_all_image_crop="3x2" layout_all_date_format="%b %d, %Y" layout_remove_image="true"/>
+                    <current_post layout_all_headline_tag="h1" layout_all_subheadline_tag="h2" all_element_order="post_shares" show_around_the_web="true" disable_a_tag="true" show_full_post_body="true" data-rm-advanced="true" use_smart_keep_reading="true" element_classes="article sticky-share" all_share_buttons="Facebook,Twitter,Linkedin,Separator,Email,Tumblr,GooglePlus,Pinterest,Whatsapp,Reddit,CopyLink,Flipboard,SMS,Slack" layout_Linkedin="active" layout_Separator="inactive" layout_Tumblr="inactive" layout_GooglePlus="inactive" layout_Pinterest="inactive" layout_Whatsapp="inactive" layout_Reddit="inactive" layout_CopyLink="inactive" layout_Flipboard="inactive" layout_SMS="inactive" layout_Slack="inactive" use_tag_image_for_lead_media="true" layout_all_image_crop="3x2" layout_all_date_format="%b %d, %Y" layout_remove_image="true" layout_post_shares="bottom" layout_Email="active"/>
+                  </element_wrapper>
+                </column>
+                <column mobile="12" tablet="12" desktop="4" class="sidebar sticky-wrapper ">
+                  <element_wrapper element_classes="sticky-item" data-rm-friendly-name="sticky item">
+                    <element_wrapper data-rm-friendly-name="sidebar ad-block  " element_classes="placeholder-a-block sidebar-a sticky-sidebar-a">
+                      <user_code><![CDATA[<div class='rblad-{{global_settings.ad_class_site_id}}_sidebar'></div>]]></user_code>
+                    </element_wrapper>
+                    <call_block name="newsletter_block"/>
+                  </element_wrapper>
+                </column>
+              </row>
+            </element_wrapper>
+            <element_wrapper data-rm-friendly-name="ad-block  module" element_classes="placeholder-a-block module">
+              <user_code><![CDATA[<div class="rblad-{{global_settings.ad_class_site_id}}_infinite"></div>
+]]></user_code>
+            </element_wrapper>
+            <call_block name="Events Filtering Container"/>
+            <call_block name="Footer"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles data-rm-friendly-name="Post Page CSS"><![CDATA[.post-image-author .widget .widget__subheadline {
+  margin: 0 0 16px;
+}
+@media (min-width: 1024px) {
+  .post-with-sticky-share {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    grid-gap: 16px;
+  }
+  .sticky-share .widget .widget__shares::before {
+    margin: 6px 0 8px;
+  }
+  .sticky-share {
+    order: -1;
+  }
+  .sticky-share .posts-custom {
+    order: -1;
+    position: sticky;
+    top: 70px;
+    width: 60px;
+  }
+  .sticky-share .widget {
+    border: 0;
+  }
+  .sticky-share .widget .widget__body {
+    padding: 0;
+  }
+  .sticky-share .widget .widget__shares::before {
+    width: 100%;
+    text-align: center;
+    margin: 6px 0 8px;
+  }
+  .sticky-share .widget .widget__shares {
+    justify-content: center;
+    display: grid;
+    grid-gap: 8px;
+    margin: auto;
+  }
+  .sticky-share .widget .widget__shares a,
+  .sticky-share .widget .widget__shares .share {
+    margin: auto;
+  }
+  .sticky-share .widget .widget__shares a + a,
+  .sticky-share .widget .widget__shares .share + .share {
+    margin: auto;
+  }
+}
+@media (max-width: 1023px) {
+  .sticky-share .widget .widget__shares {
+    display: none;
+  }
+  .post-page-container .sidebar {
+    order: 2;
+  }
+}
+@media (max-width: 767px) {
+  .main-column > .newsletter {
+    width: 100vw !important;
+    margin-left: var(--splash-post-mobile-adjustment-margin);
+    margin-right: var(--splash-post-mobile-adjustment-margin);
+  }
+}
+]]></styles>
+            <styles data-rm-friendly-name="Event Styles"><![CDATA[.post-event .event-title {
+  font-weight: 700;
+}
+.post-event .widget .row .col {
+  display: grid;
+  grid-gap: 24px;
+}
+.post-event .widget .widget__head {
+  order: 2;
+}
+.post-event .widget .widget__body {
+  padding: 0;
+  order: 1;
+}
+.post-event .snark-line {
+  width: 100%;
+}
+.post-event .event-details {
+  grid-gap: 24px 16px;
+}
+.post-event .event-date {
+  font-size: 12px;
+}
+.post-event .event-meta {
+  padding-top: 24px;
+  border-top: 1px solid var(--additional);
+}
+.post-event .event-cta {
+  grid-column: span 2;
+}
+.post-event .event-cta-btn {
+  padding: 8px 16px;
+  min-width: 150px;
+}
+.body-description > *.rebellt-item,
+.rebellt-item.col3 {
+  display: inline-flex !important;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: var(--normal-line-height);
+}
+.body-description > .rebellt-item p {
+  margin: 0;
+}
+.rebellt-item > * {
+  order: 9;
+}
+.rebellt-item .share-tab-img {
+  order: 1;
+  margin-bottom: 12px;
+}
+.rebellt-item [data-role="headline"] {
+  order: 2;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.post-event .widget__head .widget__body {
+  padding: 8px 0;
+  text-align: right;
+}
+.photo-caption,
+.photo-credit {
+  display: block;
+}
+.media-caption + .media-photo-credit::before,
+.widget .photo-caption + .photo-credit::before {
+  display: none;
+}
+.widget .photo-caption {
+  font-style: normal;
+}
+@media (min-width: 768px) {
+  .post-event .event-title {
+    font-size: 26px;
+  }
+  .post-event .widget .row .col {
+    grid-template-columns: calc(100% - 40.73% - 32px) 40.73%;
+    grid-gap: 32px;
+  }
+  .post-event .widget__head .widget__body {
+    padding: 8px 16px;
+  }
+  .post-event .event-details {
+    grid-template-columns: 94px 1fr;
+    grid-gap: 32px 24px;
+  }
+  .post-event .event-date {
+    width: 100%;
+  }
+  .post-event .event-meta {
+    padding-top: 32px;
+    grid-column: span 2;
+  }
+  .post-event .event-date-wrapper {
+    grid-row: span 1;
+  }
+  .body-description > *.rebellt-item,
+  .rebellt-item.col3:not(.show_columns_on_mobile) {
+    max-width: 115px;
+    margin-right: 24px;
+  }
+  .rebellt-item > * {
+    order: 9;
+  }
+  .rebellt-item .share-tab-img {
+    order: 1;
+  }
+  .rebellt-item [data-role="headline"] {
+    order: 2;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+      <abtest name="Event" query-param="event" query-value="1" data-rm-created-by="26819884" data-rm-created-on="Tue Jan 14 2025 10:53:46 GMT+0600 (Bangladesh Standard Time)" id="1b4dcc37-5855-4199-910e-7dfdc56b386d" data-rm-abtest-source="podcast:1" data-rm-abtest-source-modified-date="Mon, 23 Sep 2024 07:31:15 GMT">
+        <call_block name="Post Event Layout"/>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

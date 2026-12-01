@@ -1,0 +1,341 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Text_Card" type="components_2" path="/Cards/" previewUrl="https://assets.rbl.ms/66892795/origin.png">
+    <rm_component removable="false" type="Text Card">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition type="string" name="icon" friendly_name="Icon" description="Displays an icon alongside the headline or hides the icon entirely." default_value="hide-icon">
+            <dropdown removable="false">
+              <dropdown_item caption="Hide" value="hide-icon"/>
+              <dropdown_item caption="🔔  Alerts" value="fa-bell"/>
+              <dropdown_item caption="📊  Bar Chart" value="fa-bar-chart"/>
+              <dropdown_item caption="🔖  Bookmark" value="fa-bookmark"/>
+              <dropdown_item caption="📅  Calendar" value="fa-calendar"/>
+              <dropdown_item caption="📊  Chart" value="fa-bar-chart"/>
+              <dropdown_item caption="✅  Check" value="fa-check-circle"/>
+              <dropdown_item caption="💬  Comment" value="fa-comment"/>
+              <dropdown_item caption="✏️  Edit" value="fa-edit"/>
+              <dropdown_item caption="👁️  Eye" value="fa-eye"/>
+              <dropdown_item caption="📍  Location" value="fa-map-marker"/>
+              <dropdown_item caption="👍  Like" value="fa-thumbs-up"/>
+              <dropdown_item caption="🔒  Lock" value="fa-lock"/>
+              <dropdown_item caption="✉️  Mail" value="fa-envelope"/>
+              <dropdown_item caption="📞  Phone" value="fa-phone"/>
+              <dropdown_item caption="🔍  Search" value="fa-search"/>
+              <dropdown_item caption="⚙️  Settings" value="fa-cog"/>
+              <dropdown_item caption="⭐  Star" value="fa-star"/>
+              <dropdown_item caption="🏷️  Tag" value="fa-tag"/>
+              <dropdown_item caption="⏰  Time" value="fa-clock-o"/>
+              <dropdown_item caption="📈  Trend Line" value="fa-line-chart"/>
+              <dropdown_item caption="🔓  Unlock" value="fa-unlock-alt"/>
+              <dropdown_item caption="👤  User" value="fa-user"/>
+              <dropdown_item caption="⚠️  Warning" value="fa-exclamation-circle"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="text_size" friendly_name="Text Size" description="Adjusts the size of text throughout the component, from small to extra large." default_value="text-regular">
+            <dropdown removable="false">
+              <dropdown_item caption="Small" value="text-small"/>
+              <dropdown_item caption="Regular" value="text-regular"/>
+              <dropdown_item caption="Large" value="text-large"/>
+              <dropdown_item caption="Extra Large" value="text-extra-large"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="color_scheme" friendly_name="Color Scheme" description="Applies a color scheme ranging from lightest to darkest, including the default scheme." default_value="default">
+            <dropdown removable="false">
+              <dropdown_item caption="Default" value="default"/>
+              <dropdown_item caption="Lightest" value="lightest"/>
+              <dropdown_item caption="Lighter" value="lighter"/>
+              <dropdown_item caption="Darker" value="darker"/>
+              <dropdown_item caption="Darkest" value="darkest"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="boolean" name="transparent" friendly_name="Transparent Background" description="Displays the component with a transparent or solid background."/>
+          <prop_definition type="string" name="alignment" friendly_name="Text Alignment" description="Aligns the component's content using left-aligned, centered, or right-aligned layouts." default_value="left">
+            <dropdown removable="false">
+              <dropdown_item caption="← Left" value="left"/>
+              <dropdown_item caption="Center" value="center"/>
+              <dropdown_item caption="Right →" value="right"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="linkout_url" friendly_name="Link URL" description="Defines the destination URL for the call-to-action link. Hides the link when no URL is provided."/>
+          <prop_definition type="boolean" name="open_link_in_new_tab" friendly_name="Open in New Tab" description="Determines whether the link opens in a new browser tab or the current page."/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition type="inline_rich_text" grid_placement="1, 2, 6, 1" name="tag" label="Tag" description="Displays a short label used to categorize or highlight the content."/>
+          <slot_definition type="inline_rich_text" grid_placement="1, 3, 6, 1" name="headline" label="Headline" description="Displays the main title and most prominent piece of text in the component."/>
+          <slot_definition type="block_rich_text" grid_placement="1, 4, 6, 1" name="description" label="Description" description="Displays supporting text that provides additional details or context for the headline.">
+            <preview_data>
+              <slot_content>
+     <p class="description text-size-lg">
+      Explore the latest trends in editorial
+      <a href="https://mm.rebelmouse.dev/r/layouts-editor/pages/Text_Card?component=1">
+       excellence
+      </a>
+      and the art of flawless design and user experience.
+     </p>
+    </slot_content>
+            </preview_data>
+          </slot_definition>
+        </slot_definitions>
+        <meta>
+          <description><![CDATA[]]></description>
+        </meta>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins removable="false">
+        <skin name="outlined" description="Subtle skin." type="Text Card">
+          <abtests>
+            <abtest name="Final DS" query-param="v" query-value="final" id="ef546de6-db7a-4763-a917-c484f8e793f3" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Tue May 26 2026 14:35:17 GMT+0100 (West Africa Time)" data-rm-abtest-source="css:test" data-rm-abtest-source-modified-date="Thu, 07 May 2026 06:34:22 GMT" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <div class="text-card p-24 border-radius-md font-primary {{props.color_scheme}} {{'transparent' if props.transparent else ''}} {{props.alignment}} {{'linkout' if props.linkout_url else ''}} {{props.text_size}}" role="article" aria-labelledby="card-headline">
+                  <div class="content">
+                    <i class="fa {{props.icon}}"/>
+                    <div class="info {{props.vertical_spacing}}">
+                      <h2 class="headline" id="card-headline">
+                        <slot name="headline">
+                          <span>Headline goes here</span>
+                        </slot>
+                      </h2>
+                      <div class="description ">
+                        <slot name="description">
+                          <p>
+            Explore the latest trends in editorial excellence and the art of flawless design and user experience.
+          </p>
+                        </slot>
+                      </div>
+                      <a href="{{props.linkout_url}}" class="linkout-button" target="{{'_blank' if props.open_link_in_new_tab else '_self'}}" rel="noopener noreferrer" aria-label="Read more about this article">
+                        <span class="sr-only">Read more</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.text-card {
+  &.darker,
+  &.darkest {
+    .fa::before {
+      background: #fff;
+    }
+    .linkout-button {
+      filter: brightness(1.5) contrast(1.5) hue-rotate(359deg);
+    }
+  }
+  &.transparent {
+    background: transparent;
+  }
+  .tag {
+    font-family: var(--font-family-font-primary);
+    font-style: normal;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+  h2,
+  h3,
+  .headline {
+    margin: 0;
+    font-family: var(--font-family-font-primary);
+    font-style: normal;
+    font-weight: 700;
+    u {
+      text-decoration: none;
+      color: var(--colors-primary-accent);
+    }
+  }
+  .content {
+    display: flex;
+  }
+  .description {
+    font-family: var(--font-family-font-secondary);
+    font-style: normal;
+    font-weight: 400;
+  }
+  .linkout-button {
+    display: none;
+  }
+  .info {
+    display: grid;
+    p {
+      margin: 0;
+      &:empty {
+        display: none;
+      }
+    }
+    a {
+      color: var(--colors-primary-accent);
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  &.linkout .linkout-button {
+    display: block;
+    background-image: url('data:image/svg+xml,<svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 19C0 8.50659 8.50659 0 19 0C29.4934 0 38 8.50659 38 19C38 29.4934 29.4934 38 19 38C8.50659 38 0 29.4934 0 19Z" fill="%230065C9"/><g clip-path="url(%23clip0_756_4202)"><path d="M15.874 23.2075L20.0724 19L15.874 14.7925L17.1665 13.5L22.6665 19L17.1665 24.5L15.874 23.2075Z" fill="white"/></g><defs><clipPath id="clip0_756_4202"><rect width="22" height="22" fill="white" transform="translate(8 8)"/></clipPath></defs></svg>');
+    width: 38px;
+    aspect-ratio: 1/1;
+    background-repeat: no-repeat;
+    justify-self: end;
+    opacity: 1;
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+  .icon {
+    max-width: 64px;
+    aspect-ratio: 1/1;
+    img {
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 50%;
+      overflow: hidden;
+      width: 100%;
+      height: auto;
+    }
+    &.icon_hidden {
+      display: none;
+    }
+  }
+  &.center {
+    .content {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .linkout-button {
+      justify-self: center;
+    }
+  }
+  &.right {
+    .content {
+      flex-direction: row-reverse;
+    }
+    .linkout-button {
+      justify-self: start;
+    }
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+.text-card {
+  .fa {
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .fa::before {
+    display: flex;
+    background: rgba(0, 101, 201, 0.1);
+    box-sizing: border-box;
+    max-width: 64px;
+    height: auto;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(12px, 5vw, 230%);
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    padding: 32px;
+    color: var(--colors-primary-accent);
+  }
+}
+@media (min-width: 1024px) {
+  .text-card {
+    &.text-large {
+      .fa::before {
+        max-width: 86px;
+      }
+    }
+    &.text-extra-large {
+      .fa::before {
+        max-width: 120px;
+      }
+    }
+  }
+}
+.fa-envelope:before {
+  content: "\f0e0";
+}
+.fa-phone:before {
+  content: "\f095";
+}
+.fa-user:before {
+  content: "\f007";
+}
+.fa-clock-o:before {
+  content: "\f017";
+}
+.fa-search:before {
+  content: "\f002";
+}
+.fa-bell:before {
+  content: "\f0f3";
+}
+.fa-exclamation-circle:before {
+  content: "\f06a";
+}
+.fa-comment:before {
+  content: "\f075";
+}
+.fa-map-marker:before {
+  content: "\f041";
+}
+.fa-calendar:before {
+  content: "\f073";
+}
+.fa-star:before {
+  content: "\f005";
+}
+.fa-thumbs-up:before {
+  content: "\f164";
+}
+.fa-edit:before {
+  content: "\f044";
+}
+.fa-sliders:before,
+.fa-cog:before {
+  content: "\f013";
+}
+.fa-tag:before {
+  content: "\f02b";
+}
+.fa-bookmark:before {
+  content: "\f02e";
+}
+.fa-lock:before {
+  content: "\f023";
+}
+.fa-unlock-alt:before {
+  content: "\f13e";
+}
+.fa-bar-chart:before {
+  content: "\f080";
+}
+.fa-check-circle:before {
+  content: "\f058";
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

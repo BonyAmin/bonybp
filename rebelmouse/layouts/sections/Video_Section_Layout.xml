@@ -1,0 +1,214 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Video_Section_Layout">
+    <abtests>
+      <abtest id="606550b3-8999-4ce1-9c0a-32fb6cbfe4e3" name="Untitled Test" query-param="v" query-value="3" data-rm-created-by="27385441" data-rm-created-on="Mon Feb 09 2026 12:44:37 GMT+0100 (West Africa Standard Time)" data-rm-abtest-source="test:1" data-rm-abtest-source-modified-date="Thu, 18 Dec 2025 23:07:59 GMT" data-rm-collapsed="false">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" vertical_spacing="sm">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Video" sub_heading="" href="" tag_type="h1" show_breadcrumbs="true" description="" headline_tag="h2"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="true" vertical_spacing="sm" title="">
+                  <slot_content name="main">
+                    <div class="featured-video" id="featured_video">
+                      <create_element type="vertical_card" skin="default" headline_size="headline-extra-large" image_position="" posts="featured_post" show_share_icons="false" show_subheadline="true" show_author="false" play_video="true" headline_tag="h1"/>
+                      <div class="author-share">
+                        <create_element type="author_popup" skin="default" post="featured_post"/>
+                        <create_element type="post_social_share" skin="default" share_facebook="true" share_twitter="true" post="featured_post" share_email="true" share_copy_link="false" share_reddit="false"/>
+                      </div>
+                      <create_element type="post_body" skin="outlined" post="featured_post" show_newsletter="false" show_recirculation="false" share_position="show-share share-left"/>
+                    </div>
+                    <create_element type="module_component" skin="default">
+                      <slot_content name="main"/>
+                    </create_element>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="heading" skin="default" headline="Up next" sub_heading="" url="" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebarr" posts="featured_post_sidebar" subheadline_size=""/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_component" skin="default" width="" title="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="main">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="heading" skin="default" headline="Video Section" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="horizontal_carousel">
+                      <slot_content name="card_header">
+                        <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="carousel_1" theme="three-in-a-row"/>
+                      </slot_content>
+                      <slot_content name="slides">
+                        <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="carousel_1" theme="three-in-a-row"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="heading" skin="default" headline="Video Section" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="horizontal_carousel">
+                      <slot_content name="card_header">
+                        <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="carousel_1" theme="three-in-a-row"/>
+                      </slot_content>
+                      <slot_content name="slides">
+                        <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="carousel_2" theme="three-in-a-row"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="heading" skin="default" headline="Video Section" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="horizontal_carousel">
+                      <slot_content name="card_header">
+                        <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="carousel_1" theme="three-in-a-row"/>
+                      </slot_content>
+                      <slot_content name="slides">
+                        <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="carousel_3" theme="three-in-a-row"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="16">
+              <fetch limit="16" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="video"/>
+              <let name="featured_post" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:1:4" data-rm-post-count="3"/>
+              <let name="carousel_1" value="temporary_source|slice:4:8" data-rm-post-count="4"/>
+              <let name="carousel_2" value="temporary_source|slice:8:12" data-rm-post-count="4"/>
+              <let name="carousel_3" value="temporary_source|slice:12:16" data-rm-post-count="4"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="Video Section Layout | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="Video Section Layout"/>
+            <add_to_content name="og.image_url"/>
+            <add_to_content name="sharing_texts.facebook_desc" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+            <add_to_content name="currentpage_meta_description" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="low"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener(".sidebar_column .post_headline a, .sidebar_column .post_lead_media a", function(articleLink){
+	articleLink.href += "#featured"
+})
+]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.featured-video {
+  .author-share {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-16);
+  }
+  .author-share .share-sticky {
+    display: flex;
+    align-items: center;
+  }
+  .current_post {
+    max-width: 100%;
+  }
+}
+.module_sidebar .sidebar_column .vertical_teaser {
+  display: none;
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+      <abtest id="61a0a5be-02d7-43a3-945f-f1acb8f71f54" name="Untitled Test" query-param="v" query-value="2" data-rm-created-by="27385441" data-rm-created-on="Fri Feb 06 2026 11:06:52 GMT+0100 (West Africa Standard Time)" data-rm-abtest-source="v:3" data-rm-abtest-source-modified-date="Thu, 05 Feb 2026 12:28:21 GMT" data-rm-collapsed="false" data-rm-show="true">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" vertical_spacing="sm">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Video" sub_heading="" href="" tag_type="h1" show_breadcrumbs="true" description="" headline_tag="h2"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="true" vertical_spacing="sm" title="">
+                  <slot_content name="main">
+                    <div class="featured-video" id="featured_video">
+                      <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-extra-large" image_position="" posts="featured_post" show_share_icons="false" show_subheadline="true" show_author="false" play_video="true" headline_tag="h1"/>
+                      <div class="author-share">
+                        <create_element type="author_popup" skin="default" post="featured_post"/>
+                        <create_element type="post_social_share" skin="default" share_facebook="true" share_twitter="true" post="featured_post" share_email="true" share_copy_link="false" share_reddit="false"/>
+                      </div>
+                    </div>
+                    <create_element type="module_component" skin="default">
+                      <slot_content name="main"/>
+                    </create_element>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="heading" skin="default" headline="Up next" sub_heading="" url="" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="10" include_authors_extended_data="true">
+              <fetch limit="10" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="video" from_regular_sections_other_than="editorial"/>
+              <let name="featured_post" value="temporary_source|slice:0:2" data-rm-post-count="2"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:2:4" data-rm-post-count="2"/>
+              <let name="carousel_1" value="temporary_source|slice:4:6" data-rm-post-count="2"/>
+              <let name="carousel_2" value="temporary_source|slice:6:8" data-rm-post-count="2"/>
+              <let name="carousel_3" value="temporary_source|slice:8:10" data-rm-post-count="2"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="Video Section Layout | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="Video Section Layout"/>
+            <add_to_content name="og.image_url"/>
+            <add_to_content name="sharing_texts.facebook_desc" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+            <add_to_content name="currentpage_meta_description" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="low"><![CDATA[   const el = document.getElementById('featured_video');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.featured-video {
+  .author-share {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-16);
+  }
+  .author-share .share-sticky {
+    display: flex;
+    align-items: center;
+  }
+  .current_post {
+    max-width: 100%;
+  }
+}
+.module_sidebar .sidebar_column .vertical_teaser {
+  display: none;
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

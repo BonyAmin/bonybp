@@ -1,0 +1,746 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Product_Review">
+    <abtests>
+      <abtest name="Version 3" query-param="v" query-value="3" data-rm-created-by="27385441" data-rm-created-on="Mon Feb 09 2026 11:58:53 GMT+0100 (West Africa Standard Time)" id="f0f6fcbf-3c74-4bd1-ac87-f11d1379c3eb" data-rm-abtest-source="empty:5" data-rm-abtest-source-modified-date="Tue, 23 Dec 2025 12:47:48 GMT" data-rm-show="true">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_with_sidebar_component" skin="default" vertical_spacing="sm" show_mobile_sidebar="false">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="" show_breadcrumbs="true"/>
+                    <create_element type="vertical_card" skin="default" posts="current_post" summary_size="paragraph-medium" image_position="headline-top" summary_position="top" show_author="false" show_subheadline="true" headline_size="headline-extra-large" show_section="false" vertical_spacing="sm" headline_tag="h1"/>
+                    <create_element type="module_component" skin="default" custom_class="card">
+                      <slot_content name="main">
+                        <let name="post" value="current_post"/>
+                        <div class="product-review-container">
+                          <!-- Product Header -->
+                          <div class="product-header">
+                            <!-- Image Section -->
+                            <div class="product-image-section">
+                              <div class="image-wrapper">
+                                <img class="rm-shortcode rm-lazyloadable-image " lazy-loadable="true" src="{{post.roar_specific_data.product_image.thumbnails.600x}}" alt="" data-adjusted-src="true"/>
+                              </div>
+                              <if condition="post.roar_specific_data.product_image.credit">
+                                <div class="image-credit">
+                                  <dangerously_set_inner_html>
+                                    <template>{{post.roar_specific_data.product_image.credit}}</template>
+                                    <span/>
+                                  </dangerously_set_inner_html>
+                                </div>
+                              </if>
+                            </div>
+                            <!-- Product Details Section -->
+                            <div class="product-details-section">
+                              <h3 class="product-title headline headline-medium">{{post.roar_specific_data.product_name}}</h3>
+                              <div class="rating-and-details">
+                                <!-- Rating Container -->
+                                <if condition="post.roar_specific_data.product_avg_rating">
+                                  <div class="rating-container">
+                                    <div class="rating-box" aria-label="{{post.roar_specific_data.product_avg_rating}} out of 5 stars">
+                                      <div class="main-rating">
+                                        <!-- main Star (larger) -->
+                                        <div class="star-icon large-star"/>
+                                        <span class="rating-value headline">{{post.roar_specific_data.product_avg_rating}}</span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </if>
+                                <div class="divider vertical"/>
+                                <!-- Additional Rating Details (Example for multiple detail rows) -->
+                                <div class="detailed-ratings">
+                                  <!-- Repeatable rating detail row -->
+                                  <if condition="post.roar_specific_data.product_rating_1 and post.roar_specific_data.product_rating_label_1">
+                                    <div class="rating-detail">
+                                      <span class="rating-label">{{post.roar_specific_data.product_rating_label_1}}</span>
+                                      <div class="stars-row" data-rating-value="{{post.roar_specific_data.product_rating_1}}">
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                      </div>
+                                    </div>
+                                  </if>
+                                  <if condition="post.roar_specific_data.product_rating_2 and post.roar_specific_data.product_rating_label_2">
+                                    <div class="rating-detail">
+                                      <span class="rating-label">{{post.roar_specific_data.product_rating_label_2}}</span>
+                                      <div class="stars-row" data-rating-value="{{post.roar_specific_data.product_rating_2}}">
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                      </div>
+                                    </div>
+                                  </if>
+                                  <if condition="post.roar_specific_data.product_rating_3 and post.roar_specific_data.product_rating_label_3">
+                                    <div class="rating-detail">
+                                      <span class="rating-label">{{post.roar_specific_data.product_rating_label_3}}</span>
+                                      <div class="stars-row" data-rating-value="{{post.roar_specific_data.product_rating_3}}">
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                      </div>
+                                    </div>
+                                  </if>
+                                  <if condition="post.roar_specific_data.product_rating_4 and post.roar_specific_data.product_rating_label_4">
+                                    <div class="rating-detail">
+                                      <span class="rating-label">{{post.roar_specific_data.product_rating_label_4}}</span>
+                                      <div class="stars-row" data-rating-value="{{post.roar_specific_data.product_rating_4}}">
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                        <div class="star-icon small-star"/>
+                                      </div>
+                                    </div>
+                                  </if>
+                                </div>
+                              </div>
+                              <div class="brand-info paragraph">
+                                <span class="brand-label">Brand:</span>
+                                <span class="brand-name">{{post.roar_specific_data.product_brand}}</span>
+                              </div>
+                              <create_element type="buttons" skin="default" btn_text="${{post.roar_specific_data.product_price}} at {{post.roar_specific_data.product_vendor}}" btn_id="purchase-btn" btn_url="{{post.roar_specific_data.product_buy_link}}" btn_type="primary" btn_size="small" icon_size="small"/>
+                            </div>
+                          </div>
+                          <!-- Divider -->
+                          <div class="divider horizontal"/>
+                          <!-- Pros and Cons Section -->
+                          <div class="pros-cons-section">
+                            <!-- Pros -->
+                            <div class="pros">
+                              <div class="section-header pros-header">
+                                <span class="icon pros-icon">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="21" height="22" viewBox="0 0 21 22" fill="none">
+                                    <circle cx="10.5" cy="11.1252" r="9.5" stroke="#07BD59" stroke-width="2"/>
+                                    <path d="M9.51455 15.3907C9.42885 15.3905 9.34412 15.3726 9.26563 15.3381C9.18714 15.3037 9.11657 15.2536 9.0583 15.1907L6.13955 12.0657C6.03982 11.9427 5.99049 11.7865 6.00152 11.6285C6.01256 11.4706 6.08314 11.3227 6.199 11.2148C6.31486 11.1068 6.46737 11.0469 6.62571 11.0471C6.78406 11.0473 6.93643 11.1075 7.05205 11.2157L9.51455 13.847L14.8895 8.09073C14.9435 8.02417 15.0106 7.96943 15.0866 7.92989C15.1626 7.89035 15.246 7.86687 15.3314 7.86089C15.4169 7.85492 15.5027 7.86659 15.5835 7.89517C15.6643 7.92376 15.7383 7.96864 15.801 8.02705C15.8637 8.08545 15.9137 8.15612 15.948 8.23467C15.9822 8.31323 15.9999 8.39798 16 8.48366C16.0001 8.56935 15.9826 8.65414 15.9485 8.73277C15.9145 8.81139 15.8646 8.88218 15.802 8.94073L9.9708 15.1907C9.91252 15.2536 9.84195 15.3037 9.76346 15.3381C9.68497 15.3726 9.60024 15.3905 9.51455 15.3907Z" fill="#07BD59" stroke="#07BD59" stroke-width="0.5"/>
+                                  </svg>
+                                </span>
+                                <h4 class="section-title headline headline-small">Pros:</h4>
+                              </div>
+                              <div class="section-content pros-content">
+                                <dangerously_set_inner_html>
+                                  <div class="paragraph paragraph-small">{{post.roar_specific_data.product_pros}}</div>
+                                </dangerously_set_inner_html>
+                              </div>
+                            </div>
+                            <!-- Cons -->
+                            <div class="cons">
+                              <div class="section-header cons-header">
+                                <span class="icon cons-icon">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="21" height="22" viewBox="0 0 21 22" fill="none">
+                                    <circle cx="10.5" cy="11.1252" r="9.5" stroke="#D02B25" stroke-width="2"/>
+                                    <path d="M13.3001 8L10.5 10.8001L7.6999 8L7 8.6999L9.8001 11.5L7 14.3001L7.6999 15L10.5 12.1999L13.3001 15L14 14.3001L11.1999 11.5L14 8.6999L13.3001 8Z" fill="#D02B25" stroke="#D02B25" stroke-width="0.5"/>
+                                  </svg>
+                                </span>
+                                <h4 class="section-title headline headline-small">Cons:</h4>
+                              </div>
+                              <div class="section-content cons-content">
+                                <dangerously_set_inner_html>
+                                  <div class="paragraph paragraph-small">{{post.roar_specific_data.product_cons}}</div>
+                                </dangerously_set_inner_html>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- Expert Review Section -->
+                          <div class="expert-review">
+                            <h5 class="expert-header headline headline-small">Our Experts</h5>
+                            <div class="expert-info">
+                              <div class="expert-avatar-name">
+                                <div class="expert-avatar">
+                                  <img class="rm-shortcode rm-lazyloadable-image " lazy-loadable="true" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 684 547'%3E%3C/svg%3E" data-runner-src="{{post.roar_authors[0].avatar}}" alt="{{post.roar_authors[0].title}}"/>
+                                </div>
+                                <div class="expert-details">
+                                  <div class="written-by paragraph paragraph-small">Written by</div>
+                                  <div class="expert-name author-link">
+                                    <a href="{{post.roar_authors[0].profile_href}}" class="expert-link ">{{post.roar_authors[0].title}}</a>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="divider vertical"/>
+                              <div class="expert-note paragraph paragraph-small">
+                                <dangerously_set_inner_html>
+                                  <div>{{post.roar_authors[0].about_html}}</div>
+                                </dangerously_set_inner_html>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </slot_content>
+                    </create_element>
+                    <div class="columns">
+                      <create_element type="module_component" skin="default" custom_class="sticky_toc_share" vertical_spacing="sm">
+                        <slot_content name="main">
+                          <if model="{&quot;and&quot;:[{&quot;is_mobile&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(is_mobile)" data-test-structured="{&#10;  &quot;left&quot;: &quot;(is_mobile)&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                            <create_element type="module_component" skin="default" custom_class="sidebar_product_redirect">
+                              <slot_content name="main">
+                                <let name="post" value="current_post"/>
+                                <div class="product-promo-container card">
+                                  <div class="product-promo-image">
+                                    <div class="image-wrapper">
+                                      <img class="rm-shortcode rm-lazyloadable-image " lazy-loadable="true" src="{{post.roar_specific_data.product_image.thumbnails.210x}}" alt="" data-adjusted-src="true"/>
+                                    </div>
+                                  </div>
+                                  <!-- Product Details Section -->
+                                  <div class="product-promo-details">
+                                    <h3 class="product-promo-title headline headline-small">{{post.roar_specific_data.product_name}}</h3>
+                                    <div class="rating-and-details">
+                                      <!-- Rating Container -->
+                                      <if condition="post.roar_specific_data.product_avg_rating">
+                                        <div class="rating-container">
+                                          <div class="rating-box" aria-label="{{post.roar_specific_data.product_avg_rating}} out of 5 stars">
+                                            <div class="main-rating">
+                                              <!-- main Star (larger) -->
+                                              <div class="star-icon large-star"/>
+                                              <span class="rating-value">{{post.roar_specific_data.product_avg_rating}}</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </if>
+                                    </div>
+                                    <create_element type="buttons" skin="default" btn_text="${{post.roar_specific_data.product_price}} at {{post.roar_specific_data.product_vendor}}" btn_id="purchase-btn" btn_url="{{post.roar_specific_data.product_buy_link}}" btn_type="primary" btn_size="small" icon_size="small" icon_type="icon-redirect" icon_position="icon-right"/>
+                                  </div>
+                                </div>
+                              </slot_content>
+                            </create_element>
+                          </if>
+                          <create_element type="table_of_content" skin="outlined"/>
+                          <create_element type="post_social_share" skin="default" share_facebook="true" share_twitter="true" post="current_post" share_email="true" share_copy_link="true" share_reddit="true"/>
+                        </slot_content>
+                      </create_element>
+                      <div class="column-post">
+                        <create_element type="post_body" skin="outlined" post="current_post" show_newsletter="true" show_recirculation="true" share_position="show-share share-left">
+                          <slot_content name="inline_break_1">
+                            <create_element type="recirculation_element" skin="outlined" title="Go Deeper" ai_label="AI Powered" posts="recirculation_posts"/>
+                          </slot_content>
+                          <slot_content name="inline_break_2">
+                            <create_element type="newsletter" skin="default"/>
+                          </slot_content>
+                          <slot_content name="inline_break_repeating">
+                            <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size=""/>
+                          </slot_content>
+                        </create_element>
+                        <create_element type="post_tags_and_sections" skin="outlined" show_tags="true" post="current_post" show_sections="false"/>
+                      </div>
+                    </div>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="heading" skin="default" headline="You May Also Like" headline_tag="h2"/>
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" post_vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar-teaser" posts="featured_post_sidebar" subheadline_size=""/>
+                    <create_element type="module_component" skin="default" custom_class="sidebar_product_redirect">
+                      <slot_content name="main">
+                        <let name="post" value="current_post"/>
+                        <div class="product-promo-container card">
+                          <div class="product-promo-image">
+                            <div class="image-wrapper">
+                              <img class="rm-shortcode rm-lazyloadable-image " lazy-loadable="true" src="{{post.roar_specific_data.product_image.thumbnails.210x}}" alt="" data-adjusted-src="true"/>
+                            </div>
+                          </div>
+                          <!-- Product Details Section -->
+                          <div class="product-promo-details">
+                            <h3 class="product-promo-title headline headline-small">{{post.roar_specific_data.product_name}}</h3>
+                            <div class="rating-and-details">
+                              <!-- Rating Container -->
+                              <if condition="post.roar_specific_data.product_avg_rating">
+                                <div class="rating-container">
+                                  <div class="rating-box" aria-label="{{post.roar_specific_data.product_avg_rating}} out of 5 stars">
+                                    <div class="main-rating">
+                                      <!-- main Star (larger) -->
+                                      <div class="star-icon large-star"/>
+                                      <span class="rating-value">{{post.roar_specific_data.product_avg_rating}}</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </if>
+                            </div>
+                            <create_element type="buttons" skin="default" btn_text="${{post.roar_specific_data.product_price}} at {{post.roar_specific_data.product_vendor}}" btn_id="purchase-btn" btn_url="{{post.roar_specific_data.product_buy_link}}" btn_type="primary" btn_size="small" icon_size="small" icon_type="icon-redirect" icon_position="icon-right"/>
+                          </div>
+                        </div>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_size="full_rightside" ad_unit="sidebar" ad_provider="rm" is_sticky="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_component" skin="default" width="full_width" custom_class="top-5-module">
+                  <slot_content name="main">
+                    <create_element type="aside_5" skin="outlined" top_5_posts="top_5_posts"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_size="full_width" ad_unit="infinite" ad_provider="rm" is_sticky="false"/>
+                <create_element type="module_with_sidebar_component" skin="default" show_mobile_sidebar="false">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="More for you"/>
+                    <create_element type="vertical_card" skin="default" posts="popular_posts_1" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false"/>
+                    <create_element type="module_component" skin="default" custom_class="most_popular_mobile">
+                      <slot_content name="main">
+                        <create_element type="heading" skin="default" headline="Most Popular"/>
+                        <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" post_vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar-teaser" posts="popular_posts_mobile" subheadline_size=""/>
+                        <create_element type="AdWrapper" skin="Default" ad_size="full_rightside" ad_unit="sidebar" ad_provider="rm" is_sticky="false"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="vertical_card" skin="default" posts="popular_posts_2" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false"/>
+                    <create_element type="module_component" skin="default" custom_class="most_popular_mobile">
+                      <slot_content name="main">
+                        <create_element type="newsletter" skin="default"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_size="" ad_unit="infinite" ad_provider="rm" is_sticky="false"/>
+                    <create_element type="vertical_card" skin="default" posts="popular_posts_3" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false"/>
+                    <create_element type="load_more" skin="outlined" trigger="button" label="LOAD MORE">
+                      <slot_content name="content">
+                        <create_element type="AdWrapper" skin="Default" ad_size="" ad_unit="infinite" ad_provider="rm" is_sticky="false"/>
+                        <create_element type="vertical_card" skin="default" posts="popular_posts_4" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false"/>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="heading" skin="default" headline="Most Popular"/>
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" post_vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar-teaser" posts="popular_posts_desktop" subheadline_size=""/>
+                    <create_element type="AdWrapper" skin="Default" ad_size="full_rightside" ad_unit="sidebar" ad_provider="rm" is_sticky="false"/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Current post" rm-fetch-limit="1" include_authors_extended_data="true">
+              <fetch limit="1" resource="compat_current_post" as="temporary_source" source="filtered"/>
+              <let name="current_post" value="temporary_source" data-rm-post-count="1"/>
+            </data_source>
+            <data_source data-rm-friendly-name="Featured posts " rm-fetch-limit="3">
+              <fetch limit="3" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+            </data_source>
+            <data_source data-rm-friendly-name="Popular posts " rm-fetch-limit="6">
+              <fetch limit="6" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial" from_regular_sections="{{page.section.full_url}}"/>
+              <let name="popular_posts_1" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="popular_posts_2" value="temporary_source[1]" data-rm-post-count="1"/>
+              <let name="popular_posts_3" value="temporary_source|slice:2:4" data-rm-post-count="2"/>
+              <let name="popular_posts_4" value="temporary_source|slice:4:6" data-rm-post-count="2"/>
+            </data_source>
+            <choose>
+              <when model="{&quot;and&quot;:[{&quot;is_desktop&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(is_desktop)">
+                <data_source rm-fetch-limit="5" data-rm-friendly-name="Popular posts desktop">
+                  <fetch limit="5" resource="compat_posts" as="temporary_source_7" source="filtered" order="page-views" order_period="7d" from_regular_sections_other_than="editorial"/>
+                  <let name="popular_posts_desktop" value="temporary_source_7|slice:0:5" data-rm-post-count="5"/>
+                </data_source>
+              </when>
+              <otherwise>
+                <data_source data-rm-friendly-name="Popular posts mobile" rm-fetch-limit="5">
+                  <fetch limit="5" resource="compat_posts" as="temporary_source_7" source="filtered" from_regular_sections_other_than="editorial" order="page-views" order_period="{{global_settings.long_order_period}}"/>
+                  <let name="popular_posts_mobile" value="temporary_source_7|slice:0:5" data-rm-post-count="5"/>
+                </data_source>
+              </otherwise>
+            </choose>
+            <data_source data-rm-friendly-name="Top-5-posts" rm-fetch-limit="5">
+              <fetch limit="5" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial" order_period="lifetime" source_id="top-5-posts" allow_duplicates="true"/>
+              <let name="top_5_posts" value="temporary_source|slice:0:5" data-rm-post-count="5"/>
+            </data_source>
+            <choose>
+              <when test="(global_settings.is_ai_enabled)">
+                <data_source rm-fetch-limit="2">
+                  <fetch limit="2" resource="compat_posts" as="temporary_source" source="filtered" ai-engine="open-ai" ai-embeddings-version="2" ai-prompt="!select-related-posts({{page.post.id}})" order="newest" ai-collection="posts-collection"/>
+                  <let name="recirculation_posts" value="temporary_source|slice:0:2" data-rm-post-count="2"/>
+                </data_source>
+              </when>
+              <otherwise>
+                <data_source rm-fetch-limit="2">
+                  <fetch limit="2" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="{{page.section.full_url}} " from_regular_sections_other_than="editorial"/>
+                  <let name="recirculation_posts" value="temporary_source|slice:0:2" data-rm-post-count="2"/>
+                </data_source>
+              </otherwise>
+            </choose>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="normal" data-rm-friendly-name="Instagram"><![CDATA[ REBELMOUSE_STDLIB.createElementChangeListener(".rm-embed-instagram", function(embed){
+	let div = document.createElement("div");
+	div.classList.add("embed_blur_overflow");
+  	div.innerHTML = "<p>EXPAND</p>";
+  	div.addEventListener("click", function() {
+      div.closest(".rm-embed-instagram").style.height = "auto";
+      div.closest(".embed_blur_overflow").style.display = "none";
+    });
+	embed.append(div);
+})]]></javascript>
+            <javascript priority="active" data-rm-friendly-name="Outstream player, div inserted in ad js"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.aside-outstream',(item)=>{
+var outstream=document.createElement('script');
+outstream.src='https://tg1.aniview.com/api/adserver/spt?AV_TAGID=664b4ede1711da1eb80a44d5&AV_PUBLISHERID=65d6d941b0221db749026097';
+outstream.id='AV664b4ede1711da1eb80a44d5';
+outstream.type='text/javascript';
+outstream.async=true;
+item.append(outstream);
+})]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles data-rm-friendly-name="Post Page CSS"><![CDATA[.columns {
+  display: flex;
+}
+.column-post {
+  width: 620px;
+  margin: auto;
+}
+.post_headline {
+  margin-top: 0 !important;
+}
+.post-author-list {
+  padding: 8px 0;
+}
+@media (min-width: 768px) {
+  .most_popular_mobile {
+    display: none !important;
+  }
+}
+@media (max-width: 1023px) {
+  .sticky-share .widget .widget__shares {
+    display: none;
+  }
+  .post-page-container .sidebar {
+    order: 2;
+  }
+  .post-page-container .aside-below-post {
+    order: 1;
+    width: 100vw !important;
+    margin-left: var(--splash-post-mobile-adjustment-margin);
+    margin-right: var(--splash-post-mobile-adjustment-margin);
+  }
+}
+@media (max-width: 767px) {
+  .post_article {
+    display: grid;
+  }
+  .post_lead_media {
+    order: 2;
+  }
+  .recirculation-item .post_lead_media {
+    order: unset;
+  }
+  .vertical_teaser .post_lead_media {
+    width: 100vw !important;
+    margin-left: calc(-50vw + 50%) !important;
+    margin-right: calc(-50vw + 50%) !important;
+    max-width: unset !important;
+  }
+  .columns {
+    display: flex;
+    flex-direction: column;
+  }
+  .main-column > .newsletter {
+    width: 100vw !important;
+    margin-left: var(--splash-post-mobile-adjustment-margin);
+    margin-right: var(--splash-post-mobile-adjustment-margin);
+  }
+  .column-post {
+    width: unset;
+  }
+  .current_post {
+    width: unset !important;
+  }
+  .recirculation-image {
+    object-fit: cover;
+  }
+  .post_body-container {
+    min-width: 0;
+  }
+  .sidebar_column,
+  .most_popular_mobile {
+    .post_lead_media {
+      order: unset;
+    }
+  }
+}
+]]></styles>
+            <styles data-rm-friendly-name="product styles"><![CDATA[.single_column.sticky_toc_share {
+  display: block;
+  width: auto;
+  background-color: var(--cards-card-background-color);
+  z-index: 9;
+}
+.star-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='33' height='34' viewBox='0 0 33 34' fill='none'%3E%3Cpath d='M12.4808 13.2954C12.4808 13.2954 8.13575 13.7766 5.23725 14.0984C4.976 14.13 4.745 14.3046 4.65838 14.57C4.57175 14.8354 4.65838 15.1118 4.85088 15.2864C7.00413 17.2513 10.2395 20.1938 10.2395 20.1938C10.2368 20.1938 9.35125 24.4741 8.76275 27.33C8.71325 27.5885 8.80675 27.8621 9.03225 28.0258C9.25638 28.1894 9.54513 28.1921 9.772 28.0643C12.3075 26.6233 16.1053 24.4563 16.1053 24.4563C16.1053 24.4563 19.9044 26.6233 22.4358 28.0656C22.6668 28.1921 22.9555 28.1894 23.1796 28.0258C23.4051 27.8621 23.4986 27.5885 23.4478 27.3314C22.8593 24.4741 21.9751 20.1938 21.9751 20.1938C21.9751 20.1938 25.2105 17.2513 27.3638 15.2905C27.5563 15.1104 27.6415 14.834 27.5563 14.57C27.471 14.306 27.24 14.1314 26.9788 14.1011C24.0803 13.7766 19.7339 13.2954 19.7339 13.2954C19.7339 13.2954 17.9326 9.31063 16.7323 6.65413C16.6195 6.41625 16.383 6.24988 16.1053 6.24988C15.8275 6.24988 15.5896 6.41763 15.4824 6.65413C14.2806 9.31063 12.4808 13.2954 12.4808 13.2954Z' fill='%23F7B515'/%3E%3C/svg%3E");
+  background-size: contain;
+}
+.product-review-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: var(--light-gray, #f7f7f7);
+  .product-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .product-image-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .image-wrapper {
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .image-credit {
+    padding: 8px;
+    font-family: var(--secondary-font-family);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: var(--small-line-height);
+  }
+  .product-details-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .rating-and-details {
+    display: grid;
+    grid-template-columns: auto 1px auto;
+    grid-gap: 24px;
+  }
+  .rating-container .rating-box {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: white;
+    border-radius: 4px;
+    border: 2px solid #1579c0;
+    width: fit-content;
+  }
+  .main-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .star-icon.large-star {
+    width: 33px;
+    height: 33px;
+    position: relative;
+  }
+  .rating-value {
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--cards-card-link-text-color);
+  }
+  .divider.vertical {
+    height: 1px;
+    width: 100%;
+    background: #d5d5d5;
+    border: 0;
+  }
+  .divider.vertical:has(+ .detailed-ratings:empty) {
+    display: none;
+  }
+  .detailed-ratings {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rating-detail {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    justify-content: space-between;
+  }
+  .product-review-container .stars-row {
+    display: flex;
+    gap: 4px;
+  }
+  .star-icon.small-star {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+  }
+  .stars-row[data-rating-value="1"] .star-icon:nth-child(n + 2),
+  .stars-row[data-rating-value="2"] .star-icon:nth-child(n + 3),
+  .stars-row[data-rating-value="3"] .star-icon:nth-child(n + 4),
+  .stars-row[data-rating-value="4"] .star-icon:nth-child(n + 5),
+  .star-icon.gray {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='17'%20viewBox='0%200%2016%2017'%20fill='none'%3E%3Cpath%20d='M11.7336%2014.0787C11.6574%2014.079%2011.5822%2014.0605%2011.5148%2014.025L8.19482%2012.279L4.8742%2014.025C4.79681%2014.0655%204.70965%2014.0835%204.62254%2014.0771C4.53544%2014.0707%204.45186%2014.0401%204.38122%2013.9887C4.31059%2013.9374%204.25571%2013.8673%204.22277%2013.7864C4.18984%2013.7055%204.18016%2013.617%204.19482%2013.5309L4.8292%209.83342L2.1417%207.21467C2.07903%207.15363%202.03468%207.07627%202.01369%206.99134C1.9927%206.90641%201.9959%206.8173%202.02292%206.73409C2.04994%206.65088%202.09971%206.57689%202.16659%206.5205C2.23348%206.46411%202.31481%206.42755%202.40139%206.41498L6.1142%205.87561L7.77451%202.51123C7.81323%202.43281%207.87311%202.36679%207.94738%202.32063C8.02166%202.27446%208.10737%202.25%208.19482%202.25C8.28228%202.25%208.36799%202.27446%208.44226%202.32063C8.51654%202.36679%208.57642%202.43281%208.61514%202.51123L10.2754%205.87561L13.9879%206.41498C14.0746%206.42751%2014.1559%206.46402%2014.2228%206.5204C14.2898%206.57677%2014.3396%206.65075%2014.3666%206.73397C14.3937%206.81719%2014.3969%206.90632%2014.3759%206.99127C14.355%207.07622%2014.3106%207.15361%2014.2479%207.21467L11.5604%209.83342L12.1948%2013.5309C12.2063%2013.5982%2012.203%2013.6671%2012.1851%2013.733C12.1672%2013.7988%2012.1351%2013.86%2012.0912%2013.9121C12.0472%2013.9643%2011.9923%2014.0062%2011.9305%2014.035C11.8686%2014.0638%2011.8012%2014.0787%2011.7329%2014.0787H11.7336ZM3.47607%207.20623L5.65889%209.33404C5.71317%209.38696%205.7538%209.45224%205.77732%209.5243C5.80083%209.59636%205.80651%209.67305%205.79389%209.74779L5.27857%2012.7522L7.97607%2011.3347C8.0435%2011.2991%208.11859%2011.2805%208.19482%2011.2805C8.27106%2011.2805%208.34615%2011.2991%208.41357%2011.3347L11.1117%2012.7531L10.5958%209.74779C10.5829%209.67293%2010.5885%209.59608%2010.612%209.52384C10.6354%209.4516%2010.6761%209.38615%2010.7304%209.33311L12.9136%207.20623L9.89701%206.76873C9.82184%206.7578%209.75045%206.72877%209.68899%206.68413C9.62753%206.63949%209.57784%206.58058%209.5442%206.51248L8.19482%203.77904L6.84576%206.51248C6.81209%206.58062%206.76235%206.63955%206.70083%206.6842C6.63931%206.72884%206.56786%206.75785%206.49264%206.76873L3.47607%207.20623Z'%20fill='%23B0B0B0'/%3E%3C/svg%3E");
+  }
+  .brand-name {
+    font-weight: bold;
+  }
+  .divider {
+    border: 0;
+    height: 1px;
+    background: #d5d5d5;
+  }
+  .pros-cons-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .pros-cons-section div::marker {
+    display: none;
+  }
+  .pros-cons-section p {
+    display: list-item;
+    font-size: var(--paragraph-medium-paragraph-md-size);
+    line-height: var(--paragraph-medium-paragraph-md-line-height);
+  }
+  .pros,
+  .cons {
+    flex: 1;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+  .pros-icon {
+    width: 21px;
+    height: 21px;
+  }
+  .section-content {
+    background: #fff;
+    border-radius: 4px;
+    padding: 12px;
+    height: calc(100% - 37px);
+    box-sizing: border-box;
+  }
+  .section-content > * {
+    list-style: disc;
+    display: list-item;
+    margin-left: 17px;
+  }
+  .cons-icon {
+    width: 21px;
+    height: 21px;
+  }
+  .expert-review {
+    background: #fff;
+    border-radius: 4px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .expert-info {
+    display: flex;
+    flex-direction: column;
+    grid-gap: 24px;
+  }
+  .expert-avatar-name {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .expert-avatar img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+  }
+  .expert-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  #purchase-btn {
+    width: fit-content;
+    height: 50px;
+    border-radius: 4px;
+  }
+}
+.sidebar_product_redirect {
+  .product-promo-container {
+    display: grid;
+    grid-template-columns: 98px 1fr;
+    align-items: center;
+    padding: 16px;
+    grid-gap: 16px;
+    background-color: var(--in-line-recurculations-powered-recirculation-background-color-powered);
+    border: 1px solid var(--section-headline-section-headline-border-color);
+    border-radius: 4px;
+  }
+  .product-promo-details {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .product-promo-details .rating-box {
+    display: inline-flex;
+    padding: 4px 8px 4px 4px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border: 1px solid var(--section-headline-section-headline-border-color);
+    background: white;
+  }
+  .product-promo-details .main-rating {
+    display: flex;
+    align-items: center;
+  }
+  .product-promo-details .star-icon {
+    width: 15px;
+    height: 15px;
+  }
+  .star-icon {
+    width: 15px;
+    height: 15px;
+    position: relative;
+  }
+  .product-promo-details #purchase-btn {
+    height: 33px;
+    border-radius: 4px;
+  }
+}
+@media (min-width: 768px) {
+  .single_column.sticky_toc_share > div {
+    position: sticky;
+    top: 280px;
+  }
+  .product-review-container {
+    .pros-cons-section {
+      flex-direction: row;
+    }
+    .expert-info {
+      display: grid;
+      grid-template-columns: auto 1px 1fr;
+      align-items: center;
+    }
+    .product-header {
+      gap: 32px;
+      flex-direction: row;
+    }
+    .divider.vertical {
+      height: 100%;
+      width: 1px;
+    }
+  }
+}
+]]></styles>
+            <if test="(getparams.ads == 'incontent')" data-test-structured="{&#10;  &quot;left&quot;: &quot;(getparams.ads&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;'incontent')&quot;&#10;}">
+              <styles><![CDATA[@media (min-width: 1200px) {
+  .body .placeholder-a-block {
+    margin-left: -54px;
+    margin-right: -54px;
+  }
+}
+]]></styles>
+            </if>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

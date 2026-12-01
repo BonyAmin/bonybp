@@ -1,0 +1,192 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Text_Block" type="components_2" path="/Typography/" previewUrl="https://assets.rbl.ms/67079606/origin.png">
+    <rm_component removable="false" type="Text Block">
+      <interface removable="false">
+        <props_definitions>
+          <prop_definition name="text_align" type="string" friendly_name="Text align" description="Sets the horizontal alignment for the text." default_value="left">
+            <dropdown removable="false" options_source="list">
+              <dropdown_item caption="Left" value="left"/>
+              <dropdown_item caption="Center" value="center"/>
+              <dropdown_item caption="Right" value="right"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="vertical_align" type="string" friendly_name="Vertical align" description="Sets how the text sits vertically when the parent layout gives this block extra height." default_value="top">
+            <dropdown removable="false" options_source="list">
+              <dropdown_item caption="Top" value="top"/>
+              <dropdown_item caption="Middle" value="middle"/>
+              <dropdown_item caption="Bottom" value="bottom"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="text_size" type="string" friendly_name="Text size" description="Sets the type scale for the text." default_value="default">
+            <dropdown removable="false" options_source="list">
+              <dropdown_item caption="Small" value="small"/>
+              <dropdown_item caption="Default" value="default"/>
+              <dropdown_item caption="Large" value="large"/>
+              <dropdown_item caption="Biggest" value="biggest"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="color_scheme" type="string" friendly_name="Color scheme" description="Sets the text color and the accent color used by rich-text quotes." default_value="default">
+            <dropdown removable="false" options_source="list">
+              <dropdown_item caption="Default" value="default"/>
+              <dropdown_item caption="Primary" value="primary"/>
+              <dropdown_item caption="Muted" value="muted"/>
+              <dropdown_item caption="Light" value="light"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="uppercase" type="boolean" friendly_name="Uppercase" description="Transforms the text to uppercase." default_value="false"/>
+        </props_definitions>
+        <slot_definitions>
+          <slot_definition name="text" type="block_rich_text" friendly_name="Text" label="Text" description="Repeatable text slot for paragraphs, inline copy, quotes, or small text groups." min_children="1">
+            <preview_data>
+              <slot_content>
+                <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</blockquote>
+              </slot_content>
+            </preview_data>
+          </slot_definition>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Text_Block">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="a910be61-d6e5-4c79-b57b-301d20ffd6a0" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="24805030" data-rm-created-on="2026-07-02T14:39:53.568Z">
+              <component_file type="html" skl_unwrap="true">
+                <section class="simple-text-box simple-text-box--align-{{ props.text_align or 'left' }} simple-text-box--valign-{{ props.vertical_align or 'top' }} simple-text-box--size-{{ props.text_size or 'default' }} simple-text-box--scheme-{{ props.color_scheme or 'default' }} {{ 'simple-text-box--uppercase' if props.uppercase else '' }}">
+                  <div class="simple-text-box__content">
+                    <slot name="text">
+                      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    </slot>
+                  </div>
+                </section>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.simple_text_box_default {
+  width: 100%;
+}
+.simple-text-box {
+  --simple-text-box-accent: currentColor;
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  font-family: inherit;
+  color: inherit;
+}
+.simple-text-box,
+.simple-text-box * {
+  box-sizing: border-box;
+}
+.simple-text-box__content {
+  width: 100%;
+}
+.simple-text-box__content > *:first-child {
+  margin-top: 0;
+}
+.simple-text-box__content > *:last-child {
+  margin-bottom: 0;
+}
+.simple-text-box__content p,
+.simple-text-box__content blockquote,
+.simple-text-box__content ul,
+.simple-text-box__content ol {
+  margin: 0 0 1em;
+}
+.simple-text-box__content a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+.simple-text-box--valign-top {
+  align-items: flex-start;
+}
+.simple-text-box--valign-middle {
+  align-items: center;
+}
+.simple-text-box--valign-bottom {
+  align-items: flex-end;
+}
+.simple-text-box--align-left {
+  text-align: left;
+}
+.simple-text-box--align-center {
+  text-align: center;
+}
+.simple-text-box--align-right {
+  text-align: right;
+}
+.simple-text-box--size-small {
+  font-size: var(--font-size-15);
+  line-height: var(--line-height-17);
+}
+.simple-text-box--size-default {
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-18);
+}
+.simple-text-box--size-large {
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-20);
+}
+.simple-text-box--size-biggest {
+  font-size: var(--font-size-24);
+  line-height: var(--line-height-26);
+}
+.simple-text-box--scheme-default {
+  --simple-text-box-accent: currentColor;
+  color: inherit;
+}
+.simple-text-box--scheme-primary {
+  --simple-text-box-accent: var(--colors-primary-accent, #d6a51f);
+  color: inherit;
+}
+.simple-text-box--scheme-muted {
+  --simple-text-box-accent: var(--colors-dark-600, #667085);
+  color: var(--colors-dark-600, #667085);
+}
+.simple-text-box--scheme-light {
+  --simple-text-box-accent: var(--colors-light, #f5f1e8);
+  color: var(--colors-light, #f5f1e8);
+}
+.simple-text-box__content blockquote {
+  margin: 0;
+  padding: 0 0 0 28px;
+  border-left: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+}
+.simple-text-box:has(blockquote)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--colors-primary-accent);
+}
+.simple-text-box__content blockquote p {
+  margin: 0;
+}
+.simple-text-box--uppercase .simple-text-box__content {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 720px) {
+  .simple-text-box--size-biggest {
+    font-size: 1.45rem;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

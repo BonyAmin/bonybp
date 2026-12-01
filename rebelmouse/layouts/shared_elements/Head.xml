@@ -1,0 +1,570 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Head" path="">
+    <abtests>
+      <abtest id="f9ede1d0-195d-48a2-bf24-da82cdddf98e" name="REMOVED GLOBAL CSS" query-param="test" query-value="milos" data-rm-created-by="27385441" data-rm-created-on="Thu Feb 05 2026 12:23:15 GMT+0100 (West Africa Standard Time)" data-rm-collapsed="false" data-rm-abtest-source="test:4" data-rm-abtest-source-modified-date="Mon, 05 Jan 2026 17:26:37 GMT">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <write_to_header data-rm-friendly-name="preload gtag"><![CDATA[<link rel="preload" href="https://www.googletagmanager.com/gtag/js?id=G-P848XQJPXJ" as="script" />]]></write_to_header>
+            <user_code data-rm-friendly-name="GTM Base Blueprint noscript"><![CDATA[<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LCKNX8J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->]]></user_code>
+            <choose>
+              <when model="{&quot;and&quot;:[{&quot;post_page&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(post_page) and (post.disabled_insert_body_ads)">
+                <styles><![CDATA[.placeholder-a-block,
+.topbarplaceholder,
+.karma-ad-dynamic {
+  display: none !important;
+}
+]]></styles>
+              </when>
+              <otherwise>
+                <write_to_header data-rm-friendly-name="Ad CSS"><![CDATA[<link rel="preload" href="https://htlbid.com/v3/newtemplate.rebelmouse.dev/rblbid.css" as="style">
+<link rel="stylesheet" type="text/css" href="https://htlbid.com/v3/newtemplate.rebelmouse.dev/rblbid.css" />
+<script>
+  window.rblbid = window.rblbid || {};
+  rblbid.cmd = rblbid.cmd || [];
+  rblbid.cmd.push(function() {
+    rblbid.setTargeting("is_testing","no"); // Set to "no" for production
+    rblbid.layout();
+  });
+</script>]]></write_to_header>
+                <javascript priority="low" src="https://htlbid.com/v3/newtemplate.rebelmouse.dev/rblbid.js" data-rm-friendly-name="AD code"><![CDATA[]]></javascript>
+              </otherwise>
+            </choose>
+            <call_block name="Analytics and Tracking codes"/>
+            <user_code data-rm-friendly-name="overlay"><![CDATA[<div aria-label="overlay" class="modal-open-overlay"></div>
+]]></user_code>
+            <element_wrapper element_classes="topbar_sticky_wrappers" data-rm-collapsed="false">
+              <javascript priority="normal" data-rm-friendly-name="hamburger js"><![CDATA[const drawer = document.querySelector('.drawer-wrapper');
+const overlay = document.querySelector('.drawer-wrapper');
+const trigger = document.querySelector('.hamburger-icon');
+const closeButtons = drawer.querySelectorAll('.close-icon');
+const sections = drawer.querySelectorAll('.nav-section');
+const body = document.body;
+function openDrawer() {
+  // drawer.classList.remove('hidden');
+  body.classList.add('hamburger-opened');
+  
+  overlay.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  trigger.setAttribute('aria-expanded', 'true');
+}
+
+function closeDrawer() {
+  // drawer.classList.add('hidden');
+  body.classList.remove('hamburger-opened');
+  overlay.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+  trigger.setAttribute('aria-expanded', 'false');
+}
+
+trigger.addEventListener('click', openDrawer);
+closeButtons.forEach(btn => btn.addEventListener('click', closeDrawer));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDrawer();
+});
+
+/* Accordion */
+sections.forEach(section => {
+  const header = section.querySelector('.section-header');
+
+  header.addEventListener('click', () => {
+    const isOpen = section.classList.contains('open');
+
+    sections.forEach(s => {
+      s.classList.remove('open');
+      s.querySelector('.section-header')?.setAttribute('aria-expanded', 'false');
+    });
+
+    if (!isOpen) {
+      section.classList.add('open');
+      header.setAttribute('aria-expanded', 'true');
+    }
+  });
+});]]></javascript>
+            </element_wrapper>
+            <if test="post and post.layout_name != 'Static Page Layout'" data-test-structured="{&#10;  &quot;left&quot;: &quot;post and post.layout_name != 'Static Page Layout'&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+              <javascript priority="active"><![CDATA[googletag.cmd.push(function() {
+var topbarstickyad = document.getElementById("topbar-sticky-ad");
+  
+  if(topbarstickyad){
+    let topAdPlaceholderEL = document.querySelector(".topbarplaceholder");
+    topAdPlaceholderEL.classList.add("stickytopad");
+    googletag.pubads().addEventListener("impressionViewable", (event) => {
+      const slot = event.slot;
+      if (slot) {
+        setTimeout(() => {
+          topAdPlaceholderEL.classList.remove("stickytopad");
+        }, "2000");
+      }
+    });
+  }
+    googletag.enableServices();
+});]]></javascript>
+            </if>
+            <javascript priority="active" data-rm-friendly-name="utiility code/topbar sticky/share on mobile etc"><![CDATA[var _throttle;
+const topbar_sticky_wrapper= document.querySelector('.topbar_sticky_wrapper');
+const throttle = (callback, time) => {
+  if (_throttle) return;
+
+	_throttle = true;
+	setTimeout(() => {
+    callback();
+		_throttle = false;
+	}, time);
+}
+window.addEventListener('scroll',()=>{
+	throttle(topbar_position_check,100);
+});
+var sticky_scroll_distance=window.innerHeight;
+{% if context.post and (context.is_mobile or context.is_tablet) %}
+var post_shares=document.querySelector('.widget__shares').cloneNode(true);
+var topbar_right=document.querySelector('.topbar__right');
+topbar_right.classList.add('posts-custom');
+topbar_right.classList.add('article');
+topbar_right.insertAdjacentElement('afterbegin',post_shares);
+sticky_scroll_distance=document.querySelector('.body').getBoundingClientRect().top + window.pageYOffset-window.innerHeight+40;
+sticky_scroll_distance=sticky_scroll_distance>100?sticky_scroll_distance:100
+{% endif%}
+function topbar_position_check(event){
+var current_position=topbar_sticky_wrapper.getBoundingClientRect().top;
+if(current_position < -sticky_scroll_distance){
+	document.body.classList.add('topbar-sticked')
+}
+else {
+	document.body.classList.remove('topbar-sticked')
+}
+}]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="1">
+              <fetch limit="1" resource="compat_posts" as="temporary_source" source="filtered"/>
+              <let name="announcement_bar_post_2" value="temporary_source[0]" data-rm-post-count="1"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <write_to_header><![CDATA[<style>
+   <!-- MILOS's CODE COMING FROM HEADER CODE ELEMENT NOT BACKEND -->
+ *, *::before, *::after {
+  box-sizing: border-box;
+}
+body, h2, h1, h3, h4, h5 {
+margin: 0;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+.menu-global {
+display: none;
+}
+/* 
+
+.user-prefs:not(.floating) {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.user-prefs {
+    display: none;
+}
+.post-partial:hover .user-prefs, .widget:hover .user-prefs
+ {
+    display: block;
+}
+.user-prefs .hover-menu, .user-prefs .hover-menu i
+ {
+    font-size: 20px;
+}
+
+.user-prefs .hover-menu {
+    width: 40px;
+    height: 40px;
+    background: rgba(59, 141, 242, 1);
+    display: flex;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    transition: all 200ms;
+    position: relative;
+    user-select: none;
+}
+.widget {
+   position: relative;
+   box-sizing: border-box;
+} */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.rm-embed-container.rm-embed-instagram {
+    max-width: 540px;
+}
+.rm-embed-instagram {
+    height: 550px;
+    overflow-y: hidden;
+}
+@media (min-width: 768px) {
+    .rm-embed-instagram {
+        height: 700px;
+        overflow-y: hidden;
+    }
+}
+
+.rm-embed-holder {
+    display: block;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+ .rm-embed-container > .rm-embed-holder {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.embed_blur_overflow {
+    content: "";
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    height: 50%;
+    bottom: 0px;
+    background: linear-gradient(180deg, rgba(139, 167, 32, 0) 0%, rgba(255, 255, 255, 1) 100%);
+    z-index: 2;
+    cursor: pointer;
+}
+.embed_blur_overflow p {
+    font-size: 12px;
+    font-weight: bold;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    letter-spacing: 2px;
+    color: var(--basics-surface-link-color);
+}
+<!-- END MILOS's CODE COMING FROM HEADER CODE ELEMENT NOT BACKEND -->
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css">]]></write_to_header>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="low" data-rm-friendly-name="GTM Base Blueprint"><![CDATA[(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5LCKNX8J');]]></javascript>
+            <javascript priority="active" data-rm-friendly-name="Rebelmouse Performance Analytics"><![CDATA[const INTERNAL_CLASS_PREFIXES = ["tag-", "post-section-", "rm-fl-"];
+
+function filterOutNoisyClassNames(className) {
+    function doesClassNameStartWithPrefix(badPrefix) {
+        return className.indexOf(badPrefix) === 0;
+    }
+
+    return !INTERNAL_CLASS_PREFIXES.some(doesClassNameStartWithPrefix);
+}
+
+function signatureMaker(id, tagName, classList) {
+  const cleanClassList = classList.filter(filterOutNoisyClassNames).sort();
+  return [id, tagName, cleanClassList];
+}
+
+window.__rpmOptions = {
+  lcpTrackerOptions: {
+    signatureMaker: signatureMaker,
+  },
+};
+
+
+window.REBELMOUSE_STDLIB.loadExternalScript("https://www.rebelmouse.com/pharos/client/v1/mjs/web.mjs", function(){})]]></javascript>
+            <javascript priority="active" data-rm-friendly-name="Util scripts"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('[data-toggle-class]', (item) => {
+  console.log(item);
+  item.addEventListener('click', () => {
+    var togglePrefix = item.getAttribute('data-toggle-class');
+    document.body.classList.toggle(`${togglePrefix}-opened`);
+    var errror = document.querySelector('.show-error');
+    if (errror) {
+      errror.className = '';
+    }
+  });
+});]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+      <abtest id="1084c729-f329-464c-831e-178f6c8a0c49" name="Untitled Test" query-param="theme" query-value="gen" data-rm-created-by="27385260" data-rm-created-on="Tue Jan 27 2026 11:30:01 GMT+0100 (Central European Standard Time)" data-rm-collapsed="false" data-rm-show="true" data-rm-abtest-source="test:milos" data-rm-abtest-source-modified-date="Mon, 26 Jan 2026 12:19:41 GMT">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <data_source rm-fetch-limit="1">
+              <fetch limit="1" resource="compat_posts" as="temporary_source" source="filtered"/>
+              <let name="announcement_bar_post_2" value="temporary_source[0]" data-rm-post-count="1"/>
+            </data_source>
+            <write_to_header data-rm-friendly-name="preload gtag"><![CDATA[<link rel="preload" href="https://www.googletagmanager.com/gtag/js?id=G-P848XQJPXJ" as="script" />]]></write_to_header>
+            <write_to_header data-rm-friendly-name="GTM Base Blueprint"><![CDATA[<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5LCKNX8J');</script>
+<!-- End Google Tag Manager -->]]></write_to_header>
+            <user_code data-rm-friendly-name="GTM Base Blueprint noscript"><![CDATA[<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LCKNX8J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->]]></user_code>
+            <choose>
+              <when model="{&quot;and&quot;:[{&quot;post_page&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(post_page) and (post.disabled_insert_body_ads)">
+                <styles><![CDATA[.placeholder-a-block,
+.topbarplaceholder,
+.karma-ad-dynamic {
+  display: none !important;
+}
+]]></styles>
+              </when>
+              <otherwise>
+                <write_to_header data-rm-friendly-name="Ad CSS"><![CDATA[<link rel="preload" href="https://htlbid.com/v3/newtemplate.rebelmouse.dev/rblbid.css" as="style">
+<link rel="stylesheet" type="text/css" href="https://htlbid.com/v3/newtemplate.rebelmouse.dev/rblbid.css" />
+<script>
+  window.rblbid = window.rblbid || {};
+  rblbid.cmd = rblbid.cmd || [];
+  rblbid.cmd.push(function() {
+    rblbid.setTargeting("is_testing","no"); // Set to "no" for production
+    rblbid.layout();
+  });
+</script>]]></write_to_header>
+                <javascript priority="low" src="https://htlbid.com/v3/newtemplate.rebelmouse.dev/rblbid.js" data-rm-friendly-name="AD code"><![CDATA[]]></javascript>
+              </otherwise>
+            </choose>
+            <call_block name="JavaScript Global"/>
+            <user_code data-rm-friendly-name="overlay"><![CDATA[<div aria-label="overlay" class="modal-open-overlay"></div>
+]]></user_code>
+            <element_wrapper element_classes="topbar_sticky_wrappers" data-rm-collapsed="false">
+              <javascript priority="normal" data-rm-friendly-name="hamburger js"><![CDATA[const drawer = document.querySelector('.drawer-wrapper');
+const overlay = document.querySelector('.drawer-wrapper');
+const trigger = document.querySelector('.hamburger-icon');
+const closeButtons = drawer.querySelectorAll('.close-icon');
+const sections = drawer.querySelectorAll('.nav-section');
+const body = document.body;
+function openDrawer() {
+  // drawer.classList.remove('hidden');
+  body.classList.add('hamburger-opened');
+  
+  overlay.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  trigger.setAttribute('aria-expanded', 'true');
+}
+
+function closeDrawer() {
+  // drawer.classList.add('hidden');
+  body.classList.remove('hamburger-opened');
+  overlay.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+  trigger.setAttribute('aria-expanded', 'false');
+}
+
+trigger.addEventListener('click', openDrawer);
+closeButtons.forEach(btn => btn.addEventListener('click', closeDrawer));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDrawer();
+});
+
+/* Accordion */
+sections.forEach(section => {
+  const header = section.querySelector('.section-header');
+
+  header.addEventListener('click', () => {
+    const isOpen = section.classList.contains('open');
+
+    sections.forEach(s => {
+      s.classList.remove('open');
+      s.querySelector('.section-header')?.setAttribute('aria-expanded', 'false');
+    });
+
+    if (!isOpen) {
+      section.classList.add('open');
+      header.setAttribute('aria-expanded', 'true');
+    }
+  });
+});]]></javascript>
+            </element_wrapper>
+            <if test="post and post.layout_name != 'Static Page Layout'" data-test-structured="{&#10;  &quot;left&quot;: &quot;post and post.layout_name != 'Static Page Layout'&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+              <javascript priority="active"><![CDATA[googletag.cmd.push(function() {
+var topbarstickyad = document.getElementById("topbar-sticky-ad");
+  
+  if(topbarstickyad){
+    let topAdPlaceholderEL = document.querySelector(".topbarplaceholder");
+    topAdPlaceholderEL.classList.add("stickytopad");
+    googletag.pubads().addEventListener("impressionViewable", (event) => {
+      const slot = event.slot;
+      if (slot) {
+        setTimeout(() => {
+          topAdPlaceholderEL.classList.remove("stickytopad");
+        }, "2000");
+      }
+    });
+  }
+    googletag.enableServices();
+});]]></javascript>
+            </if>
+            <javascript priority="active" data-rm-friendly-name="utiility code/topbar sticky/share on mobile etc"><![CDATA[var _throttle;
+const topbar_sticky_wrapper= document.querySelector('.topbar_sticky_wrapper');
+const throttle = (callback, time) => {
+  if (_throttle) return;
+
+	_throttle = true;
+	setTimeout(() => {
+    callback();
+		_throttle = false;
+	}, time);
+}
+window.addEventListener('scroll',()=>{
+	throttle(topbar_position_check,100);
+});
+var sticky_scroll_distance=window.innerHeight;
+{% if context.post and (context.is_mobile or context.is_tablet) %}
+var post_shares=document.querySelector('.widget__shares').cloneNode(true);
+var topbar_right=document.querySelector('.topbar__right');
+topbar_right.classList.add('posts-custom');
+topbar_right.classList.add('article');
+topbar_right.insertAdjacentElement('afterbegin',post_shares);
+sticky_scroll_distance=document.querySelector('.body').getBoundingClientRect().top + window.pageYOffset-window.innerHeight+40;
+sticky_scroll_distance=sticky_scroll_distance>100?sticky_scroll_distance:100
+{% endif%}
+function topbar_position_check(event){
+var current_position=topbar_sticky_wrapper.getBoundingClientRect().top;
+if(current_position < -sticky_scroll_distance){
+	document.body.classList.add('topbar-sticked')
+}
+else {
+	document.body.classList.remove('topbar-sticked')
+}
+}]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <write_to_header><![CDATA[<style>
+   <!-- MILOS's CODE COMING FROM HEADER CODE ELEMENT NOT BACKEND -->
+ *, *::before, *::after {
+  box-sizing: border-box;
+}
+body, h2, h1, h3, h4, h5 {
+margin: 0;
+}
+.menu-global {
+display: none;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+.user-prefs:not(.floating) {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.user-prefs {
+    display: none;
+}
+.post-partial:hover .user-prefs, .widget:hover .user-prefs
+ {
+    display: block;
+}
+.user-prefs .hover-menu, .user-prefs .hover-menu i
+ {
+    font-size: 20px;
+}
+
+.user-prefs .hover-menu {
+    width: 40px;
+    height: 40px;
+    background: rgba(59, 141, 242, 1);
+    display: flex;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    transition: all 200ms;
+    position: relative;
+    user-select: none;
+}
+.widget {
+   position: relative;
+   box-sizing: border-box;
+} 
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.rm-embed-container.rm-embed-instagram {
+    max-width: 540px;
+}
+.rm-embed-instagram {
+    height: 550px;
+    overflow-y: hidden;
+}
+@media (min-width: 768px) {
+    .rm-embed-instagram {
+        height: 700px;
+        overflow-y: hidden;
+    }
+}
+
+.rm-embed-holder {
+    display: block;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+ .rm-embed-container > .rm-embed-holder {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.embed_blur_overflow {
+    content: "";
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    height: 50%;
+    bottom: 0px;
+    background: linear-gradient(180deg, rgba(139, 167, 32, 0) 0%, rgba(255, 255, 255, 1) 100%);
+    z-index: 2;
+    cursor: pointer;
+}
+.embed_blur_overflow p {
+    font-size: 12px;
+    font-weight: bold;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    letter-spacing: 2px;
+    color: var(--basics-surface-link-color);
+}
+<!-- END MILOS's CODE COMING FROM HEADER CODE ELEMENT NOT BACKEND -->
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css">]]></write_to_header>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

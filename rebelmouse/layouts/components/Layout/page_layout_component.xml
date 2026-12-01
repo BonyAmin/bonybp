@@ -1,0 +1,64 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="page_layout_component" type="components_2" path="Layout" previewUrl="https://assets.rbl.ms/67079752/origin.png">
+    <rm_component removable="false" type="page layout">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <!-- Appearance -->
+          <prop_definition name="primary_accent_color" type="string" friendly_name="Primary accent" description="Main primary accent color used to calculate the primary accent token scale." default_value="">
+            <color_picker removable="false"/>
+          </prop_definition>
+          <prop_definition name="secondary_accent_color" type="string" friendly_name="Secondary accent" description="Main secondary accent color used to calculate the secondary accent token scale." default_value="">
+            <color_picker removable="false"/>
+          </prop_definition>
+          <prop_definition name="dark_color" type="string" friendly_name="Dark" description="Main dark color used to calculate neutral dark token variants." default_value="">
+            <color_picker removable="false"/>
+          </prop_definition>
+          <prop_definition name="white_color" type="string" friendly_name="White" description="White surface token used inside this component." default_value="">
+            <color_picker removable="false"/>
+          </prop_definition>
+          <prop_definition name="page_bg_color" type="string" friendly_name="Page background" description="Background color applied to this page component." default_value="">
+            <color_picker removable="false"/>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions>
+          <slot_definition name="topbar" label="Top Bar" description="Fixed header area containing navigation, logo, and action buttons."/>
+          <slot_definition name="page_content" label="Page Elements" description="Main body of the page. Contains all content modules and sections." type="component" allowed_components="Grid,Landing_Grid" min_children="1" max_children="100"/>
+          <slot_definition name="footer" label="Footer" description="Bottom section with links, copyright, and supplementary information."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="page_layout_component">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="94f4d7ed-be63-422f-ac0f-5c84233e64d4" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27417304" data-rm-created-on="2026-07-03T12:45:46.015Z">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div class="page-container rm_component" style="{{ '--colors-primary-accent: ' + props.primary_accent_color + ';' if props.primary_accent_color else '' }} {{ '--colors-secondary-accent: ' + props.secondary_accent_color + ';' if props.secondary_accent_color else '' }} {{ '--colors-dark: ' + props.dark_color + ';' if props.dark_color else '' }} {{ '--colors-white: ' + props.white_color + ';' if props.white_color else '' }} {{ '--page-bg: ' + props.page_bg_color + ';' if props.page_bg_color else '' }}">
+                  <slot name="topbar"/>
+                  <div class="content_container">
+                    <slot name="page_content"/>
+                  </div>
+                  <slot name="footer"/>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[div.page-container.rm_component {
+  max-width: unset;
+  padding: 0;
+  background: var(--page-bg);
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

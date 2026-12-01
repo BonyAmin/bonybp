@@ -1,0 +1,87 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="module_with_sidebar_component" friendly_name="Main Column With Sidebar" type="components_2" path="/Layout/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="title" friendly_name="Title" type="string" description="Module heading text. Leave empty to hide."/>
+          <prop_definition name="url" friendly_name="Title URL" type="string" description="Makes the title a clickable link. Optional."/>
+          <prop_definition name="description" friendly_name="Description" type="string" description="Supporting text below the title. Leave empty to hide."/>
+          <!-- Appearance -->
+          <prop_definition name="headline_tag" friendly_name="Headline tag" type="string" description="Semantic HTML heading level for the title." default_value="h2">
+            <dropdown>
+              <dropdown_item caption="H1" value="h1"/>
+              <dropdown_item caption="H2" value="h2"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="width" friendly_name="Width" type="string" description="Whether the module spans the full viewport or stays within the content container." default_value="container">
+            <dropdown>
+              <dropdown_item caption="Container" value="container"/>
+              <dropdown_item caption="Full width" value="full_width"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="vertical_spacing" friendly_name="Vertical spacing" type="string" description="Space between elements stacked vertically within this module." default_value="md">
+            <dropdown>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Medium" value="md"/>
+              <dropdown_item caption="Small" value="sm"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="horizontal_spacing" friendly_name="Horizontal spacing" type="string" description="Space between main column and sidebar." default_value="md">
+            <dropdown>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Medium" value="md"/>
+              <dropdown_item caption="Small" value="sm"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="top_spacing" friendly_name="Top spacing" type="string" description="Space above this module." default_value="md">
+            <dropdown>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Medium" value="md"/>
+              <dropdown_item caption="Small" value="sm"/>
+            </dropdown>
+          </prop_definition>
+          <!-- Behavior -->
+          <prop_definition name="show_mobile_sidebar" friendly_name="Show sidebar on mobile" type="boolean" description="Display the sidebar on mobile devices. If disabled, sidebar content is hidden on small screens." default_value="true"/>
+        </props_definitions>
+        <slot_definitions>
+          <slot_definition name="main" label="Main Content" description="Primary content area. Takes up approximately 2/3 of the width on desktop."/>
+          <slot_definition name="sidebar" label="Sidebar" description="Secondary content area. Takes up approximately 1/3 of the width on desktop."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="default" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false" data-rm-current-child-index="0">
+        <skin name="default" description="Subtle skin." type="module_with_sidebar_component">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="1945d0b8-3086-4b9b-b3ee-ec6367417da1" data-rm-current-child-index="0" data-rm-created-by="27385260" data-rm-created-on="Mon Feb 02 2026 17:26:11 GMT+0100 (Central European Standard Time)" data-rm-show="true" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div class="module_z vertical-{{props.vertical_spacing}}"><if condition="props.title"><create_element type="heading" headline="{{props.title}}" description="{{props.description}}" url="{{props.url}}" headline_tag="{{props.headline_tag}}"/></if>{{props.show_mobile_sidebar}}<div class="module_z module_sidebar horizontal-{{props.horizontal_spacing}} {{props.width}}"><div class="main_column module_z vertical-{{props.vertical_spacing}}"><slot name="main"/></div><if condition="(props.show_mobile_sidebar and is_mobile) or ( not is_mobile)"><div class="sidebar_column vertical-{{props.vertical_spacing}}"><slot name="sidebar"/></div></if></div></div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[
+                    /* Your Scripts */
+                  ]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.sidebar_column {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 1024px) {
+  .module_sidebar {
+    grid-template-columns: 1fr minmax(300px, 31.5446%);
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

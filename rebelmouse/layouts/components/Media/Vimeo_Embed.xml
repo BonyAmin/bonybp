@@ -1,0 +1,123 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Vimeo_Embed" type="components_2" path="/Media/" previewUrl="https://assets.rbl.ms/66892804/origin.png">
+    <rm_component removable="false" type="Vimeo Embed">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition name="video_url" friendly_name="Video URL" type="string" description="Specifies the Vimeo video URL used to load and display the embedded video. Supports standard Vimeo video URLs and channel-based Vimeo URLs." default_value="https://vimeo.com/388071012"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Vimeo Embed">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="f5187a3d-688e-4e26-8a5e-7999fa6796d8" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27442860" data-rm-created-on="Tue Apr 21 2026 17:58:49 GMT-0300 (Argentina Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.video_url">
+                  <div id="vimeo-error" class="error hidden"/>
+                  <div id="vimeo-url" class="hidden">{{props.video_url}}</div>
+                  <div id="vimeo-wrapper" class="vimeo__wrapper"/>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const VIMEO_PREFIXES = [
+  'https://www.vimeo.com/',
+  'http://www.vimeo.com/',
+  'https://vimeo.com/',
+  'http://vimeo.com/',
+  'https://player.vimeo.com/video/',
+  'http://player.vimeo.com/video/',
+];
+
+function extractVideoId(inputValue) {
+  const trimmed = inputValue.trim();
+
+  // player.vimeo.com/video/ID
+  const playerPrefixes = [
+    'https://player.vimeo.com/video/',
+    'http://player.vimeo.com/video/',
+  ];
+  for (var i = 0; i < playerPrefixes.length; i++) {
+    if (trimmed.indexOf(playerPrefixes[i]) === 0) {
+      var rest = trimmed.slice(playerPrefixes[i].length);
+      var id = rest.split('?')[0].split('/')[0];
+      return /^\d+$/.test(id) ? id : null;
+    }
+  }
+
+  // vimeo.com/ID  or  vimeo.com/channels/name/ID  or  vimeo.com/groups/name/videos/ID
+  const sitePrefixes = [
+    'https://www.vimeo.com/',
+    'http://www.vimeo.com/',
+    'https://vimeo.com/',
+    'http://vimeo.com/',
+  ];
+  for (var j = 0; j < sitePrefixes.length; j++) {
+    if (trimmed.indexOf(sitePrefixes[j]) === 0) {
+      var path = trimmed.slice(sitePrefixes[j].length).split('?')[0];
+      var segments = path.split('/').filter(Boolean);
+
+      // vimeo.com/123456789
+      if (segments.length === 1 && /^\d+$/.test(segments[0])) return segments[0];
+
+      // vimeo.com/channels/name/123456789
+      if (segments[0] === 'channels' && segments.length >= 3 && /^\d+$/.test(segments[2])) return segments[2];
+
+      // vimeo.com/groups/name/videos/123456789
+      if (segments[0] === 'groups' && segments[2] === 'videos' && /^\d+$/.test(segments[3])) return segments[3];
+
+      return null;
+    }
+  }
+
+  return null;
+}
+
+var urlEl   = document.getElementById('vimeo-url');
+var wrapper = document.getElementById('vimeo-wrapper');
+var errorEl = document.getElementById('vimeo-error');
+
+if (urlEl && wrapper) {
+  var videoId = extractVideoId(urlEl.textContent);
+
+  if (!videoId) {
+    errorEl.textContent = 'Invalid URL. Use a Vimeo video URL: vimeo.com/123456789';
+    errorEl.classList.remove('hidden');
+  } else {
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://player.vimeo.com/video/' + videoId;
+    iframe.title = 'Vimeo video player';
+    iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.className = 'vimeo__iframe';
+    wrapper.appendChild(iframe);
+  }
+}]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.vimeo__wrapper {
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  position: relative;
+}
+.vimeo__iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

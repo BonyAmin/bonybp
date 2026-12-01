@@ -1,0 +1,121 @@
+<blocks data-rm-device-mode="desktop" data-rm-mode="select">
+  <block name="Footer" removable="false">
+    <abtests>
+      <abtest name="Adjustments" query-param="v" query-value="3" data-rm-created-by="27385441" data-rm-created-on="Thu Feb 05 2026 12:32:52 GMT+0100 (West Africa Standard Time)" id="af10aff4-0cde-44d7-b4d8-8a42089070c0" data-rm-abtest-source="v:3" data-rm-abtest-source-modified-date="Mon, 05 Jan 2026 17:04:46 GMT" data-rm-collapsed="false">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="module_component" skin="default" width="full_width">
+              <slot_content name="main">
+                <div class="footer-wrap">
+                  <footer class="footer">
+                    <div class="footer-inner">
+                      <!-- Left -->
+                      <create_element type="nav_social_footer">
+                        <slot_content name="navigation_links">
+                          <div class="footer-left">
+                            <div class="footer-links links horizontal-md">
+                              <create_element type="link" skin="default" label="About Us" url="/" custom_class="footer-link"/>
+                              <create_element type="link" skin="default" label="Privacy Policy" url="/" custom_class="footer-link"/>
+                              <create_element type="link" skin="default" label="Terms of Use" url="/" custom_class="footer-link"/>
+                            </div>
+                            <div class="text">© Copyright {{cur_year}}</div>
+                          </div>
+                        </slot_content>
+                        <slot_content name="social_links">
+                          <div class="footer-social">
+                            <create_element type="social_link" skin="outlined" platform="facebook" profile_url="#"/>
+                            <create_element type="social_link" skin="outlined" platform="x"/>
+                            <create_element type="social_link" skin="outlined" platform="linkedin"/>
+                            <create_element type="social_link" skin="outlined" platform="instagram"/>
+                          </div>
+                        </slot_content>
+                      </create_element>
+                    </div>
+                    <!-- Right -->
+                  </footer>
+                  <if condition="(not (post and post.layout_name == 'Static')) and not global_settings.use_sticky_footer_cta and (global_settings.use_sticky_footer_ad or not is_desktop)">
+                    <create_element type="AdWrapper" skin="Default" ad_place_holder_class="rblad-{{global_settings.ad_class_site_id}}_sticky" is_sticky="true" ad_size="bottom_sticky"/>
+                  </if>
+                </div>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="low"><![CDATA[// To close sticky bottom ad unit.
+REBELMOUSE_STDLIB.createElementChangeListener('.ams-sticky-close', (item) => {
+  item.removeAttribute('href');
+});
+]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.rblad-rmdev_sticky .ams-sticky {
+  left: 0;
+}
+.single_column .placeholder-a-block {
+  padding: 0px;
+}
+.footer-wrap {
+  .ad_unit {
+    padding: 0;
+  }
+}
+/* FOOTER WRAPPER */
+.footer {
+  width: 100%;
+  /* INNER */
+  .footer-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--spacing-24, 24px) var(--spacing-40, 40px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  /* LEFT */
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12, 12px);
+  }
+  /* LINKS */
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  /* SOCIAL */
+  .footer-social {
+    display: flex;
+    gap: var(--spacing-6, 6px);
+  }
+  .social-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    position: relative;
+  }
+}
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .footer {
+    .footer-inner {
+      flex-direction: column;
+      text-align: center;
+      gap: var(--spacing-12, 12px);
+    }
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

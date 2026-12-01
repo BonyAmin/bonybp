@@ -1,0 +1,312 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Ad_Unit" type="components_2" path="/Ads/" previewUrl="https://assets.rbl.ms/66940676/origin.png">
+    <rm_component removable="false" type="Ad Unit">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content / configuration -->
+          <prop_definition name="ad_unit" friendly_name="Ad unit type" type="string" description="Context where the ad appears, affects targeting and pricing." default_value="content">
+            <dropdown>
+              <dropdown_item caption="Homepage" value="homepage"/>
+              <dropdown_item caption="Gate" value="gate"/>
+              <dropdown_item caption="Content" value="content"/>
+              <dropdown_item caption="Infinite" value="infinite"/>
+              <dropdown_item caption="Smaller infinite" value="infinite_small"/>
+              <dropdown_item caption="Sidebar" value="sidebar"/>
+              <dropdown_item caption="Leaderboard" value="leaderboard"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="ad_provider" friendly_name="Ad provider" type="string" description="Network that serves this ad unit." default_value="rm">
+            <dropdown>
+              <dropdown_item caption="RebelMouse" value="rm"/>
+              <dropdown_item caption="Adgrid" value="adgrid"/>
+            </dropdown>
+          </prop_definition>
+          <!-- Appearance -->
+          <prop_definition name="ad_size" friendly_name="Reserved Size" type="string" description="Ad slot dimensions used on desktop and tablet (768px and wider)." default_value="full_width">
+            <dropdown>
+              <dropdown_item caption="Top leaderboard" value="top_leaderboard"/>
+              <dropdown_item caption="Full width" value="full_width"/>
+              <dropdown_item caption="Full rightside" value="full_rightside"/>
+              <dropdown_item caption="Part width" value="part_width"/>
+              <dropdown_item caption="Part rightside" value="part_rightside"/>
+              <dropdown_item caption="Bottom sticky" value="bottom_sticky"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="mobile_ad_size" friendly_name="Reserved Size On Mobile" type="string" description="Ad slot dimensions used on mobile devices. If not set, uses desktop size." default_value="same_as_desktop">
+            <dropdown>
+              <dropdown_item caption="Same as desktop" value="same_as_desktop"/>
+              <dropdown_item caption="Top leaderboard" value="top_leaderboard"/>
+              <dropdown_item caption="Full width" value="full_width"/>
+              <dropdown_item caption="Full rightside" value="full_rightside"/>
+              <dropdown_item caption="Part width" value="part_width"/>
+              <dropdown_item caption="Part rightside" value="part_rightside"/>
+              <dropdown_item caption="Bottom sticky" value="bottom_sticky"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="ad_placeholder_class" friendly_name="Placeholder class" type="string" description="Custom CSS class applied to the ad placeholder container. Optional."/>
+          <!-- Behavior -->
+          <prop_definition name="enable_sticky_behavior" friendly_name="Enable sticky behavior" type="boolean" description="Ad follows the user's scroll position within its container." default_value="false"/>
+        </props_definitions>
+        <slot_definitions/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Ad_Unit">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="47b3a853-b668-4efc-bc61-40aabdc3118c" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Tue May 26 2026 10:58:31 GMT+0100 (West Africa Time)" data-variant-id="1">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <let name="ad_size" value="props.mobile_ad_size if(is_mobile and props.mobile_ad_size) else props.ad_size"/>
+                <div class="{{ 'sticky-item' if props.enable_sticky_behavior else ''}} ad_unit">
+                  <div class="placeholder-a-block {{props.ad_placeholder_class}} ">
+                    <if condition="props.ad_provider == 'adgrid'">
+                      <let name="ad_unit_base_url" value=" '/6850/Out.display' "/>
+                      <div class="ad-tag">
+                        <span class="ad-tag__inner">
+                          <div class="adgrid {{ad_size}}_ad ad_block" data-adgrid-iuparts="{{ad_unit_base_url}}/{{props.ad_unit}}/{{ad_size}}" style="{{props.ad_inline_style}}"/>
+                        </span>
+                      </div>
+                    </if>
+                    <else>
+                      <div class="rblad-{{global_settings.ad_class_site_id}}_{{props.ad_unit}} {{ad_size}} ad_block"/>
+                    </else>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript>
+         <![CDATA[/* Your Scripts */
+setTimeout(() => {
+  document.querySelectorAll('.topbar-sticky').forEach((el) => {
+    el.classList.remove('topbar-sticky');
+  });
+}, 5000);
+
+//remove ads after empty posts block
+REBELMOUSE_STDLIB.createElementChangeListener(
+  '.mb-2:empty + .placeholder-a-block,div:has(.mb-2:empty)+.placeholder-a-block, div:has(.mb-2:empty) + .rm-component>.placeholder-a-block',
+  function (item) {
+    item.remove();
+  },
+  false,
+  instance,
+);
+]]>
+        </component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles>
+         <![CDATA[/* Your Styles */
+.ad_unit {
+  display: flex;
+  padding: 10px 3px 15px 3px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  max-width: 100%;
+  overflow: hidden;
+}
+.rblad-rmdev_infinite {
+  display: block;
+}
+.grid:has(> .rm-slot > .rm-component > div.sticky-item) {
+  height: 100%;
+}
+.ad_unit:has(.topbar-sticky) {
+  position: sticky;
+  top: 0px;
+  display: grid;
+  background: white; /*rgba(0, 0, 0, 0.7);*/
+  z-index: 9999;
+}
+.sticky-item .rm-component.AdWrapper_Default > div {
+  margin-bottom: inherit;
+}
+.placeholder-a-block {
+  width: 100%;
+  min-height: 250px;
+  .ad_block {
+    min-height: 250px;
+    align-items: center;
+    justify-content: center;
+  }
+  &:has([class*="leaderboard"]),
+  &:has([class*="leaderboard"]) .ad_block {
+    min-height: 105px;
+  }
+}
+.placeholder-a-block:has(.ad_block:empty) {
+  &::before {
+    content: "ADVERTISEMENT";
+    display: block;
+    color: var(--colors-dark-600);
+    font-family: var(--font-family-font-primary);
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+    text-transform: uppercase;
+    text-align: center;
+  }
+}
+@media (min-width: 768px) {
+  .placeholder-a-block {
+    min-height: 90px;
+    .ad_block {
+      min-height: 90px;
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .ad_unit.sticky-item {
+    position: sticky;
+    top: 90px;
+    display: grid;
+    align-items: start;
+  }
+  .placeholder-a-block {
+    .leaderboard.ad_block,
+    .content.ad_block,
+    .rblad-rmdev_leaderboard {
+      min-height: 264px;
+    }
+  }
+}
+]]>
+        </styles>
+              </component_file>
+            </abtest>
+            <abtest name="Testt" query-param="v" query-value="testt" id="5ac64217-da7c-4091-887c-66f8b14a1364" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27417304" data-rm-created-on="2026-07-01T14:44:40.518Z" utm_campaign="v,testt" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="2026-05-26T09:58:31.000Z" data-variant-id="2">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <let name="ad_size" value="props.mobile_ad_size if(is_mobile and props.mobile_ad_size) else props.ad_size"/>
+                <p>MORAVAC</p>
+                <div class="{{ 'sticky-item' if props.enable_sticky_behavior else ''}} ad_unit">
+                  <div class="placeholder-a-block {{props.ad_placeholder_class}} ">
+                    <if condition="props.ad_provider == 'adgrid'">
+                      <let name="ad_unit_base_url" value=" '/6850/Out.display' "/>
+                      <div class="ad-tag">
+                        <span class="ad-tag__inner">
+                          <div class="adgrid {{ad_size}}_ad ad_block" data-adgrid-iuparts="{{ad_unit_base_url}}/{{props.ad_unit}}/{{ad_size}}" style="{{props.ad_inline_style}}"/>
+                        </span>
+                      </div>
+                    </if>
+                    <else>
+                      <div class="rblad-{{global_settings.ad_class_site_id}}_{{props.ad_unit}} {{ad_size}} ad_block"/>
+                    </else>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript>
+         <![CDATA[/* Your Scripts */
+setTimeout(() => {
+  document.querySelectorAll('.topbar-sticky').forEach((el) => {
+    el.classList.remove('topbar-sticky');
+  });
+}, 5000);
+
+//remove ads after empty posts block
+REBELMOUSE_STDLIB.createElementChangeListener(
+  '.mb-2:empty + .placeholder-a-block,div:has(.mb-2:empty)+.placeholder-a-block, div:has(.mb-2:empty) + .rm-component>.placeholder-a-block',
+  function (item) {
+    item.remove();
+  },
+  false,
+  instance,
+);
+]]>
+        </component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles>
+         <![CDATA[/* Your Styles */
+.ad_unit {
+  display: flex;
+  padding: 10px 3px 15px 3px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  max-width: 100%;
+  overflow: hidden;
+}
+.rblad-rmdev_infinite {
+  display: block;
+}
+.grid:has(> .rm-slot > .rm-component > div.sticky-item) {
+  height: 100%;
+}
+.ad_unit:has(.topbar-sticky) {
+  position: sticky;
+  top: 0px;
+  display: grid;
+  background: white; /*rgba(0, 0, 0, 0.7);*/
+  z-index: 9999;
+}
+.sticky-item .rm-component.AdWrapper_Default > div {
+  margin-bottom: inherit;
+}
+.placeholder-a-block {
+  width: 100%;
+  min-height: 250px;
+  .ad_block {
+    min-height: 250px;
+    align-items: center;
+    justify-content: center;
+  }
+  &:has([class*="leaderboard"]),
+  &:has([class*="leaderboard"]) .ad_block {
+    min-height: 105px;
+  }
+}
+.placeholder-a-block:has(.ad_block:empty) {
+  &::before {
+    content: "ADVERTISEMENT";
+    display: block;
+    color: var(--colors-dark-600);
+    font-family: var(--font-family-font-primary);
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+    text-transform: uppercase;
+    text-align: center;
+  }
+}
+@media (min-width: 768px) {
+  .placeholder-a-block {
+    min-height: 90px;
+    .ad_block {
+      min-height: 90px;
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .ad_unit.sticky-item {
+    position: sticky;
+    top: 90px;
+    display: grid;
+    align-items: start;
+  }
+  .placeholder-a-block {
+    .leaderboard.ad_block,
+    .content.ad_block,
+    .rblad-rmdev_leaderboard {
+      min-height: 264px;
+    }
+  }
+}
+]]>
+        </styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

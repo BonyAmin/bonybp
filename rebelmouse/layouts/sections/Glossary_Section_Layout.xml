@@ -1,0 +1,194 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Glossary_Section_Layout">
+    <abtests>
+      <abtest id="90a5c7b4-6dd4-4ba8-83f4-29d62a0958f6" name="Primary" query-param="test" query-value="1" data-rm-created-by="27385260" data-rm-created-on="Mon Feb 02 2026 16:31:07 GMT+0100 (Central European Standard Time)" data-rm-collapsed="false">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" vertical_spacing="sm">
+                  <slot_content name="Content">
+                    <breadcrumb all_element_order="home_page,tag" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_tag="show"/>
+                    <create_element type="component_heading_element" skin="default" headline="{{tag_title_seo}} test tag" sub_heading="" href="" tag_type="h1"/>
+                  </slot_content>
+                  <slot_content name="main">
+                    <call_block name="glossary nav"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="false" vertical_spacing="sm">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="headline-top"/>
+                  </slot_content>
+                  <slot_content name="Sidebar content">
+                    <create_element type="module_component" skin="default" vertical_spacing="sm">
+                      <slot_content name="Content">
+                        <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar"/>
+                        <call_block name="newsletter_block"/>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                  <slot_content name="main">
+                    <if condition="glossary_posts">
+                      <let name="posts" value="[glossary_posts] if glossary_posts.headline else glossary_posts"/>
+                      <div class="glossary-wrapper">
+                        <for_each in="posts" item="post">
+                          <div class="widget">
+                            <article data-post-id="{{post.id}}" elid="{{post.id}}" class="post_article card">
+                              <div class="post_content">
+                                <h4 class="post_headline headline headline-small text-link">
+                                  <a href="{{post.post_url}}">{{post.headline}}</a>
+                                </h4>
+                              </div>
+                            </article>
+                          </div>
+                        </for_each>
+                      </div>
+                    </if>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="AdWrapper" skin="Default" ad_size="full_rightside" ad_unit="sidebar" ad_provider="rm" is_sticky="true"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <choose>
+              <when test="page.section.url=='glossary'">
+                <data_source rm-fetch-limit="100">
+                  <fetch limit="100" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="glossary/ga" from_regular_sections_other_than="editorial"/>
+                  <let name="glossary_posts" value="temporary_source|slice:0:100" data-rm-post-count="100"/>
+                </data_source>
+              </when>
+              <otherwise>
+                <data_source rm-fetch-limit="100">
+                  <fetch limit="100" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="{{page.section.full_url}}" from_regular_sections_other_than="editorial"/>
+                  <let name="glossary_posts" value="temporary_source|slice:0:100" data-rm-post-count="100"/>
+                </data_source>
+              </otherwise>
+            </choose>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="Glossary Section Layout | {{site_title}}"/>
+            <add_to_content name="sharing_texts.facebook_title" value="Glossary Section Layout"/>
+            <add_to_content name="og.image_url"/>
+            <choose>
+              <when test="page.section.about_html"/>
+              <otherwise>
+                <add_to_content name="sharing_texts.facebook_desc" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+                <add_to_content name="currentpage_meta_description" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+              </otherwise>
+            </choose>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.glossary-post-links .posts-wrapper {
+  grid-gap: 16px;
+}
+.glossary-post-links .widget .widget__body {
+  padding: 0;
+}
+.glossary-post-links .widget .widget__headline {
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 160%;
+}
+.footer module {
+  margin: 0;
+}
+.glossary-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  height: fit-content;
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+      <abtest id="67bee978-d81a-417b-ae00-ff61face3f41" name="Untitled Test" query-param="test" query-value="2" data-rm-created-by="27385441" data-rm-created-on="Fri Jan 30 2026 12:19:57 GMT+0100 (West Africa Standard Time)" data-rm-collapsed="true" data-rm-show="true" data-rm-abtest-source="test:1" data-rm-abtest-source-modified-date="Thu, 18 Dec 2025 23:09:57 GMT">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <choose>
+              <when test="page.section.about_html"/>
+              <otherwise>
+                <add_to_content name="sharing_texts.facebook_desc" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+                <add_to_content name="currentpage_meta_description" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+              </otherwise>
+            </choose>
+            <call_block name="Top Bar"/>
+            <attribute_set element="posts" id="glossary-id">
+              <choose>
+                <when model="{&quot;and&quot;:[{&quot;is_mobile&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" raw_fields="" test="page.section.url=='glossary'">
+                  <attribute name="from_regular_sections" value="glossary/ga"/>
+                  <attribute name="from_regular_sections_other_than" value="editorial/non-content"/>
+                </when>
+                <otherwise raw_fields="model">
+                  <attribute name="from_regular_sections" value="{{page.section.full_url}}"/>
+                  <attribute name="from_regular_sections_other_than" value="editorial/non-content"/>
+                </otherwise>
+              </choose>
+            </attribute_set>
+            <element_wrapper data-rm-friendly-name="Cards - 1/5[Splash with - Sidebar posts]" element_classes="module">
+              <element_wrapper data-rm-friendly-name="container with sidebar" element_classes="container wide container_with_sidebar" data-rm-collapsed="false">
+                <call_block name="glossary nav"/>
+                <row class="" column_horizontal_separation="0" column_vertical_separation="0">
+                  <column desktop="9" tablet="12" mobile="12" class="main-column">
+                    <posts source="filtered" use_tag_image_for_lead_media="true" limit="100" all_element_order="headline" attribute_sets="glossary-id" load_more="scroll" element_classes="three-in-a-row glossary-post-links" layout_headline="bottom" layout_remove_image="true" order="title"/>
+                  </column>
+                  <column desktop="3" tablet="12" mobile="12" class="sidebar sticky-wrapper hide-mobile-tablet">
+                    <if test="is_mobile==False" data-test-structured="{&#10;  &quot;left&quot;: &quot;is_mobile&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;False&quot;&#10;}">
+                      <element_wrapper element_classes="sticky-item" data-rm-friendly-name="sticky item">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="sidebar" ad_place_holder_class=""/>
+                      </element_wrapper>
+                    </if>
+                  </column>
+                </row>
+              </element_wrapper>
+            </element_wrapper>
+            <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+            <call_block name="Footer"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="Glossary Section Layout | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="Glossary Section Layout"/>
+            <add_to_content name="sharing_texts.facebook_desc"/>
+            <add_to_content name="og.image_url"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.glossary-post-links .posts-wrapper {
+  grid-gap: 16px;
+}
+.glossary-post-links .widget .widget__body {
+  padding: 0;
+}
+.glossary-post-links .widget .widget__headline {
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 160%;
+}
+.footer module {
+  margin: 0;
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

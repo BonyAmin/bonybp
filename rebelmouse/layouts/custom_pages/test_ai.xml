@@ -1,0 +1,545 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="test ai" previewUrl="https://assets.rbl.ms/66955065/origin.png">
+    <abtests>
+      <abtest id="92bfa662-c0ed-4d8e-8bb6-50e087433bc8" name="WIP Page" query-param="ai" query-value="25521396" data-rm-created-by="27486750" data-rm-created-on="2026-07-10T19:01:40.617Z" data-rm-abtest-source="test:1" is_draft="false">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <section class="art-page-shell">
+              <div class="art-page-accent art-page-accent-left"/>
+              <div class="art-page-accent art-page-accent-right"/>
+              <create_element type="Grid" layout="grid-1" spacing="has-padding" color_scheme="lightest" alignment="center-content" bg="bg-full-bleed">
+                <slot_content name="children">
+                  <div class="art-hero-frame">
+                    <create_element type="CTA_Card" layout_type="centered" color_scheme="default" transparent="false" tag_bg="true" text_size="text-extra-large">
+                      <slot_content name="tag">
+                        <p>Daily Drawing Quest</p>
+                      </slot_content>
+                      <slot_content name="headline">
+                        <h1>Practice your art with a fresh quest every day</h1>
+                      </slot_content>
+                      <slot_content name="description">
+                        <p>Use this page as a simple daily drawing practice board. Pick a quest, sketch for 15 to 30 minutes, and rotate through different skills like gesture, perspective, character design, and environments.</p>
+                      </slot_content>
+                      <slot_content name="labels">
+                        <create_element type="Card_Label" icon="check">
+                          <slot_content name="text">
+                            <p>7-day rotation</p>
+                          </slot_content>
+                        </create_element>
+                        <create_element type="Card_Label" icon="check">
+                          <slot_content name="text">
+                            <p>Beginner friendly</p>
+                          </slot_content>
+                        </create_element>
+                        <create_element type="Card_Label" icon="check">
+                          <slot_content name="text">
+                            <p>Focused practice</p>
+                          </slot_content>
+                        </create_element>
+                      </slot_content>
+                    <slot_content name="ctas"><create_element type="Button"><slot_content name="text"><span>Go for it!</span></slot_content></create_element></slot_content></create_element>
+                  </div>
+                </slot_content>
+              </create_element>
+              <create_element type="Grid" layout="grid-3" spacing="has-padding" color_scheme="default" alignment="center-content" bg="bg-transparent">
+                <slot_content name="children">
+                  <div class="art-intro-note">
+                    <p>A little silliness, a little discipline, and a little gallery energy for the week ahead.</p>
+                  </div>
+                  <create_element type="Text_Card">
+                    <slot_content name="eyebrow">
+                      <p>Monday</p>
+                    </slot_content>
+                    <slot_content name="headline">
+                      <h3>Gesture Sprint</h3>
+                    </slot_content>
+                    <slot_content name="description">
+                      <p>Draw 10 quick poses in 1 to 2 minutes each. Focus on movement, balance, and line confidence.</p>
+                    </slot_content>
+                  </create_element>
+                  <create_element type="Text_Card">
+                    <slot_content name="eyebrow">
+                      <p>Tuesday</p>
+                    </slot_content>
+                    <slot_content name="headline">
+                      <h3>Faces &amp; Expressions</h3>
+                    </slot_content>
+                    <slot_content name="description">
+                      <p>Practice a sheet of heads showing different emotions, angles, and simplified features.</p>
+                    </slot_content>
+                  </create_element>
+                  <create_element type="Text_Card">
+                    <slot_content name="eyebrow">
+                      <p>Wednesday</p>
+                    </slot_content>
+                    <slot_content name="headline">
+                      <h3>Hands &amp; Feet</h3>
+                    </slot_content>
+                    <slot_content name="description">
+                      <p>Study difficult anatomy by sketching hands, feet, and their major shapes from reference.</p>
+                    </slot_content>
+                  </create_element>
+                  <create_element type="Text_Card">
+                    <slot_content name="eyebrow">
+                      <p>Thursday</p>
+                    </slot_content>
+                    <slot_content name="headline">
+                      <h3>Perspective Drill</h3>
+                    </slot_content>
+                    <slot_content name="description">
+                      <p>Build boxes, rooms, streets, or furniture using one-point or two-point perspective.</p>
+                    </slot_content>
+                  </create_element>
+                  <create_element type="Text_Card">
+                    <slot_content name="eyebrow">
+                      <p>Friday</p>
+                    </slot_content>
+                    <slot_content name="headline">
+                      <h3>Character Quest</h3>
+                    </slot_content>
+                    <slot_content name="description">
+                      <p>Create a new character silhouette, outfit variation, or turnaround based on a simple prompt.</p>
+                    </slot_content>
+                  </create_element>
+                  <create_element type="Text_Card">
+                    <slot_content name="eyebrow">
+                      <p>Saturday</p>
+                    </slot_content>
+                    <slot_content name="headline">
+                      <h3>Environment Study</h3>
+                    </slot_content>
+                    <slot_content name="description">
+                      <p>Sketch an interior or outdoor scene and focus on depth, lighting, and composition.</p>
+                    </slot_content>
+                  </create_element>
+                  <create_element type="Text_Card">
+                    <slot_content name="eyebrow">
+                      <p>Sunday</p>
+                    </slot_content>
+                    <slot_content name="headline">
+                      <h3>Free Choice Review</h3>
+                    </slot_content>
+                    <slot_content name="description">
+                      <p>Return to the week’s hardest topic, redraw an older sketch, or combine multiple skills in one piece.</p>
+                    </slot_content>
+                  </create_element>
+                </slot_content>
+              </create_element>
+              <create_element type="Grid" layout="grid-2" spacing="has-padding" color_scheme="lighter" alignment="center-content" bg="bg-full-bleed">
+                <slot_content name="children">
+                  <create_element type="CTA_Card" layout_type="left" color_scheme="default" transparent="true" tag_bg="true" text_size="text-regular">
+                    <slot_content name="tag">
+                      <p>How to use it</p>
+                    </slot_content>
+                    <slot_content name="headline">
+                      <h2>Keep the routine simple and repeatable</h2>
+                    </slot_content>
+                    <slot_content name="description">
+                      <p>Choose the day’s quest, set a timer, use one reference set, and finish with a short note about what improved and what still feels hard.</p>
+                      <p>That gives you a lightweight system for managing daily drawing practice without overplanning.</p>
+                    </slot_content>
+                  <slot_content name="labels"/><slot_content name="ctas"><create_element type="Button"><slot_content name="text"/></create_element></slot_content></create_element>
+                  <create_element type="CTA_Card" layout_type="left" color_scheme="default" transparent="true" tag_bg="true" text_size="text-regular">
+                    <slot_content name="tag">
+                      <p>Bonus prompts</p>
+                    </slot_content>
+                    <slot_content name="headline">
+                      <h2>Extra quest ideas</h2>
+                    </slot_content>
+                    <slot_content name="description">
+                      <p>Try “draw your desk as a fantasy prop set,” “redesign a favorite character in a different genre,” or “paint a scene using only three values.”</p>
+                    </slot_content>
+                    <slot_content name="ctas">
+                      <create_element type="Button" url="#" btype="primary" size="btn-lg">
+                        <slot_content name="text">
+                          <p>Start today’s sketch</p>
+                        </slot_content>
+                      </create_element>
+                    </slot_content>
+                  <slot_content name="labels"/></create_element>
+                </slot_content>
+              </create_element>
+              <section class="art-footer-note">
+                <p>Make the practice board feel like a studio wall: playful prompts, serious looking presentation, and enough visual drama to make the habit feel worth returning to.</p>
+              </section>
+            </section>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="Daily Drawing Quests | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description" value="A daily drawing practice page with rotating art quests for gesture, anatomy, perspective, characters, and environments."/>
+            <add_to_content name="sharing_texts.facebook_title" value="Daily Drawing Quests"/>
+            <add_to_content name="sharing_texts.facebook_desc" value="Use this page to manage a simple daily drawing practice routine with fresh sketch quests each day."/>
+            <add_to_content name="og.image_url"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[
+.art-page-shell {
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-24);
+  background:
+    radial-gradient(circle at top left, rgba(0, 101, 201, 0.14), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(14, 138, 70, 0.12), transparent 28%),
+    linear-gradient(180deg, #f8f4ec 0%, #f4efe6 48%, #fbf8f2 100%);
+}
+
+.art-page-accent {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(8px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.art-page-accent-left {
+  top: 40px;
+  left: -30px;
+  width: 180px;
+  height: 180px;
+  background: rgba(0, 101, 201, 0.12);
+}
+
+.art-page-accent-right {
+  right: -20px;
+  bottom: 120px;
+  width: 220px;
+  height: 220px;
+  background: rgba(14, 138, 70, 0.12);
+}
+
+.art-hero-frame {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: var(--spacing-16);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--cta);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.art-hero-frame::before {
+  content: "atelier notes";
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-action-background-color-primary);
+  color: var(--surface-action-text-color-primary);
+  font-family: var(--font-family-button);
+  font-size: var(--text-small-text-sm-size);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.art-intro-note {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-8);
+}
+
+.art-intro-note p {
+  margin: 0;
+  padding: 10px 18px;
+  border: 1px dashed rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--surface-text-color-secondary);
+  font-family: var(--font-family-subheadline);
+  font-size: var(--text-small-text-sm-size);
+  letter-spacing: 0.04em;
+}
+
+.art-footer-note {
+  max-width: 760px;
+  margin: var(--spacing-32) auto 0;
+  padding: var(--spacing-16) var(--spacing-24);
+  border-left: 4px solid var(--surface-action-background-color-secondary);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.art-footer-note p {
+  margin: 0;
+  color: var(--surface-text-color-secondary);
+  font-size: var(--paragraph-large-paragraph-lg-size);
+  line-height: var(--paragraph-large-paragraph-lg-line-height);
+  font-style: italic;
+}
+
+@media (min-width: 768px) {
+  .art-page-shell {
+    padding: var(--spacing-40);
+  }
+
+  .art-hero-frame {
+    padding: var(--spacing-24);
+    transform: rotate(-0.6deg);
+  }
+
+  .art-footer-note {
+    transform: rotate(0.5deg);
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+      <abtest id="d6cc95f0-d3df-4ab1-96a5-1929199a82e9" name="Primary" query-param="test" query-value="1" data-rm-created-by="27486750" data-rm-created-on="2026-07-10T19:00:21.130Z">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <heading headline_text="Hello World from test ai!"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="test ai | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="test ai"/>
+            <add_to_content name="sharing_texts.facebook_desc"/>
+            <add_to_content name="og.image_url"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+      <abtest id="223ee5fa-021b-4b0c-ad48-cc918e8c9815" name="WIP Page" query-param="ai" query-value="25483047" data-rm-created-by="27443231" data-rm-created-on="2026-06-18T17:01:42.073Z" data-rm-abtest-source="test:1">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <call_block name="Top Bar"/>
+            <element_wrapper class="container">
+              <posts source="demo_blog_posts" class="topbar-demo-blog-posts" show_headline="true" show_author_name="true" all_element_order="headline,author_name"/>
+            </element_wrapper>
+            <user_code><![CDATA[<section class="events-posts-section" data-rm-ld-id="rm7650">
+      <events-listing class="events-listing" data-rm-events-listing="true" data-rm-ld-id="rm7651">
+       <div class="events-listing__header" data-rm-ld-id="rm7652">
+        <p class="events-listing__eyebrow" data-rm-ld-id="rm7653">
+         Upcoming events
+        </p>
+        <h2 class="events-listing__title" data-rm-ld-id="rm7654">
+         Events List
+        </h2>
+       </div>
+       <ul class="events-listing__items" data-rm-ld-id="rm7655">
+        <li class="events-listing__item" data-rm-ld-id="rm7656">
+         <time class="events-listing__datetime" datetime="2026-07-12T09:00:00" data-rm-ld-id="rm7657">
+          <span class="events-listing__date" data-rm-ld-id="rm7658">
+           Jul 12, 2026
+          </span>
+          <span class="events-listing__time" data-rm-ld-id="rm7659">
+           9:00 AM
+          </span>
+         </time>
+         <h3 class="events-listing__event-name" data-rm-ld-id="rm7660">
+          Community Breakfast Ride
+         </h3>
+        </li>
+        <li class="events-listing__item" data-rm-ld-id="rm7661">
+         <time class="events-listing__datetime" datetime="2026-07-18T18:30:00" data-rm-ld-id="rm7662">
+          <span class="events-listing__date" data-rm-ld-id="rm7663">
+           Jul 18, 2026
+          </span>
+          <span class="events-listing__time" data-rm-ld-id="rm7664">
+           6:30 PM
+          </span>
+         </time>
+         <h3 class="events-listing__event-name" data-rm-ld-id="rm7665">
+          Garage Night Workshop
+         </h3>
+        </li>
+        <li class="events-listing__item" data-rm-ld-id="rm7666">
+         <time class="events-listing__datetime" datetime="2026-07-26T11:00:00" data-rm-ld-id="rm7667">
+          <span class="events-listing__date" data-rm-ld-id="rm7668">
+           Jul 26, 2026
+          </span>
+          <span class="events-listing__time" data-rm-ld-id="rm7669">
+           11:00 AM
+          </span>
+         </time>
+         <h3 class="events-listing__event-name" data-rm-ld-id="rm7670">
+          Demo Day Meetup
+         </h3>
+        </li>
+       </ul>
+      </events-listing>
+      <div class="demo-blog-posts" data-rm-ld-id="rm7671">
+       <h2 class="demo-blog-posts__title" data-rm-ld-id="rm7672">
+        Demo Blog Posts
+       </h2>
+       <posts source="demo_blog_posts" class="demo-blog-posts__list" all_element_order="" data-rm-ld-id="rm7673"/>
+      </div>
+     </section>]]></user_code>
+            <call_block name="Footer"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Demo Blog Posts" rm-fetch-limit="6">
+              <fetch limit="6" resource="compat_posts" as="temporary_demo_blog_posts" source="filtered" from_regular_sections="demo-blog" order="newest" source_id="demo_blog_posts_source"/>
+              <let name="demo_blog_posts" value="temporary_demo_blog_posts" data-rm-post-count="6"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="test ai | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="test ai"/>
+            <add_to_content name="sharing_texts.facebook_desc"/>
+            <add_to_content name="og.image_url"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript><![CDATA[
+(function () {
+  function enhanceEventsListing(listing) {
+    if (!listing || listing.dataset.eventsEnhanced === 'true') return;
+    listing.dataset.eventsEnhanced = 'true';
+
+    var items = Array.prototype.slice.call(listing.querySelectorAll('.events-listing__item'));
+    items.forEach(function (item) {
+      var time = item.querySelector('.events-listing__datetime');
+      if (!time || !time.getAttribute('datetime')) return;
+
+      var eventDate = new Date(time.getAttribute('datetime'));
+      if (!Number.isNaN(eventDate.getTime()) &amp;&amp; eventDate < new Date()) {
+        item.classList.add('events-listing__item--past');
+      }
+    });
+  }
+
+  function initEventsListings() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rm-events-listing="true"]'), enhanceEventsListing);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEventsListings);
+  } else {
+    initEventsListings();
+  }
+
+  if ('customElements' in window &amp;&amp; !customElements.get('events-listing')) {
+    customElements.define('events-listing', class extends HTMLElement {
+      connectedCallback() {
+        enhanceEventsListing(this);
+      }
+    });
+  }
+})();
+]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[
+.events-posts-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.events-listing {
+  display: block;
+  padding: 1.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.events-listing__header {
+  margin-bottom: 1rem;
+}
+
+.events-listing__eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.events-listing__title,
+.demo-blog-posts__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.15;
+}
+
+.events-listing__items {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.events-listing__item {
+  display: grid;
+  grid-template-columns: minmax(120px, 160px) 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.events-listing__item--past {
+  opacity: 0.65;
+}
+
+.events-listing__datetime {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  font-weight: 700;
+}
+
+.events-listing__date {
+  font-size: 0.95rem;
+}
+
+.events-listing__time {
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.events-listing__event-name {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.demo-blog-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.demo-blog-posts__list {
+  display: block;
+}
+
+.topbar-demo-blog-posts {
+  display: block;
+}
+
+.rbl-ad-sidebar {
+  min-height: 280px;
+}
+
+@media (max-width: 767px) {
+  .events-listing__item {
+    grid-template-columns: 1fr;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

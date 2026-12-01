@@ -1,0 +1,60 @@
+<blocks data-rm-mode="select" data-rm-device-mode="desktop" data-rm-mouseover="true">
+  <block name="Side Bar">
+    <abtests>
+      <abtest name="Base" query-param="base" query-value="1" data-rm-created-by="26243129" data-rm-created-on="Tue May 30 2023 19:59:53 GMT+0600 (Bangladesh Standard Time)" id="c630b5fa-2ebf-44cf-b037-c3339499745a" data-rm-show="true" data-rm-collapsed="true">
+        <element_wrapper>
+          <heading headline_text="Popular"/>
+          <posts source="filtered" use_tag_image_for_lead_media="true" limit="5" all_element_order="section,subheadline,headline,author,community_name,date,date_modified,badges,badges_sponsored,photo_credit,photo_caption,body,snark_line,page_views,post_shares,follow_button,community_comments,like_button,source_link,collection_button,tags,primary_tag,main_author,all_sections,product_prices,product_vendor,product_buy_link,words_count,time_to_read,site_field_fb_profile,site_field_tw_profile,site_field_pinterest_profile,site_field_ig_profile,custom_field_user_email,custom_field_user_first_name,custom_field_user_last_name" element_classes="small_teaser_image-on-left" layout_headline="bottom" layout_section="bottom" layout_all_image_crop="1x1"/>
+        </element_wrapper>
+        <element_wrapper element_classes="placeholder">
+          <user_code><![CDATA[<div id="sidead"></div>]]></user_code>
+        </element_wrapper>
+        <element_wrapper>
+          <heading headline_text="Latest News"/>
+          <posts source="filtered" use_tag_image_for_lead_media="true" limit="5" all_element_order="section,subheadline,headline,author,community_name,date,date_modified,badges,badges_sponsored,photo_credit,photo_caption,body,snark_line,page_views,post_shares,follow_button,community_comments,like_button,source_link,collection_button,tags,primary_tag,main_author,all_sections,product_prices,product_vendor,product_buy_link,words_count,time_to_read,site_field_fb_profile,site_field_tw_profile,site_field_pinterest_profile,site_field_ig_profile,custom_field_user_email,custom_field_user_first_name,custom_field_user_last_name" element_classes="small_teaser_image-on-left" layout_headline="bottom" layout_section="bottom" layout_all_image_crop="1x1"/>
+        </element_wrapper>
+        <call_block name="newsletter_block"/>
+        <element_wrapper element_classes="placeholder sticky">
+          <user_code><![CDATA[<div id="sidead2"></div>
+]]></user_code>
+        </element_wrapper>
+        <styles data-rm-friendly-name=""><![CDATA[.sidebar > * {
+  margin-bottom: 30px;
+}
+.sidebar .module-headline__text.h2 {
+  margin: 0 0 20px;
+  text-align: left;
+  line-height: 1;
+}
+@media (min-width: 1024px) {
+  .sidebar > * {
+    margin-bottom: 40px;
+  }
+  .sidebar .sticky {
+    position: sticky;
+    top: 110px;
+  }
+}
+]]></styles>
+        <styles data-rm-friendly-name="Newsletter override"><![CDATA[.sidebar .newsletter .newsletter__container {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.newsletter .newsletter__left .text-element {
+  display: non;
+}
+.sidebar .newsletter__text .text-element {
+  display: block;
+}
+.sidebar .social-links {
+  display: none;
+}
+.newsletter .newsletter__right {
+  padding: 0;
+  margin: 25px 0;
+}
+]]></styles>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

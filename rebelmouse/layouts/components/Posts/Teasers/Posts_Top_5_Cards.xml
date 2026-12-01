@@ -1,0 +1,230 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Posts_Top_5_Cards" type="components_2" path="/Posts/Teasers/" previewUrl="https://assets.rbl.ms/67031678/origin.png">
+    <rm_component removable="false" type="Posts Top 5 Cards">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition name="top_5_posts" friendly_name="Posts" type="data" description="The posts to feature in this ranked content module. Posts are displayed in the order provided" default_value="Default Title" datatype="post[]"/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition type="inline_rich_text" grid_placement="1, 1, 4, 1" name="title" label="Module Title" description="The title for the module"/>
+          <slot_definition type="inline_rich_text" grid_placement="5, 1, 2, 1" name="sidebar_title" label="Sidebar Title" description="The title for the sidebar"/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Posts Top 5 Cards">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="2fe1033e-5318-478a-9f1f-8029bd88ab09" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Thu May 14 2026 14:11:00 GMT+0100 (West Africa Time)">
+              <component_file type="html" skl_unwrap="true">
+                <section class="top-5-container bg-surface-raised text-color-primary">
+                  <div class="top-5 top-5-inner">
+                    <!-- LEFT CONTENT -->
+                    <div class="top-5-main">
+                      <h2 class="title">
+                        <slot name="title">
+                          <span>The Top 5</span>
+                        </slot>
+                      </h2>
+                      <!-- COLUMN 1 -->
+                      <div class="top-5-column">
+                        <for_each in="[top_5_posts] if top_5_posts.headline  else top_5_posts" item="post">
+                          <article class="top-5-card post_article widget" data-post-id="{{post.id}}" data-user-prefs="{{post.id}}" elid="{{post.id}}">
+                            <div class="post_lead_media">
+                              <span class="number font-primary headline-md text-color-inverse bg-accent-primary">
+                {{index + 1}}
+              </span>
+                              <div>
+                                <a href="{{post.post_url}}">
+                                  <img class="image border-radius-lg" src="{{post.image1245x700}}" alt="{{post.headline}}"/>
+                                </a>
+                              </div>
+                            </div>
+                            <div class="post_content">
+                              <h3 class="post_headline headline headline-sm">
+                                <a href="{{post.post_url}}">{{post.headline}}</a>
+                              </h3>
+                              <div class="">
+                                <span class="post-date date text-size-xs text-color-tertiary font-secondary">
+                  {{post.created_ts|dateformat:"%b %d, %Y"}}
+                </span>
+                              </div>
+                            </div>
+                          </article>
+                        </for_each>
+                      </div>
+                    </div>
+                    <if condition="post.search_phrase and post.search_phrase.links">
+                      <!-- DIVIDER -->
+                      <div class="divider border-divider-default"/>
+                      <!-- DISCOVER -->
+                      <aside class="top-5-sidebar discover-more">
+                        <h2 class="title">
+                          <slot name="sidebar_title">
+                            <span>Discover more</span>
+                          </slot>
+                        </h2>
+                        <nav class="discover-links">
+                          <for_each in="post.search_phrase.links" item="link">
+                            <span class="discover-more---links text-color-accent-primary paragraph-lg font-secondary">
+                              <a href="{{link.link}}">{{link.title}}</a>
+                            </span>
+                          </for_each>
+                        </nav>
+                      </aside>
+                    </if>
+                  </div>
+                </section>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* SECTION */
+.top-5-container {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--spacing-16, 16px);
+  .title {
+    font-size: var(--spacing-20, 20px);
+    line-height: var(--spacing-26, 26px);
+    font-weight: 700;
+    font-family: var(--font-family-font-primary, "Open Sans");
+  }
+  .post_content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8, 8px);
+  }
+  .headline {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    align-self: stretch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-weight: 700;
+  }
+}
+.top-5-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+/* MAIN */
+.top-5-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24, 24px);
+}
+.top-5-column {
+  display: grid;
+  gap: var(--spacing-16, 16px);
+}
+/* CARD */
+.top-5-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16, 16px);
+  position: relative;
+  .number {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-weight: 700;
+    width: 32px;
+    height: 32px;
+    padding: var(--spacing-4, 4px) 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .post_lead_media {
+    max-width: 172px;
+  }
+}
+.card-rank {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 27px;
+  padding: 4px 0;
+  background: #0065c9;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+/* DIVIDER */
+.divider {
+  border-top-width: 1px;
+  border-top-style: solid;
+}
+/* DISCOVER */
+.discover-more {
+  max-width: 348px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24, 24px);
+}
+.discover-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16, 16px);
+}
+.discover-links a {
+  text-decoration: none;
+}
+/* RESPONSIVE */
+@media (max-width: 767px) {
+  .top-5-container {
+    .post_lead_media {
+      order: unset;
+    }
+  }
+}
+@media (min-width: 1100px) {
+  .top-5-inner {
+    flex-direction: row;
+    gap: var(--spacing-32, 32px);
+  }
+  .top-5-main {
+    gap: var(--spacing-32, 32px);
+  }
+  .top-5-column {
+    grid-template-columns: 1fr 1fr;
+  }
+  .top-5-container {
+    gap: var(--spacing-24, 24px);
+    padding: var(--spacing-32, 32px) var(--spacing-80, 80px);
+    .title {
+      font-size: var(--spacing-28, 28px);
+      line-height: var(--spacing-34, 34px);
+    }
+    .post_lead_media {
+      max-width: 179px;
+    }
+    .discover-more {
+      gap: var(--spacing-32, 32px);
+    }
+    .divider {
+      border-left-width: 1px;
+      border-left-style: solid;
+      width: 1px;
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

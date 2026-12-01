@@ -1,0 +1,7 @@
+{
+  "properties": {
+    "filter_value": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,482 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Events Filtering Container">
+    <abtests>
+      <abtest id="0214db74-2873-4c86-b4e8-dd1ab2200ba8" name="Primary" query-param="test" query-value="1" data-rm-created-by="26819884" data-rm-created-on="Mon Jan 20 2025 13:50:21 GMT+0600 (Bangladesh Standard Time)" data-variant-id="1">
+        <element_wrapper element_classes="module events-teaser" data-rm-friendly-name="module ">
+          <element_wrapper data-rm-friendly-name="container with sidebar" element_classes="container wide container_with_sidebar">
+            <javascript priority="normal" src="https://cdn.jsdelivr.net/npm/@easepick/bundle@1.2.1/dist/index.umd.min.js" data-rm-friendly-name="Date picker"><![CDATA[window.picker = new easepick.create({
+    element: "#event_range",
+    css: [
+        "https://cdn.jsdelivr.net/npm/@easepick/bundle@1.2.1/dist/index.css"
+    ],
+    zIndex: 10,
+    format: "DD MMM",
+    header: "",
+    RangePlugin: {
+        delimiter: " to "
+    },
+    PresetPlugin: {
+        position: "right"
+    },
+    plugins: [
+        "RangePlugin",
+        "PresetPlugin"
+    ]
+})]]></javascript>
+            <user_code data-rm-friendly-name="Filters"><![CDATA[<div class="module-headline">
+  <h2 class="module-headline__text h2">All Events</h2>
+</div>
+<div class="events__filters">
+  <button class="mobile-only expand-mobile-search">
+    <span class="closed">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <g id="Frame" clip-path="url(#clip0_10146_19383)">
+          <path id="Vector" d="M10 18H14V16H10V18ZM3 6V8H21V6H3ZM6 13H18V11H6V13Z" fill="white" />
+        </g>
+        <defs>
+          <clipPath id="clip0_10146_19383">
+            <rect width="24" height="24" fill="white" />
+          </clipPath>
+        </defs>
+      </svg>
+    </span>
+    <span class="opened">
+      Filters
+      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
+        <path
+          d="M4.9999 6.37502L2.08305 9.30002C1.89865 9.48336 1.66396 9.57502 1.37898 9.57502C1.09399 9.57502 0.859302 9.48336 0.674902 9.30002C0.491569 9.11669 0.399902 8.88336 0.399902 8.60002C0.399902 8.31669 0.491569 8.08336 0.674902 7.90002L3.5999 4.97502L0.674902 2.08322C0.491569 1.89881 0.399902 1.66411 0.399902 1.37912C0.399902 1.09412 0.491569 0.859424 0.674902 0.675024C0.858236 0.491691 1.09157 0.400024 1.3749 0.400024C1.65824 0.400024 1.89157 0.491691 2.0749 0.675024L4.9999 3.60002L7.8917 0.675024C8.07612 0.491691 8.31082 0.400024 8.5958 0.400024C8.8808 0.400024 9.1155 0.491691 9.2999 0.675024C9.4999 0.875024 9.5999 1.11252 9.5999 1.38752C9.5999 1.66252 9.4999 1.89169 9.2999 2.07502L6.3749 4.97502L9.2999 7.89187C9.48324 8.07627 9.5749 8.31097 9.5749 8.59595C9.5749 8.88093 9.48324 9.11562 9.2999 9.30002C9.0999 9.50002 8.8624 9.60002 8.5874 9.60002C8.3124 9.60002 8.08324 9.50002 7.8999 9.30002L4.9999 6.37502Z"
+          fill="#757575" />
+      </svg>
+    </span>
+  </button>
+  <select id="event_categories" name="event_categories">
+    <option value="" selected>Select a category</option>
+  </select>
+  <input id="event_search_phrase" placeholder="Search" />
+
+  <input id="event_range" placeholder="Select dates" />
+  <div class="event_location-wrapper">
+    <input type="text" id="event_location" autocomplete="off" placeholder="Enter location" />
+  </div>
+  <ul id="dropdown" class="autocomplete-dropdown"></ul>
+  <button id="event_search" class="btn">Search</button>
+</div>
+]]></user_code>
+            <element_wrapper element_classes="events-subsections" data-rm-friendly-name="Events categories" style_element-wrapper_all_default_display="none">
+              <sections parent="events" layout_title="visible" source_site="current_site" order="title" style_sections-container_all_default_display="none"/>
+            </element_wrapper>
+            <row class="" column_horizontal_separation="0" column_vertical_separation="0">
+              <column desktop="9" tablet="12" mobile="12" class="main-column">
+                <user_code><![CDATA[<div class="no-results-image">
+  <svg width="77" height="95" viewBox="0 0 77 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M55.8594 43.5547C57.1534 43.5547 58.2266 44.6278 58.2266 45.9219C58.2266 47.2159 57.1534 48.2891 55.8594 48.2891C54.5653 48.2891 53.4922 47.2159 53.4922 45.9219C53.4922 44.6278 54.5653 43.5547 55.8594 43.5547Z"
+      fill="#1579C0" />
+    <path
+      d="M21.1406 43.5547C22.4347 43.5547 23.5078 44.6278 23.5078 45.9219C23.5078 47.2159 22.4347 48.2891 21.1406 48.2891C19.8466 48.2891 18.7734 47.2159 18.7734 45.9219C18.7734 44.6278 19.8466 43.5547 21.1406 43.5547Z"
+      fill="#1579C0" />
+    <path
+      d="M55.8594 1.73438H2.20312V93.2656H74.7969V20.6719"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M55.8594 1.73438L74.7306 20.6719H55.8594V9.625"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M33.7656 55.3906C33.7656 52.7709 35.8803 50.6562 38.5 50.6562C41.1197 50.6562 43.2344 52.7709 43.2344 55.3906"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M53.4922 45.9219C53.4922 47.2159 54.5653 48.2891 55.8594 48.2891C57.1534 48.2891 58.2266 47.2159 58.2266 45.9219C58.2266 44.6278 57.1534 43.5547 55.8594 43.5547C54.5653 43.5547 53.4922 44.6278 53.4922 45.9219Z"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M23.5078 45.9219C23.5078 47.2159 22.4347 48.2891 21.1406 48.2891C19.8466 48.2891 18.7734 47.2159 18.7734 45.9219C18.7734 44.6278 19.8466 43.5547 21.1406 43.5547C22.4347 43.5547 23.5078 44.6278 23.5078 45.9219Z"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M55.8594 1.73438H2.20312V93.2656H74.7969V20.6719"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M55.8594 1.73438L74.7306 20.6719H55.8594V9.625"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M33.7656 55.3906C33.7656 52.7709 35.8803 50.6562 38.5 50.6562C41.1197 50.6562 43.2344 52.7709 43.2344 55.3906"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M53.4922 45.9219C53.4922 47.2159 54.5653 48.2891 55.8594 48.2891C57.1534 48.2891 58.2266 47.2159 58.2266 45.9219C58.2266 44.6278 57.1534 43.5547 55.8594 43.5547C54.5653 43.5547 53.4922 44.6278 53.4922 45.9219Z"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M23.5078 45.9219C23.5078 47.2159 22.4347 48.2891 21.1406 48.2891C19.8466 48.2891 18.7734 47.2159 18.7734 45.9219C18.7734 44.6278 19.8466 43.5547 21.1406 43.5547C22.4347 43.5547 23.5078 44.6278 23.5078 45.9219Z"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+  </svg>
+
+  <p>Sorry, we couldn’t find any result</p>
+</div>]]></user_code>
+                <element_wrapper>
+                  <search id="eventsindex1" index="events_v12" _scan_limit="1000">
+                    <order type="field" field="post-custom-field:event_datetime" reverse="false"/>
+                    <filters>
+                      <if test="request.GET.search_phrase" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.search_phrase&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                        <phrase syntax="simple" weights="8,7,5,1">{{ request.GET.search_phrase }}</phrase>
+                      </if>
+                      <if test="request.GET.location" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.location&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                        <phrase syntax="simple" weights="0, 7, 0">{{ request.GET.location }}</phrase>
+                      </if>
+                      <if test="request.GET.category" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.category&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                        <any_label>
+                          <value field="post-custom-field:event_category">{{ request.GET.category }}</value>
+                        </any_label>
+                      </if>
+                      <any_label>
+                        <regular_sections>{{ request.GET.sectionId }}</regular_sections>
+                        <value field="post-custom-field:event_rec_type">Monthly</value>
+                        <value field="post-custom-field:event_rec_type">Weekly</value>
+                        <value field="post-custom-field:event_rec_type">Bi-Weekly</value>
+                      </any_label>
+                      <if test="request.GET.startOfDay" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.date&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                        <any_range>
+                          <custom_field less_than="{{ request.GET.endOfDay }}" path="event_datetime"/>
+                        </any_range>
+                      </if>
+                    </filters>
+                  </search>
+                  <element_wrapper element_classes="events__wrapper" data-rm-friendly-name="events__wrapper">
+                    <posts source="search" search_id="eventsindex1" use_tag_image_for_lead_media="true" limit="200" all_element_order="snark_line" element_classes="init_events" layout_all_image_crop="16x9" layout_all_date_format="%b %d, %Y" layout_all_headline_tag="h3" layout_snark_line="bottom" data-rm-advanced="true">
+                      <filters>
+                        <add_text as="homepage_coverline"><![CDATA[{%
+  set datetime = libs.datetime.datetime.strftime(libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime),'%Y-%m-%d %I:%M')
+%}
+{% set location = post.roar_specific_data.event_location %}
+{% set headline = post.headline %}
+{% set category = post.roar_specific_data.event_category %}
+
+
+
+<div class="event-card">
+    <div class="event-details">
+      <div class="event-date-wrapper">
+        <div class="event-date">
+          <div class="month">Month</div>
+          <div class="day">Day</div>
+          <div class="year">Year</div>
+        </div>
+      </div>
+      <div class="event-info">
+        <div class="event-category">{{category}}</div>
+        <div class="event-title">{{headline}}</div>
+      </div>
+      <div class="event-meta">
+        <div class="time-and-calendar">
+          <span><i class="fa fa-clock"></i> {{datetime}}</span>
+          <div class="add-to-calendar">Add to Calendar</div>
+        </div>
+        <div class="event-location"><i class="fa fa-map-marker-alt"></i> {{location}}</div>
+        <div class="desktop-share"> <div class="share-button"> Share</div></div>
+      </div>
+    </div>
+    <div class="image">
+      <img class="event-image" src="{{post.image1245x700}}" alt="{{headline}}">
+      <div class="actions">
+        <div class="share-button"> Share</div>
+        <div class="read-more">Read More</div>
+      </div>
+    </div>
+]]></add_text>
+                      </filters>
+                    </posts>
+                  </element_wrapper>
+                </element_wrapper>
+              </column>
+              <column desktop="3" tablet="12" mobile="12" class="sidebar sticky-wrapper hide-mobile-tablet">
+                <if test="is_mobile==False" data-test-structured="{&#10;  &quot;left&quot;: &quot;is_mobile&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;False&quot;&#10;}">
+                  <element_wrapper data-rm-friendly-name="sidebar ad-block  " element_classes="placeholder-a-block sidebar-a sticky-sidebar-a">
+                    <user_code><![CDATA[<div class='rblad-{{global_settings.ad_class_site_id}}_sidebar'></div>]]></user_code>
+                  </element_wrapper>
+                  <call_block name="newsletter_block"/>
+                </if>
+              </column>
+            </row>
+          </element_wrapper>
+          <element_wrapper data-rm-friendly-name="container " element_classes="container small"/>
+          <call_block name="JS Events Filtering"/>
+        </element_wrapper>
+      </abtest>
+      <abtest id="5383e6f0-3586-41ef-bb57-0ed629b4c639" name="Untitled Test" query-param="v" query-value="share" data-rm-created-by="26883217" data-rm-created-on="Thu Oct 16 2025 17:38:30 GMT+0100 (West Africa Standard Time)" data-rm-abtest-source="test:1" data-rm-abtest-source-modified-date="Mon, 20 Jan 2025 07:50:21 GMT" data-variant-id="2">
+        <element_wrapper element_classes="module events-teaser" data-rm-friendly-name="module ">
+          <element_wrapper data-rm-friendly-name="container with sidebar" element_classes="container wide container_with_sidebar">
+            <javascript priority="normal" src="https://cdn.jsdelivr.net/npm/@easepick/bundle@1.2.1/dist/index.umd.min.js" data-rm-friendly-name="Date picker"><![CDATA[window.picker = new easepick.create({
+    element: "#event_range",
+    css: [
+        "https://cdn.jsdelivr.net/npm/@easepick/bundle@1.2.1/dist/index.css"
+    ],
+    zIndex: 10,
+    format: "DD MMM",
+    header: "",
+    RangePlugin: {
+        delimiter: " to "
+    },
+    PresetPlugin: {
+        position: "right"
+    },
+    plugins: [
+        "RangePlugin",
+        "PresetPlugin"
+    ]
+})]]></javascript>
+            <user_code data-rm-friendly-name="Filters"><![CDATA[<div class="module-headline">
+  <h2 class="module-headline__text h2">All Events</h2>
+</div>
+<div class="events__filters">
+  <button class="mobile-only expand-mobile-search">
+    <span class="closed">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <g id="Frame" clip-path="url(#clip0_10146_19383)">
+          <path id="Vector" d="M10 18H14V16H10V18ZM3 6V8H21V6H3ZM6 13H18V11H6V13Z" fill="white" />
+        </g>
+        <defs>
+          <clipPath id="clip0_10146_19383">
+            <rect width="24" height="24" fill="white" />
+          </clipPath>
+        </defs>
+      </svg>
+    </span>
+    <span class="opened">
+      Filters
+      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
+        <path
+          d="M4.9999 6.37502L2.08305 9.30002C1.89865 9.48336 1.66396 9.57502 1.37898 9.57502C1.09399 9.57502 0.859302 9.48336 0.674902 9.30002C0.491569 9.11669 0.399902 8.88336 0.399902 8.60002C0.399902 8.31669 0.491569 8.08336 0.674902 7.90002L3.5999 4.97502L0.674902 2.08322C0.491569 1.89881 0.399902 1.66411 0.399902 1.37912C0.399902 1.09412 0.491569 0.859424 0.674902 0.675024C0.858236 0.491691 1.09157 0.400024 1.3749 0.400024C1.65824 0.400024 1.89157 0.491691 2.0749 0.675024L4.9999 3.60002L7.8917 0.675024C8.07612 0.491691 8.31082 0.400024 8.5958 0.400024C8.8808 0.400024 9.1155 0.491691 9.2999 0.675024C9.4999 0.875024 9.5999 1.11252 9.5999 1.38752C9.5999 1.66252 9.4999 1.89169 9.2999 2.07502L6.3749 4.97502L9.2999 7.89187C9.48324 8.07627 9.5749 8.31097 9.5749 8.59595C9.5749 8.88093 9.48324 9.11562 9.2999 9.30002C9.0999 9.50002 8.8624 9.60002 8.5874 9.60002C8.3124 9.60002 8.08324 9.50002 7.8999 9.30002L4.9999 6.37502Z"
+          fill="#757575" />
+      </svg>
+    </span>
+  </button>
+  <select id="event_categories" name="event_categories">
+    <option value="" selected>Select a category</option>
+  </select>
+  <input id="event_search_phrase" placeholder="Search" />
+
+  <input id="event_range" placeholder="Select dates" />
+  <div class="event_location-wrapper">
+    <input type="text" id="event_location" autocomplete="off" placeholder="Enter location" />
+  </div>
+  <ul id="dropdown" class="autocomplete-dropdown"></ul>
+  <button id="event_search" class="btn">Search</button>
+</div>
+]]></user_code>
+            <element_wrapper element_classes="events-subsections" data-rm-friendly-name="Events categories" style_element-wrapper_all_default_display="none">
+              <sections parent="events" layout_title="visible" source_site="current_site" order="title" style_sections-container_all_default_display="none"/>
+            </element_wrapper>
+            <row class="" column_horizontal_separation="0" column_vertical_separation="0">
+              <column desktop="9" tablet="12" mobile="12" class="main-column">
+                <user_code><![CDATA[<div class="no-results-image">
+  <svg width="77" height="95" viewBox="0 0 77 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M55.8594 43.5547C57.1534 43.5547 58.2266 44.6278 58.2266 45.9219C58.2266 47.2159 57.1534 48.2891 55.8594 48.2891C54.5653 48.2891 53.4922 47.2159 53.4922 45.9219C53.4922 44.6278 54.5653 43.5547 55.8594 43.5547Z"
+      fill="#1579C0" />
+    <path
+      d="M21.1406 43.5547C22.4347 43.5547 23.5078 44.6278 23.5078 45.9219C23.5078 47.2159 22.4347 48.2891 21.1406 48.2891C19.8466 48.2891 18.7734 47.2159 18.7734 45.9219C18.7734 44.6278 19.8466 43.5547 21.1406 43.5547Z"
+      fill="#1579C0" />
+    <path
+      d="M55.8594 1.73438H2.20312V93.2656H74.7969V20.6719"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M55.8594 1.73438L74.7306 20.6719H55.8594V9.625"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M33.7656 55.3906C33.7656 52.7709 35.8803 50.6562 38.5 50.6562C41.1197 50.6562 43.2344 52.7709 43.2344 55.3906"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M53.4922 45.9219C53.4922 47.2159 54.5653 48.2891 55.8594 48.2891C57.1534 48.2891 58.2266 47.2159 58.2266 45.9219C58.2266 44.6278 57.1534 43.5547 55.8594 43.5547C54.5653 43.5547 53.4922 44.6278 53.4922 45.9219Z"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M23.5078 45.9219C23.5078 47.2159 22.4347 48.2891 21.1406 48.2891C19.8466 48.2891 18.7734 47.2159 18.7734 45.9219C18.7734 44.6278 19.8466 43.5547 21.1406 43.5547C22.4347 43.5547 23.5078 44.6278 23.5078 45.9219Z"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M55.8594 1.73438H2.20312V93.2656H74.7969V20.6719"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M55.8594 1.73438L74.7306 20.6719H55.8594V9.625"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M33.7656 55.3906C33.7656 52.7709 35.8803 50.6562 38.5 50.6562C41.1197 50.6562 43.2344 52.7709 43.2344 55.3906"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M53.4922 45.9219C53.4922 47.2159 54.5653 48.2891 55.8594 48.2891C57.1534 48.2891 58.2266 47.2159 58.2266 45.9219C58.2266 44.6278 57.1534 43.5547 55.8594 43.5547C54.5653 43.5547 53.4922 44.6278 53.4922 45.9219Z"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M23.5078 45.9219C23.5078 47.2159 22.4347 48.2891 21.1406 48.2891C19.8466 48.2891 18.7734 47.2159 18.7734 45.9219C18.7734 44.6278 19.8466 43.5547 21.1406 43.5547C22.4347 43.5547 23.5078 44.6278 23.5078 45.9219Z"
+      stroke="#1579C0"
+      stroke-width="3.15625"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+  </svg>
+
+  <p>Sorry, we couldn’t find any result</p>
+</div>]]></user_code>
+                <element_wrapper>
+                  <search id="eventsindex1" index="events_v12" _scan_limit="1000">
+                    <order type="field" field="post-custom-field:event_datetime" reverse="false"/>
+                    <filters>
+                      <no_labels>
+                        <value field="post-id">{{post.id}}</value>
+                      </no_labels>
+                      <if test="request.GET.search_phrase" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.search_phrase&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                        <phrase syntax="simple" weights="8,7,5,1">{{ request.GET.search_phrase }}</phrase>
+                      </if>
+                      <if test="request.GET.location" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.location&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                        <phrase syntax="simple" weights="0, 7, 0">{{ request.GET.location }}</phrase>
+                      </if>
+                      <if test="request.GET.category" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.category&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                        <any_label>
+                          <value field="post-custom-field:event_category">{{ request.GET.category }}</value>
+                        </any_label>
+                      </if>
+                      <any_label>
+                        <regular_sections>{{ request.GET.sectionId }}</regular_sections>
+                        <value field="post-custom-field:event_rec_type">Monthly</value>
+                        <value field="post-custom-field:event_rec_type">Weekly</value>
+                        <value field="post-custom-field:event_rec_type">Bi-Weekly</value>
+                      </any_label>
+                      <if test="request.GET.startOfDay" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.date&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                        <any_range>
+                          <custom_field less_than="{{ request.GET.endOfDay }}" path="event_datetime"/>
+                        </any_range>
+                      </if>
+                    </filters>
+                  </search>
+                  <element_wrapper element_classes="events__wrapper" data-rm-friendly-name="events__wrapper">
+                    <posts source="search" search_id="eventsindex1" use_tag_image_for_lead_media="true" limit="200" all_element_order="snark_line" element_classes="init_events" layout_all_image_crop="16x9" layout_all_date_format="%b %d, %Y" layout_all_headline_tag="h3" layout_snark_line="bottom" data-rm-advanced="true" without_posts="{{post.id}}" without_current="true">
+                      <filters>
+                        <add_text as="homepage_coverline"><![CDATA[{%
+  set datetime = libs.datetime.datetime.strftime(libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime),'%Y-%m-%d %I:%M')
+%}
+{% set location = post.roar_specific_data.event_location %}
+{% set headline = post.headline %}
+{% set category = post.roar_specific_data.event_category %}
+
+
+
+<div class="event-card">
+    <div class="event-details">
+      <div class="event-date-wrapper">
+        <div class="event-date">
+          <div class="month">Month</div>
+          <div class="day">Day</div>
+          <div class="year">Year</div>
+        </div>
+      </div>
+      <div class="event-info">
+        <div class="event-category">{{category}}</div>
+        <div class="event-title">{{headline}}</div>
+      </div>
+      <div class="event-meta">
+        <div class="time-and-calendar">
+          <span><i class="fa fa-clock"></i> {{datetime}}</span>
+          <div class="add-to-calendar">Add to Calendar</div>
+        </div>
+        <div class="event-location"><i class="fa fa-map-marker-alt"></i> {{location}}</div>
+        <div class="desktop-share"> <div class="share-button"> Share</div></div>
+      </div>
+    </div>
+    <div class="image">
+      <img class="event-image" src="{{post.image1245x700}}" alt="{{headline}}">
+      <div class="actions">
+        <div class="share-button"> Share</div>
+        <div class="read-more">Read More</div>
+      </div>
+    </div>]]></add_text>
+                      </filters>
+                    </posts>
+                  </element_wrapper>
+                </element_wrapper>
+              </column>
+              <column desktop="3" tablet="12" mobile="12" class="sidebar sticky-wrapper hide-mobile-tablet">
+                <if test="is_mobile==False" data-test-structured="{&#10;  &quot;left&quot;: &quot;is_mobile&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;False&quot;&#10;}">
+                  <element_wrapper data-rm-friendly-name="sidebar ad-block  " element_classes="placeholder-a-block sidebar-a sticky-sidebar-a">
+                    <user_code><![CDATA[<div class='rblad-{{global_settings.ad_class_site_id}}_sidebar'></div>]]></user_code>
+                  </element_wrapper>
+                  <call_block name="newsletter_block"/>
+                </if>
+              </column>
+            </row>
+          </element_wrapper>
+          <element_wrapper data-rm-friendly-name="container " element_classes="container small"/>
+          <call_block name="JS Events Filtering"/>
+        </element_wrapper>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

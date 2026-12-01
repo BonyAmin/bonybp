@@ -1,0 +1,876 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Compact_Navbar" type="components_2" path="/Navigation/" previewUrl="https://assets.rbl.ms/66940955/origin.png">
+    <rm_component removable="false" type="Compact Navbar">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <!-- Appearance -->
+          <prop_definition type="string" name="color_scheme" friendly_name="Color scheme" description="Applies a light or dark color scheme to the navigation bar." default_value="lightest">
+            <dropdown removable="false">
+              <dropdown_item caption="Light" value="default"/>
+              <dropdown_item caption="Dark" value="darkest"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="size" friendly_name="Size" description="Adjusts the height and spacing of the navigation bar (regular or slim)." default_value="regular">
+            <dropdown removable="false">
+              <dropdown_item caption="Regular" value="regular"/>
+              <dropdown_item caption="Slim" value="small"/>
+            </dropdown>
+          </prop_definition>
+          <!-- Behavior -->
+          <prop_definition type="boolean" name="show_desktop_links" friendly_name="Show desktop links" description="Displays the primary navigation links in the desktop navigation bar." default_value="true"/>
+          <prop_definition type="boolean" name="show_desktop_hamburger" friendly_name="Show desktop hamburger" description="Displays a hamburger menu button in the desktop navigation bar." default_value="true"/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition name="logo" label="Logo" type="image" description="Displays the site's logo or brand image within the navigation bar."/>
+          <slot_definition name="primary_links" type="component" label="Primary Links" description="Displays the main navigation links. Supports Link and Dropdown Link components." allowed_components="Dropdown_Link,Link"/>
+          <slot_definition name="action_buttons" type="component" label="Action Buttons" description="Displays action-oriented buttons such as Subscribe, Sign In, or other user actions. Supports Drawer Button, Modal Button, and Button components." allowed_components="Drawer_Button,Modal_Button,Buttons"/>
+          <slot_definition name="secondary_links" type="component" label="Secondary Links" description="Displays additional navigation links below the primary navigation area. Supports Link and Dropdown Link components." allowed_components="Dropdown_Link,Link"/>
+          <slot_definition name="hamburger_links" type="component" label="Hamburger Menu Links" description="Displays navigation links inside the hamburger menu. Supports Link and Dropdown Link components." allowed_components="Dropdown_Link,Link"/>
+          <slot_definition name="social_links" type="component" label="Social Links" description="Displays links to social media profiles inside the hamburger menu."/>
+          <slot_definition type="component" name="hamburger_search" label="Hamburger Search" description="Displays a search widget inside the hamburger menu. Supports 1 Search Widget component." allowed_components="Search_Widget"/>
+        </slot_definitions>
+        <visual_preview>
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160"&gt;&lt;rect width="240" height="160" fill="#FFFFFF"/&gt;&lt;rect width="240" height="160" rx="10" fill="#3878C8" opacity="0.16"/&gt;&lt;g transform="translate(0.0, 65.4)"&gt;&lt;rect x="6.7" y="11.0" width="12.5" height="7.3" rx="3" fill="#3878C8" opacity="0.50"/&gt;&lt;rect x="25.9" y="3.3" width="39.4" height="20.9" rx="3" fill="#3878C8" opacity="0.30"/&gt;&lt;rect x="189.1" y="3.4" width="44.2" height="12.0" rx="3" fill="#3878C8" opacity="0.50"/&gt;&lt;rect x="-246.7" y="-3.3" width="140.5" height="208.2" fill="#3878C8" opacity="0.08"/&gt;&lt;rect x="-126.3" y="6.7" width="12.0" height="10.0" rx="3" fill="#3878C8" opacity="0.60"/&gt;&lt;rect x="-236.7" y="142.6" width="15.6" height="2.0" rx="1" fill="#3878C8" opacity="0.45"/&gt;&lt;/g&gt;&lt;/svg&gt;
+ </visual_preview>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Compact Navbar">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="1ed2c1c4-5fd6-49d2-839b-f9b01874075f" data-rm-current-child-index="0" data-rm-created-by="27423611" data-rm-created-on="2026-06-22T11:43:30.217Z" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <header class="topbar header nav_bar_container {{props.color_scheme}}" data-rm-collapsed="false">
+                  <!-- Top Bar -->
+                  <div class="header-top {{props.size}}">
+                    <div class="logo_link_wrapper">
+                      <!-- Hamburger -->
+                      <button class="hamburger-icon {{ 'desktop-hamburger' if props.show_desktop_hamburger else ''}}" aria-label="Menu" data-rm-collapsed="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="12" viewBox="0 0 18 12" fill="none">
+                          <path d="M0 12H18V10H0V12ZM0 7H18V5H0V7ZM0 0V2H18V0H0Z"/>
+                        </svg>
+                      </button>
+                      <!-- Logo -->
+                      <div class="logo">
+                        <slot name="logo">
+                          <img class="element__img" width="96" height="51" data-og-width="96" data-og-height="51" src="/media-library/image.png?id=65663363" alt="Logo (1)"/>
+                        </slot>
+                      </div>
+                      <!-- Left Nav Links -->
+                      <if condition="props.show_desktop_links">
+                        <nav class="nav-links-left text-links navigation-links">
+                          <slot name="primary_links">
+                            <create_element type="Link" url="/"/>
+                            <create_element type="Link" url="/"/>
+                          </slot>
+                        </nav>
+                      </if>
+                    </div>
+                    <!-- Right Icons -->
+                    <div class="nav-actions">
+                      <slot name="action_buttons">
+                        <create_element type="Button"/>
+                      </slot>
+                    </div>
+                  </div>
+                  <!-- Hamburger -->
+                  <div class="drawer-wrapper" data-rm-collapsed="false">
+                    <aside class="hamburger-drawer hamburger">
+                      <!-- Header -->
+                      <div class="drawer-header">
+                        <button class="close-btn close-icon" aria-label="Close menu"/>
+                      </div>
+                      <!-- Search 
+      <form class="drawer-search" action="/search/" role="search">
+        <i class="search-icon" />
+        <input placeholder="Search" name="q" type="text" class="js-search-input text-fields large default" />
+      </form> -->
+                      <slot name="hamburger_search">
+                        <create_element type="Search Widget"/>
+                      </slot>
+                      <!-- Navigation -->
+                      <slot name="primary_links">
+                        <create_element type="Link" url="#"/>
+                      </slot>
+                      <div class="divider"/>
+                      <slot name="secondary_links">
+                        <create_element type="Dropdown Link" url="/">
+                          <slot_content name="sub_links">
+            <create_element type="Link" url="/" link_type="dropdown-links"/>
+          </slot_content>
+                        </create_element>
+                      </slot>
+                      <div class="divider"/>
+                      <!-- Text links -->
+                      <div class="drawer-links">
+                        <slot name="hamburger_links">
+                          <create_element type="Link" url="#"/>
+                        </slot>
+                      </div>
+                      <!-- Social -->
+                      <div class="divider"/>
+                      <div class="drawer-social">
+                        <span class="folow-us follow-us">Follow us</span>
+                        <div class="social-icons-container">
+                          <slot name="social_links">
+                            <create_element type="Social Link" platform="facebook"/>
+                            <create_element type="Social Link" platform="x"/>
+                          </slot>
+                        </div>
+                      </div>
+                    </aside>
+                    <div aria-label="overlay" class="hamburger-overlay"/>
+                  </div>
+                </header>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const drawer = document.querySelector('.drawer-wrapper');
+const overlay = document.querySelector('.drawer-wrapper');
+const trigger = document.querySelector('.hamburger-icon');
+const closeButtons = drawer.querySelectorAll('.close-icon, .hamburger-overlay');
+const sections = drawer.querySelectorAll('.dropdown');
+const body = document.body;
+function openDrawer() {
+  // drawer.classList.remove('hidden');
+  body.classList.add('hamburger-opened');
+  overlay.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  trigger.setAttribute('aria-expanded', 'true');
+}
+function closeDrawer() {
+  // drawer.classList.add('hidden');
+  body.classList.remove('hamburger-opened');
+  overlay.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+  trigger.setAttribute('aria-expanded', 'false');
+}
+trigger.addEventListener('click', openDrawer);
+closeButtons.forEach((btn) => btn.addEventListener('click', closeDrawer));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDrawer();
+});
+/* Accordion */
+sections.forEach((section) => {
+  //   const header = section.querySelector(".section-header");
+  //   const header = section;
+  section.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = section.classList.contains('open');
+    sections.forEach((s) => {
+      s.classList.remove('open');
+      s.setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      section.classList.add('open');
+      section.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+window.REBELMOUSE_STDLIB.onElementInViewport({
+  selector: '.announcement-bar',
+  onIntersect: function (entry) {
+    document.querySelector('.nav_bar_container').classList.remove('sticky_nav');
+  },
+  threshold: 10,
+});
+
+window.REBELMOUSE_STDLIB.onElementInViewport({
+  selector: '.nav_bar_container',
+  onIntersect: () => {},
+  threshold: 10,
+  onAboveViewport: function (element) {
+    element.classList.add('sticky_nav');
+  },
+});
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Design system import */
+/*  */
+/*  */
+/* =========================
+   Header
+========================= */
+.header {
+  /* =========================
+   Text Links
+========================= */
+  .text-links {
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--font-size-14, 14px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-16, 16px);
+    gap: var(--spacing-xs, 8px);
+  }
+  /* =========================
+   Navigation Links
+========================= */
+  .navigation-links .dropdown,
+  .navigation-links > .rm-slot > .link_default .text-link {
+    background-color: transparent;
+    border-color: var(--colors-dark-800, rgb(51, 51, 51));
+    border-width: 1px;
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--font-size-14, 14px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-16, 16px);
+    gap: var(--spacing-16, 16px);
+    padding: var(--spacing-16, 16px);
+  }
+  /* =========================
+   Dropdown Links
+========================= */
+  .dropdown-links,
+  .dropdown-items .text-link {
+    background-color: var(--colors-white, rgb(241, 245, 255));
+    /* border-color: var(--colors-primary-500, rgb(18, 88, 239)); */
+    border-bottom: 1px solid var(--colors-dark-100);
+    border-top-color: var(--header-dropdown-dropdown-divider-color);
+    color: var(--colors-dark-800, rgb(51, 51, 51));
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--font-size-14, 14px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-16, 16px);
+    padding: var(--spacing-8, 8px) var(--spacing-16, 16px);
+  }
+  /* =========================
+   Hamburger Icon
+========================= */
+  .hamburger-icon {
+    cursor: pointer;
+  }
+  /* =========================
+   Search Icon
+========================= */
+  .search-icon {
+    color: var(--colors-dark-800, rgb(51, 51, 51));
+    &:hover {
+      color: var(--colors-dark-900, rgb(0, 0, 0));
+    }
+  }
+  &.default {
+    .hamburger-icon path {
+      fill: var(--colors-dark-900, rgb(0, 0, 0));
+      &:hover {
+        color: var(--colors-dark-800, rgb(34, 31, 32));
+      }
+    }
+  }
+  &.darkest {
+    .hamburger-icon path {
+      fill: var(--colors-white, rgb(255, 255, 255));
+      &:hover {
+        color: var(--colors-orimary-100, rgb(241, 245, 255));
+      }
+    }
+  }
+}
+/* Drawer */
+.drawer {
+  background-color: var(--colors-white, rgb(241, 245, 255));
+  .headline {
+    color: var(--colors-dark-900, rgb(0, 0, 0));
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--headings-large-heading-lg-size);
+    font-weight: var(--font-weight-headline);
+    line-height: var(--headings-large-heading-lg-line-height);
+  }
+  .subheadline {
+    color: var(--colors-dark-600, rgb(117, 117, 117));
+    font-family: var(--font-family-secondary, "Roboto");
+    font-size: var(--headings-small-heading-sm-size);
+    font-weight: var(--font-weight-subheadline);
+    line-height: var(--headings-small-heading-sm-line-height);
+  }
+  .icon-email {
+    background-color: var(--colors-primary-600, rgb(28, 72, 205));
+    width: 60px;
+    height: 60px;
+  }
+  .icon-close {
+    background-color: var(--colors-dark-600, rgb(117, 117, 117));
+    width: var(--spacing-xl, 24px);
+    height: var(--spacing-xl, 24px);
+  }
+}
+/*  hamburger */
+.hamburger {
+  background-color: var(--colors-dark-900, rgb(0, 0, 0));
+  .section-link {
+    border-color: var(--colors-dark-800, rgb(51, 51, 51));
+    color: var(--colors-white, rgb(241, 245, 255));
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--font-size-14, 14px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-16, 16px);
+    padding-bottom: var(--spacing-16, 16px);
+    padding-left: var(--spacing-xl);
+    padding-right: var(--spacing-16, 16px);
+    padding-top: var(--spacing-16, 16px);
+    &:hover {
+      color: var(--colors-white, rgb(241, 245, 255));
+    }
+  }
+  .text-link,
+  .dropdown-items .text-link {
+    color: var(--colors-white, rgb(241, 245, 255));
+    font-family: var(--font-family-font-secondary, Roboto);
+    font-size: var(--font-size-14, 14px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-16, 16px);
+    border-bottom: none;
+    &:hover {
+      color: var(--colors-white, rgb(241, 245, 255));
+    }
+  }
+  .sub-section-link {
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--font-size-14, 14px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-16, 16px);
+    padding-bottom: var(--spacing-8, 8px);
+    padding-left: var(--spacing-16, 16px);
+    padding-right: var(--spacing-16, 16px);
+    padding-top: var(--spacing-8, 8px);
+  }
+  .follow-us {
+    color: var(--colors-white, rgb(241, 245, 255));
+    font-family: var(--font-family-font-secondary, Roboto);
+    font-size: var(--font-size-14, 14px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-16, 16px);
+  }
+  .social-icons {
+    background-color: var(--colors-white, rgb(241, 245, 255));
+    color: var(--colors-dark-900, rgb(0, 0, 0));
+    &:hover {
+      color: var(--colors-white, rgb(241, 245, 255));
+    }
+  }
+  .close-icons {
+    background-color: var(--colors-white, rgb(241, 245, 255));
+    height: var(--icon-close);
+    width: var(--icon-close);
+    &:hover {
+      color: var(--colors-white, rgb(241, 245, 255));
+    }
+  }
+}
+@media (min-width: 1340px) {
+  .header {
+    .text-links {
+      font-size: var(--text-md-size, 16px);
+      line-height: var(--text-md-line-height, 18px);
+    }
+    .navigation-links .dropdown,
+    .navigation-links > .rm-slot > .link_default .text-link {
+      font-size: var(--text-md-size, 16px);
+      line-height: var(--text-md-line-height, 18px);
+    }
+  }
+  .drawer {
+    .headline {
+      font-size: var(--text-3xl-size, 36px);
+      line-height: var(--text-3xl-line-height, 42px);
+    }
+    .subheadline {
+      font-size: var(--text-2xl-size, 24px);
+      line-height: var(--text-2xl-line-height, 28px);
+    }
+    .icon-email {
+      background-color: var(--drawer-drawer-icon-background-color-email);
+      width: 80px;
+      height: 80px;
+    }
+    /* .icon-close {
+      background-color: var(--drawer-drawer-icon-background-color-close);
+      width: var(--icon-close);
+      height: var(--icon-close);
+    } */
+  }
+  .hamburger {
+    .section-link {
+      padding-left: var(--spacing-16, 16px);
+      font-size: var(--text-md-size, 16px);
+      line-height: var(--text-md-line-height, 18px);
+    }
+    .text-link,
+    .dropdown-items .text-link {
+      font-size: var(--text-md-size, 16px);
+      line-height: var(--text-md-line-height, 18px);
+    }
+    .sub-section-link {
+      font-size: var(--text-md-size, 16px);
+      line-height: var(--text-md-line-height, 18px);
+    }
+    .follow-us {
+      font-size: var(--text-md-size, 16px);
+      line-height: var(--text-md-line-height, 18px);
+    }
+  }
+}
+/*  Design system import end */
+/* ========== Base Styling ========== */
+body.hamburger-opened {
+  overflow-y: hidden;
+}
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column; /*
+  border-bottom-width: 1px; */ /* border-bottom-style: solid; */
+  &.nav_bar_container {
+    position: sticky;
+    top: 0px;
+    z-index: 999;
+  }
+}
+.header > .header-top,
+.header .header-nav {
+  max-width: 1440px;
+  margin: auto;
+  width: 100%;
+  box-sizing: border-box;
+} /* TOP BAR */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-8, 8px) var(--spacing-16, 16px);
+  border-bottom: 2px solid var(--colors-dark-900);
+  &.small {
+    padding: var(--spacing-8, 8px) var(--spacing-24, 24px);
+  }
+}
+.header-bottom {
+  background-color: var(--header-navigation-navigation-background-color);
+}
+.logo_link_wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16, 16px);
+}
+/* LOGO */
+.logo img {
+  max-height: 50px;
+  width: auto;
+} /* NAV LINKS LEFT (desktop only) */
+.text-links {
+  display: none; /* Hidden on mobile */ /* gap: 8px; */
+} /* TEXT LINKS */
+.nav-links-left .text-link,
+.nav-links-left .dropdown {
+  position: relative;
+  padding: 8px 12px;
+}
+/* RIGHT ACTIONS */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16, 16px);
+} /* SEARCH */
+.search-icon {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M17.319 15.9075C19.7628 12.769 19.542 8.22832 16.6569 5.34314C13.5327 2.21895 8.46734 2.21895 5.34315 5.34314C2.21895 8.46734 2.21895 13.5327 5.34315 16.6569C8.22833 19.5421 12.769 19.7628 15.9075 17.3191C15.921 17.3344 15.9351 17.3494 15.9497 17.364L20.1924 21.6066C20.5829 21.9972 21.2161 21.9972 21.6066 21.6066C21.9971 21.2161 21.9971 20.583 21.6066 20.1924L17.364 15.9498C17.3493 15.9352 17.3343 15.9211 17.319 15.9075ZM15.2426 6.75736C17.5858 9.1005 17.5858 12.8995 15.2426 15.2427C12.8995 17.5858 9.1005 17.5858 6.75736 15.2427C4.41421 12.8995 4.41421 9.1005 6.75736 6.75736C9.1005 4.41421 12.8995 4.41421 15.2426 6.75736Z' fill='%23757575'/%3E%3C/svg%3E");
+} /* BUTTON PRIMARY */
+.btn-primary {
+  background: #0065c9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary .btn-text {
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+} /* EMAIL ICON */
+.icon-email {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12.5 15.75C11.9512 15.75 11.4023 15.5664 10.9341 15.1945L4 9.69687V17.375C4 18.2721 4.71354 19 5.59375 19H19.4062C20.2865 19 21 18.2725 21 17.375V9.69687L14.0672 15.1982C13.599 15.5672 13.0479 15.75 12.5 15.75ZM4.54088 8.75234L11.5866 14.3417C12.1241 14.7682 12.8772 14.7682 13.4147 14.3417L20.4604 8.75234C20.7709 8.48151 21 8.0651 21 7.625C21 6.72753 20.2861 6 19.4062 6H5.59375C4.71354 6 4 6.72753 4 7.625C4 8.0651 4.19955 8.48151 4.54088 8.75234Z' fill='white'/%3E%3C/svg%3E");
+}
+/* ========== NAVIGATION (DESKTOP) ========== */
+.header-nav {
+  display: none; /* Hidden on mobile */
+  height: 50px;
+  background: inherit;
+  justify-content: center;
+  gap: var(--Header-Navigation-Links---gap, 16px);
+  align-items: center;
+  position: relative;
+}
+.navigation-links .dropdown,
+.navigation-links > .rm-slot > .link_default .text-link {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+}
+.navigation-links .dropdown .chevron::after {
+  content: "";
+  display: inline-block;
+  border-left: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  width: 6px;
+  height: 6px;
+  transform: rotate(-45deg) translateY(-4px);
+}
+.dropdown-items {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0; /* min-width: 180px; */
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.dropdown-items a {
+  text-decoration: none;
+  display: block;
+}
+.navigation-links .dropdown:hover .dropdown-items {
+  display: flex;
+  border-top: 2px solid var(--colors-primary-accent);
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.25);
+  min-width: fit-content;
+}
+/* ========== MOBILE ========== */
+/* Mobile menu panel */
+.header-nav.open {
+  display: flex !important;
+  flex-direction: column;
+  padding: 10px 0;
+}
+.hamburger .dropdown-items,
+.navigation-links .dropdown .dropdown-items {
+  box-shadow: none;
+}
+.navigation-links .dropdown.open .dropdown-items {
+  display: flex;
+} /* Show these only on mobile */
+.hamburger-icon {
+  border: none;
+  background-color: transparent;
+}
+@media (max-width: 768px) {
+  .text-links {
+    display: none;
+  }
+  .header-nav {
+    display: none;
+    width: 100%;
+  }
+} /* Desktop viewport */
+@media (min-width: 769px) {
+  .hamburger-icon:not(.desktop-hamburger) {
+    display: none;
+  }
+  .text-links {
+    display: flex;
+    align-items: center;
+  }
+  .header-nav {
+    display: flex;
+  }
+  .header-nav > .rm-slot > :nth-child(n + 6) {
+    display: none !important;
+  }
+  .header-top {
+    border-bottom: none;
+  }
+  .navigation-links .dropdown,
+  .navigation-links .text-link {
+    white-space: nowrap;
+  }
+  .navigation-links .dropdown,
+  .navigation-links > .rm-slot > .link_default .text-link {
+    max-width: max-content;
+  }
+  .navigation-links .dropdown-items .text-link {
+    white-space: normal;
+    min-width: 153px;
+    box-sizing: border-box;
+    &:hover {
+      background-color: var(--colors-dark-50);
+    }
+  }
+  .navigation-links > .rm-slot > .link_default .text-link {
+    justify-content: center;
+  }
+}
+@media (min-width: 1024px) {
+  .logo_link_wrapper {
+    gap: var(--spacing-32, 32px);
+  }
+  .header-top {
+    padding: var(--spacing-16, 16px) var(--spacing-xl, 24px);
+  }
+}
+@media (min-width: 1200px) {
+  .header.nav_bar_container {
+    position: static;
+  }
+  .header-nav > .rm-slot > :nth-child(n + 6) {
+    display: contents !important;
+  }
+  .nav_bar_container.sticky_nav {
+    position: sticky;
+    .header-bottom {
+      position: absolute;
+      width: 100%;
+      padding: var(--spacing-16, 16px) var(--spacing-xl, 24px);
+    }
+    .header-nav {
+      justify-content: flex-start;
+    }
+    .nav-actions {
+      position: relative;
+      z-index: 9;
+    }
+  }
+}
+/* RESET */
+/* * { box-sizing: border-box; margin: 0; padding: 0; } */
+/* WRAPPER */
+.drawer-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  position: fixed;
+  top: 0;
+  z-index: 9999999;
+  width: 100%;
+  height: 100dvh;
+  transition: all 0.4s ease;
+  transform: translateX(-100%);
+  .hamburger-opened & {
+    transform: translateX(0);
+  }
+  .hamburger-overlay {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 200ms;
+    top: 0;
+    .hamburger-opened & {
+      visibility: visible;
+      height: 100%;
+      z-index: 9999991;
+      background: rgba(255, 255, 255, 0.6);
+      opacity: 1;
+    }
+  }
+  /* DRAWER */
+  .hamburger-drawer {
+    z-index: 9999999;
+    max-width: 288px;
+    height: 100%;
+    width: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    /* gap: 24px; */
+    overflow-y: auto;
+    & > .rm-slot > .Link_outlined > div,
+    & > .rm-slot > .Dropdown_Link_outlined > div {
+      padding: var(--spacing-16) var(--spacing-24);
+      margin: 0 calc(-1 * var(--spacing-24));
+    }
+    & > .rm-slot > .Dropdown_Link_outlined > div {
+      border-top: var(--border-width-1, 1px) solid var(--colors-dark-900, #333);
+      border-bottom: var(--border-width-1, 1px) solid var(--colors-dark-900, #333);
+    }
+  }
+  .hamburger-drawer .text-link {
+    background-color: transparent;
+  }
+  /* HEADER */
+  .drawer-header {
+    display: flex;
+    margin-bottom: var(--spacing-16, 16px);
+  }
+  .close-btn {
+    height: 24px;
+    width: 24px;
+    border: none;
+    position: relative;
+    cursor: pointer;
+    margin-left: auto;
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill=' none'%3E%3Cg clip-path=' url(%23clip0_16249_77)'%3E%3Cpath d=' M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z' fill='%23F7F7F7' /%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_16249_77' %3E%3Crect width='24' height='24' fill='white' /%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: top right;
+  }
+  .close-icon::before,
+  .close-icon::after {
+    content: unset;
+  }
+  /* SEARCH */
+  .drawer-search {
+    height: 50px;
+    padding: 4px 16px;
+    padding-right: 0;
+    border-radius: 8px;
+    border: 1px solid #d5d5d5;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    input {
+      border: none;
+      outline: none;
+      width: 100%;
+    }
+  }
+  .search-icon {
+    width: 24px;
+    height: 24px;
+  }
+  /*
+  NAV */
+  .drawer-nav {
+    display: flex;
+    flex-direction: column;
+    margin: 0 calc(-1 * var(--spacing-24, 24px));
+  }
+  .section-link,
+  .navigation-links .dropdown,
+  .navigation-links .text-link {
+    width: 100%;
+    background: transparent;
+    border-width: 1px;
+    border-style: solid;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    max-width: none;
+    border: none;
+    padding: 0px;
+  }
+  .dropdown {
+    flex-wrap: wrap;
+  }
+  .dropdown.open {
+    border-bottom: none;
+    gap: var(--spacing-8, 8px);
+  }
+  i.chevron,
+  div.chevron {
+    width: 10px;
+    height: 6px;
+    transition: transform 0.25s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none' %3E%3Cpath d='M1.175 0L5 3.7085L8.825 0L10 1.1417L5 6L0 1.1417L1.175 0Z' fill='white' /%3E%3C/svg%3E");
+  }
+  .dropdown.open .chevron {
+    transform: rotate(180deg);
+  }
+  /*
+  SUB LINKS */
+  .dropdown-items {
+    position: relative;
+    top: unset;
+    left: unset;
+    display: flex;
+    flex-direction: column;
+    height: 0;
+    transition: all 0.4s ease;
+    overflow: hidden;
+  }
+  .dropdown.open .dropdown-items {
+    height: initial;
+  }
+  .dropdown-items a {
+    text-decoration: none;
+  }
+  /* TEXT LINKS */
+  .drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: var(--spacing-16, 16px) 0;
+  }
+  .drawer-links a {
+    font-size: 14px;
+    color: #fff;
+    text-decoration: none;
+  }
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: #333;
+    margin: 0 calc(-1 * var(--spacing-24, 24px));
+    border-bottom: var(--border-width-1, 1px) solid var(--colors-dark-900, #333);
+    &:has(+ .drawer-social) {
+      margin: 0;
+    }
+  }
+  /* SOCIAL */
+  .drawer-social {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: var(--spacing-16, 16px) 0;
+  }
+  /* .social-icons { */
+  .social-icon {
+    display: inline-block;
+  }
+  .social-icons-container {
+    display: flex;
+    gap: var(--spacing-16, 16px) !important;
+  }
+  .drawer-social:has(.social-icons-container:empty) {
+    display: none;
+  }
+  .social {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  .social.fb {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24Z' fill='%23D5D5D5'/%3E%3Cpath d='M8.54589 12.943H10.1648V19.6079C10.1648 19.7395 10.2715 19.8461 10.4031 19.8461H13.148C13.2796 19.8461 13.3862 19.7395 13.3862 19.6079V12.9744H15.2474C15.3684 12.9744 15.4702 12.8836 15.484 12.7634L15.7667 10.3097C15.7744 10.2422 15.753 10.1746 15.7079 10.1239C15.6627 10.0732 15.598 10.0442 15.5301 10.0442H13.3863V8.50613C13.3863 8.04247 13.636 7.80735 14.1284 7.80735C14.1986 7.80735 15.5301 7.80735 15.5301 7.80735C15.6617 7.80735 15.7683 7.70068 15.7683 7.56914V5.31688C15.7683 5.18529 15.6617 5.07867 15.5301 5.07867H13.5984C13.5848 5.078 13.5545 5.0769 13.5099 5.0769C13.1748 5.0769 12.0098 5.1427 11.0895 5.98931C10.0698 6.92749 10.2116 8.05081 10.2454 8.24557V10.0442H8.54589C8.4143 10.0442 8.30768 10.1508 8.30768 10.2824V12.7047C8.30768 12.8363 8.4143 12.943 8.54589 12.943Z' fill='black'/%3E%3C/svg%3E");
+  }
+  .social.tw {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24Z' fill='%23D5D5D5'/%3E%3Cpath d='M15.235 7.74976H16.9601L13.1913 12.0572L17.625 17.9187H14.153L11.4339 14.3638L8.32275 17.9187H6.59663L10.6277 13.3114L6.375 7.74976H9.93414L12.3919 10.9991L15.234 7.74976H15.235ZM14.6296 16.8862H15.5855L9.41526 8.72806H8.3895L14.6296 16.8862Z' fill='black'/%3E%3C/svg%3E");
+  }
+  .social.ln {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24Z' fill='%23D5D5D5'/%3E%3Cpath d='M8.68555 9.98438V18H6.19824V9.98438H8.68555ZM15.0166 9.78516C17.5349 9.78516 18 11.4454 18 13.6035V18H15.5146V14.1016C15.5146 13.1717 15.4975 11.9766 14.2227 11.9766C12.9284 11.9766 12.7305 12.9896 12.7305 14.0352V18H10.2451V9.98438H12.6309V11.0791H12.6641C12.9961 10.4492 13.8071 9.78521 15.0166 9.78516ZM7.44238 6C8.23739 6.00003 8.88379 6.6476 8.88379 7.44434C8.8836 8.24149 8.23728 8.88864 7.44238 8.88867C6.64536 8.88867 6.00019 8.24152 6 7.44434C6 6.64758 6.64525 6 7.44238 6Z' fill='black'/%3E%3C/svg%3E");
+  }
+  .social.ig {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24Z' fill='%23D5D5D5'/%3E%3Cpath d='M11.997 5.85119C14 5.85119 14.2351 5.86012 15.0268 5.89583C15.7589 5.92857 16.1548 6.05059 16.4196 6.15476C16.7708 6.29167 17.0208 6.45238 17.2827 6.71428C17.5446 6.97619 17.7083 7.22619 17.8423 7.57738C17.9435 7.84226 18.0685 8.23809 18.1012 8.97023C18.1369 9.7619 18.1458 9.99702 18.1458 12C18.1458 14.003 18.1369 14.2381 18.1012 15.0298C18.0685 15.7619 17.9464 16.1577 17.8423 16.4226C17.7054 16.7738 17.5446 17.0238 17.2827 17.2857C17.0208 17.5476 16.7708 17.7113 16.4196 17.8452C16.1548 17.9464 15.7589 18.0714 15.0268 18.1042C14.2351 18.1399 14 18.1488 11.997 18.1488C9.99405 18.1488 9.75893 18.1399 8.96726 18.1042C8.23512 18.0714 7.83929 17.9494 7.5744 17.8452C7.22321 17.7083 6.97321 17.5476 6.71131 17.2857C6.4494 17.0238 6.28571 16.7738 6.15179 16.4226C6.0506 16.1577 5.9256 15.7619 5.89286 15.0298C5.85714 14.2381 5.84821 14.003 5.84821 12C5.84821 9.99702 5.85714 9.7619 5.89286 8.97023C5.9256 8.23809 6.04762 7.84226 6.15179 7.57738C6.28869 7.22619 6.4494 6.97619 6.71131 6.71428C6.97321 6.45238 7.22321 6.28869 7.5744 6.15476C7.83929 6.05357 8.23512 5.92857 8.96726 5.89583C9.75893 5.85714 9.99702 5.85119 11.997 5.85119ZM11.997 4.5C9.96131 4.5 9.70536 4.50893 8.90476 4.54464C8.10714 4.58036 7.5625 4.70833 7.08631 4.89286C6.59226 5.08333 6.1756 5.34226 5.75893 5.75893C5.34226 6.17559 5.08631 6.59524 4.89286 7.08631C4.70833 7.5625 4.58036 8.10714 4.54464 8.90773C4.50893 9.70535 4.5 9.9613 4.5 11.997C4.5 14.0327 4.50893 14.2887 4.54464 15.0893C4.58036 15.8869 4.70833 16.4315 4.89286 16.9107C5.08333 17.4047 5.34226 17.8214 5.75893 18.2381C6.1756 18.6547 6.59524 18.9107 7.08631 19.1042C7.5625 19.2887 8.10714 19.4167 8.90774 19.4524C9.70833 19.4881 9.96131 19.497 12 19.497C14.0387 19.497 14.2917 19.4881 15.0923 19.4524C15.8899 19.4167 16.4345 19.2887 16.9137 19.1042C17.4077 18.9137 17.8244 18.6547 18.2411 18.2381C18.6577 17.8214 18.9137 17.4018 19.1071 16.9107C19.2917 16.4345 19.4196 15.8899 19.4554 15.0893C19.4911 14.2887 19.5 14.0357 19.5 11.997C19.5 9.95833 19.4911 9.70535 19.4554 8.90476C19.4196 8.10714 19.2917 7.5625 19.1071 7.08333C18.9167 6.58928 18.6577 6.17262 18.2411 5.75595C17.8244 5.33929 17.4048 5.08333 16.9137 4.88988C16.4375 4.70536 15.8929 4.57738 15.0923 4.54167C14.2887 4.50893 14.0327 4.5 11.997 4.5Z' fill='black'/%3E%3Cpath d='M11.997 8.14881C9.87202 8.14881 8.14583 9.87202 8.14583 12C8.14583 14.128 9.86904 15.8512 11.997 15.8512C14.125 15.8512 15.8482 14.128 15.8482 12C15.8482 9.87202 14.125 8.14881 11.997 8.14881ZM11.997 14.497C10.6161 14.497 9.49702 13.378 9.49702 11.997C9.49702 10.6161 10.6161 9.49702 11.997 9.49702C13.378 9.49702 14.497 10.6161 14.497 11.997C14.497 13.378 13.378 14.497 11.997 14.497Z' fill='black'/%3E%3Cpath d='M16 8.89285C16.4964 8.89285 16.8988 8.49044 16.8988 7.99404C16.8988 7.49764 16.4964 7.09523 16 7.09523C15.5036 7.09523 15.1012 7.49764 15.1012 7.99404C15.1012 8.49044 15.5036 8.89285 16 8.89285Z' fill='black'/%3E%3C/svg%3E");
+  }
+}
+/* RESPONSIVE SAFETY */
+@media (min-width: 768px) {
+  .hamburger-drawer {
+    width: 320px;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

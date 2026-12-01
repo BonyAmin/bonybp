@@ -1,0 +1,42 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Entry_Editor">
+    <abtests>
+      <abtest id="7f6f2b22-7683-47b4-bc68-4b6ebee97a44" name="Disable &amp; Hide AMP + Enable HTML particle headlines" query-param="no" query-value="2" data-rm-created-by="27443231" data-rm-created-on="Thu Apr 30 2026 16:46:05 GMT+0600 (Bangladesh Standard Time)" data-rm-abtest-source="no:amp" data-rm-abtest-source-modified-date="Fri, 26 Apr 2024 18:47:21 GMT" data-rm-collapsed="false">
+        <element_wrapper element_classes="edit-mode-center" data-rm-collapsed="false">
+          <ee_right_rail_wrapper show_more_settings="true"/>
+          <ee_topbar>
+            <ee_topbar_buttons_wrapper>
+              <ee_topbar_button option="true" role="unpublish_button"/>
+              <ee_topbar_button option="true" role="preview_button"/>
+              <ee_topbar_button option="true" role="action_button"/>
+              <ee_topbar_button option="true" role="delete_button"/>
+            </ee_topbar_buttons_wrapper>
+          </ee_topbar>
+          <ee_leading_media/>
+          <element_wrapper element_classes="edit-mode-flexible">
+            <ee_headline/>
+            <ee_subhedline/>
+            <ee_authors/>
+            <ee_post_tags/>
+            <ee_post_creation_date/>
+            <ee_body>
+              <ee_assembler_element assembler_element_order="assembler_settings,assembler_collapse_expand,assembler_delete" enable_headline_html="true">
+                <assembler_classname title="Testing Class" value="redbg"/>
+              </ee_assembler_element>
+              <ee_rich_text_toolbar toolbar_element_order="assembler,annotations,keep_reading,formatting,lists,indentation,link,alignment,html,next_page,horizontal_rule,undo_redo,clear_formatting"/>
+            </ee_body>
+          </element_wrapper>
+          <element_wrapper data-rm-friendly-name="AMP DISABLER -- remove this if site will have AMP">
+            <user_code data-rm-friendly-name="CSS Styles to hide AMP buttons on Distribution tab"><![CDATA[<style>div > div:nth-child(2) > div.js-google-amp { display: none; }</style>
+]]></user_code>
+            <ee_extension name="Disable AMP on post creation">
+              <ee_extension_item on="on_post_creation"><![CDATA[editablePost.google_amp = false;
+return editablePost;
+]]></ee_extension_item>
+            </ee_extension>
+          </element_wrapper>
+        </element_wrapper>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

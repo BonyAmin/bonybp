@@ -1,0 +1,530 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="horizontal_card" friendly_name="Horizontal Card" type="components_2" path="/Posts Teasers/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="posts" friendly_name="Posts" type="data" datatype="post[]" description="Content items displayed as horizontal cards."/>
+          <!-- Appearance -->
+          <prop_definition name="headline_size" friendly_name="Headline size" type="string" description="Font size for card headlines." default_value="md">
+            <dropdown>
+              <dropdown_item caption="Extra large" value="headline-extra-large"/>
+              <dropdown_item caption="Large" value="headline-large"/>
+              <dropdown_item caption="Medium" value="headline-medium"/>
+              <dropdown_item caption="Small" value="headline-small"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="subheadline_size" friendly_name="Subheadline size" type="string" description="Font size for card subheadlines. Set to hidden to not display." default_value="hidden">
+            <dropdown>
+              <dropdown_item caption="Extra large" value="extra-large"/>
+              <dropdown_item caption="Large" value="large"/>
+              <dropdown_item caption="Medium" value="medium"/>
+              <dropdown_item caption="Small" value="small"/>
+              <dropdown_item caption="Hidden"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="theme" friendly_name="Theme" type="string" description="Overall card layout style." default_value="default">
+            <dropdown>
+              <dropdown_item caption="Default" value="default"/>
+              <dropdown_item caption="Sidebar" value="sidebar"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="vertical_spacing" friendly_name="Vertical spacing" type="string" description="Space between stacked cards." default_value="md">
+            <dropdown>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Medium" value="md"/>
+              <dropdown_item caption="Small" value="sm"/>
+              <dropdown_item caption="None" value="none"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="horizontal_spacing" friendly_name="Horizontal spacing" type="string" description="Space between image and content within each card." default_value="sm">
+            <dropdown>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Medium" value="md"/>
+              <dropdown_item caption="Small" value="sm"/>
+            </dropdown>
+          </prop_definition>
+          <!-- Behavior -->
+          <prop_definition name="show_author_date" friendly_name="Show author and date" type="boolean" description="Display author name and publication date on each card." default_value="false"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="Default" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false" data-rm-current-child-index="0">
+        <skin name="Default" description="Subtle skin." type="horizontal_card">
+          <abtests>
+            <abtest name="Untitled Test" query-param="component" query-value="2" data-rm-created-by="27390235" data-rm-created-on="Wed Feb 04 2026 10:40:26 GMT-0300 (hora de verano de Chile)" id="53af91d6-20ae-4807-9334-be0d93fa8f51" data-rm-current-child-index="1" data-rm-collapsed="false" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="Wed, 21 Jan 2026 11:53:25 GMT">
+              <component_file type="html" skl_unwrap="true" data-rm-collapsed="true">
+                <div class="post_wrapper  medium-large-post-headline horizontal_teaser {{props.theme}} vertical-{{props.vertical_spacing}}" data-rm-collapsed="false">
+                  <if condition="props.posts.headline">
+                    <let name="posts" value="[props.posts]"/>
+                  </if>
+                  <else>
+                    <let name="posts" value="props.posts"/>
+                  </else>
+                  <if condition="posts">
+                    <for_each in="posts" item="post">
+                      <!-- <div class="widget" elid="{{post.id}}"> -->
+                      <article data-post-id="{{post.id}}" data-user-prefs="{{post.id}}" elid="{{post.id}}" class="post_article card horizontal-{{props.horizontal_spacing}} ">
+                        <div class="post_lead_media">
+                          <div>
+                            <a href="{{post.post_url}}">
+                              <img class="image" src="{{post.image1245x700}}" alt="{{post.headline}}"/>
+                            </a>
+                            <if condition="post.type == 'video'">
+                              <i class="icon video-icon"/>
+                            </if>
+                            <elif condition="post.layout_name == 'Podcast' ">
+                              <i class="icon podcast-icon"/>
+                            </elif>
+                          </div>
+                        </div>
+                        <div class="post_content">
+                          <div class="post_sections section">
+                            <for_each in="post.subpages_objects" item="section">
+                              <if condition="section.id == post.primary_section">
+                                <a class="section" href="{{section.href}}">{{section.title}}</a>
+                              </if>
+                            </for_each>
+                          </div>
+                          <h2 class="post_headline headline {{props.headline_size}}">
+                            <a href="{{post.post_url}}">{{post.headline}}</a>
+                          </h2>
+                          <if condition="props.subheadline_size">
+                            <dangerously_set_inner_html>
+                              <span class="subheadlines {{props.subheadline_size}}">{{ post.subheadline }}</span>
+                            </dangerously_set_inner_html>
+                          </if>
+                          <if condition="props.show_author_date">
+                            <div class="post_authors_and_date horizontal-sm">
+                              <span class="post_authors">
+                                <span class="author-text">By</span>
+                                <for_each in="post.roar_authors" item="author">
+                                  <span class="link author author-link">
+                                    <a href="{{author.profile_href}}">{{author.title}}</a>
+                                  </span>
+                                </for_each>
+                              </span>
+                              <span class="date">{{post.formated_full_created_ts}}</span>
+                            </div>
+                          </if>
+                        </div>
+                      </article>
+                      <!-- </div> -->
+                    </for_each>
+                  </if>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[/* Your Scripts */]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.post_wrapper.horizontal_teaser {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+  align-self: stretch;
+  img {
+    width: 100%;
+  }
+  .post_lead_media .icon {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 40px;
+    height: 40px;
+    &.video-icon {
+      background-color: var(--basics-surface-icon-background-color-video, #d02b25);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20' viewBox='0 0 17 20' fill='none'%3E%3Cpath d='M0 1.98407C0 0.41695 1.73366 -0.529547 3.05189 0.317884L15.3569 8.22824C16.5698 9.00794 16.5698 10.7809 15.3569 11.5606L3.05189 19.471C1.73366 20.3184 0 19.3719 0 17.8048V1.98407Z' fill='white'/%3E%3C/svg%3E");
+    }
+  }
+  .post_article {
+    display: grid;
+    grid-template-columns: 36.4% auto;
+  }
+  .post_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-8, 8px);
+    padding: 0;
+  }
+  .post_headline,
+  .post_authors_and_date {
+    margin: 0;
+  }
+  .post_authors_and_date {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+  }
+  .post_authors {
+    display: flex;
+    gap: 4px;
+  }
+  .subheadlines {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .post_wrapper.horizontal_teaser {
+    .post_article {
+      grid-template-columns: 41.5% auto;
+    }
+    &.sidebar .post_article {
+      grid-template-columns: 50% auto;
+    }
+    .post_content {
+      gap: var(--spacing-16, 16px);
+    }
+    .post_authors_and_date {
+      display: flex;
+    }
+    &.sidebar .post_content {
+      gap: var(--spacing-8, 8px);
+    }
+    .subheadlines {
+      display: block;
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+            <abtest name="Product review" query-param="v" query-value="3" data-rm-created-by="27385441" data-rm-created-on="Fri Jan 23 2026 10:30:24 GMT+0100 (West Africa Standard Time)" id="6400ab08-a5ab-4774-aca9-b25cff84eddc" data-rm-current-child-index="2" data-rm-show="true" data-rm-collapsed="true" data-rm-abtest-source="component:2" data-rm-abtest-source-modified-date="Thu, 22 Jan 2026 11:53:57 GMT">
+              <component_file type="html" skl_unwrap="true" data-rm-collapsed="true">
+                <div class="post_wrapper  medium-large-post-headline horizontal_teaser {{props.theme}} {{props.post_vertical_spacing}}" data-rm-collapsed="false">
+                  <if condition="props.posts.headline">
+                    <let name="posts" value="[props.posts]"/>
+                  </if>
+                  <else>
+                    <let name="posts" value="props.posts"/>
+                  </else>
+                  <if condition="posts">
+                    <for_each in="posts" item="post">
+                      <div class="widget" elid="{{post.id}}">
+                        <article data-post-id="{{post.id}}" elid="{{post.id}}" class="post_article card {{props.horizontal_spacing}} ">
+                          <div class="post_lead_media">
+                            <div>
+                              <a href="{{post.post_url}}">
+                                <img class="image" src="{{post.image1245x700}}" alt="{{post.headline}}"/>
+                              </a>
+                              <if condition="post.type == 'video'">
+                                <i class="icon video-icon"/>
+                              </if>
+                              <elif condition="post.layout_name == 'Podcast' ">
+                                <i class="icon podcast-icon"/>
+                              </elif>
+                            </div>
+                          </div>
+                          <div class="post_content">
+                            <div class="post_sections section">
+                              <for_each in="post.subpages_objects" item="section">
+                                <if condition="section.id == post.primary_section">
+                                  <a class="section" href="{{section.href}}">{{section.title}}</a>
+                                </if>
+                              </for_each>
+                            </div>
+                            <h2 class="post_headline headline {{props.headline_size}}">
+                              <a href="{{post.post_url}}">{{post.headline}}</a>
+                            </h2>
+                            <!-- For product type -->
+                            <if condition="post.roar_specific_data.product_name">
+                              <let name="rating" value="post.roar_specific_data.product_avg_rating|default:0"/>
+                              <div class="star-rating" data-rating="{{rating}}" aria-label="Rating: {{rating}} out of 5" title="Rating: {{rating}} out of 5">
+                                <span class="rating-value paragraph paragraph-small">{{rating}}</span>
+                                <div class="stars-outer">★★★★★<div class="stars-inner">★★★★★</div></div>
+                              </div>
+                              <span class="post_authors">
+                                <span class="author-text">Reviewed by</span>
+                                <for_each in="post.roar_authors" item="author">
+                                  <span class="link author author-link">
+                                    <a href="{{author.profile_href}}">{{author.title}}</a>
+                                  </span>
+                                </for_each>
+                              </span>
+                            </if>
+                            <if condition="props.subheadline_size">
+                              <dangerously_set_inner_html>
+                                <span class="subheadlines {{props.subheadline_size}}">{{ post.subheadline }}</span>
+                              </dangerously_set_inner_html>
+                            </if>
+                            <if condition="props.use_author_date">
+                              <div class="post_authors_and_date horizontal-sm">
+                                <span class="post_authors">
+                                  <span class="author-text">By</span>
+                                  <for_each in="post.roar_authors" item="author">
+                                    <span class="link author author-link">
+                                      <a href="{{author.profile_href}}">{{author.title}}</a>
+                                    </span>
+                                  </for_each>
+                                </span>
+                                <span class="date">{{post.formated_full_created_ts}}</span>
+                              </div>
+                            </if>
+                          </div>
+                        </article>
+                      </div>
+                    </for_each>
+                  </if>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[/* Your Scripts */
+
+console.log('the horizontal card', props.posts);
+function initStarRatings() {
+  document.querySelectorAll('.star-rating').forEach((ratingEl) => {
+    const rating = parseFloat(ratingEl.dataset.rating);
+    const starPercentage = Math.min((rating / 5) * 100, 100);
+    const starsInner = ratingEl.querySelector('.stars-inner');
+
+    starsInner.style.width = `${starPercentage}%`;
+  });
+}
+
+initStarRatings();
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.post_wrapper.horizontal_teaser {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+  align-self: stretch;
+  img {
+    width: 100%;
+  }
+  .post_lead_media .icon {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 40px;
+    height: 40px;
+    &.video-icon {
+      background-color: var(--basics-surface-icon-background-color-video, #d02b25);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20' viewBox='0 0 17 20' fill='none'%3E%3Cpath d='M0 1.98407C0 0.41695 1.73366 -0.529547 3.05189 0.317884L15.3569 8.22824C16.5698 9.00794 16.5698 10.7809 15.3569 11.5606L3.05189 19.471C1.73366 20.3184 0 19.3719 0 17.8048V1.98407Z' fill='white'/%3E%3C/svg%3E");
+    }
+  }
+  .post_article {
+    display: grid;
+    grid-template-columns: 36.4% auto;
+  }
+  .post_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-8, 8px);
+    padding: 0;
+  }
+  .post_headline,
+  .post_authors_and_date {
+    margin: 0;
+  }
+  .post_authors_and_date {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+  }
+  .post_authors {
+    display: flex;
+    gap: 4px;
+  }
+  .subheadlines {
+    display: none;
+  }
+  /* product rating start */
+  &:has(.star-rating) .post_sections {
+    display: none;
+  }
+  .star-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+  }
+  .stars-outer {
+    position: relative;
+    display: inline-block;
+    color: #ccc;
+    line-height: 1;
+  }
+  .stars-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    color: #f5b301; /* gold */
+  }
+  /* product rating end */
+}
+@media (min-width: 768px) {
+  .post_wrapper.horizontal_teaser {
+    .post_article {
+      grid-template-columns: 41.5% auto;
+    }
+    &.sidebar-teaser .post_article {
+      grid-template-columns: 50% auto;
+    }
+    .post_content {
+      gap: var(--spacing-16, 16px);
+    }
+    .post_authors_and_date {
+      display: flex;
+    }
+    &.sidebar-teaser .post_content {
+      gap: var(--spacing-8, 8px);
+    }
+    .subheadlines {
+      display: block;
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+            <abtest name="Primary" query-param="component" query-value="1" data-rm-created-by="27385441" data-rm-created-on="Wed Jan 21 2026 12:53:25 GMT+0100 (West Africa Standard Time)" id="072b24be-b389-4e2d-a646-2356d523d2b1" data-rm-current-child-index="0" data-rm-collapsed="true">
+              <component_file type="html" skl_unwrap="true" data-rm-collapsed="true">
+                <div class="post_wrapper  medium-large-post-headline horizontal_teaser {{props.theme}} {{props.post_vertical_spacing}}" data-rm-collapsed="false">
+                  <if condition="props.posts.headline">
+                    <let name="posts" value="[props.posts]"/>
+                  </if>
+                  <else>
+                    <let name="posts" value="props.posts"/>
+                  </else>
+                  <if condition="posts">
+                    <for_each in="posts" item="post">
+                      <div class="widget" elid="{{post.id}}">
+                        <article data-post-id="{{post.id}}" elid="{{post.id}}" class="post_article card {{props.horizontal_spacing}} ">
+                          <div class="post_lead_media">
+                            <div>
+                              <a href="{{post.post_url}}">
+                                <img class="image" src="{{post.image1245x700}}" alt="{{post.headline}}"/>
+                              </a>
+                            </div>
+                          </div>
+                          <div class="post_content">
+                            <div class="post_sections section">
+                              <for_each in="post.subpages_objects" item="section">
+                                <if condition="section.id == post.primary_section">
+                                  <a class="section" href="{{section.href}}">{{section.title}}</a>
+                                </if>
+                              </for_each>
+                            </div>
+                            <h2 class="post_headline headline {{props.headline_size}}">
+                              <a href="{{post.post_url}}">{{post.headline}}</a>
+                            </h2>
+                            <if condition="props.subheadline_size">
+                              <dangerously_set_inner_html>
+                                <span class="subheadlines {{props.subheadline_size}}">{{ post.subheadline }}</span>
+                              </dangerously_set_inner_html>
+                            </if>
+                            <if condition="props.use_author_date">
+                              <div class="post_authors_and_date horizontal-sm">
+                                <span class="post_authors">
+                                  <span class="author-text">By</span>
+                                  <for_each in="post.roar_authors" item="author">
+                                    <span class="link author author-link">
+                                      <a href="{{author.profile_href}}">{{author.title}}</a>
+                                    </span>
+                                  </for_each>
+                                </span>
+                                <span class="date">{{post.formated_full_created_ts}}</span>
+                              </div>
+                            </if>
+                          </div>
+                        </article>
+                      </div>
+                    </for_each>
+                  </if>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[/* Your Scripts */
+
+console.log('the horizontal card', props.posts)]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.post_wrapper.horizontal_teaser {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+  align-self: stretch;
+  img {
+    width: 100%;
+  }
+  .post_article {
+    display: grid;
+    grid-template-columns: 36.4% auto;
+  }
+  .post_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-8, 8px);
+    padding: 0;
+  }
+  .post_headline,
+  .post_authors_and_date {
+    margin: 0;
+  }
+  .post_authors_and_date {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+  }
+  .post_authors {
+    display: flex;
+    gap: 4px;
+  }
+  .subheadlines {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .post_wrapper.horizontal_teaser {
+    .post_article {
+      grid-template-columns: 41.5% auto;
+    }
+    &.sidebar-teaser .post_article {
+      grid-template-columns: 50% auto;
+    }
+    .post_content {
+      gap: var(--spacing-16, 16px);
+    }
+    .post_authors_and_date {
+      display: flex;
+    }
+    &.sidebar-teaser .post_content {
+      gap: var(--spacing-8, 8px);
+    }
+    .subheadlines {
+      display: block;
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

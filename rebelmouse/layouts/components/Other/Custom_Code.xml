@@ -1,0 +1,32 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Custom_Code" type="components_2" path="/Other/" previewUrl="https://assets.rbl.ms/66887512/origin.png">
+    <rm_component removable="false" type="Custom Code">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false"/>
+        <slot_definitions removable="false">
+          <slot_definition type="html" grid_placement="1, 1, 6, 1" name="html_slot" label="HTML" description="Accepts HTML, scripts, embeds, and custom code that is parsed and injected into the page."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Custom Code">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="eab48722-1663-4f99-af7e-ca457b507786" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Fri May 15 2026 13:14:50 GMT+0100 (West Africa Time)">
+              <component_file type="html" skl_unwrap="true">
+                <slot name="html_slot"/>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles/>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

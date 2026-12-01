@@ -1,0 +1,51 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Announcement_Bar" type="components_2" path="/Navigation/" previewUrl="https://assets.rbl.ms/66940698/origin.png">
+    <rm_component removable="false" type="Announcement Bar">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="post" friendly_name="Post" type="data" datatype="post" description="Post to feature in the announcement banner."/>
+          <!-- Behavior -->
+          <prop_definition name="open_in_new_tab" friendly_name="Open in new tab" type="boolean" description="Opens the featured post link in a new browser tab instead of the current tab." default_value="true"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Announcement Bar">
+          <abtests>
+            <abtest name="Primary" query-param="v" query-value="final" id="899de1fb-4b11-4f64-a6ae-f2b0afc2ad8a" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27442573" data-rm-created-on="Fri May 29 2026 12:05:35 GMT+0400 (Samara Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.post">
+                  <a href="{{props.post.postLink}}" target="{{'_blank' if props.open_in_new_tab else '' }}">
+                    <div class="announcement-bar bg-accent-secondary-hover px-12 py-8 text-color-inverse font-secondary text-size-xs">
+    {{props.post.headline}}
+  </div>
+                  </a>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.announcement-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  font-style: normal;
+  font-weight: 400;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

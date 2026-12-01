@@ -1,0 +1,131 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="newsletter" type="components_2" path="/Elements/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="title" friendly_name="Title" type="string" description="Headline for the newsletter signup form." default_value="Don't Miss Out"/>
+          <prop_definition name="subheadline" friendly_name="Subheadline" type="string" description="Supporting text explaining the newsletter value." default_value="Get the latest updates and insights delivered to your inbox."/>
+          <prop_definition name="submit_text" friendly_name="Submit text" type="string" description="Text displayed on the submit button." default_value="I'm in"/>
+          <prop_definition name="image" friendly_name="Image" type="string" description="Optional image displayed above the form. Leave empty to hide.">
+            <cropped_image_url/>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="default" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false" data-rm-current-child-index="0">
+        <skin name="default" description="Subtle skin." type="newsletter">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="fc295d7f-32e8-4f6e-9d6f-4a98902448cb" data-rm-current-child-index="1" data-rm-created-by="27385441" data-rm-created-on="Thu Feb 05 2026 12:26:49 GMT+0100 (West Africa Standard Time)" data-rm-show="true" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div class="newsletter_card cta">
+                  <div class="cta-top">
+                    <if condition="props.image">
+                      <img src="{{props.image}}" alt="Newsletter Icon"/>
+                    </if>
+                    <h3 class="headline">{{props.title}}</h3>
+                    <p class="subheadline">{{props.subheadline}}</p>
+                  </div>
+                  <newsletter input_placeholder="Enter your email" button_text="{{props.submit_text}}"/>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript data-fullscreen="inline"><![CDATA[/* Your Scripts */
+document.querySelectorAll('.newsletter-element__submit').forEach((el) => {
+  el.classList.add('buttons', 'primary', 'universal');
+});
+document.querySelectorAll('.newsletter-element__input').forEach((el) => {
+  el.classList.add('text-fields', 'universal');
+});
+
+document.addEventListener('click', (event) => {
+  subscribe = event.target;
+  if (subscribe.classList.contains('newsletter-element__submit')) {
+    window.subscribeElement = subscribe;
+  }
+});
+
+REBELMOUSE_STDLIB.createElementChangeListener(
+  '.sticky-newsletter__close',
+  (item) => {
+    item.addEventListener('click', () => {
+      item.parentNode.remove();
+    });
+  },
+  false,
+  instance
+);
+
+REBELMOUSE_STDLIB.createElementChangeListener(
+  'body > #notification li',
+  (item) => {
+    var qqq = subscribeElement.parentElement.querySelector('.notification');
+    qqq ? qqq.remove() : '';
+    item = item.parentElement;
+    var mmessage = item.cloneNode(true);
+    mmessage.removeAttribute('id');
+    if (window.subscribeElement) {
+      subscribeElement.insertAdjacentElement('afterend', mmessage);
+      setTimeout(() => {
+        mmessage.remove();
+      }, 5000);
+    }
+  },
+  false,
+  instance
+);
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.newsletter_card.cta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  h3 {
+    margin: 0;
+  }
+  .subheadline {
+    font-weight: 400;
+  }
+  .newsletter-element__form {
+    display: grid;
+    gap: var(--spacing-16, 16px);
+  }
+  .newsletter-element__input {
+    /* height: var(--ui-element-height-50); */
+    padding: var(--spacing-4) var(--spacing-16);
+    border-radius: var(--border-radius-8);
+    border: 1px solid var(--forms-text-field-input-border-color);
+    background: var(--forms-text-field-input-background-color);
+    color: var(--forms-text-field-input-text-color-default);
+  }
+  /* .newsletter-element__submit {
+    position: static;
+    width: 100%;
+    text-transform: uppercase;
+    height: var(--ui-element-height-50);
+    padding: 0 var(--spacing-24);
+    gap: var(--2x, 8px);
+  } */
+  .notification {
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .success {
+    color: green;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

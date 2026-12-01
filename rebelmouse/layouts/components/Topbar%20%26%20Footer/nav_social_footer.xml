@@ -1,0 +1,36 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="nav_social_footer" type="components_2" path="/Topbar &amp; Footer/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false"/>
+        <slot_definitions removable="false">
+          <slot_definition name="navigation_links" label="Navigation Links" description="Footer navigation links organized by category."/>
+          <slot_definition name="social_links" label="Social Links" description="Links to social media profiles."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false" data-rm-current-child-index="0">
+        <skin name="outlined" description="Subtle skin." type="nav_social_footer">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" data-rm-created-by="27385260" data-rm-created-on="Mon Feb 02 2026 18:20:20 GMT+0100 (Central European Standard Time)" id="3ec8651c-7815-4de5-99cf-b01ba7048686" data-rm-current-child-index="0" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <slot name="navigation_links"/>
+                <slot name="social_links"/>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[/* Your Scripts */]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

@@ -1,0 +1,72 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="module_component" type="components_2" path="/Layout/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="title" friendly_name="Title" type="string" description="Module heading text. Leave empty to hide."/>
+          <prop_definition name="url" friendly_name="Title URL" type="string" description="Makes the title a clickable link. Optional."/>
+          <prop_definition name="description" friendly_name="Description" type="string" description="Supporting text below the title. Leave empty to hide."/>
+          <!-- Appearance -->
+          <prop_definition name="headline_tag" friendly_name="Headline tag" type="string" description="Semantic HTML heading level for the title." default_value="h2">
+            <dropdown>
+              <dropdown_item caption="H1" value="h1"/>
+              <dropdown_item caption="H2" value="h2"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="width" friendly_name="Width" type="string" description="Whether the module spans the full viewport or stays within the content container." default_value="container">
+            <dropdown>
+              <dropdown_item caption="Container" value="container"/>
+              <dropdown_item caption="Full width" value="full_width"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="vertical_spacing" friendly_name="Vertical spacing" type="string" description="Space between elements stacked vertically within this module." default_value="md">
+            <dropdown>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Medium" value="md"/>
+              <dropdown_item caption="Small" value="sm"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="custom_class" friendly_name="Custom class" type="string" description="Additional CSS class applied to the module container. Optional."/>
+        </props_definitions>
+        <slot_definitions>
+          <slot_definition name="main" label="Main Content" description="Primary content area spanning the full module width."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="default" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false" data-rm-current-child-index="0">
+        <skin name="default" description="Subtle skin." type="module_component">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="cb40b190-4c8f-4fc0-9cef-2de68142566e" data-rm-current-child-index="0" data-rm-created-by="27385260" data-rm-created-on="Mon Feb 02 2026 16:39:19 GMT+0100 (Central European Standard Time)" data-rm-show="true" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div class="single_column module_z vertical-{{props.vertical_spacing}} {{props.width}} {{props.custom_class}}">
+                  <if condition="props.title">
+                    <create_element type="heading" headline="{{props.title}}" description="{{props.description}}" url="{{props.url}}" headline_tag="{{props.headline_tag}}"/>
+                  </if>
+                  <div class="module_z vertical-{{props.vertical_spacing}}">
+                    <slot name="main"/>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[
+                    /* Your Scripts */
+                  ]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.single_column.full_width > div {
+  max-width: 100%;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

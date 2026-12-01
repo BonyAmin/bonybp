@@ -1,0 +1,1843 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="__design_system">
+    <abtests>
+      <abtest name="Untitled Test" query-param="theme" id="5eb0e6eb-4088-47f1-8a78-a81c9da54906" data-rm-created-by="27443231" query-value="gen" data-rm-created-on="2026-09-23T12:12:31.484Z" data-rm-abtest-source="socialux:4" data-rm-abtest-source-modified-date="Mon, 19 Jan 2026 17:05:10 GMT" data-rm-collapsed="false" data-variant-id="1">
+        <design_system data-rm-active-tab="2">
+          <layer name="breakpoints" unit="px">
+            <breakpoint value="767" name="sm" friendly-name="sm"/>
+            <breakpoint value="1340" name="lg" friendly-name="lg"/>
+          </layer>
+          <layer name="primitives">
+            <group name="Primitives">
+              <group name="Colors">
+                <group name="Primary">
+                  <css_variable name="--colors-primary-accent" value="rgb(218, 41, 28)"/>
+                  <css_variable name="--colors-primary-accent-hover" value="rgb(185, 35, 24)"/>
+                  <css_variable name="--colors-primary-accent-100" value="rgba(185, 35, 24, 0.10000000149011612)"/>
+                  <css_variable name="--colors-primary-accent-300" value="rgba(185, 35, 24, 0.5)"/>
+                  <css_variable name="--colors-primary-accent-400" value="rgba(185, 35, 24, 0.699999988079071)"/>
+                </group>
+                <group name="Warning">
+                  <css_variable name="--colors-warning-300" value="rgba(245, 158, 11, 0.699999988079071)"/>
+                  <css_variable name="--colors-warning-500" value="rgb(245, 158, 11)"/>
+                  <css_variable name="--colors-warning-100" value="rgba(245, 158, 11, 0.30000001192092896)"/>
+                </group>
+                <group name="Success">
+                  <css_variable name="--colors-success-500" value="rgb(4, 135, 95)"/>
+                  <css_variable name="--colors-success-100" value="rgba(5, 160, 112, 0.30000001192092896)"/>
+                  <css_variable name="--colors-success-600" value="rgb(4, 125, 88)"/>
+                  <css_variable name="--colors-success-300" value="rgba(5, 160, 112, 0.699999988079071)"/>
+                </group>
+                <group name="Dark">
+                  <css_variable name="--colors-dark-100" value="rgb(255, 252, 248)"/>
+                  <css_variable name="--colors-dark-700" value="rgb(77, 77, 77)"/>
+                  <css_variable name="--colors-dark-900" value="rgb(0, 0, 0)"/>
+                  <css_variable name="--colors-dark-200" value="rgb(252, 243, 237)"/>
+                  <css_variable name="--colors-dark-500" value="rgb(230, 230, 230)"/>
+                  <css_variable name="--colors-dark-600" value="rgb(153, 153, 153)"/>
+                  <css_variable name="--colors-dark-80" value="rgba(27, 27, 27, 0.800000011920929)"/>
+                  <css_variable name="--colors-dark-300" value="rgb(239, 227, 220)"/>
+                </group>
+                <group name="Error">
+                  <css_variable name="--colors-error-300" value="rgba(218, 48, 48, 0.699999988079071)"/>
+                  <css_variable name="--colors-error-500" value="rgb(218, 48, 48)"/>
+                  <css_variable name="--colors-error-400" value="rgb(255, 127, 127)"/>
+                  <css_variable name="--colors-error-100" value="rgba(218, 48, 48, 0.30000001192092896)"/>
+                </group>
+                <group name="White">
+                  <css_variable name="--colors-white-100" value="rgb(255, 255, 255)"/>
+                </group>
+                <group name="Secondary">
+                  <css_variable name="--colors-secondary-accent-hover" value="rgb(0, 0, 0)"/>
+                  <css_variable name="--colors-secondary-accent" value="rgb(0, 0, 0)"/>
+                </group>
+                <group name="Accent Disabled">
+                  <css_variable name="--colors-accent-disabled-accent" value="rgb(213, 213, 213)"/>
+                </group>
+                <group name="Taupe">
+                  <css_variable name="--colors-taupe-600" value="rgb(89, 77, 70)"/>
+                </group>
+              </group>
+              <group name="Spacing">
+                <css_variable name="--spacing-52" value="52px"/>
+                <css_variable name="--spacing-40" value="40px"/>
+                <css_variable name="--spacing-32" value="32px"/>
+                <css_variable name="--spacing-8" value="8px"/>
+                <css_variable name="--spacing-16" value="16px"/>
+                <css_variable name="--spacing-12" value="12px"/>
+                <css_variable name="--spacing-24" value="24px"/>
+                <css_variable name="--spacing-4" value="4px"/>
+                <css_variable name="--spacing-0" value="0px"/>
+                <css_variable name="--spacing-80" value="80px"/>
+                <css_variable name="--spacing-100" value="100px"/>
+                <css_variable name="--spacing-20" value="20px"/>
+                <css_variable name="--spacing-28" value="28px"/>
+                <css_variable name="--spacing-36" value="36px"/>
+                <css_variable name="--spacing-6" value="6px"/>
+                <css_variable name="--spacing-44" value="44px"/>
+                <css_variable name="--spacing-48" value="48px"/>
+                <css_variable name="--spacing-64" value="64px"/>
+                <css_variable name="--spacing-500" value="500px"/>
+                <css_variable name="--spacing-300" value="300px"/>
+              </group>
+              <group name="Border Width">
+                <css_variable name="--border-width-text-field" value="1px"/>
+                <css_variable name="--border-width-button" value="2px"/>
+                <css_variable name="--border-width-0" value="0px"/>
+                <css_variable name="--border-width-2" value="2px"/>
+                <css_variable name="--border-width-1" value="1px"/>
+                <css_variable name="--border-width-3" value="3px"/>
+                <css_variable name="--border-width-4" value="4px"/>
+                <css_variable name="--border-width-5" value="5px"/>
+                <css_variable name="--border-width-6" value="6px"/>
+              </group>
+              <group name="Border Radius">
+                <css_variable name="--border-radius-card-default" value="4px"/>
+                <css_variable name="--border-radius-lead-image" value="12px"/>
+                <css_variable name="--border-radius-icon-button" value="999px"/>
+                <css_variable name="--border-radius-cta" value="16px"/>
+                <css_variable name="--border-radius-text-field" value="4px"/>
+                <css_variable name="--border-radius-card-widget" value="16px"/>
+                <css_variable name="--border-radius-button" value="12px"/>
+                <css_variable name="--border-radius-0" value="0px"/>
+                <css_variable name="--border-radius-2" value="2px"/>
+                <css_variable name="--border-radius-4" value="4px"/>
+                <css_variable name="--border-radius-6" value="6px"/>
+                <css_variable name="--border-radius-8" value="8px"/>
+                <css_variable name="--border-radius-10" value="10px"/>
+                <css_variable name="--border-radius-999" value="999px"/>
+                <css_variable name="--border-radius-12" value="12px"/>
+                <css_variable name="--border-radius-16" value="16px"/>
+                <css_variable name="--border-radius-24" value="24px"/>
+              </group>
+              <group name="Font Size">
+                <css_variable name="--font-size-48" value="48px"/>
+                <css_variable name="--font-size-50" value="50px"/>
+                <css_variable name="--font-size-52" value="52px"/>
+                <css_variable name="--font-size-40" value="40px"/>
+                <css_variable name="--font-size-32" value="32px"/>
+                <css_variable name="--font-size-58" value="58px"/>
+                <css_variable name="--font-size-34" value="34px"/>
+                <css_variable name="--font-size-62" value="62px"/>
+                <css_variable name="--font-size-28" value="28px"/>
+                <css_variable name="--font-size-42" value="42px"/>
+                <css_variable name="--font-size-14" value="14px"/>
+                <css_variable name="--font-size-16" value="16px"/>
+                <css_variable name="--font-size-60" value="60px"/>
+                <css_variable name="--font-size-44" value="44px"/>
+                <css_variable name="--font-size-24" value="24px"/>
+                <css_variable name="--font-size-56" value="56px"/>
+                <css_variable name="--font-size-18" value="18px"/>
+                <css_variable name="--font-size-20" value="20px"/>
+                <css_variable name="--font-size-38" value="38px"/>
+                <css_variable name="--font-size-54" value="54px"/>
+                <css_variable name="--font-size-10" value="10px"/>
+                <css_variable name="--font-size-36" value="36px"/>
+                <css_variable name="--font-size-12" value="12px"/>
+                <css_variable name="--font-size-46" value="46px"/>
+                <css_variable name="--font-size-64" value="64px"/>
+                <css_variable name="--font-size-22" value="22px"/>
+                <css_variable name="--font-size-13" value="13px"/>
+                <css_variable name="--font-size-15" value="16px"/>
+              </group>
+              <group name="Font Style">
+                <css_variable name="--font-style-italic" value="Italic"/>
+              </group>
+              <group name="Font Weight">
+                <css_variable name="--font-weight-regular" value="Regular"/>
+                <css_variable name="--font-weight-semibold" value="SemiBold"/>
+                <css_variable name="--font-weight-bold" value="Bold"/>
+                <css_variable name="--font-weight-medium" value="Medium"/>
+                <css_variable name="--font-weight-book-condensed" value="Book Condensed"/>
+                <css_variable name="--font-weight-book-condensed-italic" value="Book Condensed Italic"/>
+                <css_variable name="--font-weight-book" value="Book"/>
+              </group>
+              <group name="Line Height">
+                <css_variable name="--line-height-16" value="16px"/>
+                <css_variable name="--line-height-18" value="18px"/>
+                <css_variable name="--line-height-14" value="14px"/>
+                <css_variable name="--line-height-64" value="64px"/>
+                <css_variable name="--line-height-24" value="24px"/>
+                <css_variable name="--line-height-34" value="34px"/>
+                <css_variable name="--line-height-20" value="20px"/>
+                <css_variable name="--line-height-36" value="36px"/>
+                <css_variable name="--line-height-26" value="26px"/>
+                <css_variable name="--line-height-38" value="38px"/>
+                <css_variable name="--line-height-40" value="40px"/>
+                <css_variable name="--line-height-60" value="60px"/>
+                <css_variable name="--line-height-32" value="32px"/>
+                <css_variable name="--line-height-44" value="44px"/>
+                <css_variable name="--line-height-46" value="46px"/>
+                <css_variable name="--line-height-52" value="52px"/>
+                <css_variable name="--line-height-54" value="54px"/>
+                <css_variable name="--line-height-10" value="10px"/>
+                <css_variable name="--line-height-48" value="48px"/>
+                <css_variable name="--line-height-56" value="56px"/>
+                <css_variable name="--line-height-28" value="28px"/>
+                <css_variable name="--line-height-42" value="42px"/>
+                <css_variable name="--line-height-58" value="58px"/>
+                <css_variable name="--line-height-70" value="70px"/>
+                <css_variable name="--line-height-68" value="68px"/>
+                <css_variable name="--line-height-66" value="66px"/>
+                <css_variable name="--line-height-50" value="50px"/>
+                <css_variable name="--line-height-12" value="12px"/>
+                <css_variable name="--line-height-62" value="62px"/>
+                <css_variable name="--line-height-22" value="22px"/>
+                <css_variable name="--line-height-15" value="15px"/>
+                <css_variable name="--line-height-17" value="17px"/>
+              </group>
+              <group name="Font Family">
+                <css_variable name="--font-family-font-secondary" value="HaffnerTIME"/>
+                <css_variable name="--font-family-font-primary" value="Duplicate Ionic"/>
+                <css_variable name="--font-family-font-tertiary" value="ITC Franklin Gothic Std"/>
+              </group>
+            </group>
+          </layer>
+          <layer name="themes">
+            <themes/>
+          </layer>
+          <layer name="utilities">
+            <group name="Font Family">
+              <selector query=".font-primary" friendly-name="font-primary">
+                <prop name="font-family" value="var(--font-family-font-primary)" sm-value="var(--font-family-font-primary)" lg-value="var(--font-family-font-primary)"/>
+              </selector>
+              <selector query=".font-secondary" friendly-name="font-secondary">
+                <prop name="font-family" value="var(--font-family-font-secondary)" sm-value="var(--font-family-font-secondary)" lg-value="var(--font-family-font-secondary)"/>
+              </selector>
+              <selector query=".font-tertiary" friendly-name="font-tertiary">
+                <prop name="font-family" value="var(--font-family-font-tertiary)" sm-value="var(--font-family-font-tertiary)" lg-value="var(--font-family-font-tertiary)"/>
+              </selector>
+            </group>
+            <group name="Font Weight">
+              <selector query=".font-weight-bold" friendly-name="font-weight-bold">
+                <prop name="font-weight" value="var(--font-weight-bold)" sm-value="var(--font-weight-bold)" lg-value="var(--font-weight-bold)"/>
+              </selector>
+              <selector query=".font-weight-semibold" friendly-name="font-weight-semibold">
+                <prop name="font-weight" value="var(--font-weight-semibold)" sm-value="var(--font-weight-semibold)" lg-value="var(--font-weight-semibold)"/>
+              </selector>
+              <selector query=".font-weight-medium" friendly-name="font-weight-medium">
+                <prop name="font-weight" value="var(--font-weight-medium)" sm-value="var(--font-weight-medium)" lg-value="var(--font-weight-medium)"/>
+              </selector>
+              <selector query=".font-weight-regular" friendly-name="font-weight-regular">
+                <prop name="font-weight" value="var(--font-weight-regular)" sm-value="var(--font-weight-regular)" lg-value="var(--font-weight-regular)"/>
+              </selector>
+              <selector query=".font-style-italic" friendly-name="font-style-italic">
+                <prop name="font-style" value="var(--font-style-italic)" sm-value="var(--font-style-italic)" lg-value="var(--font-style-italic)"/>
+              </selector>
+              <selector query=".font-weight-book-condensed" friendly-name="font-weight-book-condensed">
+                <prop name="font-weight" value="var(--font-weight-book-condensed)" sm-value="var(--font-weight-book-condensed)" lg-value="var(--font-weight-book-condensed)"/>
+              </selector>
+              <selector query=".font-weight-book-condensed-italic" friendly-name="font-weight-book-condensed-italic">
+                <prop name="font-weight" value="var(--font-weight-book-condensed-italic)" sm-value="var(--font-weight-book-condensed-italic)" lg-value="var(--font-weight-book-condensed-italic)"/>
+              </selector>
+              <selector query=".font-weight-book" friendly-name="font-weight-book">
+                <prop name="font-weight" value="var(--font-weight-book)" sm-value="var(--font-weight-book)" lg-value="var(--font-weight-book)"/>
+              </selector>
+            </group>
+            <group name="Text">
+              <selector query=".text-size-2xs" friendly-name="text-size-2xs">
+                <prop name="font-size" value="var(--font-size-10)" sm-value="var(--font-size-10)" lg-value="var(--font-size-12)"/>
+                <prop name="line-height" value="var(--line-height-12)" sm-value="var(--line-height-12)" lg-value="var(--line-height-14)"/>
+              </selector>
+              <selector query=".text-size-xs" friendly-name="text-size-xs">
+                <prop name="font-size" value="var(--font-size-14)" sm-value="var(--font-size-14)" lg-value="var(--font-size-14)"/>
+                <prop name="line-height" value="var(--line-height-16)" sm-value="var(--line-height-16)" lg-value="var(--line-height-16)"/>
+              </selector>
+              <selector query=".text-size-sm" friendly-name="text-size-sm">
+                <prop name="font-size" value="var(--font-size-13)" sm-value="var(--font-size-13)" lg-value="var(--font-size-15)"/>
+                <prop name="line-height" value="var(--line-height-15)" sm-value="var(--line-height-15)" lg-value="var(--line-height-17)"/>
+              </selector>
+              <selector query=".text-size-md" friendly-name="text-size-md">
+                <prop name="font-size" value="var(--font-size-14)" sm-value="var(--font-size-14)" lg-value="var(--font-size-16)"/>
+                <prop name="line-height" value="var(--line-height-16)" sm-value="var(--line-height-16)" lg-value="var(--line-height-18)"/>
+              </selector>
+              <selector query=".text-size-lg" friendly-name="text-size-lg">
+                <prop name="font-size" value="var(--font-size-16)" sm-value="var(--font-size-16)" lg-value="var(--font-size-18)"/>
+                <prop name="line-height" value="var(--line-height-18)" sm-value="var(--line-height-18)" lg-value="var(--line-height-20)"/>
+              </selector>
+              <selector query=".text-size-xl" friendly-name="text-size-xl">
+                <prop name="font-size" value="var(--font-size-18)" sm-value="var(--font-size-18)" lg-value="var(--font-size-20)"/>
+                <prop name="line-height" value="var(--line-height-20)" sm-value="var(--line-height-20)" lg-value="var(--line-height-24)"/>
+              </selector>
+              <selector query=".text-size-2xl" friendly-name="text-size-2xl">
+                <prop name="font-size" value="var(--font-size-20)" sm-value="var(--font-size-20)" lg-value="var(--font-size-22)"/>
+                <prop name="line-height" value="var(--line-height-22)" sm-value="var(--line-height-22)" lg-value="var(--line-height-24)"/>
+              </selector>
+              <selector query=".text-size-3xl" friendly-name="text-size-3xl">
+                <prop name="font-size" value="var(--font-size-22)" sm-value="var(--font-size-22)" lg-value="var(--font-size-24)"/>
+                <prop name="line-height" value="var(--line-height-24)" sm-value="var(--line-height-24)" lg-value="var(--line-height-26)"/>
+              </selector>
+              <selector query=".text-size-4xl" friendly-name="text-size-4xl">
+                <prop name="font-size" value="var(--font-size-24)" sm-value="var(--font-size-24)" lg-value="var(--font-size-28)"/>
+                <prop name="line-height" value="var(--line-height-26)" sm-value="var(--line-height-26)" lg-value="var(--line-height-32)"/>
+              </selector>
+              <selector query=".text-size-5xl" friendly-name="text-size-5xl">
+                <prop name="font-size" value="var(--font-size-28)" sm-value="var(--font-size-28)" lg-value="var(--font-size-32)"/>
+                <prop name="line-height" value="var(--line-height-32)" sm-value="var(--line-height-32)" lg-value="var(--line-height-34)"/>
+              </selector>
+            </group>
+            <group name="Headline">
+              <selector query=".headline-sm" friendly-name="headline-sm">
+                <prop name="font-size" value="var(--font-size-16)" sm-value="var(--font-size-16)" lg-value="var(--font-size-18)"/>
+                <prop name="line-height" value="var(--line-height-20)" sm-value="var(--line-height-20)" lg-value="var(--line-height-22)"/>
+              </selector>
+              <selector query=".headline-md" friendly-name="headline-md">
+                <prop name="font-size" value="var(--font-size-18)" sm-value="var(--font-size-18)" lg-value="var(--font-size-20)"/>
+                <prop name="line-height" value="var(--line-height-26)" sm-value="var(--line-height-26)" lg-value="var(--line-height-28)"/>
+              </selector>
+              <selector query=".headline-lg" friendly-name="headline-lg">
+                <prop name="font-size" value="var(--font-size-24)" sm-value="var(--font-size-24)" lg-value="var(--font-size-28)"/>
+                <prop name="line-height" value="var(--line-height-32)" sm-value="var(--line-height-32)" lg-value="var(--line-height-36)"/>
+              </selector>
+              <selector query=".headline-xl" friendly-name="headline-xl">
+                <prop name="font-size" value="var(--font-size-28)" sm-value="var(--font-size-28)" lg-value="var(--font-size-36)"/>
+                <prop name="line-height" value="var(--line-height-36)" sm-value="var(--line-height-36)" lg-value="var(--line-height-42)"/>
+              </selector>
+              <selector query=".display-sm" friendly-name="display-sm">
+                <prop name="font-size" value="var(--font-size-28)" sm-value="var(--font-size-28)" lg-value="var(--font-size-42)"/>
+                <prop name="line-height" value="var(--line-height-34)" sm-value="var(--line-height-34)" lg-value="var(--line-height-48)"/>
+              </selector>
+              <selector query=".display-md" friendly-name="display-md">
+                <prop name="font-size" value="var(--font-size-36)" sm-value="var(--font-size-36)" lg-value="var(--font-size-46)"/>
+                <prop name="line-height" value="var(--line-height-42)" sm-value="var(--line-height-42)" lg-value="var(--line-height-52)"/>
+              </selector>
+              <selector query=".display-lg" friendly-name="display-lg">
+                <prop name="font-size" value="var(--font-size-36)" sm-value="var(--font-size-36)" lg-value="var(--font-size-54)"/>
+                <prop name="line-height" value="var(--line-height-42)" sm-value="var(--line-height-42)" lg-value="var(--line-height-62)"/>
+              </selector>
+              <selector query=".display-xl" friendly-name="display-xl">
+                <prop name="font-size" value="var(--font-size-36)" sm-value="var(--font-size-36)" lg-value="var(--font-size-62)"/>
+                <prop name="line-height" value="var(--line-height-42)" sm-value="var(--line-height-42)" lg-value="var(--line-height-68)"/>
+              </selector>
+            </group>
+            <group name="Paragraph">
+              <selector query=".paragraph-sm" friendly-name="paragraph-sm">
+                <prop name="font-size" value="var(--font-size-12)" sm-value="var(--font-size-12)" lg-value="var(--font-size-14)"/>
+                <prop name="line-height" value="var(--line-height-16)" sm-value="var(--line-height-16)" lg-value="var(--line-height-20)"/>
+              </selector>
+              <selector query=".paragraph-md" friendly-name="paragraph-md">
+                <prop name="font-size" value="var(--font-size-16)" sm-value="var(--font-size-16)" lg-value="var(--font-size-18)"/>
+                <prop name="line-height" value="var(--line-height-22)" sm-value="var(--line-height-22)" lg-value="var(--line-height-26)"/>
+              </selector>
+              <selector query=".paragraph-lg" friendly-name="paragraph-lg">
+                <prop name="font-size" value="var(--font-size-18)" sm-value="var(--font-size-18)" lg-value="var(--font-size-20)"/>
+                <prop name="line-height" value="var(--line-height-26)" sm-value="var(--line-height-26)" lg-value="var(--line-height-28)"/>
+              </selector>
+            </group>
+            <group name="Text Color">
+              <selector query=".text-color-primary" friendly-name="text-color-primary">
+                <prop name="color" value="var(--colors-dark-900)" sm-value="var(--colors-dark-900)" lg-value="var(--colors-dark-900)"/>
+              </selector>
+              <selector query=".text-color-accent-primary" friendly-name="text-color-accent-primary">
+                <prop name="color" value="var(--colors-primary-accent)" sm-value="var(--colors-primary-accent)" lg-value="var(--colors-primary-accent)"/>
+              </selector>
+              <selector query=".text-color-accent-primary-hover" friendly-name="text-color-accent-primary-hover">
+                <prop name="color" value="var(--colors-primary-accent-hover)" sm-value="var(--colors-primary-accent-hover)" lg-value="var(--colors-primary-accent-hover)"/>
+              </selector>
+              <selector query=".text-color-accent-secondary" friendly-name="text-color-accent-secondary">
+                <prop name="color" value="var(--colors-dark-900)" sm-value="var(--colors-dark-900)" lg-value="var(--colors-dark-900)"/>
+              </selector>
+              <selector query=".text-color-accent-secondary-hover" friendly-name="text-color-accent-secondary-hover">
+                <prop name="color" value="var(--colors-dark-700)" sm-value="var(--colors-dark-700)" lg-value="var(--colors-dark-700)"/>
+              </selector>
+              <selector query=".text-color-error" friendly-name="text-color-error">
+                <prop name="color" value="var(--colors-error-500)" sm-value="var(--colors-error-500)" lg-value="var(--colors-error-500)"/>
+              </selector>
+              <selector query=".text-color-warning" friendly-name="text-color-warning">
+                <prop name="color" value="var(--colors-warning-500)" sm-value="var(--colors-warning-500)" lg-value="var(--colors-warning-500)"/>
+              </selector>
+              <selector query=".text-color-success" friendly-name="text-color-success">
+                <prop name="color" value="var(--colors-success-600)" sm-value="var(--colors-success-600)" lg-value="var(--colors-success-600)"/>
+              </selector>
+              <selector query=".text-color-inverse" friendly-name="text-color-inverse">
+                <prop name="color" value="var(--colors-white-100)" sm-value="var(--colors-white-100)" lg-value="var(--colors-white-100)"/>
+              </selector>
+              <selector query=".text-color-secondary" friendly-name="text-color-secondary">
+                <prop name="color" value="var(--colors-dark-700)" sm-value="var(--colors-dark-700)" lg-value="var(--colors-dark-700)"/>
+              </selector>
+              <selector query=".text-color-tertiary" friendly-name="text-color-tertiary">
+                <prop name="color" value="var(--colors-dark-600)" sm-value="var(--colors-dark-600)" lg-value="var(--colors-dark-600)"/>
+              </selector>
+              <selector query=".text-color-disabled" friendly-name="text-color-disabled">
+                <prop name="color" value="var(--colors-dark-600)" sm-value="var(--colors-dark-600)" lg-value="var(--colors-dark-600)"/>
+              </selector>
+            </group>
+            <group name="Backgrounds">
+              <selector query=".bg-accent-primary" friendly-name="bg-accent-primary">
+                <prop name="background" value="var(--colors-primary-accent)" sm-value="var(--colors-primary-accent)" lg-value="var(--colors-primary-accent)"/>
+              </selector>
+              <selector query=".bg-accent-primary-hover" friendly-name="bg-accent-primary-hover">
+                <prop name="background" value="var(--colors-primary-accent-hover)" sm-value="var(--colors-primary-accent-hover)" lg-value="var(--colors-primary-accent-hover)"/>
+              </selector>
+              <selector query=".bg-accent-secondary" friendly-name="bg-accent-secondary">
+                <prop name="background" value="var(--colors-secondary-accent)" sm-value="var(--colors-secondary-accent)" lg-value="var(--colors-secondary-accent)"/>
+              </selector>
+              <selector query=".bg-accent-secondary-hover" friendly-name="bg-accent-secondary-hover">
+                <prop name="background" value="var(--colors-secondary-accent-hover)" sm-value="var(--colors-secondary-accent-hover)" lg-value="var(--colors-secondary-accent-hover)"/>
+              </selector>
+              <selector query=".bg-inverse" friendly-name="bg-inverse">
+                <prop name="background" value="var(--colors-white-100)" sm-value="var(--colors-white-100)" lg-value="var(--colors-white-100)"/>
+              </selector>
+              <selector query=".bg-accent-disabled" friendly-name="bg-accent-disabled">
+                <prop name="background" value="var(--colors-accent-disabled-accent)" sm-value="var(--colors-accent-disabled-accent)" lg-value="var(--colors-accent-disabled-accent)"/>
+              </selector>
+              <selector query=".bg-surface-base" friendly-name="bg-surface-base">
+                <prop name="background" value="var(--colors-dark-100)" sm-value="var(--colors-dark-100)" lg-value="var(--colors-dark-100)"/>
+              </selector>
+              <selector query=".bg-surface-raised" friendly-name="bg-surface-raised">
+                <prop name="background" value="var(--colors-dark-200)" sm-value="var(--colors-dark-200)" lg-value="var(--colors-dark-200)"/>
+              </selector>
+              <selector query=".bg-surface-overlay" friendly-name="bg-surface-overlay">
+                <prop name="background" value="var(--colors-dark-80)" sm-value="var(--colors-dark-80)" lg-value="var(--colors-dark-80)"/>
+              </selector>
+              <selector query=".bg-surface-accent" friendly-name="bg-surface-accent">
+                <prop name="background" value="var(--colors-dark-100)" sm-value="var(--colors-dark-100)" lg-value="var(--colors-dark-100)"/>
+              </selector>
+              <selector query=".bg-accent-muted" friendly-name="bg-accent-muted">
+                <prop name="background" value="var(--colors-dark-300)" sm-value="var(--colors-dark-300)" lg-value="var(--colors-dark-300)"/>
+              </selector>
+              <selector query=".bg-surfece-warning" friendly-name="bg-surfece-warning">
+                <prop name="background" value="var(--colors-warning-100)" sm-value="var(--colors-warning-100)" lg-value="var(--colors-warning-100)"/>
+              </selector>
+            </group>
+            <group name="Border Color">
+              <selector query=".border-accent-primary" friendly-name="border-accent-primary">
+                <prop name="border-color" value="var(--colors-primary-accent)" sm-value="var(--colors-primary-accent)" lg-value="var(--colors-primary-accent)"/>
+              </selector>
+              <selector query=".border-accent-primary-hover" friendly-name="border-accent-primary-hover">
+                <prop name="border-color" value="var(--colors-primary-accent-hover)" sm-value="var(--colors-primary-accent-hover)" lg-value="var(--colors-primary-accent-hover)"/>
+              </selector>
+              <selector query=".border-accent-secondary" friendly-name="border-accent-secondary">
+                <prop name="border-color" value="var(--colors-dark-900)" sm-value="var(--colors-dark-900)" lg-value="var(--colors-dark-900)"/>
+              </selector>
+              <selector query=".border-accent-secondary-hover" friendly-name="border-accent-secondary-hover">
+                <prop name="border-color" value="var(--colors-dark-700)" sm-value="var(--colors-dark-700)" lg-value="var(--colors-dark-700)"/>
+              </selector>
+              <selector query=".border-divider-strong" friendly-name="border-divider-strong">
+                <prop name="border-color" value="var(--colors-dark-700)" sm-value="var(--colors-dark-700)" lg-value="var(--colors-dark-700)"/>
+              </selector>
+              <selector query=".border-divider-default" friendly-name="border-divider-default">
+                <prop name="border-color" value="var(--colors-dark-500)" sm-value="var(--colors-dark-500)" lg-value="var(--colors-dark-500)"/>
+              </selector>
+              <selector query=".border-disabled" friendly-name="border-disabled">
+                <prop name="border-color" value="var(--colors-dark-200)" sm-value="var(--colors-dark-200)" lg-value="var(--colors-dark-200)"/>
+              </selector>
+              <selector query=".border-error" friendly-name="border-error">
+                <prop name="border-color" value="var(--colors-error-500)" sm-value="var(--colors-error-500)" lg-value="var(--colors-error-500)"/>
+              </selector>
+              <selector query=".border-warning" friendly-name="border-warning">
+                <prop name="border-color" value="var(--colors-warning-500)" sm-value="var(--colors-warning-500)" lg-value="var(--colors-warning-500)"/>
+              </selector>
+              <selector query=".border-divider-medium" friendly-name="border-divider-medium">
+                <prop name="border-color" value="var(--colors-dark-600)" sm-value="var(--colors-dark-600)" lg-value="var(--colors-dark-600)"/>
+              </selector>
+            </group>
+            <group name="Border Width">
+              <selector query=".border-width-none" friendly-name="border-width-none">
+                <prop name="border-width" value="var(--border-width-0)" sm-value="var(--border-width-0)" lg-value="var(--border-width-0)"/>
+              </selector>
+              <selector query=".border-width-sm" friendly-name="border-width-sm">
+                <prop name="border-width" value="var(--border-width-1)" sm-value="var(--border-width-1)" lg-value="var(--border-width-1)"/>
+              </selector>
+              <selector query=".border-width-md" friendly-name="border-width-md">
+                <prop name="border-width" value="var(--border-width-2)" sm-value="var(--border-width-2)" lg-value="var(--border-width-2)"/>
+              </selector>
+              <selector query=".border-width-lg" friendly-name="border-width-lg">
+                <prop name="border-width" value="var(--border-width-4)" sm-value="var(--border-width-4)" lg-value="var(--border-width-4)"/>
+              </selector>
+            </group>
+            <group name="Border Radius">
+              <selector query=".border-radius-none" friendly-name="border-radius-none">
+                <prop name="border-radius" value="var(--border-radius-0)" sm-value="var(--border-radius-0)" lg-value="var(--border-radius-0)"/>
+              </selector>
+              <selector query=".border-radius-xs" friendly-name="border-radius-xs">
+                <prop name="border-radius" value="var(--border-radius-2)" sm-value="var(--border-radius-2)" lg-value="var(--border-radius-2)"/>
+              </selector>
+              <selector query=".border-radius-sm" friendly-name="border-radius-sm">
+                <prop name="border-radius" value="var(--border-radius-4)" sm-value="var(--border-radius-4)" lg-value="var(--border-radius-4)"/>
+              </selector>
+              <selector query=".border-radius-md" friendly-name="border-radius-md">
+                <prop name="border-radius" value="var(--border-radius-8)" sm-value="var(--border-radius-8)" lg-value="var(--border-radius-8)"/>
+              </selector>
+              <selector query=".border-radius-lg" friendly-name="border-radius-lg">
+                <prop name="border-radius" value="var(--border-radius-12)" sm-value="var(--border-radius-12)" lg-value="var(--border-radius-12)"/>
+              </selector>
+              <selector query=".border-radius-xl" friendly-name="border-radius-xl">
+                <prop name="border-radius" value="var(--border-radius-16)" sm-value="var(--border-radius-16)" lg-value="var(--border-radius-16)"/>
+              </selector>
+              <selector query=".border-radius-full" friendly-name="border-radius-full">
+                <prop name="border-radius" value="var(--border-radius-999)" sm-value="var(--border-radius-999)" lg-value="var(--border-radius-999)"/>
+              </selector>
+              <selector query=".border-radius-2xl" friendly-name="border-radius-2xl">
+                <prop name="border-radius" value="var(--border-radius-24)" sm-value="var(--border-radius-24)" lg-value="var(--border-radius-24)"/>
+              </selector>
+            </group>
+            <group name="Padding">
+              <selector query=".p-none" friendly-name="p-none">
+                <prop name="padding" value="var(--spacing-0)" sm-value="var(--spacing-0)" lg-value="var(--spacing-0)"/>
+              </selector>
+              <selector query=".p-4" friendly-name="p-4">
+                <prop name="padding" value="var(--spacing-4)" sm-value="var(--spacing-4)" lg-value="var(--spacing-4)"/>
+              </selector>
+              <selector query=".p-8" friendly-name="p-8">
+                <prop name="padding" value="var(--spacing-8)" sm-value="var(--spacing-8)" lg-value="var(--spacing-8)"/>
+              </selector>
+              <selector query=".p-12" friendly-name="p-12">
+                <prop name="padding" value="var(--spacing-12)" sm-value="var(--spacing-12)" lg-value="var(--spacing-12)"/>
+              </selector>
+              <selector query=".p-16" friendly-name="p-16">
+                <prop name="padding" value="var(--spacing-16)" sm-value="var(--spacing-16)" lg-value="var(--spacing-16)"/>
+              </selector>
+              <selector query=".p-24" friendly-name="p-24">
+                <prop name="padding" value="var(--spacing-24)" sm-value="var(--spacing-24)" lg-value="var(--spacing-24)"/>
+              </selector>
+              <selector query=".p-28" friendly-name="p-28">
+                <prop name="padding" value="var(--spacing-28)" sm-value="var(--spacing-28)" lg-value="var(--spacing-28)"/>
+              </selector>
+              <selector query=".p-32" friendly-name="p-32">
+                <prop name="padding" value="var(--spacing-32)" sm-value="var(--spacing-32)" lg-value="var(--spacing-32)"/>
+              </selector>
+              <selector query=".p-36" friendly-name="p-36">
+                <prop name="padding" value="var(--spacing-36)" sm-value="var(--spacing-36)" lg-value="var(--spacing-36)"/>
+              </selector>
+              <selector query=".p-40" friendly-name="p-40">
+                <prop name="padding" value="var(--spacing-40)" sm-value="var(--spacing-40)" lg-value="var(--spacing-40)"/>
+              </selector>
+              <selector query=".p-20" friendly-name="p-20">
+                <prop name="padding" value="var(--spacing-20)" sm-value="var(--spacing-20)" lg-value="var(--spacing-20)"/>
+              </selector>
+              <selector query=".p-52" friendly-name="p-52">
+                <prop name="padding" value="var(--spacing-52)" sm-value="var(--spacing-52)" lg-value="var(--spacing-52)"/>
+              </selector>
+              <selector query=".p-80" friendly-name="p-80">
+                <prop name="padding" value="var(--spacing-80)" sm-value="var(--spacing-80)" lg-value="var(--spacing-80)"/>
+              </selector>
+              <selector query=".p-100" friendly-name="p-100">
+                <prop name="padding" value="var(--spacing-100)" sm-value="var(--spacing-100)" lg-value="var(--spacing-100)"/>
+              </selector>
+              <selector query=".p-6" friendly-name="p-6">
+                <prop name="padding" value="var(--spacing-6)" sm-value="var(--spacing-6)" lg-value="var(--spacing-6)"/>
+              </selector>
+            </group>
+            <group name="Width">
+              <selector query=".width-none" friendly-name="width-none">
+                <prop name="width" value="var(--spacing-0)" sm-value="var(--spacing-0)" lg-value="var(--spacing-0)"/>
+              </selector>
+              <selector query=".width-4" friendly-name="width-4">
+                <prop name="width" value="var(--spacing-4)" sm-value="var(--spacing-4)" lg-value="var(--spacing-4)"/>
+              </selector>
+              <selector query=".width-8" friendly-name="width-8">
+                <prop name="width" value="var(--spacing-8)" sm-value="var(--spacing-8)" lg-value="var(--spacing-8)"/>
+              </selector>
+              <selector query=".width-12" friendly-name="width-12">
+                <prop name="width" value="var(--spacing-12)" sm-value="var(--spacing-12)" lg-value="var(--spacing-12)"/>
+              </selector>
+              <selector query=".width-16" friendly-name="width-16">
+                <prop name="width" value="var(--spacing-16)" sm-value="var(--spacing-16)" lg-value="var(--spacing-16)"/>
+              </selector>
+              <selector query=".width-20" friendly-name="width-20">
+                <prop name="width" value="var(--spacing-20)" sm-value="var(--spacing-20)" lg-value="var(--spacing-20)"/>
+              </selector>
+              <selector query=".width-24" friendly-name="width-24">
+                <prop name="width" value="var(--spacing-24)" sm-value="var(--spacing-24)" lg-value="var(--spacing-24)"/>
+              </selector>
+              <selector query=".width-28" friendly-name="width-28">
+                <prop name="width" value="var(--spacing-28)" sm-value="var(--spacing-28)" lg-value="var(--spacing-28)"/>
+              </selector>
+              <selector query=".width-32" friendly-name="width-32">
+                <prop name="width" value="var(--spacing-32)" sm-value="var(--spacing-32)" lg-value="var(--spacing-32)"/>
+              </selector>
+              <selector query=".width-36" friendly-name="width-36">
+                <prop name="width" value="var(--spacing-36)" sm-value="var(--spacing-36)" lg-value="var(--spacing-36)"/>
+              </selector>
+              <selector query=".width-40" friendly-name="width-40">
+                <prop name="width" value="var(--spacing-40)" sm-value="var(--spacing-40)" lg-value="var(--spacing-40)"/>
+              </selector>
+              <selector query=".width-52" friendly-name="width-52">
+                <prop name="width" value="var(--spacing-52)" sm-value="var(--spacing-52)" lg-value="var(--spacing-52)"/>
+              </selector>
+              <selector query=".width-80" friendly-name="width-80">
+                <prop name="width" value="var(--spacing-80)" sm-value="var(--spacing-80)" lg-value="var(--spacing-80)"/>
+              </selector>
+              <selector query=".width-100" friendly-name="width-100">
+                <prop name="width" value="var(--spacing-100)" sm-value="var(--spacing-100)" lg-value="var(--spacing-100)"/>
+              </selector>
+              <selector query=".width-44" friendly-name="width-44">
+                <prop name="width" value="var(--spacing-44)" sm-value="var(--spacing-44)" lg-value="var(--spacing-44)"/>
+              </selector>
+              <selector query=".width-64" friendly-name="width-64">
+                <prop name="width" value="var(--spacing-64)" sm-value="var(--spacing-64)" lg-value="var(--spacing-64)"/>
+              </selector>
+              <selector query=".width-500" friendly-name="width-500">
+                <prop name="width" value="var(--spacing-300)" sm-value="var(--spacing-300)" lg-value="var(--spacing-500)"/>
+              </selector>
+            </group>
+            <group name="Gap">
+              <selector query=".gap-none" friendly-name="gap-none">
+                <prop name="gap" value="var(--spacing-0)" sm-value="var(--spacing-0)" lg-value="var(--spacing-0)"/>
+              </selector>
+              <selector query=".gap-4" friendly-name="gap-4">
+                <prop name="gap" value="var(--spacing-4)" sm-value="var(--spacing-4)" lg-value="var(--spacing-4)"/>
+              </selector>
+              <selector query=".gap-8" friendly-name="gap-8">
+                <prop name="gap" value="var(--spacing-8)" sm-value="var(--spacing-8)" lg-value="var(--spacing-8)"/>
+              </selector>
+              <selector query=".gap-12" friendly-name="gap-12">
+                <prop name="gap" value="var(--spacing-12)" sm-value="var(--spacing-12)" lg-value="var(--spacing-12)"/>
+              </selector>
+              <selector query=".gap-16" friendly-name="gap-16">
+                <prop name="gap" value="var(--spacing-16)" sm-value="var(--spacing-16)" lg-value="var(--spacing-16)"/>
+              </selector>
+              <selector query=".gap-20" friendly-name="gap-20">
+                <prop name="gap" value="var(--spacing-20)" sm-value="var(--spacing-20)" lg-value="var(--spacing-20)"/>
+              </selector>
+              <selector query=".gap-24" friendly-name="gap-24">
+                <prop name="gap" value="var(--spacing-24)" sm-value="var(--spacing-24)" lg-value="var(--spacing-24)"/>
+              </selector>
+              <selector query=".gap-28" friendly-name="gap-28">
+                <prop name="gap" value="var(--spacing-28)" sm-value="var(--spacing-28)" lg-value="var(--spacing-28)"/>
+              </selector>
+              <selector query=".gap-32" friendly-name="gap-32">
+                <prop name="gap" value="var(--spacing-32)" sm-value="var(--spacing-32)" lg-value="var(--spacing-32)"/>
+              </selector>
+              <selector query=".gap-36" friendly-name="gap-36">
+                <prop name="gap" value="var(--spacing-36)" sm-value="var(--spacing-36)" lg-value="var(--spacing-36)"/>
+              </selector>
+              <selector query=".gap-40" friendly-name="gap-40">
+                <prop name="gap" value="var(--spacing-40)" sm-value="var(--spacing-40)" lg-value="var(--spacing-40)"/>
+              </selector>
+              <selector query=".gap-52" friendly-name="gap-52">
+                <prop name="gap" value="var(--spacing-52)" sm-value="var(--spacing-52)" lg-value="var(--spacing-52)"/>
+              </selector>
+              <selector query=".gap-80" friendly-name="gap-80">
+                <prop name="gap" value="var(--spacing-80)" sm-value="var(--spacing-80)" lg-value="var(--spacing-80)"/>
+              </selector>
+              <selector query=".gap-100" friendly-name="gap-100">
+                <prop name="gap" value="var(--spacing-100)" sm-value="var(--spacing-100)" lg-value="var(--spacing-100)"/>
+              </selector>
+            </group>
+            <group name="Height">
+              <selector query=".height-none" friendly-name="height-none">
+                <prop name="height" value="var(--spacing-0)" sm-value="var(--spacing-0)" lg-value="var(--spacing-0)"/>
+              </selector>
+              <selector query=".height-4" friendly-name="height-4">
+                <prop name="height" value="var(--spacing-4)" sm-value="var(--spacing-4)" lg-value="var(--spacing-4)"/>
+              </selector>
+              <selector query=".height-8" friendly-name="height-8">
+                <prop name="height" value="var(--spacing-8)" sm-value="var(--spacing-8)" lg-value="var(--spacing-8)"/>
+              </selector>
+              <selector query=".height-12" friendly-name="height-12">
+                <prop name="height" value="var(--spacing-12)" sm-value="var(--spacing-12)" lg-value="var(--spacing-12)"/>
+              </selector>
+              <selector query=".height-16" friendly-name="height-16">
+                <prop name="height" value="var(--spacing-16)" sm-value="var(--spacing-16)" lg-value="var(--spacing-16)"/>
+              </selector>
+              <selector query=".height-20" friendly-name="height-20">
+                <prop name="height" value="var(--spacing-20)" sm-value="var(--spacing-20)" lg-value="var(--spacing-20)"/>
+              </selector>
+              <selector query=".height-24" friendly-name="height-24">
+                <prop name="height" value="var(--spacing-24)" sm-value="var(--spacing-24)" lg-value="var(--spacing-24)"/>
+              </selector>
+              <selector query=".height-28" friendly-name="height-28">
+                <prop name="height" value="var(--spacing-28)" sm-value="var(--spacing-28)" lg-value="var(--spacing-28)"/>
+              </selector>
+              <selector query=".height-32" friendly-name="height-32">
+                <prop name="height" value="var(--spacing-32)" sm-value="var(--spacing-32)" lg-value="var(--spacing-32)"/>
+              </selector>
+              <selector query=".height-36" friendly-name="height-36">
+                <prop name="height" value="var(--spacing-36)" sm-value="var(--spacing-36)" lg-value="var(--spacing-36)"/>
+              </selector>
+              <selector query=".height-40" friendly-name="height-40">
+                <prop name="height" value="var(--spacing-40)" sm-value="var(--spacing-40)" lg-value="var(--spacing-40)"/>
+              </selector>
+              <selector query=".height-52" friendly-name="height-52">
+                <prop name="height" value="var(--spacing-52)" sm-value="var(--spacing-52)" lg-value="var(--spacing-52)"/>
+              </selector>
+              <selector query=".height-80" friendly-name="height-80">
+                <prop name="height" value="var(--spacing-80)" sm-value="var(--spacing-80)" lg-value="var(--spacing-80)"/>
+              </selector>
+              <selector query=".height-100" friendly-name="height-100">
+                <prop name="height" value="var(--spacing-100)" sm-value="var(--spacing-100)" lg-value="var(--spacing-100)"/>
+              </selector>
+              <selector query=".height-44" friendly-name="height-44">
+                <prop name="height" value="var(--spacing-44)" sm-value="var(--spacing-44)" lg-value="var(--spacing-44)"/>
+              </selector>
+              <selector query=".height-48" friendly-name="height-48">
+                <prop name="height" value="var(--spacing-48)" sm-value="var(--spacing-48)" lg-value="var(--spacing-48)"/>
+              </selector>
+              <selector query=".height-64" friendly-name="height-64">
+                <prop name="height" value="var(--spacing-64)" sm-value="var(--spacing-64)" lg-value="var(--spacing-64)"/>
+              </selector>
+            </group>
+          </layer>
+          <layer name="elements"/>
+          <layer name="fonts">
+            <font weight="400,300,500,600,700,800" style="normal" name="Open Sans" data-rm-friendly-name="Open Sans" src="https://fonts.gstatic.com/s/opensans/v44/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTS-mu0SC55I.woff2" unicode_range="U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;" format="woff2" priority="high"/>
+            <font weight="400,100,200,300,500,600,700,800,900" style="normal" name="Roboto" data-rm-friendly-name="Roboto" src="https://fonts.gstatic.com/s/roboto/v50/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" unicode_range="U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;" format="woff2" priority="high"/>
+            <font weight="400,200,100,300,500,600,800,700,900" style="normal" name="Font Awesome" data-rm-friendly-name="Font Awesome" src=" /static/fonts/fontawesome/4.6.3/fontawesome-webfont.woff2?v=4.6.3" format="woff2"/>
+          </layer>
+        </design_system>
+      </abtest>
+      <abtest name="Untitled Test" query-param="socialux" id="f27bdb2d-577b-497c-a91d-526b72c347ce" data-rm-created-by="27385441" query-value="4" data-rm-created-on="Mon Jan 19 2026 18:05:10 GMT+0100 (West Africa Standard Time)" data-rm-abtest-source="socialux:2" data-rm-abtest-source-modified-date="Fri, 16 Jan 2026 10:55:14 GMT" data-rm-collapsed="true" data-variant-id="2">
+        <design_system data-rm-active-tab="4">
+          <layer name="breakpoints" unit="px">
+            <breakpoint value="767" name="sm" friendly-name="sm"/>
+            <breakpoint value="1340" name="lg" friendly-name="lg"/>
+          </layer>
+          <layer name="primitives">
+            <group name="Spacing">
+              <css_variable name="--spacing-8" value="8px"/>
+              <css_variable name="--spacing-16" value="16px"/>
+              <css_variable name="--spacing-24" value="24px"/>
+              <css_variable name="--spacing-32" value="32px"/>
+              <css_variable name="--spacing-52" value="52px"/>
+              <css_variable name="--spacing-40" value="40px"/>
+              <css_variable name="--spacing-4" value="4px"/>
+              <css_variable name="--spacing-12" value="12px"/>
+              <css_variable name="--spacing-0" value="0px"/>
+            </group>
+            <group name="Text Vars">
+              <css_variable name="--logo" value="Logo"/>
+            </group>
+            <group name="Fonts">
+              <css_variable name="--font-family-primary" value="Open Sans"/>
+              <css_variable name="--font-family-secondary" value="Roboto"/>
+              <css_variable name="--font-weight-medium" value="500"/>
+              <css_variable name="--font-weight-regular" value="400"/>
+              <css_variable name="--font-weight-bold" value="700"/>
+              <css_variable name="--font-size-12" value="12px"/>
+              <css_variable name="--font-size-14" value="14px"/>
+              <css_variable name="--font-size-16" value="16px"/>
+              <css_variable name="--font-size-24" value="24px"/>
+              <css_variable name="--font-size-20" value="20px"/>
+              <css_variable name="--font-size-28" value="28px"/>
+              <css_variable name="--font-size-42" value="42px"/>
+              <css_variable name="--font-size-36" value="36px"/>
+              <css_variable name="--font-size-46" value="46px"/>
+              <css_variable name="--font-size-50" value="50px"/>
+              <css_variable name="--font-weight-semibold" value="600"/>
+              <css_variable name="--font-style-italic" value="Italic"/>
+              <css_variable name="--font-size-10" value="10px"/>
+              <css_variable name="--font-size-18" value="18px"/>
+              <css_variable name="--font-size-32" value="32px"/>
+              <css_variable name="--font-size-40" value="40px"/>
+              <css_variable name="--font-size-38" value="38px"/>
+              <css_variable name="--font-size-44" value="44px"/>
+              <css_variable name="--font-size-34" value="34px"/>
+              <css_variable name="--font-size-48" value="48px"/>
+              <css_variable name="--line-height-50" value="50px"/>
+              <css_variable name="--line-height-48" value="48px"/>
+              <css_variable name="--line-height-46" value="46px"/>
+              <css_variable name="--line-height-44" value="44px"/>
+              <css_variable name="--line-height-42" value="42px"/>
+              <css_variable name="--line-height-40" value="40px"/>
+              <css_variable name="--line-height-38" value="38px"/>
+              <css_variable name="--line-height-36" value="36px"/>
+              <css_variable name="--line-height-34" value="34px"/>
+              <css_variable name="--line-height-32" value="32px"/>
+              <css_variable name="--line-height-28" value="28px"/>
+              <css_variable name="--line-height-24" value="24px"/>
+              <css_variable name="--line-height-20" value="20px"/>
+              <css_variable name="--line-height-18" value="18px"/>
+              <css_variable name="--line-height-16" value="16px"/>
+              <css_variable name="--line-height-14" value="14px"/>
+              <css_variable name="--line-height-12" value="12px"/>
+              <css_variable name="--line-height-10" value="10px"/>
+            </group>
+            <group name="Color Palette">
+              <group name="Color Palette">
+                <group name="White">
+                  <css_variable name="--color-white" value="rgb(255, 255, 255)"/>
+                </group>
+                <group name="Primary">
+                  <css_variable name="--color-primary-600" value="rgb(0, 61, 121)"/>
+                  <css_variable name="--color-primary-400" value="rgba(0, 101, 201, 0.699999988079071)"/>
+                  <css_variable name="--primary-accent-300" value="rgba(0, 101, 201, 0.5)"/>
+                  <css_variable name="--primary-accent-100" value="rgba(0, 101, 201, 0.10000000149011612)"/>
+                  <css_variable name="--color-primary-500" value="rgb(0, 101, 201)"/>
+                </group>
+                <group name="Secondary">
+                  <css_variable name="--color-secondary-500" value="rgb(15, 150, 113)"/>
+                  <css_variable name="--color-secondary-400" value="rgba(65, 141, 137, 0.699999988079071)"/>
+                  <css_variable name="--color-secondary-300" value="rgba(65, 141, 137, 0.5)"/>
+                  <css_variable name="--color-secondary-100" value="rgba(65, 141, 137, 0.10000000149011612)"/>
+                  <css_variable name="--color-secondary-600" value="rgb(3, 97, 71)"/>
+                </group>
+                <group name="Success">
+                  <css_variable name="--color-success-500" value="rgb(14, 138, 70)"/>
+                  <css_variable name="--color-success-300" value="rgba(14, 138, 70, 0.699999988079071)"/>
+                  <css_variable name="--color-success-100" value="rgba(14, 138, 70, 0.30000001192092896)"/>
+                </group>
+                <group name="Error">
+                  <css_variable name="--color-error-500" value="rgb(208, 43, 37)"/>
+                  <css_variable name="--color-error-300" value="rgba(208, 43, 37, 0.699999988079071)"/>
+                  <css_variable name="--color-error-100" value="rgba(208, 43, 37, 0.30000001192092896)"/>
+                </group>
+                <group name="Dark">
+                  <css_variable name="--color-neutral-900" value="rgb(0, 0, 0)"/>
+                  <css_variable name="--color-neutral-700" value="rgb(51, 51, 51)"/>
+                  <css_variable name="--color-neutral-500" value="rgb(117, 117, 117)"/>
+                  <css_variable name="--color-neutral-200" value="rgb(213, 213, 213)"/>
+                  <css_variable name="--color-neutral-50" value="rgb(247, 247, 247)"/>
+                </group>
+                <group name="Alert">
+                  <css_variable name="--color-alert-500" value="rgb(255, 184, 65)"/>
+                </group>
+              </group>
+            </group>
+            <group name="Border Radius">
+              <css_variable name="--border-radius-4" value="4px"/>
+              <css_variable name="--border-radius-8" value="8px"/>
+              <css_variable name="--border-radius-16" value="16px"/>
+              <css_variable name="--border-radius-12" value="12px"/>
+              <css_variable name="--border-radius-0" value="0px"/>
+            </group>
+            <group name="UI Sizes">
+              <css_variable name="--ui-element-height-50" value="50px"/>
+              <css_variable name="--ui-element-height-38" value="42px"/>
+            </group>
+            <group name="Border Width">
+              <css_variable name="--border-width-0" value="0px"/>
+              <css_variable name="--border-width-1" value="1px"/>
+              <css_variable name="--border-width-2" value="2px"/>
+              <css_variable name="--border-width-3" value="3px"/>
+              <css_variable name="--border-width-4" value="4px"/>
+            </group>
+            <group name="Icon Size">
+              <css_variable name="--icon-size-16" value="16px"/>
+              <css_variable name="--icon-size-24" value="24px"/>
+              <css_variable name="--icon-size-8" value="8px"/>
+              <css_variable name="--icon-size-32" value="32px"/>
+            </group>
+          </layer>
+          <layer name="themes">
+            <themes>
+              <theme name="Original" default="true" query=".original" data-rm-collapsed="true">
+                <group name="404">
+                  <css_variable name="--404-404-text-color" value="var(--basics-surface-link-color)"/>
+                </group>
+                <group name="Basics">
+                  <css_variable name="--basics-surface-border-color-primary" value="var(--color-neutral-200)"/>
+                  <css_variable name="--basics-surface-link-color" value="var(--color-primary-500)"/>
+                  <css_variable name="--basics-surface-text-color-secondary" value="var(--color-neutral-700)"/>
+                  <css_variable name="--basics-surface-text-color-primary" value="var(--color-neutral-900)"/>
+                  <css_variable name="--basics-surface-background-color-secondary" value="var(--color-neutral-50)"/>
+                  <css_variable name="--basics-surface-text-color-tertiary" value="var(--color-neutral-500)"/>
+                  <css_variable name="--basics-surface-background-color-primary" value="var(--color-white)"/>
+                  <css_variable name="--basics-surface-icon-background-color-video" value="var(--color-error-500)"/>
+                  <css_variable name="--basics-surface-icon-color-arrow" value="var(--color-neutral-900)"/>
+                  <css_variable name="--basics-surface-icon-text-color-arrow" value="var(--color-white)"/>
+                  <css_variable name="--basics-surface-background-color-tertiary" value="var(--primary-accent-100)"/>
+                  <css_variable name="--basics-surface-action-background-color-primary-hover" value="var(--color-primary-600)"/>
+                  <css_variable name="--basics-surface-action-background-color-primary" value="var(--color-primary-500)"/>
+                  <css_variable name="--basics-surface-action-text-color-primary" value="var(--color-white)"/>
+                  <css_variable name="--basics-surface-action-background-color-secondary" value="var(--color-secondary-500)"/>
+                  <css_variable name="--basics-surface-action-text-color-secondary" value="var(--color-white)"/>
+                  <css_variable name="--basics-surface-action-background-color-secondary-hover" value="var(--color-secondary-600)"/>
+                  <css_variable name="--basics-surface-action-background-color-disabled" value="var(--color-neutral-200)"/>
+                  <css_variable name="--basics-surface-action-text-color-disabled" value="var(--color-neutral-500)"/>
+                  <css_variable name="--basics-surface-error-text-color" value="var(--color-error-500)"/>
+                  <css_variable name="--basics-surface-alet-text-color" value="var(--color-alert-500)"/>
+                </group>
+                <group name="Buttons">
+                  <group name="Primary">
+                    <css_variable name="--buttons-primary-button-background-color-primary-hover" value="var(--basics-surface-action-background-color-primary-hover)"/>
+                    <css_variable name="--buttons-primary-button-background-color-primary" value="var(--basics-surface-action-background-color-primary)"/>
+                    <css_variable name="--buttons-primary-button-text-color-primary" value="var(--basics-surface-action-text-color-primary)"/>
+                  </group>
+                  <group name="Secondary">
+                    <css_variable name="--buttons-secondary-button-background-color-secondary" value="var(--basics-surface-action-background-color-secondary)"/>
+                    <css_variable name="--buttons-secondary-button-text-color-secondary" value="var(--basics-surface-action-text-color-secondary)"/>
+                    <css_variable name="--buttons-secondary-button-text-color-secondary-hover" value="var(--basics-surface-action-background-color-secondary-hover)"/>
+                  </group>
+                  <group name="Disabled">
+                    <css_variable name="--buttons-disabled-button-background-color-disabled" value="var(--basics-surface-action-background-color-disabled)"/>
+                    <css_variable name="--buttons-disabled-button-text-color-secondary-disabled" value="var(--basics-surface-action-text-color-disabled)"/>
+                  </group>
+                </group>
+                <group name="CTA">
+                  <css_variable name="--cta-cta-background-color" value="var(--color-neutral-900)"/>
+                  <css_variable name="--cta-cta-text-color-primary" value="var(--color-white)"/>
+                  <css_variable name="--cta-cta-text-color-secondary" value="var(--color-neutral-200)"/>
+                </group>
+                <group name="Cards">
+                  <css_variable name="--cards-card-date-text-color" value="var(--basics-surface-text-color-tertiary)"/>
+                  <css_variable name="--cards-card-author-text-color" value="var(--basics-surface-text-color-tertiary)"/>
+                  <css_variable name="--cards-card-author-text-color-link" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--cards-card-headline-text-color" value="var(--basics-surface-text-color-primary)"/>
+                  <css_variable name="--cards-card-paragraph-text-color" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--cards-card-subheadline-text-color" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--cards-card-credit-text-color" value="var(--basics-surface-text-color-tertiary)"/>
+                  <css_variable name="--cards-card-caption-text-color" value="var(--basics-surface-text-color-tertiary)"/>
+                  <css_variable name="--cards-card-section-text-color" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--cards-card-link-text-color" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--cards-card-background-color" value="var(--basics-surface-background-color-primary)"/>
+                  <css_variable name="--cards-card-image-background-color" value="var(--primary-accent-300)"/>
+                  <css_variable name="--cards-card-social-icon-background-color" value="var(--color-primary-500)"/>
+                  <css_variable name="--cards-card-social-icon-background-color-hover" value="var(--color-primary-600)"/>
+                  <css_variable name="--cards-card-social-icon-text-color" value="var(--color-white)"/>
+                  <css_variable name="--cards-card-quote-text-color" value="var(--basics-surface-text-color-tertiary)"/>
+                  <css_variable name="--cards-card-border-color" value="var(--basics-surface-background-color-primary)"/>
+                </group>
+                <group name="Forms">
+                  <group name="Text Field">
+                    <css_variable name="--forms-text-field-input-background-color" value="var(--basics-surface-background-color-primary)"/>
+                    <css_variable name="--forms-text-field-input-border-color" value="var(--basics-surface-border-color-primary)"/>
+                    <css_variable name="--forms-text-field-input-text-color-default" value="var(--basics-surface-text-color-tertiary)"/>
+                    <css_variable name="--forms-text-field-input-text-color" value="var(--basics-surface-text-color-secondary)"/>
+                    <css_variable name="--forms-text-field-input-icon-background-color" value="var(--basics-surface-text-color-tertiary)"/>
+                    <css_variable name="--forms-text-field-input-border-color-invalid" value="var(--basics-surface-error-text-color)"/>
+                    <css_variable name="--forms-text-field-input-text-color-invalid" value="var(--basics-surface-error-text-color)"/>
+                  </group>
+                </group>
+                <group name="Announcement Bar">
+                  <css_variable name="--announcement-bar-announcement-background-color" value="var(--basics-surface-action-background-color-secondary)"/>
+                  <css_variable name="--announcement-bar-announcement-text-color" value="var(--basics-surface-action-text-color-secondary)"/>
+                  <css_variable name="--announcement-bar-announcement-background-color-hover" value="var(--basics-surface-action-background-color-secondary-hover)"/>
+                </group>
+                <group name="Section Headline">
+                  <css_variable name="--section-headline-section-headline-text-color" value="var(--basics-surface-text-color-primary)"/>
+                  <css_variable name="--section-headline-section-arrow-background-color" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--section-headline-section-headline-border-color" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--section-headline-section-description-text-color" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--section-headline-section-text-color-highlighted" value="var(--basics-surface-link-color)"/>
+                </group>
+                <group name="Header">
+                  <css_variable name="--header-header-background-color" value="var(--basics-surface-background-color-primary)"/>
+                  <css_variable name="--header-header-link-text-color" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--header-header-search-icon-color" value="var(--basics-surface-text-color-tertiary)"/>
+                  <css_variable name="--header-header-search-icon-color-hover" value="var(--basics-surface-text-color-primary)"/>
+                  <css_variable name="--header-header-border-color-bottom" value="var(--basics-surface-border-color-primary)"/>
+                  <css_variable name="--header-header-hamburger-icon-color" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--header-header-hamburger-icon-color-hover" value="var(--basics-surface-text-color-primary)"/>
+                  <group name="Navigation">
+                    <css_variable name="--header-navigation-navigation-section-link-text-color" value="var(--basics-surface-text-color-primary)"/>
+                    <css_variable name="--header-navigation-navigation-background-color" value="var(--basics-surface-background-color-secondary)"/>
+                    <css_variable name="--header-navigation-navigation-section-link-background-color-hover" value="var(--basics-surface-link-color)"/>
+                    <css_variable name="--header-navigation-navigation-section-link-text-color-hover" value="var(--basics-surface-background-color-primary)"/>
+                  </group>
+                  <group name="Dropdown">
+                    <css_variable name="--header-dropdown-dropdown-link-text-color" value="var(--basics-surface-text-color-secondary)"/>
+                    <css_variable name="--header-dropdown-dropdown-link-background-color" value="var(--basics-surface-background-color-primary)"/>
+                    <css_variable name="--header-dropdown-dropdown-border-color" value="var(--basics-surface-link-color)"/>
+                    <css_variable name="--header-dropdown-dropdown-divider-color" value="var(--basics-surface-border-color-primary)"/>
+                    <css_variable name="--header-dropdown-dropdown-link-background-color-hover" value="var(--basics-surface-background-color-secondary)"/>
+                  </group>
+                </group>
+                <group name="Drawer">
+                  <css_variable name="--drawer-drawer-background-color" value="var(--basics-surface-background-color-primary)"/>
+                  <css_variable name="--drawer-drawer-headline-text-color" value="var(--basics-surface-text-color-primary)"/>
+                  <css_variable name="--drawer-drawer-icon-background-color-email" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--drawer-drawer-subheadline-text-color" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--drawer-drawer-icon-background-color-close" value="var(--basics-surface-text-color-tertiary)"/>
+                  <css_variable name="--drawer-drawer-icon-background-color-close-hover" value="var(--basics-surface-text-color-secondary)"/>
+                </group>
+                <group name="Footer">
+                  <css_variable name="--footer-footer-background-color" value="var(--color-neutral-900)"/>
+                  <css_variable name="--footer-footer-link-text-color" value="var(--color-neutral-200)"/>
+                  <css_variable name="--footer-footer-text-color" value="var(--color-neutral-200)"/>
+                  <css_variable name="--footer-footer-social-icon-background-color" value="var(--color-neutral-200)"/>
+                  <css_variable name="--footer-footer-link-text-color-hover" value="var(--color-white)"/>
+                  <css_variable name="--footer-footer-social-icon-text-color" value="var(--color-neutral-900)"/>
+                  <css_variable name="--footer-footer-social-icon-background-color-hover" value="var(--color-white)"/>
+                </group>
+                <group name="Hamburger">
+                  <css_variable name="--hamburger-hamburger-background-color" value="var(--color-neutral-900)"/>
+                  <css_variable name="--hamburger-hamburger-link-color" value="var(--color-white)"/>
+                  <css_variable name="--hamburger-hamburger-link-color-hover" value="var(--color-white)"/>
+                  <css_variable name="--hamburger-hamburger-text-color" value="var(--color-neutral-200)"/>
+                  <css_variable name="--hamburger-hamburger-social-icon-background-color" value="var(--color-neutral-200)"/>
+                  <css_variable name="--hamburger-hamburger-social-icon-text-color" value="var(--color-neutral-900)"/>
+                  <css_variable name="--hamburger-hamburger-link-border-color" value="var(--color-neutral-700)"/>
+                  <css_variable name="--hamburger-hamburger-close-icon-color" value="var(--color-neutral-50)"/>
+                  <css_variable name="--hamburger-hamburger-close-icon-color-hover" value="var(--color-white)"/>
+                  <css_variable name="--hamburger-hamburger-social-icon-background-color-hover" value="var(--color-white)"/>
+                </group>
+                <group name="Breadcrumb">
+                  <css_variable name="--breadcrumb-breadcrumb-link-color" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--breadcrumb-breadcrumb-icon-color" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--breadcrumb-breadcrumb-text-color" value="var(--basics-surface-text-color-tertiary)"/>
+                </group>
+                <group name="Article Tags">
+                  <css_variable name="--article-tags-article-tag-background-color" value="var(--buttons-primary-button-background-color-primary)"/>
+                  <css_variable name="--article-tags-article-tag-text-color" value="var(--buttons-primary-button-text-color-primary)"/>
+                  <css_variable name="--article-tags-article-tag-background-color-hover" value="var(--buttons-primary-button-background-color-primary-hover)"/>
+                </group>
+                <group name="E-commerce">
+                  <css_variable name="--e-commerce-e-commerce-border-color" value="var(--basics-surface-border-color-primary)"/>
+                  <css_variable name="--e-commerce-e-commerce-product-name-text-color" value="var(--basics-surface-text-color-primary)"/>
+                  <css_variable name="--e-commerce-e-commerce-product-description-text-color" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--e-commerce-e-commerce-product-price-text-color" value="var(--basics-surface-text-color-primary)"/>
+                  <css_variable name="--e-commerce-e-commerce-background-color" value="var(--cards-card-background-color)"/>
+                </group>
+                <group name="In-line Recurculations">
+                  <group name="Regular">
+                    <css_variable name="--in-line-recurculations-regular-recirculation-background-color" value="var(--basics-surface-background-color-secondary)"/>
+                    <css_variable name="--in-line-recurculations-regular-recirculation-headline-text-color" value="var(--basics-surface-text-color-primary)"/>
+                    <css_variable name="--in-line-recurculations-regular-recirculation-divider-background-color" value="var(--basics-surface-action-background-color-secondary)"/>
+                    <css_variable name="--in-line-recurculations-regular-recirculation-header-divider-background-color" value="var(--basics-surface-border-color-primary)"/>
+                    <css_variable name="--in-line-recurculations-regular-recirculation-border-color" value="var(--basics-surface-border-color-primary)"/>
+                    <css_variable name="--in-line-recurculations-regular-recirculation-article-headline-text-color" value="var(--basics-surface-text-color-primary)"/>
+                  </group>
+                  <group name="Powered">
+                    <css_variable name="--in-line-recurculations-powered-recirculation-background-color-powered" value="var(--primary-accent-100)"/>
+                    <css_variable name="--in-line-recurculations-powered-recirculation-headline-text-color-powered" value="var(--basics-surface-text-color-primary)"/>
+                    <css_variable name="--in-line-recurculations-powered-recirculation-header-divider-background-color-powered" value="var(--basics-surface-background-color-tertiary)"/>
+                    <css_variable name="--in-line-recurculations-powered-recirculation-divider-background-color-powered" value="var(--basics-surface-action-background-color-primary)"/>
+                    <css_variable name="--in-line-recurculations-powered-recirculation-article-headline-text-color-powered" value="var(--basics-surface-text-color-primary)"/>
+                    <css_variable name="--in-line-recurculations-powered-recirculation-border-color-powered" value="var(--primary-accent-300)"/>
+                    <group name="Label">
+                      <css_variable name="--in-line-recurculations-powered-label-label-background-color" value="var(--basics-surface-background-color-primary)"/>
+                      <css_variable name="--in-line-recurculations-powered-label-label-border-color" value="var(--basics-surface-alet-text-color)"/>
+                      <css_variable name="--in-line-recurculations-powered-label-label-icon-background-color" value="var(--basics-surface-alet-text-color)"/>
+                      <css_variable name="--in-line-recurculations-powered-label-label-text-color" value="var(--basics-surface-text-color-primary)"/>
+                    </group>
+                  </group>
+                </group>
+                <group name="Top 5">
+                  <css_variable name="--top-5-top-5-title-text-color" value="var(--basics-surface-text-color-primary)"/>
+                  <css_variable name="--top-5-top-5-background-color" value="var(--basics-surface-background-color-secondary)"/>
+                  <css_variable name="--top-5-top-5-card-headline-text-color" value="var(--basics-surface-text-color-primary)"/>
+                  <css_variable name="--top-5-top-5-card-date-text-color" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--top-5-top-5-divider-background-color" value="var(--basics-surface-border-color-primary)"/>
+                  <css_variable name="--top-5-top-5-card-link-text-color" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--top-5-top-5-card-number-background-color" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--top-5-top-5-card-number-text-color" value="var(--color-white)"/>
+                </group>
+                <group name="Newsletters">
+                  <group name="Testimonials">
+                    <css_variable name="--newsletters-testimonials-slider-background-color-default" value="var(--primary-accent-100)"/>
+                    <css_variable name="--newsletters-testimonials-slider-background-color-active" value="var(--color-primary-500)"/>
+                    <css_variable name="--newsletters-testimonials-slider-border-color-default" value="var(--color-primary-500)"/>
+                    <css_variable name="--newsletters-testimonials-slider-border-color-active" value="var(--color-primary-500)"/>
+                    <css_variable name="--newsletters-testimonials-testimonials-background-color" value="var(--primary-accent-100)"/>
+                    <css_variable name="--newsletters-testimonials-testimonials-headline-text-color" value="var(--basics-surface-text-color-primary)"/>
+                    <css_variable name="--newsletters-testimonials-testimonials-quote-text-color" value="var(--cards-card-quote-text-color)"/>
+                    <css_variable name="--newsletters-testimonials-testimonials-author-text-color" value="var(--cards-card-author-text-color)"/>
+                    <css_variable name="--newsletters-testimonials-testimonials-icon-background-color" value="var(--cards-card-link-text-color)"/>
+                  </group>
+                  <group name="CTA">
+                    <css_variable name="--newsletters-cta-cta-background-color" value="var(--color-neutral-900)"/>
+                    <css_variable name="--newsletters-cta-cta-text-color" value="var(--color-white)"/>
+                    <css_variable name="--newsletters-cta-cta-headline-text-color" value="var(--color-white)"/>
+                    <css_variable name="--newsletters-cta-cta-subheadline-text-color" value="var(--color-white)"/>
+                    <css_variable name="--newsletters-cta-cta-terms-text-color" value="var(--color-white)"/>
+                    <css_variable name="--newsletters-cta-cta-divider-background-color" value="var(--color-neutral-700)"/>
+                  </group>
+                </group>
+                <group name="Events">
+                  <css_variable name="--events-date" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--events-location" value="var(--basics-surface-text-color-secondary)"/>
+                  <group name="Filter">
+                    <css_variable name="--events-filter-surface" value="var(--basics-surface-background-color-secondary)"/>
+                    <css_variable name="--events-filter-surface-border" value="var(--basics-surface-border-color-primary)"/>
+                  </group>
+                  <group name="Date Card">
+                    <css_variable name="--events-date-card-surface" value="var(--basics-surface-background-color-secondary)"/>
+                    <css_variable name="--events-date-card-surface-border" value="var(--basics-surface-border-color-primary)"/>
+                    <css_variable name="--events-date-card-surface-text" value="var(--basics-surface-text-color-primary)"/>
+                  </group>
+                </group>
+                <group name="Author popup">
+                  <css_variable name="--author-popup-author-popup-background-color" value="var(--cards-card-background-color)"/>
+                  <css_variable name="--author-popup-author-popup-border-color" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--author-popup-author-popup-author-name-text-color" value="var(--basics-surface-text-color-primary)"/>
+                  <css_variable name="--author-popup-author-popup-author-role-text-color" value="var(--basics-surface-text-color-tertiary)"/>
+                  <css_variable name="--author-popup-author-popup-author-bio-text-color" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--author-popup-author-popup-full-bio-text-color" value="var(--basics-surface-link-color)"/>
+                  <css_variable name="--author-popup-author-popup-follow-text-color" value="var(--basics-surface-text-color-tertiary)"/>
+                  <css_variable name="--author-popup-author-popup-background-color-close-hover" value="var(--basics-surface-text-color-secondary)"/>
+                  <css_variable name="--author-popup-author-popup-background-color-close" value="var(--basics-surface-text-color-tertiary)"/>
+                </group>
+              </theme>
+            </themes>
+          </layer>
+          <layer name="utilities">
+            <group name="Spacing Wrappers">
+              <selector query=".vertical-lg" friendly-name="Vertical Lg">
+                <prop name="gap" value="var(--spacing-32)" lg-value="var(--spacing-52)"/>
+              </selector>
+              <selector query=".vertical-sm" friendly-name="Vertical Sm">
+                <prop name="gap" value="var(--spacing-16)" lg-value="var(--spacing-24)"/>
+              </selector>
+              <selector query=".horizontal-lg" friendly-name="Horizontal Lg">
+                <prop name="gap" value="var(--spacing-16)" lg-value="var(--spacing-40)"/>
+              </selector>
+              <selector query=".horizontal-md" friendly-name="Horizontal Md">
+                <prop name="gap" value="var(--spacing-24)" lg-value="var(--spacing-32)"/>
+              </selector>
+              <selector query=".vertical-md" friendly-name="Vertical Md">
+                <prop name="gap" value="var(--spacing-24)" lg-value="var(--spacing-32)"/>
+              </selector>
+              <selector query=".horizontal-sm" friendly-name="Horizontal Sm">
+                <prop name="gap" value="var(--spacing-16)" lg-value="var(--spacing-24)"/>
+              </selector>
+            </group>
+          </layer>
+          <layer name="elements">
+            <selector query=".headline-404" friendly-name="404">
+              <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+              <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+              <prop name="font-size" lg-value="72px" value="72px"/>
+              <prop name="line-height" lg-value="82px" value="82px"/>
+            </selector>
+            <selector query=".buttons" friendly-name="Buttons">
+              <prop name="border-radius" lg-value="var(--border-radius-8)" value="var(--border-radius-8)"/>
+              <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+              <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+              <prop name="border-width" lg-value="var(--border-width-1)" value="var(--border-width-1)"/>
+              <variant name="Size Variation">
+                <selector query="&amp;.small" friendly-name="Small">
+                  <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-14)"/>
+                  <prop name="line-height" lg-value="var(--line-height-20)" value="var(--line-height-20)"/>
+                  <prop name="height" lg-value="var(--ui-element-height-38)" value="var(--ui-element-height-38)"/>
+                  <prop name="padding-right" lg-value="var(--spacing-24)" value="var(--spacing-24)"/>
+                  <prop name="padding-left" lg-value="var(--spacing-24)" value="var(--spacing-24)"/>
+                </selector>
+                <selector query="&amp;.large" friendly-name="Large">
+                  <prop name="font-size" lg-value="var(--font-size-16)" value="var(--font-size-16)"/>
+                  <prop name="line-height" lg-value="var(--line-height-20)" value="var(--line-height-20)"/>
+                  <prop name="padding-left" lg-value="var(--spacing-24)" value="var(--spacing-24)"/>
+                  <prop name="height" lg-value="var(--ui-element-height-50)" value="var(--ui-element-height-50)"/>
+                  <prop name="padding-right" lg-value="var(--spacing-24)" value="var(--spacing-24)"/>
+                </selector>
+              </variant>
+              <variant name="Other Type">
+                <selector query="&amp;.load-more" friendly-name="Load More">
+                  <prop name="width" lg-value="500px" value="343px"/>
+                </selector>
+              </variant>
+              <variant name="Type Variation">
+                <selector query="&amp;.primary" friendly-name="Primary">
+                  <prop name="background-color" lg-value="var(--buttons-primary-button-background-color-primary)" value="var(--buttons-primary-button-background-color-primary)"/>
+                  <prop name="color" lg-value="var(--buttons-primary-button-text-color-primary)" value="var(--buttons-primary-button-text-color-primary)"/>
+                  <prop name="border-color" lg-value="var(--buttons-primary-button-background-color-primary)" value="var(--buttons-primary-button-background-color-primary)"/>
+                  <selector query="&amp;:hover" friendly-name="When hovered">
+                    <prop name="background-color" lg-value="var(--buttons-primary-button-background-color-primary-hover)" value="var(--buttons-primary-button-background-color-primary-hover)"/>
+                    <prop name="border-color" lg-value="var(--buttons-primary-button-background-color-primary-hover)" value="var(--buttons-primary-button-background-color-primary-hover)"/>
+                    <prop name="color" lg-value="var(--buttons-primary-button-text-color-primary)" value="var(--buttons-primary-button-text-color-primary)"/>
+                  </selector>
+                </selector>
+                <selector query="&amp;.ghost" friendly-name="Ghost">
+                  <prop name="background-color" lg-value="var(--buttons-primary-button-text-color-primary)" value="var(--buttons-primary-button-text-color-primary)"/>
+                  <prop name="color" lg-value="var(--buttons-primary-button-background-color-primary)" value="var(--buttons-primary-button-background-color-primary)"/>
+                  <prop name="border-color" lg-value="var(--buttons-primary-button-background-color-primary)" value="var(--buttons-primary-button-background-color-primary)"/>
+                  <selector query="&amp;:hover" friendly-name="When hovered">
+                    <prop name="background-color" lg-value="var(--buttons-primary-button-background-color-primary-hover)" value="var(--buttons-primary-button-background-color-primary-hover)"/>
+                    <prop name="color" lg-value="var(--buttons-primary-button-text-color-primary)" value="var(--buttons-primary-button-text-color-primary)"/>
+                    <prop name="border-color" lg-value="var(--buttons-primary-button-background-color-primary-hover)" value="var(--buttons-primary-button-background-color-primary-hover)"/>
+                  </selector>
+                </selector>
+                <selector query="&amp;.secondary" friendly-name="Secondary">
+                  <prop name="background-color" lg-value="var(--buttons-secondary-button-background-color-secondary)" value="var(--buttons-secondary-button-background-color-secondary)"/>
+                  <prop name="border-color" lg-value="var(--buttons-secondary-button-background-color-secondary)" value="var(--buttons-secondary-button-background-color-secondary)"/>
+                  <prop name="color" lg-value="var(--buttons-primary-button-text-color-primary)" value="var(--buttons-primary-button-text-color-primary)"/>
+                  <selector query="&amp;:hover" friendly-name="When hovered">
+                    <prop name="background-color" lg-value="var(--buttons-secondary-button-text-color-secondary-hover)" value="var(--buttons-secondary-button-text-color-secondary-hover)"/>
+                    <prop name="border-color" lg-value="var(--buttons-secondary-button-text-color-secondary-hover)" value="var(--buttons-secondary-button-text-color-secondary-hover)"/>
+                    <prop name="color" lg-value="var(--buttons-primary-button-text-color-primary)" value="var(--buttons-primary-button-text-color-primary)"/>
+                  </selector>
+                </selector>
+                <selector query="&amp;.disabled" friendly-name="Disabled">
+                  <prop name="background-color" lg-value="var(--buttons-disabled-button-background-color-disabled)" value="var(--buttons-disabled-button-background-color-disabled)"/>
+                  <prop name="border-color" lg-value="var(--buttons-disabled-button-background-color-disabled)" value="var(--buttons-disabled-button-background-color-disabled)"/>
+                  <prop name="color" lg-value="var(--buttons-disabled-button-text-color-secondary-disabled)" value="var(--buttons-disabled-button-text-color-secondary-disabled)"/>
+                </selector>
+              </variant>
+              <selector query=".icon" friendly-name="Icon">
+                <variant name="Sizes">
+                  <selector query="&amp;.small" friendly-name="Small">
+                    <prop name="width" lg-value="var(--icon-size-16)" value="var(--icon-size-16)"/>
+                    <prop name="height" lg-value="var(--icon-size-16)" value="var(--icon-size-16)"/>
+                  </selector>
+                  <selector query="&amp;.large" friendly-name="Large">
+                    <prop name="width" lg-value="var(--icon-size-24)" value="var(--icon-size-24)"/>
+                    <prop name="height" lg-value="var(--icon-size-24)" value="var(--icon-size-24)"/>
+                  </selector>
+                </variant>
+              </selector>
+            </selector>
+            <selector query=".card" friendly-name="Card">
+              <prop name="padding-top" lg-value="var(--spacing-0)" value="var(--spacing-0)"/>
+              <prop name="border-radius" lg-value="var(--border-radius-0)" value="var(--border-radius-0)"/>
+              <prop name="background-color" lg-value="var(--cards-card-background-color)" value="var(--cards-card-background-color)"/>
+              <prop name="border-color" lg-value="var(--cards-card-border-color)" value="var(--cards-card-border-color)"/>
+              <prop name="padding-bottom" lg-value="var(--spacing-0)" value="var(--spacing-0)"/>
+              <prop name="padding-left" lg-value="var(--spacing-0)" value="var(--spacing-0)"/>
+              <prop name="padding-right" lg-value="var(--spacing-0)" value="var(--spacing-0)"/>
+              <selector query=".headline, .post-listicles,.post_after_listicles,  .post_before_listicles ,h1, h2, h3, h4, h5, .pull-quote" friendly-name="Headline">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="color" lg-value="var(--cards-card-headline-text-color)" value="var(--cards-card-headline-text-color)"/>
+                <variant name="Size Variation">
+                  <selector query="&amp;.headline-extra-large, h1" friendly-name="Headline Extra Large">
+                    <prop name="font-size" lg-value="var(--font-size-36)" value="var(--font-size-28)"/>
+                    <prop name="line-height" lg-value="var(--line-height-42)" value="var(--line-height-34)"/>
+                  </selector>
+                  <selector query="&amp;.headline-large, h2,p.pull-quote" friendly-name="Headline Large">
+                    <prop name="font-size" lg-value="var(--font-size-28)" value="var(--font-size-24)"/>
+                    <prop name="line-height" lg-value="var(--line-height-34)" value="var(--line-height-28)"/>
+                  </selector>
+                  <selector query="&amp;.headline-medium, h3" friendly-name="Headline Medium">
+                    <prop name="font-size" lg-value="var(--font-size-24)" value="var(--font-size-20)"/>
+                    <prop name="line-height" lg-value="var(--line-height-28)" value="var(--line-height-24)"/>
+                  </selector>
+                  <selector query="&amp;.headline-small, h4" friendly-name="Headline Small">
+                    <prop name="font-size" lg-value="var(--font-size-18)" value="var(--font-size-16)"/>
+                    <prop name="line-height" lg-value="var(--font-size-24)" value="var(--font-size-20)"/>
+                  </selector>
+                </variant>
+              </selector>
+              <selector query=".section" friendly-name="Section">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-14)"/>
+                <prop name="line-height" lg-value="var(--line-height-16)" value="var(--line-height-16)"/>
+                <prop name="color" lg-value="var(--cards-card-section-text-color)" value="var(--cards-card-section-text-color)"/>
+              </selector>
+              <selector query=".date" friendly-name="Date">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-12)" value="var(--font-size-12)"/>
+                <prop name="line-height" lg-value="var(--line-height-18)" value="var(--line-height-16)"/>
+                <prop name="color" lg-value="var(--cards-card-date-text-color)" value="var(--cards-card-date-text-color)"/>
+              </selector>
+              <selector query=".author-link" friendly-name="Author Link">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-12)" value="var(--font-size-12)"/>
+                <prop name="line-height" lg-value="var(--line-height-16)" value="var(--line-height-16)"/>
+                <prop name="color" lg-value="var(--cards-card-author-text-color-link)" value="var(--cards-card-author-text-color-link)"/>
+              </selector>
+              <selector query=".credit" friendly-name="Credit">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-12)" value="var(--font-size-12)"/>
+                <prop name="line-height" lg-value="var(--line-height-16)" value="var(--line-height-16)"/>
+                <prop name="color" lg-value="var(--cards-card-credit-text-color)" value="var(--cards-card-credit-text-color)"/>
+              </selector>
+              <selector query=".caption" friendly-name="Caption">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-12)" value="var(--font-size-12)"/>
+                <prop name="font-style" lg-value="var(--font-style-italic)" value="var(--font-style-italic)"/>
+                <prop name="line-height" lg-value="var(--line-height-16)" value="var(--line-height-16)"/>
+                <prop name="color" lg-value="var(--cards-card-caption-text-color)" value="var(--cards-card-caption-text-color)"/>
+              </selector>
+              <selector query=".paragraph, .post-listicles,.post_after_listicles,  .post_before_listicles" friendly-name="Paragraph">
+                <prop name="font-family" lg-value="var(--font-family-secondary)" value="var(--font-family-secondary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="color" lg-value="var(--cards-card-paragraph-text-color)" value="var(--cards-card-paragraph-text-color)"/>
+                <variant name="Size Variation">
+                  <selector query="&amp;.paragraph-medium, p" friendly-name="Paragraph Medium">
+                    <prop name="font-size" lg-value="var(--font-size-18)" value="var(--font-size-16)"/>
+                    <prop name="line-height" lg-value="var(--line-height-28)" value="var(--line-height-24)"/>
+                  </selector>
+                  <selector query="&amp;.paragraph-small" friendly-name="Paragraph Small">
+                    <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                    <prop name="line-height" lg-value="var(--line-height-20)" value="var(--line-height-16)"/>
+                  </selector>
+                </variant>
+              </selector>
+              <selector query=".image" friendly-name="Image">
+                <prop name="border-radius" lg-value="var(--border-radius-0)" value="var(--border-radius-0)"/>
+              </selector>
+              <selector query=".subheadlines" friendly-name="Subheadlines">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-medium)" value="var(--font-weight-medium)"/>
+                <prop name="color" lg-value="var(--cards-card-subheadline-text-color)" value="var(--cards-card-subheadline-text-color)"/>
+                <variant name="Size Variation">
+                  <selector query="&amp;.small" friendly-name="Small">
+                    <prop name="font-size" lg-value="var(--font-size-16)" value="var(--font-size-12)"/>
+                    <prop name="line-height" lg-value="var(--line-height-20)" value="var(--line-height-16)"/>
+                  </selector>
+                  <selector query="&amp;.medium" friendly-name="Medium">
+                    <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-14)"/>
+                    <prop name="line-height" lg-value="var(--font-size-18)" value="var(--line-height-18)"/>
+                  </selector>
+                  <selector query="&amp;.large" friendly-name="Large">
+                    <prop name="font-size" lg-value="var(--font-size-20)" value="var(--font-size-18)"/>
+                    <prop name="line-height" lg-value="var(--line-height-24)" value="var(--line-height-24)"/>
+                  </selector>
+                  <selector query="&amp;.extra-large" friendly-name="Extra Large">
+                    <prop name="font-size" lg-value="var(--font-size-24)" value="var(--font-size-20)"/>
+                    <prop name="line-height" lg-value="var(--line-height-28)" value="var(--line-height-24)"/>
+                  </selector>
+                </variant>
+              </selector>
+              <selector query=".article-tags" friendly-name="Article Tags">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="font-size" lg-value="var(--font-size-12)" value="var(--font-size-12)"/>
+                <prop name="padding-top" lg-value="var(--spacing-4)" value="var(--spacing-4)"/>
+                <prop name="padding-left" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+                <prop name="gap" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+                <prop name="border-radius" lg-value="var(--border-radius-4)" value="var(--border-radius-4)"/>
+                <prop name="line-height" lg-value="var(--font-size-16)" value="var(--font-size-16)"/>
+                <prop name="background-color" lg-value="var(--article-tags-article-tag-background-color)" value="var(--article-tags-article-tag-background-color)"/>
+                <prop name="color" lg-value="var(--article-tags-article-tag-text-color)" value="var(--article-tags-article-tag-text-color)"/>
+                <prop name="padding-bottom" lg-value="var(--spacing-4)" value="var(--spacing-4)"/>
+                <prop name="padding-right" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="background-color" lg-value="var(--article-tags-article-tag-background-color-hover)" value="var(--article-tags-article-tag-background-color-hover)"/>
+                </selector>
+              </selector>
+              <selector query=".quote, blockquote" friendly-name="Quote">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-style" lg-value="var(--font-style-italic)" value="var(--font-style-italic)"/>
+                <prop name="font-size" lg-value="var(--font-size-18)" value="var(--font-size-16)"/>
+                <prop name="line-height" lg-value="var(--line-height-24)" value="var(--line-height-24)"/>
+                <prop name="color" lg-value="var(--cards-card-quote-text-color)" value="var(--cards-card-quote-text-color)"/>
+              </selector>
+              <selector query=".author-text" friendly-name="Author Text">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-12)" value="var(--font-size-12)"/>
+                <prop name="line-height" lg-value="var(--line-height-16)" value="var(--line-height-16)"/>
+                <prop name="color" lg-value="var(--cards-card-author-text-color)" value="var(--cards-card-author-text-color)"/>
+              </selector>
+              <selector query=".text-link" friendly-name="Text Link">
+                <prop name="font-family" lg-value="var(--font-family-secondary)" value="var(--font-family-secondary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-18)" value="var(--font-size-16)"/>
+                <prop name="line-height" lg-value="var(--line-height-28)" value="var(--line-height-24)"/>
+                <prop name="color" lg-value="var(--cards-card-link-text-color)" value="var(--cards-card-link-text-color)"/>
+              </selector>
+              <selector query=".share-icon" friendly-name="Share Icon">
+                <prop name="background-color" lg-value="var(--cards-card-social-icon-background-color)" value="var(--cards-card-social-icon-background-color)"/>
+                <prop name="color" lg-value="var(--cards-card-social-icon-text-color)" value="var(--cards-card-social-icon-text-color)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="background-color" lg-value="var(--cards-card-social-icon-background-color-hover)" value="var(--cards-card-social-icon-background-color-hover)"/>
+                </selector>
+              </selector>
+              <selector query=".share-label" friendly-name="Share Label">
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-14)"/>
+                <prop name="line-height" lg-value="var(--line-height-16)" value="var(--line-height-16)"/>
+                <prop name="color" lg-value="var(--basics-surface-text-color-tertiary)" value="var(--basics-surface-text-color-tertiary)"/>
+              </selector>
+            </selector>
+            <selector query=".cta" friendly-name="CTA">
+              <prop name="border-radius" lg-value="var(--border-radius-12)" value="var(--border-radius-12)"/>
+              <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+              <prop name="padding-top" lg-value="var(--spacing-24)" value="var(--spacing-16)"/>
+              <prop name="gap" lg-value="var(--spacing-24)" value="var(--spacing-16)"/>
+              <prop name="background-color" lg-value="var(--newsletters-cta-cta-background-color)" value="var(--newsletters-cta-cta-background-color)"/>
+              <prop name="padding-bottom" lg-value="var(--spacing-24)" value="var(--spacing-16)"/>
+              <prop name="padding-left" lg-value="var(--spacing-24)" value="var(--spacing-16)"/>
+              <prop name="padding-right" lg-value="var(--spacing-24)" value="var(--spacing-16)"/>
+              <prop name="color" lg-value="var(--newsletters-cta-cta-text-color)" value="var(--newsletters-cta-cta-text-color)"/>
+              <prop name="content" lg-value="Enter email" value="Enter email"/>
+              <selector query=".headline" friendly-name="Headline">
+                <prop name="font-size" lg-value="var(--font-size-36)" value="var(--font-size-28)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="line-height" lg-value="var(--line-height-44)" value="var(--line-height-36)"/>
+                <prop name="color" lg-value="var(--newsletters-cta-cta-headline-text-color)" value="var(--newsletters-cta-cta-headline-text-color)"/>
+              </selector>
+              <selector query=".subheadline" friendly-name="Subheadline">
+                <prop name="font-size" lg-value="var(--font-size-20)" value="var(--font-size-18)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-medium)" value="var(--font-weight-medium)"/>
+                <prop name="line-height" lg-value="var(--font-size-28)" value="var(--line-height-24)"/>
+                <prop name="color" lg-value="var(--newsletters-cta-cta-subheadline-text-color)" value="var(--newsletters-cta-cta-subheadline-text-color)"/>
+              </selector>
+            </selector>
+            <selector query=".text-fields" friendly-name="Text Fields">
+              <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+              <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+              <prop name="border-radius" lg-value="var(--border-radius-8)" value="var(--border-radius-8)"/>
+              <prop name="padding-left" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              <prop name="padding-right" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              <prop name="padding-bottom" lg-value="var(--spacing-4)" value="var(--spacing-4)"/>
+              <prop name="padding-top" lg-value="var(--spacing-4)" value="var(--spacing-4)"/>
+              <variant name="Size Variation">
+                <selector query="&amp;.small" friendly-name="Small">
+                  <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-14)"/>
+                  <prop name="line-height" lg-value="var(--line-height-16)" value="var(--line-height-16)"/>
+                  <prop name="height" lg-value="var(--ui-element-height-38)" value="var(--ui-element-height-38)"/>
+                </selector>
+                <selector query="&amp;.large" friendly-name="Large">
+                  <prop name="font-size" lg-value="var(--font-size-16)" value="var(--font-size-16)"/>
+                  <prop name="line-height" lg-value="var(--line-height-18)" value="var(--line-height-18)"/>
+                  <prop name="height" lg-value="var(--ui-element-height-50)" value="var(--ui-element-height-50)"/>
+                </selector>
+              </variant>
+              <variant name="Type Variation">
+                <selector query="&amp;.default" friendly-name="Default">
+                  <prop name="border-color" lg-value="var(--forms-text-field-input-border-color)" value="var(--forms-text-field-input-border-color)"/>
+                  <prop name="background-color" lg-value="var(--forms-text-field-input-background-color)" value="var(--forms-text-field-input-background-color)"/>
+                  <prop name="color" lg-value="var(--forms-text-field-input-text-color-default)" value="var(--forms-text-field-input-text-color-default)"/>
+                </selector>
+                <selector query="&amp;.focused" friendly-name="Focused">
+                  <prop name="border-color" lg-value="var(--forms-text-field-input-border-color)" value="var(--forms-text-field-input-border-color)"/>
+                  <prop name="color" lg-value="var(--forms-text-field-input-text-color)" value="var(--forms-text-field-input-text-color)"/>
+                  <prop name="background-color" lg-value="var(--forms-text-field-input-background-color)" value="var(--forms-text-field-input-background-color)"/>
+                </selector>
+                <selector query="&amp;.invalid" friendly-name="Invalid">
+                  <prop name="border-color" lg-value="var(--forms-text-field-input-border-color-invalid)" value="var(--forms-text-field-input-border-color-invalid)"/>
+                  <prop name="color" lg-value="var(--forms-text-field-input-text-color-invalid)" value="var(--forms-text-field-input-text-color-invalid)"/>
+                  <prop name="background-color" lg-value="var(--forms-text-field-input-background-color)" value="var(--forms-text-field-input-background-color)"/>
+                </selector>
+                <selector query="&amp;.disabled" friendly-name="Disabled">
+                  <prop name="border-color" lg-value="var(--forms-text-field-input-border-color)" value="var(--forms-text-field-input-border-color)"/>
+                  <prop name="background-color" lg-value="var(--forms-text-field-input-border-color)" value="var(--forms-text-field-input-border-color)"/>
+                  <prop name="color" lg-value="var(--forms-text-field-input-text-color-default)" value="var(--forms-text-field-input-text-color-default)"/>
+                </selector>
+              </variant>
+            </selector>
+            <selector query=".announcement-bar" friendly-name="Announcement Bar">
+              <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+              <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+              <prop name="font-weight" lg-value="var(--font-weight-semibold)" value="var(--font-weight-semibold)"/>
+              <prop name="padding-top" lg-value="var(--spacing-12)" value="var(--spacing-8)"/>
+              <prop name="padding-left" lg-value="var(--spacing-12)" value="var(--spacing-8)"/>
+              <prop name="line-height" lg-value="var(--line-height-16)" value="var(--line-height-16)"/>
+              <prop name="padding-bottom" lg-value="var(--spacing-12)" value="var(--spacing-8)"/>
+              <prop name="padding-right" lg-value="var(--spacing-12)" value="var(--spacing-8)"/>
+              <prop name="background-color" lg-value="var(--announcement-bar-announcement-background-color)" value="var(--announcement-bar-announcement-background-color)"/>
+              <prop name="color" lg-value="var(--announcement-bar-announcement-text-color)" value="var(--announcement-bar-announcement-text-color)"/>
+              <selector query="&amp;:hover" friendly-name="When hovered">
+                <prop name="background-color" lg-value="var(--announcement-bar-announcement-background-color-hover)" value="var(--announcement-bar-announcement-background-color-hover)"/>
+              </selector>
+            </selector>
+            <selector query=".section-headline" friendly-name="Section Headline">
+              <prop name="border-color" lg-value="var(--section-headline-section-headline-border-color)" value="var(--section-headline-section-headline-border-color)"/>
+              <selector query=".headline" friendly-name="Headline">
+                <prop name="font-size" lg-value="var(--font-size-36)" value="var(--font-size-24)"/>
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="line-height" lg-value="var(--line-height-44)" value="var(--line-height-32)"/>
+                <prop name="color" lg-value="var(--section-headline-section-headline-text-color)" value="var(--section-headline-section-headline-text-color)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="color" lg-value="var(--section-headline-section-text-color-highlighted)" value="var(--section-headline-section-text-color-highlighted)"/>
+                </selector>
+              </selector>
+              <selector query=".description" friendly-name="Description">
+                <prop name="font-family" lg-value="var(--font-family-secondary)" value="var(--font-family-secondary)"/>
+                <prop name="font-size" lg-value="var(--font-size-18)" value="var(--font-size-16)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-medium)" value="var(--font-weight-medium)"/>
+                <prop name="line-height" lg-value="var(--line-height-24)" value="var(--line-height-24)"/>
+                <prop name="color" lg-value="var(--section-headline-section-description-text-color)" value="var(--section-headline-section-description-text-color)"/>
+              </selector>
+              <selector query=".icon" friendly-name="Icon">
+                <prop name="background" lg-value="var(--section-headline-section-arrow-background-color)" value="var(--section-headline-section-arrow-background-color)"/>
+              </selector>
+            </selector>
+            <selector query=".header" friendly-name="Header">
+              <prop name="background-color" lg-value="var(--header-header-background-color)" value="var(--header-header-background-color)"/>
+              <prop name="border-color" lg-value="var(--header-header-border-color-bottom)" value="var(--header-header-border-color-bottom)"/>
+              <selector query=".text-links" friendly-name="Text Links">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                <prop name="gap" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+                <prop name="line-height" lg-value="var(--line-height-18)" value="var(--line-height-16)"/>
+                <prop name="color" lg-value="var(--header-header-link-text-color)" value="var(--header-header-link-text-color)"/>
+              </selector>
+              <selector query=".navigation-links" friendly-name="Navigation Links">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-semibold)" value="var(--font-weight-semibold)"/>
+                <prop name="font-size" lg-value="var(--font-size-16)" value="var(--font-size-14)"/>
+                <prop name="padding-top" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="padding-left" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="gap" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="line-height" lg-value="var(--line-height-16)" value="var(--line-height-14)"/>
+                <prop name="padding-bottom" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="padding-right" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="color" lg-value="var(--header-navigation-navigation-section-link-text-color)" value="var(--header-navigation-navigation-section-link-text-color)"/>
+                <prop name="background-color" lg-value="var(--header-navigation-navigation-background-color)" value="var(--header-navigation-navigation-background-color)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="background-color" lg-value="var(--header-navigation-navigation-section-link-background-color-hover)" value="var(--header-navigation-navigation-section-link-background-color-hover)"/>
+                  <prop name="color" lg-value="var(--header-navigation-navigation-section-link-text-color-hover)" value="var(--header-navigation-navigation-section-link-text-color-hover)"/>
+                </selector>
+              </selector>
+              <selector query=".dropdown-links" friendly-name="Dropdown Links">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-medium)" value="var(--font-weight-medium)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                <prop name="padding-top" lg-value="var(--spacing-12)" value="var(--spacing-12)"/>
+                <prop name="padding-left" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="line-height" lg-value="var(--line-height-16)" value="var(--line-height-14)"/>
+                <prop name="padding-bottom" lg-value="var(--spacing-12)" value="var(--spacing-12)"/>
+                <prop name="padding-right" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="color" lg-value="var(--header-dropdown-dropdown-link-text-color)" value="var(--header-dropdown-dropdown-link-text-color)"/>
+                <prop name="background-color" lg-value="var(--header-dropdown-dropdown-link-background-color)" value="var(--header-dropdown-dropdown-link-background-color)"/>
+                <prop name="border-color" lg-value="var(--header-dropdown-dropdown-divider-color)" value="var(--header-dropdown-dropdown-divider-color)"/>
+                <prop name="border-top-color" lg-value="var(--header-dropdown-dropdown-border-color)" value="var(--header-dropdown-dropdown-border-color)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="background-color" lg-value="var(--header-dropdown-dropdown-link-background-color-hover)" value="var(--header-dropdown-dropdown-link-background-color-hover)"/>
+                </selector>
+              </selector>
+              <selector query=".hamburger-icon" friendly-name="Hamburger Icon">
+                <prop name="color" lg-value="var(--header-header-hamburger-icon-color)" value="var(--header-header-hamburger-icon-color)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="color" lg-value="var(--header-header-hamburger-icon-color-hover)" value="var(--header-header-hamburger-icon-color-hover)"/>
+                </selector>
+              </selector>
+              <selector query=".search-icon" friendly-name="Search Icon">
+                <prop name="color" lg-value="var(--header-header-search-icon-color)" value="var(--header-header-search-icon-color)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="color" lg-value="var(--header-header-search-icon-color-hover)" value="var(--header-header-search-icon-color-hover)"/>
+                </selector>
+              </selector>
+            </selector>
+            <selector query=".drawer" friendly-name="Drawer">
+              <prop name="background-color" lg-value="var(--drawer-drawer-background-color)" value="var(--drawer-drawer-background-color)"/>
+              <selector query=".headline" friendly-name="Headline">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="font-size" lg-value="var(--font-size-36)" value="var(--font-size-28)"/>
+                <prop name="line-height" lg-value="var(--font-size-40)" value="var(--font-size-34)"/>
+                <prop name="color" lg-value="var(--drawer-drawer-headline-text-color)" value="var(--drawer-drawer-headline-text-color)"/>
+              </selector>
+              <selector query=".subheadline" friendly-name="Subheadline">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-medium)" value="var(--font-weight-medium)"/>
+                <prop name="font-size" lg-value="var(--font-size-20)" value="var(--font-size-16)"/>
+                <prop name="line-height" lg-value="var(--line-height-28)" value="var(--line-height-24)"/>
+                <prop name="color" lg-value="var(--drawer-drawer-subheadline-text-color)" value="var(--drawer-drawer-subheadline-text-color)"/>
+              </selector>
+              <selector query=".icon-email" friendly-name="Icon email">
+                <prop name="width" lg-value="86px" value="60px"/>
+                <prop name="height" lg-value="86px" value="60px"/>
+                <prop name="background-color" lg-value="var(--drawer-drawer-icon-background-color-email)" value="var(--drawer-drawer-icon-background-color-email)"/>
+              </selector>
+              <selector query=".icon-close" friendly-name="Icon Close">
+                <prop name="height" lg-value="24px" value="24px"/>
+                <prop name="width" lg-value="24px" value="24px"/>
+                <prop name="background-color" lg-value="var(--drawer-drawer-icon-background-color-close)" value="var(--drawer-drawer-icon-background-color-close)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="background-color" lg-value="var(--drawer-drawer-icon-background-color-close-hover)" value="var(--drawer-drawer-icon-background-color-close-hover)"/>
+                </selector>
+              </selector>
+            </selector>
+            <selector query=".footer" friendly-name="Footer">
+              <prop name="background-color" lg-value="var(--footer-footer-background-color)" value="var(--footer-footer-background-color)"/>
+              <selector query=".links" friendly-name="Links">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                <prop name="color" lg-value="var(--footer-footer-link-text-color)" value="var(--footer-footer-link-text-color)"/>
+                <prop name="line-height" lg-value="var(--line-height-18)" value="var(--line-height-16)"/>
+              </selector>
+              <selector query=".text" friendly-name="Text">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                <prop name="color" lg-value="var(--footer-footer-text-color)" value="var(--footer-footer-text-color)"/>
+                <prop name="line-height" lg-value="var(--line-height-18)" value="var(--line-height-16)"/>
+              </selector>
+              <selector query=".social-icons" friendly-name="Social Icons">
+                <prop name="color" lg-value="var(--footer-footer-social-icon-text-color)" value="var(--footer-footer-social-icon-text-color)"/>
+                <prop name="background-color" lg-value="var(--footer-footer-social-icon-background-color)" value="var(--footer-footer-social-icon-background-color)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="background-color" lg-value="var(--footer-footer-social-icon-background-color-hover)" value="var(--footer-footer-social-icon-background-color-hover)"/>
+                </selector>
+              </selector>
+            </selector>
+            <selector query=".hamburger" friendly-name="Hamburger">
+              <prop name="background-color" lg-value="var(--color-neutral-900)" value="var(--color-neutral-900)"/>
+              <selector query=".section-link" friendly-name="Section Link">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-14)"/>
+                <prop name="padding-top" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="padding-left" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="line-height" lg-value="var(--line-height-18)" value="var(--line-height-18)"/>
+                <prop name="padding-bottom" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="padding-right" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="color" lg-value="var(--hamburger-hamburger-link-color)" value="var(--hamburger-hamburger-link-color)"/>
+                <prop name="border-color" lg-value="var(--hamburger-hamburger-link-border-color)" value="var(--hamburger-hamburger-link-border-color)"/>
+              </selector>
+              <selector query=".text-link" friendly-name="Text Link">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-14)"/>
+                <prop name="line-height" lg-value="var(--line-height-18)" value="var(--line-height-18)"/>
+                <prop name="color" lg-value="var(--hamburger-hamburger-link-color)" value="var(--hamburger-hamburger-link-color)"/>
+              </selector>
+              <selector query=".sub-section-link" friendly-name="Sub-section Link">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                <prop name="padding-top" lg-value="var(--spacing-12)" value="var(--spacing-12)"/>
+                <prop name="padding-left" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+                <prop name="line-height" lg-value="var(--line-height-18)" value="var(--line-height-18)"/>
+                <prop name="padding-bottom" lg-value="var(--spacing-12)" value="var(--spacing-12)"/>
+                <prop name="padding-right" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              </selector>
+              <selector query=".folow-us" friendly-name="Folow us">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-14)"/>
+                <prop name="line-height" lg-value="var(--line-height-18)" value="var(--line-height-18)"/>
+                <prop name="color" lg-value="var(--hamburger-hamburger-link-color)" value="var(--hamburger-hamburger-link-color)"/>
+              </selector>
+              <selector query=".social-icons" friendly-name="Social Icons">
+                <prop name="background-color" lg-value="var(--hamburger-hamburger-social-icon-background-color)" value="var(--hamburger-hamburger-social-icon-background-color)"/>
+                <prop name="color" lg-value="var(--hamburger-hamburger-social-icon-text-color)" value="var(--hamburger-hamburger-social-icon-text-color)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="background-color" lg-value="var(--hamburger-hamburger-social-icon-background-color-hover)" value="var(--hamburger-hamburger-social-icon-background-color-hover)"/>
+                </selector>
+              </selector>
+              <selector query=".close-icon" friendly-name="Close Icon">
+                <prop name="background-color" lg-value="var(--hamburger-hamburger-close-icon-color)" value="var(--hamburger-hamburger-close-icon-color)"/>
+                <prop name="height" lg-value="24px" value="24px"/>
+                <prop name="width" lg-value="24px" value="24px"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="background-color" lg-value="var(--hamburger-hamburger-close-icon-color-hover)" value="var(--hamburger-hamburger-close-icon-color)"/>
+                </selector>
+              </selector>
+            </selector>
+            <selector query=".breadcrumb" friendly-name="Breadcrumb">
+              <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+              <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+              <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+              <prop name="line-height" lg-value="var(--line-height-14)" value="var(--line-height-14)"/>
+              <prop name="gap" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+              <selector query=".link" friendly-name="Link">
+                <prop name="color" lg-value="var(--breadcrumb-breadcrumb-link-color)" value="var(--breadcrumb-breadcrumb-link-color)"/>
+              </selector>
+              <selector query=".text" friendly-name="Text">
+                <prop name="color" lg-value="var(--breadcrumb-breadcrumb-text-color)" value="var(--breadcrumb-breadcrumb-text-color)"/>
+              </selector>
+              <selector query=".separator" friendly-name="Separator">
+                <prop name="color" lg-value="var(--breadcrumb-breadcrumb-icon-color)" value="var(--breadcrumb-breadcrumb-icon-color)"/>
+              </selector>
+            </selector>
+            <selector query=".e-commerce" friendly-name="E-commerce">
+              <prop name="padding-top" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+              <prop name="padding-left" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+              <prop name="gap" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              <prop name="background-color" lg-value="var(--e-commerce-e-commerce-background-color)" value="var(--e-commerce-e-commerce-background-color)"/>
+              <prop name="border-color" lg-value="var(--e-commerce-e-commerce-border-color)" value="var(--e-commerce-e-commerce-border-color)"/>
+              <prop name="padding-bottom" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+              <prop name="padding-right" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+              <selector query=".product-name" friendly-name="Product Name">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="line-height" lg-value="var(--font-size-36)" value="var(--unknown-variable)"/>
+                <prop name="font-size" lg-value="var(--font-size-28)" value="var(--unknown-variable)"/>
+                <prop name="color" lg-value="var(--e-commerce-e-commerce-product-name-text-color)" value="var(--e-commerce-e-commerce-product-name-text-color)"/>
+              </selector>
+              <selector query=".product-description" friendly-name="Product Description">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-14)"/>
+                <prop name="line-height" lg-value="var(--line-height-20)" value="var(--line-height-20)"/>
+                <prop name="color" lg-value="var(--e-commerce-e-commerce-product-description-text-color)" value="var(--e-commerce-e-commerce-product-description-text-color)"/>
+              </selector>
+              <selector query=".product-price" friendly-name="Product Price">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="font-size" lg-value="var(--font-size-28)" value="var(--font-size-24)"/>
+                <prop name="line-height" lg-value="var(--line-height-36)" value="var(--line-height-28)"/>
+                <prop name="color" lg-value="var(--e-commerce-e-commerce-product-price-text-color)" value="var(--e-commerce-e-commerce-product-price-text-color)"/>
+              </selector>
+            </selector>
+            <selector query=".in-line-recurculation" friendly-name="In-line Recurculation">
+              <prop name="padding-top" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              <prop name="padding-left" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              <prop name="gap" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              <prop name="border-radius" lg-value="var(--border-radius-12)" value="var(--border-radius-12)"/>
+              <prop name="padding-bottom" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              <prop name="padding-right" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              <prop name="background-color" lg-value="var(--in-line-recurculations-powered-recirculation-background-color-powered)" value="var(--in-line-recurculations-powered-recirculation-background-color-powered)"/>
+              <prop name="border-color" lg-value="var(--in-line-recurculations-powered-recirculation-border-color-powered)" value="var(--in-line-recurculations-powered-recirculation-border-color-powered)"/>
+              <selector query=".title" friendly-name="Title">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="font-size" lg-value="var(--font-size-20)" value="var(--font-size-20)"/>
+                <prop name="line-height" lg-value="var(--line-height-24)" value="var(--line-height-24)"/>
+                <prop name="border-bottom" lg-value="var(--border-width-1)" value="var(--border-width-1)"/>
+                <prop name="border-color" lg-value="var(--in-line-recurculations-powered-recirculation-header-divider-background-color-powered)" value="var(--in-line-recurculations-powered-recirculation-header-divider-background-color-powered)"/>
+                <prop name="color" lg-value="var(--in-line-recurculations-powered-recirculation-headline-text-color-powered)" value="var(--in-line-recurculations-powered-recirculation-headline-text-color-powered)"/>
+                <prop name="content" lg-value="Go Deeper" value="Go Deeper"/>
+              </selector>
+              <selector query=".headline" friendly-name="Headline">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="line-height" lg-value="var(--line-height-20)" value="var(--line-height-20)"/>
+                <prop name="font-size" lg-value="var(--font-size-16)" value="var(--font-size-16)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-medium)" value="var(--font-weight-medium)"/>
+                <prop name="color" lg-value="var(--in-line-recurculations-powered-recirculation-article-headline-text-color-powered)" value="var(--in-line-recurculations-powered-recirculation-article-headline-text-color-powered)"/>
+              </selector>
+              <selector query=".header" friendly-name="Header">
+                <prop name="gap" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              </selector>
+              <selector query=".divider" friendly-name="Divider">
+                <prop name="height" lg-value="var(--border-width-1)" value="var(--border-width-1)"/>
+                <prop name="background-color" lg-value="var(--in-line-recurculations-powered-recirculation-border-color-powered)" value="var(--in-line-recurculations-powered-recirculation-border-color-powered)"/>
+              </selector>
+              <selector query=".powered-label" friendly-name="Powered Label">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="font-size" lg-value="var(--font-size-10)" value="var(--font-size-10)"/>
+                <prop name="line-height" lg-value="var(--font-size-12)" value="var(--font-size-12)"/>
+                <prop name="padding-top" lg-value="var(--spacing-4)" value="var(--spacing-4)"/>
+                <prop name="gap" lg-value="var(--spacing-4)" value="var(--spacing-4)"/>
+                <prop name="border-radius" lg-value="var(--border-radius-8)" value="var(--border-radius-8)"/>
+                <prop name="border-width" lg-value="var(--border-width-1)" value="var(--border-width-1)"/>
+                <prop name="padding-left" lg-value="var(--spacing-4)" value="var(--spacing-4)"/>
+                <prop name="background-color" lg-value="var(--in-line-recurculations-powered-label-label-background-color)" value="var(--in-line-recurculations-powered-label-label-background-color)"/>
+                <prop name="border-color" lg-value="var(--in-line-recurculations-powered-label-label-border-color)" value="var(--in-line-recurculations-powered-label-label-border-color)"/>
+                <prop name="color" lg-value="var(--in-line-recurculations-powered-label-label-text-color)" value="var(--in-line-recurculations-powered-label-label-text-color)"/>
+                <prop name="padding-bottom" lg-value="var(--spacing-4)" value="var(--spacing-4)"/>
+                <prop name="padding-right" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+              </selector>
+              <selector query=".powered-icon" friendly-name="Powered Icon">
+                <prop name="color" lg-value="var(--in-line-recurculations-powered-label-label-icon-background-color)" value="var(--in-line-recurculations-powered-label-label-icon-background-color)"/>
+              </selector>
+            </selector>
+            <selector query=".top-5" friendly-name="Top 5">
+              <prop name="padding-top" lg-value="var(--spacing-32)" value="var(--spacing-24)"/>
+              <prop name="padding-left" lg-value="80px" value="var(--spacing-16)"/>
+              <prop name="gap" lg-value="var(--spacing-32)" value="var(--spacing-24)"/>
+              <prop name="background-color" lg-value="var(--top-5-top-5-background-color)" value="var(--top-5-top-5-background-color)"/>
+              <prop name="padding-bottom" lg-value="var(--spacing-32)" value="var(--spacing-24)"/>
+              <prop name="padding-right" lg-value="80px" value="var(--spacing-16)"/>
+              <selector query=".title" friendly-name="Title">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="font-size" lg-value="var(--font-size-28)" value="var(--font-size-24)"/>
+                <prop name="line-height" lg-value="var(--line-height-34)" value="var(--line-height-28)"/>
+                <prop name="color" lg-value="var(--top-5-top-5-title-text-color)" value="var(--top-5-top-5-title-text-color)"/>
+              </selector>
+              <selector query=".discover-more---links" friendly-name="Discover More - Links">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-16)" value="var(--font-size-16)"/>
+                <prop name="line-height" lg-value="var(--line-height-20)" value="var(--line-height-20)"/>
+                <prop name="color" lg-value="var(--top-5-top-5-card-link-text-color)" value="var(--top-5-top-5-card-link-text-color)"/>
+              </selector>
+              <selector query=".divider" friendly-name="Divider">
+                <prop name="border-color" lg-value="var(--top-5-top-5-divider-background-color)" value="var(--top-5-top-5-divider-background-color)"/>
+              </selector>
+              <selector query=".headline" friendly-name="Headline">
+                <prop name="color" lg-value="var(--top-5-top-5-card-headline-text-color)" value="var(--top-5-top-5-card-headline-text-color)"/>
+              </selector>
+              <selector query=".date" friendly-name="Date">
+                <prop name="color" lg-value="var(--top-5-top-5-card-date-text-color)" value="var(--top-5-top-5-card-date-text-color)"/>
+              </selector>
+              <selector query=".number" friendly-name="Number">
+                <prop name="background-color" lg-value="var(--top-5-top-5-card-number-background-color)" value="var(--top-5-top-5-card-number-background-color)"/>
+                <prop name="color" lg-value="var(--top-5-top-5-card-number-text-color)" value="var(--top-5-top-5-card-number-text-color)"/>
+                <prop name="line-height" lg-value="var(--line-height-24)" value="var(--line-height-20)"/>
+                <prop name="font-size" lg-value="var(--font-size-20)" value="var(--font-size-18)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+              </selector>
+            </selector>
+            <selector query=".event-date" friendly-name="Event Date">
+              <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+              <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+              <prop name="gap" lg-value="var(--spacing-4)" value="var(--spacing-4)"/>
+              <prop name="border-radius" lg-value="var(--border-radius-0)" value="var(--border-radius-0)"/>
+              <prop name="padding-right" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+              <prop name="padding-left" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+              <prop name="padding-bottom" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+              <prop name="padding-top" lg-value="var(--spacing-8)" value="var(--spacing-8)"/>
+              <variant name="Type Variation">
+                <selector query="&amp;.month" friendly-name="Month">
+                  <prop name="font-size" lg-value="var(--font-size-12)" value="var(--font-size-10)"/>
+                  <prop name="line-height" lg-value="var(--font-size-16)" value="var(--font-size-14)"/>
+                  <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                </selector>
+                <selector query="&amp;.day" friendly-name="Day">
+                  <prop name="font-size" lg-value="var(--font-size-24)" value="var(--font-size-18)"/>
+                  <prop name="line-height" lg-value="var(--unknown-variable)" value="var(--font-size-20)"/>
+                  <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                </selector>
+                <selector query="&amp;.year" friendly-name="Year">
+                  <prop name="font-size" lg-value="var(--font-size-12)" value="var(--font-size-10)"/>
+                  <prop name="line-height" lg-value="var(--font-size-16)" value="var(--font-size-14)"/>
+                  <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                </selector>
+              </variant>
+            </selector>
+            <selector query=".author-popup" friendly-name="Author popup">
+              <prop name="padding-top" lg-value="var(--spacing-24)" value="var(--spacing-24)"/>
+              <prop name="background" lg-value="var(--author-popup-author-popup-background-color)" value="var(--author-popup-author-popup-background-color)"/>
+              <prop name="border-color" lg-value="var(--author-popup-author-popup-border-color)" value="var(--author-popup-author-popup-border-color)"/>
+              <prop name="padding-bottom" lg-value="var(--spacing-24)" value="var(--spacing-24)"/>
+              <prop name="padding-left" lg-value="var(--spacing-24)" value="var(--spacing-24)"/>
+              <prop name="padding-right" lg-value="var(--spacing-24)" value="var(--spacing-24)"/>
+              <prop name="gap" lg-value="var(--spacing-16)" value="var(--spacing-16)"/>
+              <selector query=".author-name" friendly-name="Author name">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-medium)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-20)" value="var(--font-size-18)"/>
+                <prop name="line-height" lg-value="var(--line-height-24)" value="var(--line-height-20)"/>
+                <prop name="color" lg-value="var(--author-popup-author-popup-author-name-text-color)" value="var(--author-popup-author-popup-author-name-text-color)"/>
+              </selector>
+              <selector query=".bio" friendly-name="Bio">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                <prop name="line-height" lg-value="var(--font-size-20)" value="var(--font-size-18)"/>
+                <prop name="color" lg-value="var(--author-popup-author-popup-author-bio-text-color)" value="var(--author-popup-author-popup-author-bio-text-color)"/>
+              </selector>
+              <selector query=".link-full-bio" friendly-name="Link Full Bio">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-medium)" value="var(--font-weight-medium)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                <prop name="line-height" lg-value="var(--font-size-16)" value="var(--font-size-14)"/>
+                <prop name="color" lg-value="var(--author-popup-author-popup-full-bio-text-color)" value="var(--author-popup-author-popup-full-bio-text-color)"/>
+              </selector>
+              <selector query=".role" friendly-name="Role">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                <prop name="line-height" lg-value="var(--font-size-18)" value="var(--font-size-16)"/>
+                <prop name="color" lg-value="var(--author-popup-author-popup-author-role-text-color)" value="var(--author-popup-author-popup-author-role-text-color)"/>
+              </selector>
+              <selector query=".follow-label" friendly-name="Follow label">
+                <prop name="font-family" lg-value="var(--font-family-secondary)" value="var(--font-family-secondary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                <prop name="line-height" lg-value="var(--font-size-16)" value="var(--font-size-14)"/>
+                <prop name="color" lg-value="var(--author-popup-author-popup-follow-text-color)" value="var(--author-popup-author-popup-follow-text-color)"/>
+              </selector>
+              <selector query=".icon-close" friendly-name="Icon Close">
+                <prop name="background-color" lg-value="var(--author-popup-author-popup-background-color-close)" value="var(--author-popup-author-popup-background-color-close)"/>
+                <selector query="&amp;:hover" friendly-name="When hovered">
+                  <prop name="background-color" lg-value="var(--author-popup-author-popup-background-color-close-hover)" value="var(--author-popup-author-popup-background-color-close-hover)"/>
+                </selector>
+              </selector>
+            </selector>
+            <selector query=".author-page" friendly-name="Author page">
+              <prop name="background-color" lg-value="var(--basics-surface-background-color-primary)" value="var(--basics-surface-background-color-primary)"/>
+              <selector query=".author-name" friendly-name="Author name">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-bold)" value="var(--font-weight-bold)"/>
+                <prop name="font-size" lg-value="var(--font-size-36)" value="var(--font-size-28)"/>
+                <prop name="line-height" lg-value="var(--font-size-42)" value="var(--font-size-44)"/>
+                <prop name="color" lg-value="var(--author-popup-author-popup-author-name-text-color)" value="var(--author-popup-author-popup-author-name-text-color)"/>
+              </selector>
+              <selector query=".role" friendly-name="Role">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-14)" value="var(--font-size-12)"/>
+                <prop name="line-height" lg-value="var(--font-size-18)" value="var(--font-size-16)"/>
+                <prop name="color" lg-value="var(--author-popup-author-popup-author-role-text-color)" value="var(--author-popup-author-popup-author-role-text-color)"/>
+              </selector>
+              <selector query=".bio" friendly-name="Bio">
+                <prop name="font-family" lg-value="var(--font-family-primary)" value="var(--font-family-primary)"/>
+                <prop name="font-weight" lg-value="var(--font-weight-regular)" value="var(--font-weight-regular)"/>
+                <prop name="font-size" lg-value="var(--font-size-16)" value="var(--font-size-14)"/>
+                <prop name="line-height" lg-value="var(--line-height-20)" value="var(--font-size-18)"/>
+                <prop name="color" lg-value="var(--author-popup-author-popup-author-bio-text-color)" value="var(--author-popup-author-popup-author-bio-text-color)"/>
+              </selector>
+            </selector>
+            <selector query=".page-container" friendly-name="Page Container">
+              <prop name="background-color" lg-value="var(--basics-surface-background-color-primary)" value="var(--basics-surface-background-color-primary)"/>
+            </selector>
+          </layer>
+          <layer name="fonts">
+            <font weight="400,300,500,600,700,800" style="normal" name="Open Sans" data-rm-friendly-name="Open Sans" src="https://fonts.gstatic.com/s/opensans/v44/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTS-mu0SC55I.woff2" unicode_range="U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;" format="woff2" priority="high"/>
+            <font weight="400,100,200,300,500,600,700,800,900" style="normal" name="Roboto" data-rm-friendly-name="Roboto" src="https://fonts.gstatic.com/s/roboto/v50/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" unicode_range="U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;" format="woff2" priority="high"/>
+            <font weight="400,200,100,300,500,600,800,700,900" style="normal" name="Font Awesome" data-rm-friendly-name="Font Awesome" src=" /static/fonts/fontawesome/4.6.3/fontawesome-webfont.woff2?v=4.6.3" format="woff2"/>
+          </layer>
+        </design_system>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

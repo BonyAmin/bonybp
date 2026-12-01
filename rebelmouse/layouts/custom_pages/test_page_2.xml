@@ -1,0 +1,27 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="test page 2">
+    <abtests>
+      <abtest id="4e322136-db94-48ad-9365-935ed0d6ae12" name="Primary" is_draft="false" query-param="test" query-value="1" data-rm-created-by="27443231" data-rm-created-on="Thu Apr 16 2026 19:59:28 GMT+0600 (Bangladesh Standard Time)">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <heading headline_text="Hello World from test page 2!"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="test page 2 | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="test page 2"/>
+            <add_to_content name="sharing_texts.facebook_desc"/>
+            <add_to_content name="og.image_url"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

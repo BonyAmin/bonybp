@@ -1,0 +1,185 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="search_widget" type="components_2" path="/Interactive/" previewUrl="https://assets.rbl.ms/66892789/origin.png">
+    <rm_component removable="false" type="Search Widget">
+      <interface removable="false">
+        <props_definitions>
+          <prop_definition name="placeholder" friendly_name="Placeholder" type="string" description="Defines hint text displayed when the search input is empty." default_value="Search..."/>
+          <prop_definition name="button_text" friendly_name="Button Description" type="string" description="Defines descriptive text that explains the search button's purpose for accessibility tools." default_value="Search"/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition type="inline_rich_text" grid_placement="1, 1, 6, 1" name="button_label" label="Label" description="Displays the text label of the search button."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Search Widget">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="f8e00c03-e9bb-47b1-97ab-e22121f8e918" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Mon May 25 2026 20:04:11 GMT+0100 (West Africa Time)" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <div class="search_widget_component">
+                  <form class="search-widget-form" action="/search/" role="search">
+                    <i class="search_icon"/>
+                    <input placeholder="{{props.placeholder}}" name="q" type="text" class="js-search-input text-fields large default border-radius-sm border-divider-strong text-color-tertiary text-size-md font-secondary"/>
+                    <create_element type="Button" accessibility_title="{{props.button_text}}" id="search_btn" btype="primary" url="">
+                      <slot_content name="text">
+        <span>
+          <slot name="button_label">
+            <span>Search</span>
+          </slot>
+        </span>
+      </slot_content>
+                    </create_element>
+                  </form>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('#search_btn', function (element) {
+  element.addEventListener('click', function (e) {
+    const search_form = element.closest('form');
+    const search_inputValue = search_form?.querySelector('input')?.value || '';
+    if (!search_inputValue) {
+      return;
+    }
+    location.href = `/search/?q=${search_inputValue}`;
+  });
+});
+
+REBELMOUSE_STDLIB.createElementChangeListener('.search-widget form', function (formElement) {
+  var searchInput = formElement.querySelector('input[type="text"]');
+  if (searchInput) {
+    var inputPlaceholder = searchInput.getAttribute('placeholder');
+    var tooltip = document.createElement('div');
+    tooltip.className = 'search-tooltip';
+    tooltip.textContent = 'Please enter at least 3 characters.';
+    formElement.parentNode.insertBefore(tooltip, formElement.nextSibling);
+
+    formElement.onsubmit = function (event) {
+      event.preventDefault();
+      var inputValue = searchInput.value.trim();
+
+      // Check if input value is empty
+      if (inputValue === '' || inputValue === null) {
+        searchInput.setAttribute('placeholder', inputPlaceholder);
+        formElement.classList.add('show-error');
+        return false; // Prevent form submission
+      }
+      // Check if input value is less than 3 characters
+      else if (inputValue.length < 3) {
+        tooltip.classList.add('show');
+        formElement.classList.add('show-error');
+        return false; // Prevent form submission
+      } else {
+        formElement.classList.remove('show-error');
+        formElement.submit();
+        return true;
+        // Proceed with form submission
+        console.log('Form submitted successfully!');
+        // Uncomment the line below to submit the form programmatically
+        // formElement.submit();
+      }
+    };
+
+    // Hide tooltip and error state when input field gains focus
+    searchInput.addEventListener('focus', function () {
+      tooltip.classList.remove('show');
+      formElement.classList.remove('show-error');
+    });
+  }
+});
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.search_widget_component {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  .search-widget-form {
+    display: flex;
+    gap: var(--spacing-sm, 12px);
+    position: relative;
+  }
+  .search-widget-form input {
+    width: 100%;
+    /* height: auto; */
+    height: var(--spacing-52, 52px);
+    border-width: 1px;
+    border-style: solid;
+    /* padding-left: 44px; */
+    padding: 0 var(--spacing-16, 16px);
+  }
+  .search_icon {
+    position: absolute;
+    display: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'
+  viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.91602 3.91602C5.80355 2.02848 8.86344 2.02848 10.751 3.91602C12.4937
+  5.65889 12.6275 8.40214 11.1514 10.2979L10.8633 10.667L11.2139 10.9785C11.217 10.9813 11.2204 10.9841 11.2236
+  10.9873L14.0508 13.8154C14.1158 13.8806 14.1158 13.9858 14.0508 14.0508C13.9857 14.1158 13.8805 14.1158 13.8154
+  14.0508L10.9863 11.2227C10.9839 11.2202 10.9815 11.2171 10.9795 11.2148L10.6689 10.8623L10.2979 11.1514C8.40213
+  12.6274 5.65888 12.4937 3.91602 10.751C2.02848 8.86344 2.02848 5.80355 3.91602 3.91602ZM10.5156 4.15137C8.75829 2.394
+  5.90872 2.39401 4.15137 4.15137C2.394 5.90873 2.39401 8.75823 4.15137 10.5156C5.90873 12.2728 8.75835 12.2729 10.5156
+  10.5156C12.2729 8.75829 12.2728 5.90873 10.5156 4.15137Z' fill='%23757575' stroke='%23757575'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 16px;
+  }
+  #search_btn {
+    background-image: url("data:image/svg+xml,%3Csvg
+  xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath
+  fill-rule='evenodd' clip-rule='evenodd' d='M18.319 14.4324C20.7628 11.2939 20.542 6.75323 17.6569 3.86805C14.5327
+  0.743854 9.46734 0.743854 6.34315 3.86805C3.21895 6.99225 3.21895 12.0576 6.34315 15.1818C9.22833 18.067 13.769
+  18.2877 16.9075 15.844C16.921 15.8593 16.9351 15.8743 16.9497 15.8889L21.1924 20.1315C21.5829 20.5221 22.2161 20.5221
+  22.6066 20.1315C22.9971 19.741 22.9971 19.1079 22.6066 18.7173L18.364 14.4747C18.3493 14.4601 18.3343 14.446 18.319
+  14.4324ZM16.2426 5.28227C18.5858 7.6254 18.5858 11.4244 16.2426 13.7676C13.8995 16.1107 10.1005 16.1107 7.75736
+  13.7676C5.41421 11.4244 5.41421 7.6254 7.75736 5.28227C10.1005 2.93912 13.8995 2.93912 16.2426 5.28227Z'
+  fill='white'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 46%;
+    width: var(--spacing-52, 52px);
+    height: var(--spacing-52, 52px);
+    padding: 0 var(--spacing-32, 32px) 0 var(--spacing-32, 32px);
+    box-sizing: border-box;
+  }
+  .btn_text {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .search_widget_component {
+    #search_btn {
+      background-image: none;
+      width: auto;
+    }
+    .btn_text {
+      display: block;
+    }
+    .search_icon {
+      width: 24px;
+      height: 24px;
+    }
+    .search-widget-form input {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+  }
+}
+/* @media (min-width: 1024px) {
+  .search_widget_component {
+    max-width: unset;
+  }
+} */
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

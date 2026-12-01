@@ -1,0 +1,295 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Zigzag_Card" type="components_2" path="/Cards/" previewUrl="https://assets.rbl.ms/66892872/origin.png">
+    <rm_component removable="false" type="Zigzag Card">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition type="string" name="orientation" friendly_name="Orientation" description="Positions the text content on the left or right side of the card." default_value="left">
+            <dropdown removable="false">
+              <dropdown_item caption="Text left" value="left"/>
+              <dropdown_item caption="Text right" value="right"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="vertical_align" friendly_name="Vertical Alignment" description="Aligns content vertically within each column (top, center, bottom, or stretched)." default_value="start">
+            <dropdown removable="false">
+              <dropdown_item caption="Top" value="start"/>
+              <dropdown_item caption="Center" value="center"/>
+              <dropdown_item caption="Bottom" value="end"/>
+              <dropdown_item caption="Stretch" value="stretch"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="horizontal_align" friendly_name="Horizontal Alignment" description="Aligns content horizontally within each column (left, center, right, or stretched)." default_value="start">
+            <dropdown removable="false">
+              <dropdown_item caption="Left" value="start"/>
+              <dropdown_item caption="Center" value="center"/>
+              <dropdown_item caption="Right" value="end"/>
+              <dropdown_item caption="Stretch" value="stretch"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="color_scheme" friendly_name="Color Scheme" description="Applies a color scheme ranging from lightest to darkest, including the default scheme." default_value="default">
+            <dropdown removable="false">
+              <dropdown_item caption="Lightest" value="lightest"/>
+              <dropdown_item caption="Lighter" value="lighter"/>
+              <dropdown_item caption="Darker" value="darker"/>
+              <dropdown_item caption="Darkest" value="darkest"/>
+              <dropdown_item caption="Default" value="default"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="boolean" name="transparent" friendly_name="Transparent Background" description="Displays the card with a transparent or solid background." default_value="false"/>
+          <prop_definition type="string" name="text_size" friendly_name="Text Size" description="Adjusts the size of text throughout the component, from small to extra large." default_value="text-regular">
+            <dropdown removable="false">
+              <dropdown_item caption="Small" value="text-small"/>
+              <dropdown_item caption="Regular" value="text-regular"/>
+              <dropdown_item caption="Large" value="text-large"/>
+              <dropdown_item caption="Extra Large" value="text-extra-large"/>
+            </dropdown>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition type="inline_rich_text" grid_placement="1, 1, 6, 1" name="headline" label="Headline" description="Displays the main title and most prominent piece of text in the card."/>
+          <slot_definition type="block_rich_text" grid_placement="1, 2, 6, 1" name="description" label="Description" description="Displays supporting text that provides additional details or context for the headline.">
+            <preview_data>
+              <slot_content>
+     <p>
+      <span>
+       Add a short description here to support the headline and explain the content.
+      </span>
+     </p>
+    </slot_content>
+            </preview_data>
+          </slot_definition>
+          <slot_definition type="component" grid_placement="1, 3, 6, 1" name="cta" label="CTA" description="Displays call-to-action buttons that encourage users to take the next step. Supports up to 2 buttons." max_children="2" min_children="0" allowed_components="Button"/>
+          <slot_definition type="component" grid_placement="1, 4, 6, 1" name="media" label="Media" description="Displays supporting media such as an image, video, or map alongside the content. Supports 1 media item." allowed_components="Image,YouTube_Embed,Vimeo_Embed,Google_Map_Embed" max_children="1" min_children="0"/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins removable="false">
+        <skin name="outlined" description="Subtle skin." type="Zigzag Card">
+          <abtests>
+            <abtest name="Final" query-param="v" query-value="final" id="d28296b0-bc50-4225-87bf-2b5eb2e9eef0" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Tue Jun 02 2026 19:50:00 GMT+0100 (West Africa Time)" utm_campaign="v,final" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="Wed, 06 May 2026 08:56:02 GMT" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <div class="zigzag_card p-16 {{props.color_scheme}} {{'transparent' if props.transparent else ''}} {{props.orientation}} {{props.text_size}} font-primary" data-vertical-align="{{props.vertical_align}}" data-horizontal-align="{{props.horizontal_align}}">
+                  <div class="zigzag_card_body gap-16">
+                    <div class="zigzag_card_content gap-16">
+                      <h3 class="headline m-none">
+                        <slot name="headline">
+                          <span>Headline goes here</span>
+                        </slot>
+                      </h3>
+                      <div class="description font-secondary">
+                        <slot name="description">
+                          <p>Add a short description here to support the headline and explain the content.</p>
+                        </slot>
+                      </div>
+                      <div class="cta">
+                        <slot name="cta">
+                          <create_element type="Button"/>
+                        </slot>
+                      </div>
+                    </div>
+                    <div class="media">
+                      <slot name="media">
+                        <create_element type="Image">
+                          <slot_content name="image">
+            <img class="element__img" width="251" height="167" data-og-width="251" data-og-height="167" src="/media-library/image.png?id=65578641" alt="16x9"/>
+          </slot_content>
+                        </create_element>
+                      </slot>
+                    </div>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.zigzag_card {
+  border-radius: var(--border-radius-card-widget);
+  border-width: var(--border-width-1);
+  border-color: var(--colors-dark-100);
+  border-style: solid;
+  .zigzag_card_body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+    align-items: start;
+    height: 100%;
+  }
+  .zigzag_card_content {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .headline {
+    display: grid;
+    font-family: var(--font-family-font-primary);
+    font-style: normal;
+    font-weight: 700;
+    margin: 0;
+    u {
+      text-decoration: none;
+      color: var(--colors-primary-accent);
+    }
+  }
+  .description {
+    display: grid;
+    align-items: center;
+    font-family: var(--font-family-font-secondary);
+    font-style: normal;
+    font-weight: 400;
+    margin: 0;
+    p {
+      margin: 0;
+    }
+  }
+  .headline,
+  .description {
+    a {
+      color: var(--colors-primary-accent);
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  .cta {
+    display: flex;
+    width: fit-content;
+  }
+  .media {
+    display: grid;
+    width: 100%;
+    height: fit-content;
+    max-width: 100%;
+  }
+  &.left {
+    .zigzag_card_content {
+      order: 1;
+    }
+    .media {
+      order: 2;
+    }
+  }
+  &.right {
+    .zigzag_card_content {
+      order: 2;
+    }
+    .media {
+      order: 1;
+    }
+  }
+  &.lightest {
+    background-color: var(--colors-primary-accent-100);
+    .tag.show_bg {
+      background: color-mix(in srgb, var(--colors-primary-accent-300) 50%, transparent);
+    }
+  }
+  &.lighter {
+    background-color: var(--colors-primary-accent-300);
+    .tag.show_bg {
+      background: color-mix(in srgb, var(--colors-primary-accent-400) 50%, transparent);
+    }
+  }
+  &.darker {
+    background-color: var(--colors-primary-accent-400);
+    .tag.show_bg {
+      background: color-mix(in srgb, var(--colors-primary-accent-100) 50%, transparent);
+    }
+    span.button {
+      background-color: var(--colors-white);
+      color: var(--colors-primary-accent-400);
+    }
+  }
+  &.darkest {
+    background-color: var(--colors-primary-accent);
+    .tag.show_bg {
+      background: color-mix(in srgb, var(--colors-primary-accent-100) 50%, transparent);
+    }
+    span.button {
+      background-color: var(--colors-white);
+      color: var(--colors-primary-accent);
+    }
+  }
+  &.transparent {
+    background: transparent;
+    border: 0;
+  }
+  @media (min-width: 1024px) {
+    .zigzag_card_body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+}
+.zigzag_card {
+  &[data-vertical-align="center"] {
+    .media,
+    .zigzag_card_body,
+    .zigzag_card_content {
+      align-self: center;
+    }
+  }
+  &[data-vertical-align="start"] {
+    .media,
+    .zigzag_card_body,
+    .zigzag_card_content {
+      align-self: start;
+    }
+  }
+  &[data-vertical-align="end"] {
+    .media,
+    .zigzag_card_body,
+    .zigzag_card_content {
+      align-self: end;
+    }
+  }
+  &[data-vertical-align="stretch"] {
+    .media,
+    .zigzag_card_body,
+    .zigzag_card_content {
+      align-self: stretch;
+    }
+  }
+  &[data-horizontal-align="center"] {
+    .media,
+    .zigzag_card_body,
+    .zigzag_card_content {
+      /* justify-self: center; */
+      justify-items: center;
+      text-align: center;
+    }
+  }
+  &[data-horizontal-align="start"] {
+    .media,
+    .zigzag_card_body,
+    .zigzag_card_content {
+      /* justify-self: start; */
+      justify-items: start;
+      text-align: left;
+    }
+  }
+  &[data-horizontal-align="end"] {
+    .media,
+    .zigzag_card_body,
+    .zigzag_card_content {
+      /* justify-self: end; */
+      justify-items: end;
+      text-align: right;
+    }
+  }
+  &[data-horizontal-align="stretch"] {
+    .media,
+    .zigzag_card_body,
+    .zigzag_card_content {
+      /* justify-self: stretch; */
+      justify-items: stretch;
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

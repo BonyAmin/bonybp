@@ -1,0 +1,159 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Button" type="components_2" path="/Interactive/" previewUrl="https://assets.rbl.ms/66892738/origin.png">
+    <rm_component removable="false" type="Button">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <!-- Content -->
+          <prop_definition name="accessibility_title" friendly_name="Tooltip" type="string" description="Defines the tooltip text displayed when hovering over the button." default_value=""/>
+          <prop_definition name="url" friendly_name="URL" type="string" description="Defines the destination URL when the button is clicked." default_value="javascript:void(0)"/>
+          <!-- Appearance -->
+          <prop_definition name="btype" friendly_name="Color Scheme" type="string" description="Applies a visual style to the button ( primary, secondary, tertiary, disabled, and video button variants)." default_value="primary">
+            <dropdown>
+              <dropdown_item caption="Primary" value="primary"/>
+              <dropdown_item caption="Secondary" value="secondary"/>
+              <dropdown_item caption="Tertiary" value="tertiary"/>
+              <dropdown_item caption="Disabled" value="disabled"/>
+              <dropdown_item caption="video" value="video_btn"/>
+            </dropdown>
+            <preview_data value="tertiary"/>
+          </prop_definition>
+          <prop_definition name="size" friendly_name="Size" type="string" description="Adjusts the button's size, including its spacing and text size." default_value="btn-lg">
+            <dropdown>
+              <dropdown_item caption="Extra Large" value="btn-xl"/>
+              <dropdown_item caption="Large" value="btn-lg"/>
+              <dropdown_item caption="Small" value="btn-md"/>
+              <dropdown_item caption="Extra Small" value="btn-sm"/>
+            </dropdown>
+          </prop_definition>
+          <!-- <prop_definition type="string" name="theme" friendly_name="Theme" description="The visual theme of the button" default_value="none">
+   <dropdown removable="false">
+    <dropdown_item caption="Same As Parent" value="none"/>
+    <dropdown_item caption="Blue" value="blue"/>
+    <dropdown_item caption="Dark Blue" value="dark-blue"/>
+    <dropdown_item caption="White" value="white"/>
+    <dropdown_item caption="Light Blue" value="light-blue"/>
+   </dropdown>
+  </prop_definition> -->
+          <prop_definition type="string" name="id" friendly_name="Button Id" description="Defines a unique identifier that can be used to target the button with CSS, JavaScript, or analytics."/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition type="inline_rich_text" grid_placement="1, 1, 6, 1" name="text" label="Button Text" description="Displays the text label of the button." disable_toolbar="true"/>
+        </slot_definitions>
+        <visual_preview>
+  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160"&gt;
+&lt;rect width="240" height="160" fill="#FADADD"/&gt;
+&lt;rect x="0.0" y="0.0" width="132.0" height="4.0" rx="1" fill="#F0A0A8" opacity="0.85"/&gt;
+&lt;rect x="0.0" y="7.0" width="166.1" height="4.0" rx="1" fill="#F0A0A8" opacity="0.85"/&gt;
+&lt;rect x="0.0" y="14.0" width="110.0" height="4.0" rx="1" fill="#F0A0A8" opacity="0.85"/&gt;
+&lt;/svg&gt;
+ </visual_preview>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Button">
+          <abtests>
+            <abtest name="Final DS" query-param="v" query-value="final" id="33b7e7a4-0bf6-45d4-a628-389997a17798" data-rm-current-child-index="2" data-rm-created-by="27424535" data-rm-created-on="Mon May 25 2026 21:13:31 GMT+0100 (West Africa Time)" data-rm-abtest-source="css:test" data-rm-abtest-source-modified-date="Thu, 07 May 2026 06:34:22 GMT" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <!-- <div class="btn_component {{props.theme}}"> -->
+                <div class="btn_component">
+                  <div title="{{props.accessibility_title}} {{props.btype}} button" class=" {{props.size}} b-{{props.btype}} {{'text-color-inverse bg-accent-primary' if props.btype == 'primary' else ''}} {{'text-color-accent-primary border-accent-primary bg-inverse' if props.btype == 'secondary' else ''}} {{'text-color-light-900 bg-accent-secondary text-color-inverse' if props.btype == 'tertiary' else ''}} {{'bg-accent-disabled border-disabled text-color-disabled' if props.btype == 'disabled' else ''}} border font-primary py-16 px-32 button font-weight-semibold" data-video="{{props.url}}" data-title="{{props.accessibility_title}}" role="button" id="{{props.id}}">
+                    <if condition="props.btype == 'video_btn'">
+                      <span class="icon icon-video left"/>
+                    </if>
+                    <dynamic_tag tag="{{'a' if (props.btype != 'video_btn' and props.url) else 'span'}}" href="{{props.url}}" class="btn_text">
+                      <slot name="text">
+                        <span>Label</span>
+                      </slot>
+                    </dynamic_tag>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.btn_component {
+  display: contents;
+  cursor: pointer;
+}
+div.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 500px;
+  cursor: pointer;
+  height: fit-content;
+  border-radius: var(--border-radius-button);
+  border-width: var(--border-width-button);
+  .icon-right {
+    order: 1;
+  }
+  .icon-redirect {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='17' viewBox='0 0 16 17' fill='none'%3E%3Cpath d='M6.6665 3.04187H3.99984C3.26346 3.04187 2.6665 3.63882 2.6665 4.3752V12.3752C2.6665 13.1116 3.26346 13.7085 3.99984 13.7085H11.9998C12.7362 13.7085 13.3332 13.1116 13.3332 12.3752V9.70854M7.99984 8.3752L13.3332 3.04187M13.3332 3.04187V6.3752M13.3332 3.04187H9.99984' stroke='white' stroke-width='1.33333' stroke-linecap='round' stroke-linejoin='round'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 20px;
+    height: 20px;
+  }
+  .icon-video {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22' fill='none'%3E%3Cpath d='M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z' stroke='%231C48CD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 7L15 11L9 15V7Z' stroke='%231C48CD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 20px;
+    height: 20px;
+    background-size: cover;
+  }
+  &.btn-sm {
+    padding: var(--spacing-6) var(--spacing-12);
+  }
+  &.btn-md {
+    padding: var(--spacing-12) var(--spacing-24);
+  }
+  &.btn-lg {
+    padding: var(--spacing-16) var(--spacing-32);
+  }
+  &.btn-xl {
+    padding: var(--spacing-20) var(--spacing-40);
+  }
+}
+div.button:has(.icon) {
+  gap: var(--spacing-8);
+}
+div.button a {
+  width: 100%;
+  height: 100%;
+  align-content: center;
+  text-decoration: none;
+  color: inherit;
+  &:hover {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+.b-primary:hover {
+  background-color: var(--colors-primary-accent-hover);
+}
+.b-secondary:hover {
+  color: var(--colors-white);
+  background-color: var(--colors-primary-accent-hover);
+}
+.b-tertiary:hover {
+  color: var(--colors-white);
+  background-color: var(--colors-dark-700);
+}
+.b-disabled.b-disabled,
+.b-disabled a {
+  cursor: not-allowed;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

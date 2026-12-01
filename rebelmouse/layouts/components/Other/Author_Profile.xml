@@ -1,0 +1,132 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Author_Profile" type="components_2" path="/Other/" previewUrl="https://assets.rbl.ms/66940665/origin.png">
+    <rm_component removable="false" type="Author Profile">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false"/>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Author Profile">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="a5cb77b0-55a4-4f14-ac75-9f898bcf9efe" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27423611" data-rm-created-on="Mon Jun 15 2026 16:58:29 GMT+0100 (West Africa Time)">
+              <component_file type="html" skl_unwrap="true">
+                <div class="author-page">
+                  <div class="avatar">
+                    <img src="{{site.display_logo}}" alt="{{site.title}} avatar"/>
+                  </div>
+                  <div class="details">
+                    <div>
+                      <h1 class="author-name text-color-primary font-primary headline-xl">{{site.title}}</h1>
+                    </div>
+                    <dangerously_set_inner_html>
+                      <div class="bio text-color-secondary font-secondary paragraph-md">{{site.about_html}}</div>
+                    </dangerously_set_inner_html>
+                    <div class="author-socials">
+                      <div class="widget__shares share-panel">
+                        <!-- FACEBOOK -->
+                        <if condition="site.specific_data and site.specific_data.fb_profile">
+                          <a class="social-links__link profilepage__social-link share-facebook" href="{{site.specific_data.fb_profile}}" target="_blank" aria-label="Facebook" title="Facebook profile"/>
+                        </if>
+                        <!-- TWITTER -->
+                        <if condition="site.specific_data and site.specific_data.tw_profile">
+                          <a class="social-links__link profilepage__social-link share-twitter" href="{{site.specific_data.tw_profile}}" target="_blank" aria-label="Twitter" title="Twitter profile"/>
+                        </if>
+                        <!-- linkedin -->
+                        <if condition="site.specific_data and site.specific_data.linkedin_profile">
+                          <a class="social-links__link profilepage__social-link share-linkedin" href="{{site.specific_data.linkedin_profile}}" target="_blank" aria-label="Linkedin" title="Linkedin profile"/>
+                        </if>
+                        <!-- Youtube -->
+                        <if condition="site.specific_data and site.specific_data.yt_profile">
+                          <a class="social-links__link profilepage__social-link share-youtube" href="{{site.specific_data.yt_profile}}" target="_blank" aria-label="Youtube" title="Youtube page"/>
+                        </if>
+                        <!-- pinterest -->
+                        <if condition="site.specific_data and site.specific_data.pinterest_profile">
+                          <a class="social-links__link profilepage__social-link share-pinterest" href="{{site.specific_data.pinterest_profile}}" target="_blank" aria-label="Pinterest" title="Pinterest profile"/>
+                        </if>
+                        <!-- instagram -->
+                        <if condition="site.specific_data and site.specific_data.pinterest_profile">
+                          <a class="social-links__link profilepage__social-link share-instagram" href="{{site.specific_data.ig_profile}}" target="_blank" aria-label="Instagram" title="Instagram profile"/>
+                        </if>
+                        <!-- EMAIL -->
+                        <if condition="site.specific_data and site.specific_data.email_address">
+                          <a class="social-links__link profilepage__social-link share-email" href="mailto:{{site.specific_data.email_address}}" target="_blank" aria-label="Email" title="Email Address"/>
+                        </if>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.author-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24, 24px);
+  .avatar {
+    text-align: center;
+  }
+  .avatar img {
+    width: 120px;
+    height: 120px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    margin: auto;
+  }
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16, 16px);
+    justify-content: center;
+    max-width: 880px;
+  }
+  .author-name {
+    font-style: normal;
+    font-weight: 700;
+    text-align: center;
+  }
+  .bio {
+    font-style: normal;
+    font-weight: 400;
+  }
+  .author_share {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-8, 8px);
+  }
+  .widget__shares.share-panel {
+    margin-top: 0;
+  }
+  .author-socials:has(.widget__shares.share-panel:empty) {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .author-page {
+    flex-direction: row;
+    gap: var(--spacing-32, 32px);
+    .avatar img {
+      width: 200px;
+      height: 200px;
+      margin: unset;
+    }
+    .author-name {
+      text-align: left;
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

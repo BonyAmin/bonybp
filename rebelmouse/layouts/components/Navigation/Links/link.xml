@@ -1,0 +1,50 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="link" type="components_2" path="/Navigation/Links/" previewUrl="https://assets.rbl.ms/66941760/origin.png">
+    <rm_component removable="false" type="Link">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="url" friendly_name="URL" type="string" description="Specifies the destination URL opened when the link is clicked."/>
+          <!-- Appearance -->
+          <prop_definition name="link_type" friendly_name="Link type" type="string" description="Applies the visual style and behavior of the link. Currently supports a standard text link style." default_value="text-link">
+            <dropdown>
+              <dropdown_item caption="Text Link" value="text-link"/>
+            </dropdown>
+          </prop_definition>
+          <!-- Behavior -->
+          <prop_definition name="open_in_new_tab" friendly_name="Open in new tab" type="boolean" description="Specifies if the destination URL will be opened in a new browser tab instead of the current tab." default_value="false"/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition type="inline_rich_text" grid_placement="1, 1, 6, 1" name="text" label="Link Text" description="Displays the visible text label of the link."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Link">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="1f143007-5c39-495b-80f6-cd59721a45be" data-rm-collapsed="false" data-rm-current-child-index="2" data-rm-created-by="27442573" data-rm-created-on="Tue Apr 28 2026 14:07:10 GMT+0400 (GMT+04:00)">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div class="text-link {{props.link_type}}">
+                  <a href="{{props.url}}" target="{{'_blank' if props.open_in_new_tab else '' }}">
+                    <slot name="text">
+                      <span>Link</span>
+                    </slot>
+                  </a>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles/>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

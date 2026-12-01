@@ -1,0 +1,1514 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="JS Events Filtering">
+    <abtests>
+      <abtest id="b82ab0ec-c4a0-4e10-bf81-de8f92c492d9" name="Primary" query-param="test" query-value="1" data-rm-created-by="26819884" data-rm-created-on="Sun Jan 19 2025 22:48:52 GMT+0600 (Bangladesh Standard Time)" data-rm-show="true">
+        <jinja data-rm-friendly-name="Filtering logic" data-fullscreen-CDATA="inline"><![CDATA[<script>
+  let sectionId = "{{context.page.section.id}}";
+  console.log(sectionId);
+  let getEvents = async function (
+      search_phrase = "",
+      startOfDay = "",
+      endOfDay = "",
+      location = "",
+      category = ""
+  ) {
+     startOfDay= Math.round(startOfDay);
+     endOfDay= Math.round(endOfDay);
+      try {
+          let response = await fetch(
+              `/res/custom_page/data.js?resource_id=generic&layout_name=eventsfiltering&page=1&startOfDay=${startOfDay}&endOfDay=${endOfDay}&search_phrase=${search_phrase}&location=${location}&sectionId=${sectionId}&category=${category}&formats=json`
+          );
+  
+          if (!response.ok) {
+              throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+  
+          let events = await response.json();
+          return events.bootstrap.posts_by_source.search;
+      } catch (error) {
+          console.error("Failed to fetch events:", error);
+          return "";
+      }
+  };
+  
+  function setCategoryDropdown() {
+      let categoryDropdown = document.querySelector("#event_categories");
+      if (categoryDropdown) {
+          let events_subsection = document
+              .querySelectorAll(".events-subsections a")
+              .forEach((el) => {
+                  let option = document.createElement("option");
+                  option.value = el.textContent;
+                  option.text = el.textContent;
+                  categoryDropdown.appendChild(option);
+              });
+      }
+  }
+  
+  function checkRecurrenceAndSort(posts, start, end) {
+      let sortedEvents = [];
+      let startDate = new Date(start).getTime();
+      let endDate = new Date(end).getTime();
+      console.log(startDate, endDate);
+      function getAndSetTime(gDate,sDate) {
+          // Get the current hours and minutes
+          var hours = gDate.getHours();
+          var minutes = gDate.getMinutes();
+      
+          // Set the same hours and minutes back to the date
+          sDate.setHours(hours);
+          sDate.setMinutes(minutes);
+      
+          return sDate;
+      }
+      posts.forEach((post) => {
+          let eventDate = new Date(post.roar_specific_data.event_datetime * 1000).getTime();
+            let eventDateEnd = post.roar_specific_data.event_end_datetime
+    ? new Date((post.roar_specific_data.event_end_datetime)*1000).getTime()
+    : eventDate+3600*1000; // Default to one hour later if no end datetime
+         
+          let recurrenceType = post.roar_specific_data.event_rec_type;
+  
+          if (!recurrenceType && eventDate <= eventDateEnd) {
+              let currentDay = new Date(eventDate);
+  
+              while (currentDay.getTime() <= eventDateEnd && eventDate <= endDate) {
+                  if (
+                      currentDay.getTime() >= startDate &&
+                      currentDay.getTime() <= endDate
+                  ) {
+                      sortedEvents.push({
+                          ...post,
+                          roar_specific_data: {
+                              ...post.roar_specific_data,
+                              event_datetime: new Date(currentDay),
+                              event_end_datetime: new Date(eventDateEnd),
+                          },
+                      });
+                  }
+                  currentDay.setDate(currentDay.getDate() + 1);
+              }
+          }
+  
+          if (recurrenceType === "Weekly") {
+              let recDays = post.roar_specific_data.event_rec_day
+                  .split(",")
+                  .map((day) => parseInt(day.trim()));
+              let current = new Date(startDate);
+              while (current.getTime() <= endDate) {
+                  if (recDays.includes(current.getDay())) {
+                      var recurringEventDate = new Date(current);
+                      recurringEventDate=getAndSetTime(new Date(eventDate),recurringEventDate);
+                      var recurringEventEndDate=new Date(current);
+                      var recurringEventEndDate=getAndSetTime(new Date(eventDateEnd),recurringEventEndDate);
+                      sortedEvents.push({
+                          ...post,
+                          roar_specific_data: {
+                              ...post.roar_specific_data,
+                              event_datetime: recurringEventDate,
+                              event_end_datetime:recurringEventEndDate,                             
+                          },
+                      });
+                  }
+                  current.setDate(current.getDate() + 1);
+              }
+          } else if (recurrenceType === "Bi-Weekly") {
+              let recDays = post.roar_specific_data.event_rec_day
+                  .split(",")
+                  .map((day) => parseInt(day.trim()));
+              let current = new Date(startDate);
+              let startingWeek = new Date(
+                  post.roar_specific_data.event_datetime * 1000
+              );
+  
+              let weekCount = 0;
+              while (current.getTime() <= endDate) {
+                  if (recDays.includes(current.getDay()) && weekCount % 2 === 0) {
+                      var recurringEventDate = new Date(current);
+                      recurringEventDate=getAndSetTime(new Date(eventDate),recurringEventDate);
+                      var recurringEventEndDate=new Date(current);
+                      var recurringEventEndDate=getAndSetTime(new Date(eventDateEnd),recurringEventEndDate);
+                      sortedEvents.push({
+                          ...post,
+                          roar_specific_data: {
+                              ...post.roar_specific_data,
+                              event_datetime: recurringEventDate,
+                              event_end_datetime:recurringEventEndDate,                             
+                          },
+                      });
+                  }
+                  current.setDate(current.getDate() + 1);
+                  if (current.getDay() === 0) {
+                      weekCount++;
+                  }
+              }
+          } else if (recurrenceType === "Monthly") {
+            eventDate;
+            eventDateEnd;
+              let recDayOfMonth = post.roar_specific_data.event_rec_monthly
+                  ? parseInt(post.roar_specific_data.event_rec_monthly.trim())
+                  : null;
+              let recWeekInMonth = post.roar_specific_data
+                  .event_recurrent_week_in_month
+                  ? parseInt(
+                      post.roar_specific_data.event_recurrent_week_in_month.trim()
+                  )
+                  : null;
+              let recDayOfWeek = post.roar_specific_data.event_rec_day
+                  ? parseInt(post.roar_specific_data.event_rec_day.trim())
+                  : null;
+  
+              let current = new Date(startDate);
+  
+              while (current.getTime() <= endDate) {
+                  let monthStart = new Date(
+                      current.getFullYear(),
+                      current.getMonth(),
+                      1
+                  );
+                  let monthEnd = new Date(
+                      current.getFullYear(),
+                      current.getMonth() + 1,
+                      0
+                  );
+  
+                  if (recDayOfMonth !== null) {
+                      let targetDate = new Date(
+                          current.getFullYear(),
+                          current.getMonth(),
+                          recDayOfMonth
+                      );
+                      if (
+                          targetDate.getTime() >= startDate &&
+                          targetDate.getTime() <= endDate &&
+                          targetDate.getTime() >= eventDate
+                      ) {
+                        var recurringEventDate = new Date(targetDate.getTime());
+                        recurringEventDate=getAndSetTime(new Date(eventDate),recurringEventDate);
+                        var recurringEventEndDate=new Date(targetDate.getTime());
+                        var recurringEventEndDate=getAndSetTime(new Date(eventDateEnd),recurringEventEndDate);
+                          sortedEvents.push({
+                              ...post,
+                              roar_specific_data: {
+                                  ...post.roar_specific_data,
+                                  event_datetime: recurringEventDate,
+                              event_end_datetime:recurringEventEndDate,  
+                              },
+                          });
+                      }
+                  } else if (recWeekInMonth !== null && recDayOfWeek !== null) {
+                      let targetDate = null;
+  
+                      if (recWeekInMonth === 5) {
+                          let lastDay = new Date(monthEnd);
+                          while (lastDay.getDay() !== recDayOfWeek) {
+                              lastDay.setDate(lastDay.getDate() - 1);
+                          }
+                          targetDate = new Date(lastDay);
+                      } else {
+                          let day = new Date(monthStart);
+                          let occurrence = 0;
+  
+                          while (day.getTime() <= monthEnd.getTime()) {
+                              if (day.getDay() === recDayOfWeek) {
+                                  occurrence++;
+                                  if (occurrence === recWeekInMonth) {
+                                      targetDate = new Date(day);
+                                      break;
+                                  }
+                              }
+                              day.setDate(day.getDate() + 1);
+                          }
+                      }
+  
+                      if (
+                          targetDate &&
+                          targetDate.getTime() >= startDate &&
+                          targetDate.getTime() <= endDate
+                      ) {
+                        var recurringEventDate = new Date(targetDate.getTime());
+                        recurringEventDate=getAndSetTime(new Date(eventDate),recurringEventDate);
+                        var recurringEventEndDate=new Date(targetDate.getTime());
+                        var recurringEventEndDate=getAndSetTime(new Date(eventDateEnd),recurringEventEndDate);
+                          sortedEvents.push({
+                              ...post,
+                              roar_specific_data: {
+                                  ...post.roar_specific_data,
+                                  event_datetime: recurringEventDate,
+                              event_end_datetime:recurringEventEndDate,  
+                              }
+                          });
+                      }
+                  }
+  
+                  current.setMonth(current.getMonth() + 1);
+                  current.setDate(1);
+              }
+          }
+      });
+  
+      sortedEvents.sort(
+          (a, b) =>
+              new Date(a.roar_specific_data.event_datetime) -
+              new Date(b.roar_specific_data.event_datetime)
+      );
+  
+      return sortedEvents;
+  }
+  
+  function renderEventCard(event, querySelector) {
+      const eventDate = event.roar_specific_data.event_datetime;
+      const eventDateEnd=event.roar_specific_data.event_end_datetime;
+      const eventHappened=event.roar_specific_data.event_end_datetime<new Date();
+          console.log('eventDate:'+eventDate);
+      const options = {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+      };
+      const formattedDate = eventDate.toLocaleDateString("en-US", options);
+      const estTimeZone = 'US/Eastern';
+      const timeOptions= {
+          timeZone: estTimeZone,
+          hour: "2-digit",
+          minute: "2-digit",
+      }
+      const startTime = eventDate.toLocaleTimeString("en-US", timeOptions);
+      var endTime = new Date(
+          eventDate.getTime() + 2 * 60 * 60 * 1000
+      ).toLocaleTimeString("en-US", timeOptions);
+      if(event.roar_specific_data.event_end_datetime){
+      var eventEndDate=event.roar_specific_data.event_end_datetime;
+       console.log('eventEndDate:'+eventEndDate);
+          if(eventEndDate!= eventDate){
+              if(typeof eventEndDate== 'number'){
+                  eventEndDate=new Date(eventEndDate);
+              }
+              endTime=eventEndDate.toLocaleTimeString("en-US", timeOptions);
+      }
+      }
+      
+      const eventImage = event.image210x;
+      const recurrenceType = event.roar_specific_data.event_rec_type || null;
+      const recurrenceDays = event.roar_specific_data.event_rec_day
+          ? event.roar_specific_data.event_rec_day
+              .split(",")
+              .map((day) => {
+                  return new Date(0, 0, parseInt(day.trim())).toLocaleString(
+                      "en-US",
+                      { weekday: "long" }
+                  );
+              })
+              .join(", ")
+          : null;
+  
+      let recurrenceDetails = "";
+      const weekInMonthMap = {
+          1: "first",
+          2: "second",
+          3: "third",
+          4: "fourth",
+          5: "last",
+      };
+  
+      function getOrdinalSuffix(n) {
+          let suffix = ["th", "st", "nd", "rd"],
+              v = n % 100;
+          return n + (suffix[(v - 20) % 10] || suffix[v] || suffix[0]);
+      }
+  
+      let weekInMonth = event.roar_specific_data.event_recurrent_week_in_month
+          ? weekInMonthMap[event.roar_specific_data.event_recurrent_week_in_month]
+          : null;
+  
+      let recDayOfMonth = event.roar_specific_data.event_rec_monthly
+          ? getOrdinalSuffix(
+              parseInt(event.roar_specific_data.event_rec_monthly.trim())
+          )
+          : null;
+  
+      if (recurrenceType) {
+          recurrenceDetails = `<br>${recurrenceType} on ${weekInMonth
+              ? `${weekInMonth} ${recurrenceDays}`
+              : recurrenceDays || recDayOfMonth || "specified days"
+              }  `;
+      }
+      var time_details = `${startTime} to ${endTime} EST${recurrenceDetails}`;
+      if (event.roar_specific_data.event_full_day) {
+          time_details = `All Day`;
+      }
+      const getSectonName = (section) => {
+          let sectionName = section.split("/")[1];
+          sectionName = sectionName.charAt(0).toUpperCase() + sectionName.slice(1);
+          return sectionName;
+      };
+      var postLinkWithDate=`${event.postLink}?event_date=${eventDate
+      .toLocaleString("en-US", { month: "short" })+-+eventDate.getDate()+-+eventDate.getFullYear()}`;
+      var shareButtons=`<div class="widget__shares share-panel">
+    <!-- FACEBOOK -->
+    <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postLinkWithDate)}" 
+       target="_blank" 
+       data-track-share="Facebook" 
+       class="share share-popup share-fb rm-stats-tracked" 
+       rel="noopener noreferrer" 
+       aria-label="Share on Facebook">
+        <i aria-hidden="true" class="icons-share fb fa fa-facebook"></i>
+    </a>
+    <!-- TWITTER -->
+    <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(postLinkWithDate)}&amp;text=${encodeURIComponent(event.headline)}&amp;" 
+       target="_blank" 
+       data-track-share="Twitter" 
+       class="share share-popup share-tw rm-stats-tracked" 
+       rel="noopener noreferrer" 
+       aria-label="Share on Twitter">
+        <i aria-hidden="true" class="icons-share tw fa fa-twitter"></i>
+    </a>
+    <!-- LINKEDIN -->
+    <a href="https://www.linkedin.com/shareArticle?mini=false&amp;url=${encodeURIComponent(postLinkWithDate)}" 
+       target="_blank" 
+       class="share share-popup share-linkedin rm-stats-tracked" 
+       data-track-share="Linkedin" 
+       rel="noopener noreferrer" 
+       aria-label="Share on Linkedin">
+        <i aria-hidden="true" class="icons-share fa fa-linkedin"></i>
+    </a>
+    <!-- EMAIL -->
+    <a href="mailto:?subject=${encodeURIComponent(event.headline)}&amp;body=${encodeURIComponent(event.postLinkWithDate)}" 
+       target="_blank" 
+       data-track-share="Email" 
+       class="share share-popup share-email" 
+       rel="noopener noreferrer" 
+       aria-label="Share via Email">
+        <i aria-hidden="true" class="icons-share em fa fa-envelope"></i>
+    </a>
+</div>`
+     var eventLoocation = 
+  event.roar_specific_data.event_location? `<div class="event-location text-extra-small"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <g clip-path="url(#clip0_10146_28041)">
+  <path d="M7.99999 15.5002C7.79115 15.4984 7.58498 15.453 7.3947 15.3669C7.20442 15.2808 7.03422 15.1559 6.89499 15.0002C5.06999 13.0002 1.99999 9.19524 1.99999 6.68024C1.97728 5.06541 2.59639 3.50758 3.72136 2.34885C4.84633 1.19013 6.38519 0.525257 7.99999 0.500244C9.61479 0.525257 11.1537 1.19013 12.2786 2.34885C13.4036 3.50758 14.0227 5.06541 14 6.68024C14 9.18024 10.93 12.9752 9.10499 15.0052C8.96532 15.16 8.79492 15.284 8.60466 15.3692C8.4144 15.4544 8.20847 15.4991 7.99999 15.5002ZM7.99999 1.50024C6.65083 1.52653 5.36708 2.08645 4.42991 3.05735C3.49275 4.02825 2.97857 5.331 2.99999 6.68024C2.99999 8.25024 4.73499 11.1102 7.63999 14.3352C7.68664 14.3836 7.74255 14.4221 7.80441 14.4484C7.86626 14.4747 7.93278 14.4883 7.99999 14.4883C8.0672 14.4883 8.13372 14.4747 8.19558 14.4484C8.25743 14.4221 8.31335 14.3836 8.35999 14.3352C11.265 11.1102 13 8.25024 13 6.68024C13.0214 5.331 12.5072 4.02825 11.5701 3.05735C10.6329 2.08645 9.34915 1.52653 7.99999 1.50024Z" fill="#101820"/>
+  <path d="M8 9.50025C7.40666 9.50025 6.82664 9.3243 6.33329 8.99465C5.83994 8.66501 5.45543 8.19647 5.22836 7.6483C5.0013 7.10012 4.94189 6.49692 5.05765 5.91497C5.1734 5.33303 5.45912 4.79848 5.87868 4.37893C6.29824 3.95937 6.83279 3.67365 7.41473 3.55789C7.99667 3.44213 8.59987 3.50154 9.14805 3.72861C9.69623 3.95567 10.1648 4.34019 10.4944 4.83353C10.8241 5.32688 11 5.9069 11 6.50025C11 7.2959 10.6839 8.05896 10.1213 8.62157C9.55871 9.18418 8.79565 9.50025 8 9.50025ZM8 4.50025C7.60444 4.50025 7.21776 4.61754 6.88886 4.83731C6.55996 5.05707 6.30362 5.36943 6.15224 5.73488C6.00087 6.10033 5.96126 6.50246 6.03843 6.89043C6.1156 7.27839 6.30608 7.63475 6.58579 7.91446C6.86549 8.19416 7.22186 8.38465 7.60982 8.46182C7.99778 8.53899 8.39992 8.49938 8.76537 8.348C9.13082 8.19663 9.44318 7.94028 9.66294 7.61139C9.8827 7.28249 10 6.89581 10 6.50025C10 5.96981 9.78929 5.4611 9.41421 5.08603C9.03914 4.71096 8.53043 4.50025 8 4.50025Z" fill="#101820"/>
+  </g>
+  <defs>
+  <clipPath id="clip0_10146_28041">
+    <rect width="16" height="16" fill="white" transform="translate(0 0.000244141)"/>
+  </clipPath>
+  </defs>
+  </svg><i class="fa fa-map-marker-alt"></i> ${event.roar_specific_data.event_location}</div>`:'';
+      const eventCard = `<div class="event-card">
+  <div class="event-details">
+   <div class="event-date-wrapper">
+    <div class="event-date">
+     <div class="month">${eventDate
+      .toLocaleString("en-US", { month: "short" })
+      .toUpperCase()}
+     </div>
+     <div class="day">${eventDate.getDate()}</div>
+     <div class="year">${eventDate.getFullYear()}</div>
+    </div>
+   </div>
+   <div class="event-info">
+    <div class="event-category text-article-cards-primary-tag">${getSectonName(event.primary_section_slug) || "SECTION"}</div>
+    <a href="${postLinkWithDate}" class="event-title text-medium">${event.headline}</a>
+   </div>
+   <div class="event-meta">
+    <div class="time-and-calendar">
+     <div class="text-extra-small"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <g clip-path="url(#clip0_10146_28027)">
+  <path d="M8 15.5002C6.51664 15.5002 5.0666 15.0604 3.83323 14.2363C2.59986 13.4122 1.63856 12.2408 1.07091 10.8704C0.50325 9.49993 0.354725 7.99193 0.644114 6.53707C0.933503 5.08221 1.64781 3.74584 2.6967 2.69695C3.7456 1.64805 5.08197 0.933747 6.53683 0.644358C7.99168 0.354969 9.49968 0.503494 10.8701 1.07115C12.2406 1.63881 13.4119 2.6001 14.236 3.83347C15.0601 5.06684 15.5 6.51689 15.5 8.00025C15.5 9.98937 14.7098 11.897 13.3033 13.3035C11.8968 14.7101 9.98913 15.5002 8 15.5002ZM8 1.50025C6.71442 1.50025 5.45772 1.88147 4.3888 2.5957C3.31988 3.30992 2.48676 4.32509 1.99479 5.5128C1.50282 6.70052 1.3741 8.00746 1.6249 9.26834C1.8757 10.5292 2.49477 11.6874 3.40381 12.5964C4.31285 13.5055 5.47104 14.1245 6.73192 14.3754C7.99279 14.6262 9.29973 14.4974 10.4874 14.0055C11.6752 13.5135 12.6903 12.6804 13.4046 11.6115C14.1188 10.5425 14.5 9.28583 14.5 8.00025C14.5 6.27634 13.8152 4.62304 12.5962 3.40405C11.3772 2.18507 9.72391 1.50025 8 1.50025Z" fill="#101820"/>
+  <path d="M10.12 10.8302L7.64501 8.35524C7.59867 8.30852 7.56201 8.25312 7.53712 8.1922C7.51224 8.13128 7.49963 8.06605 7.50001 8.00024V4.00024H8.50001V7.79524L10.83 10.1202L10.12 10.8302Z" fill="#101820"/>
+  </g>
+  <defs>
+  <clipPath id="clip0_10146_28027">
+    <rect width="16" height="16" fill="white" transform="translate(0 0.000244141)"/>
+  </clipPath>
+  </defs>
+  </svg> <span class="event-duration" data-start="${startTime}" data-end="${endTime}">${time_details}</span></div>
+  
+     ${!eventHappened ? '<div class="add-to-calendar text-button-s">Add to Calendar</div>':''}
+    </div>
+    ${eventLoocation}
+    <div class="desktop-share event-share-buttons posts-custom">
+     <div class="share-button"> Share</div><div class="share-button-close"></div> ${shareButtons}
+    </div>
+   </div>
+  </div>
+  <div class="image">
+   <img class="event-image" src="${eventImage}" alt="Event Image">
+   <div class="actions">
+   <div class="mobile-share event-share-buttons posts-custom">
+    <div class="share-button "> Share</div>${shareButtons}
+    </div>
+    <a href="${postLinkWithDate}" class=" read-more text-button-s">Read More</a>
+  </div>
+  </div>
+  
+  </div>
+  `;
+  
+      document
+          .querySelector(querySelector)
+          .insertAdjacentHTML("beforeend", eventCard);
+  }
+  
+  function showSpinner() {
+      var eventsWrapper = document.querySelector(".events__wrapper");
+      var spinnerOverlay = document.createElement("div");
+      spinnerOverlay.className = "spinner-overlay";
+      var spinner = document.createElement("div");
+      spinner.className = "spinner";
+      spinnerOverlay.appendChild(spinner);
+      eventsWrapper.appendChild(spinnerOverlay);
+  }
+  
+  function hideSpinner() {
+      var spinnerOverlay = document.querySelector(".spinner-overlay");
+      if (spinnerOverlay) {
+          spinnerOverlay.remove();
+      }
+  }
+  
+  function checkAndShowNoResults() {
+      var eventsWrapper = document.querySelector(".events__wrapper");
+      var noResultsImage = document.querySelector(".no-results-image");
+  
+      if (eventsWrapper.innerHTML == "") {
+          noResultsImage.style.display = "block";
+      } else {
+          noResultsImage.style.display = "none";
+      }
+  }
+  
+  let filterButton = document.querySelector("#event_search");
+  
+  filterButton.addEventListener("click", async function () {
+      showSpinner();
+      let date_start = window.picker.getStartDate(); //document.querySelector('#event_date_start').value
+      let date_end = window.picker.getEndDate(); //document.querySelector('#event_date_end').value
+      if (date_start) {
+          // var startOfDay = new Date(`${date_start}T00:00:00`);
+          var startOfDay = new Date(window.picker.getStartDate());
+          startOfDay.setHours(0, 0, 0, 0);
+      } else {
+          var startOfDay = new Date();
+          startOfDay.setHours(0, 0, 0, 0);
+      }
+      if (date_end) {
+          // var endOfDay = new Date(`${date_end}T23:59:59`);
+          var endOfDay = new Date(window.picker.getEndDate());
+          endOfDay.setHours(23, 59, 59, 999);
+      } else {
+          var endOfDay = new Date();
+          endOfDay.setDate(endOfDay.getDate() + 30);
+      }
+      let search_phrase = document.querySelector("#event_search_phrase").value;
+      let location = document.querySelector("#event_location").value;
+  
+      let category = document.querySelector("#event_categories")?.value;
+  
+  
+  
+      if (category != "" && category != undefined) {
+          category = category.toLowerCase();
+          category = category.replace(/\s/g, "");
+          let url = new URL(window.location.href);
+          url.searchParams.set("startOfDay", startOfDay.getTime() / 1000);
+          url.searchParams.set("endOfDay", endOfDay.getTime() / 1000);
+          url.searchParams.set("search_phrase", search_phrase);
+          url.searchParams.set("location", location);
+          url.pathname = `/events/${category}`;
+          document.location.href = url.href;
+      } else {
+          let new_events = await getEvents(
+              search_phrase,
+              startOfDay.getTime() / 1000,
+              endOfDay.getTime() / 1000,
+              location,
+              category
+          );
+          events = checkRecurrenceAndSort(new_events, startOfDay, endOfDay);
+          document.querySelector(".events__wrapper").innerHTML = "";
+          events.forEach((event) => {
+              renderEventCard(event, ".events__wrapper");
+          });
+          hideSpinner();
+          checkAndShowNoResults();
+      }
+  });
+  
+  function debounce(fn, delay) {
+      let timeoutID;
+      return function (...args) {
+          clearTimeout(timeoutID);
+          timeoutID = setTimeout(() => fn.apply(this, args), delay);
+      };
+  }
+  
+  function fetchAutocomplete(inputValue) {
+      fetch(
+          `/r/entryeditor/core/3partyapi/location/autocomplete?input=${encodeURIComponent(
+              inputValue
+          )}`
+      )
+          .then((response) => response.json())
+          .then((data) => {
+              updateDropdown(data);
+          })
+          .catch((error) => {
+              console.error("Error fetching autocomplete data:", error);
+          });
+  }
+  
+  function updateDropdown(results) {
+      const dropdown = document.getElementById("dropdown");
+      dropdown.innerHTML = "";
+  
+      if (results.length === 0) {
+          dropdown.style.display = "none";
+          return;
+      }
+  
+      results.forEach((result) => {
+          const option = document.createElement("li");
+          option.textContent = result.description;
+          option.classList.add("dropdown-item");
+  
+          option.addEventListener("click", function () {
+              document.getElementById("event_location").value = result.description;
+              dropdown.innerHTML = "";
+          });
+  
+          dropdown.appendChild(option);
+      });
+  
+      dropdown.style.display = "block";
+  }
+  
+  document.getElementById("event_location").addEventListener(
+      "input",
+      debounce(function () {
+          const inputValue = this.value;
+          if (inputValue) {
+              fetchAutocomplete(inputValue);
+          } else {
+              document.getElementById("dropdown").innerHTML = "";
+          }
+      }, 500)
+  );
+  
+  async function fetchData() {
+      showSpinner();
+      setCategoryDropdown();
+      var eventsWrapper = document.querySelector(".events__wrapper");
+      var height = eventsWrapper.offsetHeight;
+      eventsWrapper.style.minHeight = 500 + "px";
+  
+      //check if startOfDay and endOfDay are in the URL
+      let urlParams = new URLSearchParams(window.location.search);
+      let startOfDay = urlParams.get("startOfDay");
+      let endOfDay = urlParams.get("endOfDay");
+      let search_phrase = urlParams.get("search_phrase")||"";
+      let location = urlParams.get("location")||"";
+      if (startOfDay) {
+          startOfDay = new Date(parseInt(startOfDay) * 1000);
+      } else {
+          startOfDay = new Date();
+          startOfDay.setHours(0, 0, 0, 0);
+      }
+      if (endOfDay) {
+          endOfDay = new Date(parseInt(endOfDay) * 1000);
+      } else {
+          endOfDay = new Date();
+          endOfDay.setDate(endOfDay.getDate() + 30);
+      }
+      document.querySelector("#event_search_phrase").value = search_phrase;
+      document.querySelector("#event_location").value = location;
+      //wait for picker to be loaded
+      while (typeof window.picker === "undefined") {
+          await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+  
+      picker.setStartDate(startOfDay);
+      picker.setEndDate(endOfDay);
+  
+      let realStart = new Date();
+      realStart.setHours(0, 0, 0, 0);
+  
+      let events = await getEvents(
+          search_phrase,
+          startOfDay.getTime() / 1000,
+          endOfDay.getTime() / 1000,
+          location
+      );
+      events = checkRecurrenceAndSort(events, startOfDay, endOfDay);
+      document.querySelector(".events__wrapper").innerHTML = "";
+      events.forEach((event) => {
+          renderEventCard(event, ".events__wrapper");
+      });
+      hideSpinner();
+      checkAndShowNoResults();
+  }
+  fetchData();
+  document.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+  const activeElement = document.activeElement;
+  if (
+    activeElement.id === "event_categories" ||
+    activeElement.id === "event_search_phrase" ||
+    activeElement.id === "event_range" ||
+    activeElement.id === "event_location"
+  ) {
+    
+    // Simulate a click on the Search button
+    document.getElementById("event_search").click();
+  }
+  }
+  });
+  document.querySelector(".expand-mobile-search").addEventListener("click", function () {
+  const searchFilters = document.querySelector(".events__filters");
+  if (searchFilters) {
+    searchFilters.classList.toggle("expanded");
+  }
+  });
+  
+  </script>]]></jinja>
+        <javascript priority="active" data-rm-friendly-name="ADD TO CALENDAR"><![CDATA[
+const months = {
+    "JAN": "01",
+    "FEB": "02",
+    "MAR": "03",
+    "APR": "04",
+    "MAY": "05",
+    "JUN": "06",
+    "JUL": "07",
+    "AUG": "08",
+    "SEP": "09",
+    "OCT": "10",
+    "NOV": "11",
+    "DEC": "12"
+}
+
+REBELMOUSE_STDLIB.createElementChangeListener('.add-to-calendar',(item)=>{
+item.addEventListener("click", function () {
+    debugger;
+    var    eventCard=item.closest('.event-card,.post-event-card');
+    let getStartTime=eventCard.querySelector('.event-duration').getAttribute('data-start');
+    let getEndTime=eventCard.querySelector('.event-duration').getAttribute('data-end');
+    getStartTime=new Date(`1970-01-01 ${getStartTime}`).toLocaleTimeString('en-US', {
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+      getEndTime=new Date(`1970-01-01 ${getEndTime}`).toLocaleTimeString('en-US', {
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+      
+      let getMonth= months[eventCard.querySelector('.event-date .month').innerText.trim().toUpperCase()];
+      let getDay= eventCard.querySelector('.event-date .day').innerText.trim();
+      let getYear= eventCard.querySelector('.event-date .year').innerText.trim();
+      var startDate = getYear + getMonth + getDay + 'T' + getStartTime.replaceAll(':', '');
+var endDate = getYear + getMonth + getDay + 'T' + getEndTime.replaceAll(':', '');
+if (eventCard.querySelector('.event-duration').innerText.includes("All Day")) {
+    endDate = getYear + getMonth + (parseInt(getDay) + 1).toString().padStart(2, '0') + 'T000000';
+}
+
+const eventDetails = {
+    title: eventCard.querySelector('.event-title').innerText,
+    startDate: startDate,
+    endDate: endDate,
+    location: document.querySelector('.event-location') ? document.querySelector('.event-location').innerText : "",
+    description: " "
+};
+
+const icsContent = `
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:${eventDetails.title}
+DTSTART:${eventDetails.startDate}
+${eventDetails.endDate ? `DTEND:${eventDetails.endDate}` : ''}
+LOCATION:${eventDetails.location}
+DESCRIPTION:${eventDetails.description}
+END:VEVENT
+END:VCALENDAR
+`.trim();
+
+
+    const blob = new Blob([icsContent], { type: "text/calendar" });
+    const url = URL.createObjectURL(blob);
+
+    const downloadLink = document.createElement("a");
+    downloadLink.href = url;
+    downloadLink.download = `${eventDetails.title}.ics`;
+    downloadLink.click();
+
+    URL.revokeObjectURL(url);
+  });
+})]]></javascript>
+        <javascript priority="normal"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.event-share-buttons .share-button,.event-share-buttons .share-button-close',(item)=>{
+item.addEventListener("click", function () {
+    item.parentElement.classList.toggle('event-share-opened')
+})
+})]]></javascript>
+      </abtest>
+      <abtest id="0ebb7776-3f83-460e-b7dc-28f468268351" name="Untitled Test" query-param="v" query-value="share" data-rm-created-by="26883217" data-rm-created-on="Mon Sep 29 2025 15:27:19 GMT+0100 (West Africa Standard Time)" data-rm-show="true" data-rm-abtest-source="test:1" data-rm-abtest-source-modified-date="Sun, 19 Jan 2025 16:48:52 GMT">
+        <jinja data-rm-friendly-name="Filtering logic" data-fullscreen-CDATA="inline"><![CDATA[<script>
+  let sectionId = "{{context.page.section.id}}";
+  console.log(sectionId);
+  let getEvents = async function (
+      search_phrase = "",
+      startOfDay = "",
+      endOfDay = "",
+      location = "",
+      category = ""
+  ) {
+     startOfDay= Math.round(startOfDay);
+     endOfDay= Math.round(endOfDay);
+      try {
+          let response = await fetch(
+              `/res/custom_page/data.js?resource_id=generic&layout_name=eventsfiltering&page=1&startOfDay=${startOfDay}&endOfDay=${endOfDay}&search_phrase=${search_phrase}&location=${location}&sectionId=${sectionId}&category=${category}&formats=json`
+          );
+  
+          if (!response.ok) {
+              throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+  
+          let events = await response.json();
+          return events.bootstrap.posts_by_source.search;
+      } catch (error) {
+          console.error("Failed to fetch events:", error);
+          return "";
+      }
+  };
+  
+  function setCategoryDropdown() {
+      let categoryDropdown = document.querySelector("#event_categories");
+      if (categoryDropdown) {
+          let events_subsection = document
+              .querySelectorAll(".events-subsections a")
+              .forEach((el) => {
+                  let option = document.createElement("option");
+                  option.value = el.textContent;
+                  option.text = el.textContent;
+                  categoryDropdown.appendChild(option);
+              });
+      }
+  }
+  
+  function checkRecurrenceAndSort(posts, start, end) {
+      let sortedEvents = [];
+      let startDate = new Date(start).getTime();
+      let endDate = new Date(end).getTime();
+      console.log(startDate, endDate);
+      function getAndSetTime(gDate,sDate) {
+          // Get the current hours and minutes
+          var hours = gDate.getHours();
+          var minutes = gDate.getMinutes();
+      
+          // Set the same hours and minutes back to the date
+          sDate.setHours(hours);
+          sDate.setMinutes(minutes);
+      
+          return sDate;
+      }
+      posts.forEach((post) => {
+          let eventDate = new Date(post.roar_specific_data.event_datetime * 1000).getTime();
+            let eventDateEnd = post.roar_specific_data.event_end_datetime
+    ? new Date((post.roar_specific_data.event_end_datetime)*1000).getTime()
+    : eventDate+3600*1000; // Default to one hour later if no end datetime
+         
+          let recurrenceType = post.roar_specific_data.event_rec_type;
+  
+          if (!recurrenceType && eventDate <= eventDateEnd) {
+              let currentDay = new Date(eventDate);
+  
+              while (currentDay.getTime() <= eventDateEnd && eventDate <= endDate) {
+                  if (
+                      currentDay.getTime() >= startDate &&
+                      currentDay.getTime() <= endDate
+                  ) {
+                      sortedEvents.push({
+                          ...post,
+                          roar_specific_data: {
+                              ...post.roar_specific_data,
+                              event_datetime: new Date(currentDay),
+                              event_end_datetime: new Date(eventDateEnd),
+                          },
+                      });
+                  }
+                  currentDay.setDate(currentDay.getDate() + 1);
+              }
+          }
+  
+          if (recurrenceType === "Weekly") {
+              let recDays = post.roar_specific_data.event_rec_day
+                  .split(",")
+                  .map((day) => parseInt(day.trim()));
+              let current = new Date(startDate);
+              while (current.getTime() <= endDate) {
+                  if (recDays.includes(current.getDay())) {
+                      var recurringEventDate = new Date(current);
+                      recurringEventDate=getAndSetTime(new Date(eventDate),recurringEventDate);
+                      var recurringEventEndDate=new Date(current);
+                      var recurringEventEndDate=getAndSetTime(new Date(eventDateEnd),recurringEventEndDate);
+                      sortedEvents.push({
+                          ...post,
+                          roar_specific_data: {
+                              ...post.roar_specific_data,
+                              event_datetime: recurringEventDate,
+                              event_end_datetime:recurringEventEndDate,                             
+                          },
+                      });
+                  }
+                  current.setDate(current.getDate() + 1);
+              }
+          } else if (recurrenceType === "Bi-Weekly") {
+              let recDays = post.roar_specific_data.event_rec_day
+                  .split(",")
+                  .map((day) => parseInt(day.trim()));
+              let current = new Date(startDate);
+              let startingWeek = new Date(
+                  post.roar_specific_data.event_datetime * 1000
+              );
+  
+              let weekCount = 0;
+              while (current.getTime() <= endDate) {
+                  if (recDays.includes(current.getDay()) && weekCount % 2 === 0) {
+                      var recurringEventDate = new Date(current);
+                      recurringEventDate=getAndSetTime(new Date(eventDate),recurringEventDate);
+                      var recurringEventEndDate=new Date(current);
+                      var recurringEventEndDate=getAndSetTime(new Date(eventDateEnd),recurringEventEndDate);
+                      sortedEvents.push({
+                          ...post,
+                          roar_specific_data: {
+                              ...post.roar_specific_data,
+                              event_datetime: recurringEventDate,
+                              event_end_datetime:recurringEventEndDate,                             
+                          },
+                      });
+                  }
+                  current.setDate(current.getDate() + 1);
+                  if (current.getDay() === 0) {
+                      weekCount++;
+                  }
+              }
+          } else if (recurrenceType === "Monthly") {
+            eventDate;
+            eventDateEnd;
+              let recDayOfMonth = post.roar_specific_data.event_rec_monthly
+                  ? parseInt(post.roar_specific_data.event_rec_monthly.trim())
+                  : null;
+              let recWeekInMonth = post.roar_specific_data
+                  .event_recurrent_week_in_month
+                  ? parseInt(
+                      post.roar_specific_data.event_recurrent_week_in_month.trim()
+                  )
+                  : null;
+              let recDayOfWeek = post.roar_specific_data.event_rec_day
+                  ? parseInt(post.roar_specific_data.event_rec_day.trim())
+                  : null;
+  
+              let current = new Date(startDate);
+  
+              while (current.getTime() <= endDate) {
+                  let monthStart = new Date(
+                      current.getFullYear(),
+                      current.getMonth(),
+                      1
+                  );
+                  let monthEnd = new Date(
+                      current.getFullYear(),
+                      current.getMonth() + 1,
+                      0
+                  );
+  
+                  if (recDayOfMonth !== null) {
+                      let targetDate = new Date(
+                          current.getFullYear(),
+                          current.getMonth(),
+                          recDayOfMonth
+                      );
+                      if (
+                          targetDate.getTime() >= startDate &&
+                          targetDate.getTime() <= endDate &&
+                          targetDate.getTime() >= eventDate
+                      ) {
+                        var recurringEventDate = new Date(targetDate.getTime());
+                        recurringEventDate=getAndSetTime(new Date(eventDate),recurringEventDate);
+                        var recurringEventEndDate=new Date(targetDate.getTime());
+                        var recurringEventEndDate=getAndSetTime(new Date(eventDateEnd),recurringEventEndDate);
+                          sortedEvents.push({
+                              ...post,
+                              roar_specific_data: {
+                                  ...post.roar_specific_data,
+                                  event_datetime: recurringEventDate,
+                              event_end_datetime:recurringEventEndDate,  
+                              },
+                          });
+                      }
+                  } else if (recWeekInMonth !== null && recDayOfWeek !== null) {
+                      let targetDate = null;
+  
+                      if (recWeekInMonth === 5) {
+                          let lastDay = new Date(monthEnd);
+                          while (lastDay.getDay() !== recDayOfWeek) {
+                              lastDay.setDate(lastDay.getDate() - 1);
+                          }
+                          targetDate = new Date(lastDay);
+                      } else {
+                          let day = new Date(monthStart);
+                          let occurrence = 0;
+  
+                          while (day.getTime() <= monthEnd.getTime()) {
+                              if (day.getDay() === recDayOfWeek) {
+                                  occurrence++;
+                                  if (occurrence === recWeekInMonth) {
+                                      targetDate = new Date(day);
+                                      break;
+                                  }
+                              }
+                              day.setDate(day.getDate() + 1);
+                          }
+                      }
+  
+                      if (
+                          targetDate &&
+                          targetDate.getTime() >= startDate &&
+                          targetDate.getTime() <= endDate
+                      ) {
+                        var recurringEventDate = new Date(targetDate.getTime());
+                        recurringEventDate=getAndSetTime(new Date(eventDate),recurringEventDate);
+                        var recurringEventEndDate=new Date(targetDate.getTime());
+                        var recurringEventEndDate=getAndSetTime(new Date(eventDateEnd),recurringEventEndDate);
+                          sortedEvents.push({
+                              ...post,
+                              roar_specific_data: {
+                                  ...post.roar_specific_data,
+                                  event_datetime: recurringEventDate,
+                              event_end_datetime:recurringEventEndDate,  
+                              }
+                          });
+                      }
+                  }
+  
+                  current.setMonth(current.getMonth() + 1);
+                  current.setDate(1);
+              }
+          }
+      });
+  
+      sortedEvents.sort(
+          (a, b) =>
+              new Date(a.roar_specific_data.event_datetime) -
+              new Date(b.roar_specific_data.event_datetime)
+      );
+  
+      return sortedEvents;
+  }
+  
+  function renderEventCard(event, querySelector) {
+      const eventDate = event.roar_specific_data.event_datetime;
+      const eventDateEnd=event.roar_specific_data.event_end_datetime;
+      const eventHappened=event.roar_specific_data.event_end_datetime<new Date();
+          console.log('eventDate:'+eventDate);
+      const options = {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+      };
+      const formattedDate = eventDate.toLocaleDateString("en-US", options);
+      const estTimeZone = 'US/Eastern';
+      const timeOptions= {
+          timeZone: estTimeZone,
+          hour: "2-digit",
+          minute: "2-digit",
+      }
+      const startTime = eventDate.toLocaleTimeString("en-US", timeOptions);
+      var endTime = new Date(
+          eventDate.getTime() + 2 * 60 * 60 * 1000
+      ).toLocaleTimeString("en-US", timeOptions);
+      if(event.roar_specific_data.event_end_datetime){
+      var eventEndDate=event.roar_specific_data.event_end_datetime;
+       console.log('eventEndDate:'+eventEndDate);
+          if(eventEndDate!= eventDate){
+              if(typeof eventEndDate== 'number'){
+                  eventEndDate=new Date(eventEndDate);
+              }
+              endTime=eventEndDate.toLocaleTimeString("en-US", timeOptions);
+      }
+      }
+      
+      const eventImage = event.image210x;
+      const recurrenceType = event.roar_specific_data.event_rec_type || null;
+      const recurrenceDays = event.roar_specific_data.event_rec_day
+          ? event.roar_specific_data.event_rec_day
+              .split(",")
+              .map((day) => {
+                  return new Date(0, 0, parseInt(day.trim())).toLocaleString(
+                      "en-US",
+                      { weekday: "long" }
+                  );
+              })
+              .join(", ")
+          : null;
+  
+      let recurrenceDetails = "";
+      const weekInMonthMap = {
+          1: "first",
+          2: "second",
+          3: "third",
+          4: "fourth",
+          5: "last",
+      };
+  
+      function getOrdinalSuffix(n) {
+          let suffix = ["th", "st", "nd", "rd"],
+              v = n % 100;
+          return n + (suffix[(v - 20) % 10] || suffix[v] || suffix[0]);
+      }
+  
+      let weekInMonth = event.roar_specific_data.event_recurrent_week_in_month
+          ? weekInMonthMap[event.roar_specific_data.event_recurrent_week_in_month]
+          : null;
+  
+      let recDayOfMonth = event.roar_specific_data.event_rec_monthly
+          ? getOrdinalSuffix(
+              parseInt(event.roar_specific_data.event_rec_monthly.trim())
+          )
+          : null;
+  
+      if (recurrenceType) {
+          recurrenceDetails = `<br>${recurrenceType} on ${weekInMonth
+              ? `${weekInMonth} ${recurrenceDays}`
+              : recurrenceDays || recDayOfMonth || "specified days"
+              }  `;
+      }
+      var time_details = `${startTime} to ${endTime} EST${recurrenceDetails}`;
+      if (event.roar_specific_data.event_full_day) {
+          time_details = `All Day`;
+      }
+      const getSectonName = (section) => {
+          let sectionName = section.split("/")[1];
+          sectionName = sectionName.charAt(0).toUpperCase() + sectionName.slice(1);
+          return sectionName;
+      };
+      var postLinkWithDate=`${event.postLink}?event_date=${eventDate
+      .toLocaleString("en-US", { month: "short" })+-+eventDate.getDate()+-+eventDate.getFullYear()}`;
+      var shareButtons=`<div class="widget__shares share-panel">
+    <!-- FACEBOOK -->
+    <button data-href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postLinkWithDate)}" 
+       target="_blank" 
+       data-track-share="Facebook" 
+       class="share share-popup share-fb rm-stats-tracked" 
+       rel="noopener noreferrer" 
+       aria-label="Share on Facebook">
+        <i aria-hidden="true" class="icons-share fb fa fa-facebook"></i>
+    </button>
+    <!-- TWITTER -->
+    <button data-href="https://twitter.com/intent/tweet?url=${encodeURIComponent(postLinkWithDate)}&amp;text=${encodeURIComponent(event.headline)}&amp;" 
+       target="_blank" 
+       data-track-share="Twitter" 
+       class="share share-popup share-tw rm-stats-tracked" 
+       rel="noopener noreferrer" 
+       aria-label="Share on Twitter">
+        <i aria-hidden="true" class="icons-share tw fa fa-twitter"></i>
+    </button>
+    <!-- LINKEDIN -->
+    <button data-href="https://www.linkedin.com/shareArticle?mini=false&amp;url=${encodeURIComponent(postLinkWithDate)}" 
+       target="_blank" 
+       class="share share-popup share-linkedin rm-stats-tracked" 
+       data-track-share="Linkedin" 
+       rel="noopener noreferrer" 
+       aria-label="Share on Linkedin">
+        <i aria-hidden="true" class="icons-share fa fa-linkedin"></i>
+    </button>
+    <!-- EMAIL -->
+    <a href="mailto:?subject=${encodeURIComponent(event.headline)}&amp;body=${encodeURIComponent(postLinkWithDate)}" 
+       target="_blank" 
+       data-track-share="Email" 
+       class="share share-popup share-email" 
+       rel="noopener noreferrer" 
+       aria-label="Share via Email">
+        <i aria-hidden="true" class="icons-share em fa fa-envelope"></i>
+    </a>
+</div>`
+     var eventLoocation = 
+  event.roar_specific_data.event_location? `<div class="event-location text-extra-small"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <g clip-path="url(#clip0_10146_28041)">
+  <path d="M7.99999 15.5002C7.79115 15.4984 7.58498 15.453 7.3947 15.3669C7.20442 15.2808 7.03422 15.1559 6.89499 15.0002C5.06999 13.0002 1.99999 9.19524 1.99999 6.68024C1.97728 5.06541 2.59639 3.50758 3.72136 2.34885C4.84633 1.19013 6.38519 0.525257 7.99999 0.500244C9.61479 0.525257 11.1537 1.19013 12.2786 2.34885C13.4036 3.50758 14.0227 5.06541 14 6.68024C14 9.18024 10.93 12.9752 9.10499 15.0052C8.96532 15.16 8.79492 15.284 8.60466 15.3692C8.4144 15.4544 8.20847 15.4991 7.99999 15.5002ZM7.99999 1.50024C6.65083 1.52653 5.36708 2.08645 4.42991 3.05735C3.49275 4.02825 2.97857 5.331 2.99999 6.68024C2.99999 8.25024 4.73499 11.1102 7.63999 14.3352C7.68664 14.3836 7.74255 14.4221 7.80441 14.4484C7.86626 14.4747 7.93278 14.4883 7.99999 14.4883C8.0672 14.4883 8.13372 14.4747 8.19558 14.4484C8.25743 14.4221 8.31335 14.3836 8.35999 14.3352C11.265 11.1102 13 8.25024 13 6.68024C13.0214 5.331 12.5072 4.02825 11.5701 3.05735C10.6329 2.08645 9.34915 1.52653 7.99999 1.50024Z" fill="#101820"/>
+  <path d="M8 9.50025C7.40666 9.50025 6.82664 9.3243 6.33329 8.99465C5.83994 8.66501 5.45543 8.19647 5.22836 7.6483C5.0013 7.10012 4.94189 6.49692 5.05765 5.91497C5.1734 5.33303 5.45912 4.79848 5.87868 4.37893C6.29824 3.95937 6.83279 3.67365 7.41473 3.55789C7.99667 3.44213 8.59987 3.50154 9.14805 3.72861C9.69623 3.95567 10.1648 4.34019 10.4944 4.83353C10.8241 5.32688 11 5.9069 11 6.50025C11 7.2959 10.6839 8.05896 10.1213 8.62157C9.55871 9.18418 8.79565 9.50025 8 9.50025ZM8 4.50025C7.60444 4.50025 7.21776 4.61754 6.88886 4.83731C6.55996 5.05707 6.30362 5.36943 6.15224 5.73488C6.00087 6.10033 5.96126 6.50246 6.03843 6.89043C6.1156 7.27839 6.30608 7.63475 6.58579 7.91446C6.86549 8.19416 7.22186 8.38465 7.60982 8.46182C7.99778 8.53899 8.39992 8.49938 8.76537 8.348C9.13082 8.19663 9.44318 7.94028 9.66294 7.61139C9.8827 7.28249 10 6.89581 10 6.50025C10 5.96981 9.78929 5.4611 9.41421 5.08603C9.03914 4.71096 8.53043 4.50025 8 4.50025Z" fill="#101820"/>
+  </g>
+  <defs>
+  <clipPath id="clip0_10146_28041">
+    <rect width="16" height="16" fill="white" transform="translate(0 0.000244141)"/>
+  </clipPath>
+  </defs>
+  </svg><i class="fa fa-map-marker-alt"></i> ${event.roar_specific_data.event_location}</div>`:'';
+      const eventCard = `<div class="event-card">
+  <div class="event-details">
+   <div class="event-date-wrapper">
+    <div class="event-date">
+     <div class="month">${eventDate
+      .toLocaleString("en-US", { month: "short" })
+      .toUpperCase()}
+     </div>
+     <div class="day">${eventDate.getDate()}</div>
+     <div class="year">${eventDate.getFullYear()}</div>
+    </div>
+   </div>
+   <div class="event-info">
+    <div class="event-category text-article-cards-primary-tag">${getSectonName(event.primary_section_slug) || "SECTION"}</div>
+    <a href="${postLinkWithDate}" class="event-title text-medium">${event.headline}</a>
+   </div>
+   <div class="event-meta">
+    <div class="time-and-calendar">
+     <div class="text-extra-small"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <g clip-path="url(#clip0_10146_28027)">
+  <path d="M8 15.5002C6.51664 15.5002 5.0666 15.0604 3.83323 14.2363C2.59986 13.4122 1.63856 12.2408 1.07091 10.8704C0.50325 9.49993 0.354725 7.99193 0.644114 6.53707C0.933503 5.08221 1.64781 3.74584 2.6967 2.69695C3.7456 1.64805 5.08197 0.933747 6.53683 0.644358C7.99168 0.354969 9.49968 0.503494 10.8701 1.07115C12.2406 1.63881 13.4119 2.6001 14.236 3.83347C15.0601 5.06684 15.5 6.51689 15.5 8.00025C15.5 9.98937 14.7098 11.897 13.3033 13.3035C11.8968 14.7101 9.98913 15.5002 8 15.5002ZM8 1.50025C6.71442 1.50025 5.45772 1.88147 4.3888 2.5957C3.31988 3.30992 2.48676 4.32509 1.99479 5.5128C1.50282 6.70052 1.3741 8.00746 1.6249 9.26834C1.8757 10.5292 2.49477 11.6874 3.40381 12.5964C4.31285 13.5055 5.47104 14.1245 6.73192 14.3754C7.99279 14.6262 9.29973 14.4974 10.4874 14.0055C11.6752 13.5135 12.6903 12.6804 13.4046 11.6115C14.1188 10.5425 14.5 9.28583 14.5 8.00025C14.5 6.27634 13.8152 4.62304 12.5962 3.40405C11.3772 2.18507 9.72391 1.50025 8 1.50025Z" fill="#101820"/>
+  <path d="M10.12 10.8302L7.64501 8.35524C7.59867 8.30852 7.56201 8.25312 7.53712 8.1922C7.51224 8.13128 7.49963 8.06605 7.50001 8.00024V4.00024H8.50001V7.79524L10.83 10.1202L10.12 10.8302Z" fill="#101820"/>
+  </g>
+  <defs>
+  <clipPath id="clip0_10146_28027">
+    <rect width="16" height="16" fill="white" transform="translate(0 0.000244141)"/>
+  </clipPath>
+  </defs>
+  </svg> <span class="event-duration" data-start="${startTime}" data-end="${endTime}">${time_details}</span></div>
+  
+     ${!eventHappened ? '<div class="add-to-calendar text-button-s">Add to Calendar</div>':''}
+    </div>
+    ${eventLoocation}
+    <div class="desktop-share event-share-buttons posts-custom">
+     <div class="share-button"> Share</div><div class="share-button-close"></div> ${shareButtons}
+    </div>
+   </div>
+  </div>
+  <div class="image">
+   <img class="event-image" src="${eventImage}" alt="Event Image">
+   <div class="actions">
+   <div class="mobile-share event-share-buttons posts-custom">
+    <div class="share-button "> Share</div>${shareButtons}
+    </div>
+    <a href="${postLinkWithDate}" class=" read-more text-button-s">Read More</a>
+  </div>
+  </div>
+  
+  </div>
+  `;
+  
+      document
+          .querySelector(querySelector)
+          .insertAdjacentHTML("beforeend", eventCard);
+  }
+  
+  function showSpinner() {
+      var eventsWrapper = document.querySelector(".events__wrapper");
+      var spinnerOverlay = document.createElement("div");
+      spinnerOverlay.className = "spinner-overlay";
+      var spinner = document.createElement("div");
+      spinner.className = "spinner";
+      spinnerOverlay.appendChild(spinner);
+      eventsWrapper.appendChild(spinnerOverlay);
+  }
+  
+  function hideSpinner() {
+      var spinnerOverlay = document.querySelector(".spinner-overlay");
+      if (spinnerOverlay) {
+          spinnerOverlay.remove();
+      }
+  }
+  
+  function checkAndShowNoResults() {
+      var eventsWrapper = document.querySelector(".events__wrapper");
+      var noResultsImage = document.querySelector(".no-results-image");
+  
+      if (eventsWrapper.innerHTML == "") {
+          noResultsImage.style.display = "block";
+      } else {
+          noResultsImage.style.display = "none";
+      }
+  }
+  
+  let filterButton = document.querySelector("#event_search");
+  
+  filterButton.addEventListener("click", async function () {
+      showSpinner();
+      let date_start = window.picker.getStartDate(); //document.querySelector('#event_date_start').value
+      let date_end = window.picker.getEndDate(); //document.querySelector('#event_date_end').value
+      if (date_start) {
+          // var startOfDay = new Date(`${date_start}T00:00:00`);
+          var startOfDay = new Date(window.picker.getStartDate());
+          startOfDay.setHours(0, 0, 0, 0);
+      } else {
+          var startOfDay = new Date();
+          startOfDay.setHours(0, 0, 0, 0);
+      }
+      if (date_end) {
+          // var endOfDay = new Date(`${date_end}T23:59:59`);
+          var endOfDay = new Date(window.picker.getEndDate());
+          endOfDay.setHours(23, 59, 59, 999);
+      } else {
+          var endOfDay = new Date();
+          endOfDay.setDate(endOfDay.getDate() + 30);
+      }
+      let search_phrase = document.querySelector("#event_search_phrase").value;
+      let location = document.querySelector("#event_location").value;
+  
+      let category = document.querySelector("#event_categories")?.value;
+  
+  
+  
+      if (category != "" && category != undefined) {
+          category = category.toLowerCase();
+          category = category.replace(/\s/g, "");
+          let url = new URL(window.location.href);
+          url.searchParams.set("startOfDay", startOfDay.getTime() / 1000);
+          url.searchParams.set("endOfDay", endOfDay.getTime() / 1000);
+          url.searchParams.set("search_phrase", search_phrase);
+          url.searchParams.set("location", location);
+          url.pathname = `/events/${category}`;
+          document.location.href = url.href;
+      } else {
+          let new_events = await getEvents(
+              search_phrase,
+              startOfDay.getTime() / 1000,
+              endOfDay.getTime() / 1000,
+              location,
+              category
+          );
+          events = checkRecurrenceAndSort(new_events, startOfDay, endOfDay);
+          document.querySelector(".events__wrapper").innerHTML = "";
+          events.forEach((event) => {
+              renderEventCard(event, ".events__wrapper");
+          });
+          hideSpinner();
+          checkAndShowNoResults();
+      }
+  });
+  
+  function debounce(fn, delay) {
+      let timeoutID;
+      return function (...args) {
+          clearTimeout(timeoutID);
+          timeoutID = setTimeout(() => fn.apply(this, args), delay);
+      };
+  }
+  
+  function fetchAutocomplete(inputValue) {
+      fetch(
+          `/r/entryeditor/core/3partyapi/location/autocomplete?input=${encodeURIComponent(
+              inputValue
+          )}`
+      )
+          .then((response) => response.json())
+          .then((data) => {
+              updateDropdown(data);
+          })
+          .catch((error) => {
+              console.error("Error fetching autocomplete data:", error);
+          });
+  }
+  
+  function updateDropdown(results) {
+      const dropdown = document.getElementById("dropdown");
+      dropdown.innerHTML = "";
+  
+      if (results.length === 0) {
+          dropdown.style.display = "none";
+          return;
+      }
+  
+      results.forEach((result) => {
+          const option = document.createElement("li");
+          option.textContent = result.description;
+          option.classList.add("dropdown-item");
+  
+          option.addEventListener("click", function () {
+              document.getElementById("event_location").value = result.description;
+              dropdown.innerHTML = "";
+          });
+  
+          dropdown.appendChild(option);
+      });
+  
+      dropdown.style.display = "block";
+  }
+  
+  document.getElementById("event_location").addEventListener(
+      "input",
+      debounce(function () {
+          const inputValue = this.value;
+          if (inputValue) {
+              fetchAutocomplete(inputValue);
+          } else {
+              document.getElementById("dropdown").innerHTML = "";
+          }
+      }, 500)
+  );
+  
+  async function fetchData() {
+      showSpinner();
+      setCategoryDropdown();
+      var eventsWrapper = document.querySelector(".events__wrapper");
+      var height = eventsWrapper.offsetHeight;
+      eventsWrapper.style.minHeight = 500 + "px";
+  
+      //check if startOfDay and endOfDay are in the URL
+      let urlParams = new URLSearchParams(window.location.search);
+      let startOfDay = urlParams.get("startOfDay");
+      let endOfDay = urlParams.get("endOfDay");
+      let search_phrase = urlParams.get("search_phrase")||"";
+      let location = urlParams.get("location")||"";
+      if (startOfDay) {
+          startOfDay = new Date(parseInt(startOfDay) * 1000);
+      } else {
+          startOfDay = new Date();
+          startOfDay.setHours(0, 0, 0, 0);
+      }
+      if (endOfDay) {
+          endOfDay = new Date(parseInt(endOfDay) * 1000);
+      } else {
+          endOfDay = new Date();
+          endOfDay.setDate(endOfDay.getDate() + 30);
+      }
+      document.querySelector("#event_search_phrase").value = search_phrase;
+      document.querySelector("#event_location").value = location;
+      //wait for picker to be loaded
+      while (typeof window.picker === "undefined") {
+          await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+  
+      picker.setStartDate(startOfDay);
+      picker.setEndDate(endOfDay);
+  
+      let realStart = new Date();
+      realStart.setHours(0, 0, 0, 0);
+  
+      let events = await getEvents(
+          search_phrase,
+          startOfDay.getTime() / 1000,
+          endOfDay.getTime() / 1000,
+          location
+      );
+      events = checkRecurrenceAndSort(events, startOfDay, endOfDay);
+      document.querySelector(".events__wrapper").innerHTML = "";
+      events.forEach((event) => {
+          renderEventCard(event, ".events__wrapper");
+      });
+      hideSpinner();
+      checkAndShowNoResults();
+  }
+  fetchData();
+  document.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+  const activeElement = document.activeElement;
+  if (
+    activeElement.id === "event_categories" ||
+    activeElement.id === "event_search_phrase" ||
+    activeElement.id === "event_range" ||
+    activeElement.id === "event_location"
+  ) {
+    
+    // Simulate a click on the Search button
+    document.getElementById("event_search").click();
+  }
+  }
+  });
+  document.querySelector(".expand-mobile-search").addEventListener("click", function () {
+  const searchFilters = document.querySelector(".events__filters");
+  if (searchFilters) {
+    searchFilters.classList.toggle("expanded");
+  }
+  });
+  
+  </script>]]></jinja>
+        <javascript priority="active" data-rm-friendly-name="ADD TO CALENDAR"><![CDATA[
+const months = {
+    "JAN": "01",
+    "FEB": "02",
+    "MAR": "03",
+    "APR": "04",
+    "MAY": "05",
+    "JUN": "06",
+    "JUL": "07",
+    "AUG": "08",
+    "SEP": "09",
+    "OCT": "10",
+    "NOV": "11",
+    "DEC": "12"
+}
+
+REBELMOUSE_STDLIB.createElementChangeListener('.add-to-calendar',(item)=>{
+item.addEventListener("click", function () {
+    debugger;
+    var    eventCard=item.closest('.event-card,.post-event-card');
+    let getStartTime=eventCard.querySelector('.event-duration').getAttribute('data-start');
+    let getEndTime=eventCard.querySelector('.event-duration').getAttribute('data-end');
+    getStartTime=new Date(`1970-01-01 ${getStartTime}`).toLocaleTimeString('en-US', {
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+      getEndTime=new Date(`1970-01-01 ${getEndTime}`).toLocaleTimeString('en-US', {
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+      
+      let getMonth= months[eventCard.querySelector('.event-date .month').innerText.trim().toUpperCase()];
+      let getDay= eventCard.querySelector('.event-date .day').innerText.trim();
+      let getYear= eventCard.querySelector('.event-date .year').innerText.trim();
+      var startDate = getYear + getMonth + getDay + 'T' + getStartTime.replaceAll(':', '');
+var endDate = getYear + getMonth + getDay + 'T' + getEndTime.replaceAll(':', '');
+if (eventCard.querySelector('.event-duration').innerText.includes("All Day")) {
+    endDate = getYear + getMonth + (parseInt(getDay) + 1).toString().padStart(2, '0') + 'T000000';
+}
+
+const eventDetails = {
+    title: eventCard.querySelector('.event-title').innerText,
+    startDate: startDate,
+    endDate: endDate,
+    location: document.querySelector('.event-location') ? document.querySelector('.event-location').innerText : "",
+    description: " "
+};
+
+const icsContent = `
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:${eventDetails.title}
+DTSTART:${eventDetails.startDate}
+${eventDetails.endDate ? `DTEND:${eventDetails.endDate}` : ''}
+LOCATION:${eventDetails.location}
+DESCRIPTION:${eventDetails.description}
+END:VEVENT
+END:VCALENDAR
+`.trim();
+
+
+    const blob = new Blob([icsContent], { type: "text/calendar" });
+    const url = URL.createObjectURL(blob);
+
+    const downloadLink = document.createElement("a");
+    downloadLink.href = url;
+    downloadLink.download = `${eventDetails.title}.ics`;
+    downloadLink.click();
+
+    URL.revokeObjectURL(url);
+  });
+})]]></javascript>
+        <javascript priority="normal"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.event-share-buttons .share-button,.event-share-buttons .share-button-close',(item)=>{
+item.addEventListener("click", function () {
+    item.parentElement.classList.toggle('event-share-opened')
+})
+})]]></javascript>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

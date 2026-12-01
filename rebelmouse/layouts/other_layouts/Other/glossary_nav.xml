@@ -1,0 +1,78 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="glossary nav" path="/Other/">
+    <abtests>
+      <abtest id="49c71b6c-613d-4450-b579-152e825fd4a1" name="Primary" query-param="test" query-value="1" data-rm-created-by="27385441" data-rm-created-on="Fri Jan 30 2026 11:28:28 GMT+0100 (West Africa Standard Time)">
+        <user_code><![CDATA[<nav class="glossary-nav">
+  <span class="glossary-section-link disabled">#</span>
+  <a href="/glossary/ga" class="glossary-section-link">A</a>
+  <a href="/glossary/gb" class="glossary-section-link">B</a>
+  <a href="/glossary/gc" class="glossary-section-link">C</a>
+  <a href="/glossary/gd" class="glossary-section-link">D</a>
+  <a href="/glossary/ge" class="glossary-section-link">E</a>
+  <a href="/glossary/gf" class="glossary-section-link">F</a>
+  <a href="/glossary/gg" class="glossary-section-link">G</a>
+  <a href="/glossary/gh" class="glossary-section-link">H</a>
+  <a href="/glossary/gi" class="glossary-section-link">I</a>
+  <a href="/glossary/gj" class="glossary-section-link">J</a>
+  <a href="/glossary/gk" class="glossary-section-link">K</a>
+  <a href="/glossary/gl" class="glossary-section-link">L</a>
+  <a href="/glossary/gm" class="glossary-section-link">M</a>
+  <a href="/glossary/gn" class="glossary-section-link">N</a>
+  <a href="/glossary/go" class="glossary-section-link">O</a>
+  <a href="/glossary/gp" class="glossary-section-link">P</a>
+  <a href="/glossary/gq" class="glossary-section-link">Q</a>
+  <a href="/glossary/gr" class="glossary-section-link">R</a>
+  <a href="/glossary/gs" class="glossary-section-link">S</a>
+  <a href="/glossary/gt" class="glossary-section-link">T</a>
+  <a href="/glossary/gu" class="glossary-section-link">U</a>
+  <a href="/glossary/gv" class="glossary-section-link">V</a>
+  <a href="/glossary/gw" class="glossary-section-link">W</a>
+  <a href="/glossary/gx" class="glossary-section-link">X</a>
+  <a href="/glossary/gy" class="glossary-section-link">Y</a>
+  <a href="/glossary/gz" class="glossary-section-link">Z</a>
+</nav>
+]]></user_code>
+        <styles data-rm-friendly-name="Glossary Nav"><![CDATA[.glossary-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 8px;
+  background-color: var(--in-line-recurculations-powered-recirculation-background-color-powered);
+  overflow: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  border-radius: 4px;
+}
+.glossary-nav::-webkit-scrollbar {
+  display: none;
+}
+.glossary-section-link {
+  display: flex;
+  padding: 6px 12px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 3px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cards-card-paragraph-text-color);
+}
+.glossary-section-link.disabled {
+  pointer-events: none;
+}
+.glossary-section-link:hover {
+  background-color: var(--in-line-recurculations-powered-recirculation-background-color-powered);
+  color: white;
+  text-decoration: none;
+}
+.glossary-section-link[href="{{'/glossary/ga' if context.page.section.url=='glossary' else '' }}"],
+.glossary-section-link[href*="{{ context.page.section.full_url if context.page.section.url!='glossary' else '' }}"] {
+  background-color: var(--buttons-primary-button-background-color-primary);
+  color: white;
+}
+]]></styles>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

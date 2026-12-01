@@ -1,0 +1,1042 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Glossary">
+    <abtests>
+      <abtest name="Version 3" query-param="v" query-value="3" data-rm-created-by="27385441" data-rm-created-on="Thu Feb 05 2026 12:54:23 GMT+0100 (West Africa Standard Time)" id="04f9ecd0-42a8-4acb-af18-9ac124fd391c" data-rm-abtest-source="empty:5" data-rm-abtest-source-modified-date="Tue, 23 Dec 2025 12:47:48 GMT" data-rm-show="true">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="heading" skin="default" headline="" show_breadcrumbs="true"/>
+                <create_element type="module_with_sidebar_component" skin="default" vertical_spacing="sm" show_mobile_sidebar="false">
+                  <slot_content name="main">
+                    <div class="columns">
+                      <create_element type="module_component" skin="default" custom_class="sticky_toc_share" vertical_spacing="sm">
+                        <slot_content name="main">
+                          <create_element type="table_of_content" skin="outlined"/>
+                          <create_element type="post_social_share" skin="default" share_facebook="true" share_twitter="true" post="current_post" share_email="true" share_copy_link="true" share_reddit="true"/>
+                        </slot_content>
+                      </create_element>
+                      <div class="column-post">
+                        <create_element type="vertical_card" skin="default" posts="current_post" summary_size="paragraph-medium" image_position="headline-top" summary_position="top" show_author="false" show_subheadline="true" headline_size="headline-extra-large" show_section="false" vertical_spacing="sm" headline_tag="h1"/>
+                        <create_element type="author_popup" skin="default" post="current_post"/>
+                        <div class="tldr">
+                          <if condition="current_post.roar_specific_data.tldr">
+                            <dangerously_set_inner_html>
+                              <span>{{current_post.roar_specific_data.tldr}}</span>
+                            </dangerously_set_inner_html>
+                          </if>
+                        </div>
+                        <create_element type="post_body" skin="outlined" post="current_post" show_newsletter="true" show_recirculation="true" share_position="show-share share-left">
+                          <slot_content name="inline_break_1"/>
+                          <slot_content name="inline_break_2">
+                            <create_element type="newsletter" skin="default"/>
+                          </slot_content>
+                          <slot_content name="inline_break_repeating">
+                            <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size=""/>
+                          </slot_content>
+                        </create_element>
+                        <create_element type="module_component" skin="default">
+                          <slot_content name="main">
+                            <if condition="current_post.roar_specific_data.article_sources">
+                              <div class="article-sources-container" id="tooltip-ordered-list">
+                                <h3 class="article-sources-title headline">Article Sources</h3>
+                                <div class="source-list-wrapper text-article-paragraph">
+                                  <div class="source-list">
+                                    <dangerously_set_inner_html>
+                                      <span>{{current_post.roar_specific_data.article_sources}}</span>
+                                    </dangerously_set_inner_html>
+                                  </div>
+                                </div>
+                              </div>
+                            </if>
+                          </slot_content>
+                        </create_element>
+                      </div>
+                    </div>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="AdWrapper" skin="Default" ad_size="full_rightside" ad_unit="sidebar" ad_provider="rm" is_sticky="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_component" skin="default" custom_class="related_terms">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Related Terms" headline_tag="h3"/>
+                    <create_element type="module_component" skin="default">
+                      <slot_content name="main">
+                        <if condition="related_terms">
+                          <let name="related_posts" value="[related_terms] if related_terms.headline else related_terms"/>
+                          <div class="related_term_wrapper">
+                            <for_each in="related_posts" item="term">
+                              <div class="widget">
+                                <article data-post-id="{{term.id}}" elid="{{term.id}}" class="post_article card">
+                                  <div class="post_content">
+                                    <h4 class="post_headline headline headline-small text-link">
+                                      <a href="{{term.post_url}}">{{term.headline}}</a>
+                                    </h4>
+                                    <dangerously_set_inner_html>
+                                      <div class="post_brief widget__brief paragraph pargraph-small">{{(term.subheadline or term.brief or term.body)|slice:0:200}}<span class="text-link"><a class="text-link" href="{{term.post_link}}">... More</a></span></div>
+                                    </dangerously_set_inner_html>
+                                  </div>
+                                </article>
+                              </div>
+                            </for_each>
+                          </div>
+                        </if>
+                      </slot_content>
+                    </create_element>
+                    <call_block name="glossary nav"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_size="full_width" ad_unit="infinite" ad_provider="rm" is_sticky="false"/>
+                <create_element type="module_with_sidebar_component" skin="default" show_mobile_sidebar="false">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="More for you"/>
+                    <create_element type="vertical_card" skin="default" posts="popular_posts_1" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false"/>
+                    <create_element type="module_component" skin="default" custom_class="most_popular_mobile">
+                      <slot_content name="main">
+                        <create_element type="heading" skin="default" headline="Most Popular"/>
+                        <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar-teaser" posts="popular_posts_mobile" subheadline_size=""/>
+                        <create_element type="AdWrapper" skin="Default" ad_size="full_rightside" ad_unit="sidebar" ad_provider="rm" is_sticky="false"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="vertical_card" skin="default" posts="popular_posts_2" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false"/>
+                    <create_element type="module_component" skin="default" custom_class="most_popular_mobile">
+                      <slot_content name="main">
+                        <create_element type="newsletter" skin="default"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_size="" ad_unit="infinite" ad_provider="rm" is_sticky="false"/>
+                    <create_element type="vertical_card" skin="default" posts="popular_posts_3" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false"/>
+                    <create_element type="AdWrapper" skin="Default" ad_size="" ad_unit="infinite" ad_provider="rm" is_sticky="false"/>
+                    <create_element type="vertical_card" skin="default" posts="popular_posts_4" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false"/>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="heading" skin="default" headline="Most Popular"/>
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar-teaser" posts="popular_posts_desktop" subheadline_size=""/>
+                    <create_element type="AdWrapper" skin="Default" ad_size="full_rightside" ad_unit="sidebar" ad_provider="rm" is_sticky="false"/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Current post" rm-fetch-limit="1" include_authors_extended_data="true">
+              <fetch limit="1" resource="compat_current_post" as="temporary_source" source="filtered"/>
+              <let name="current_post" value="temporary_source" data-rm-post-count="1"/>
+            </data_source>
+            <data_source data-rm-friendly-name="Featured posts " rm-fetch-limit="3">
+              <fetch limit="3" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+            </data_source>
+            <data_source data-rm-friendly-name="Popular posts " rm-fetch-limit="6">
+              <fetch limit="6" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial" from_regular_sections=""/>
+              <let name="popular_posts_1" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="popular_posts_2" value="temporary_source[1]" data-rm-post-count="1"/>
+              <let name="popular_posts_3" value="temporary_source|slice:2:4" data-rm-post-count="2"/>
+              <let name="popular_posts_4" value="temporary_source|slice:4:6" data-rm-post-count="2"/>
+            </data_source>
+            <choose>
+              <when model="{&quot;and&quot;:[{&quot;is_desktop&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(is_desktop)">
+                <data_source rm-fetch-limit="5" data-rm-friendly-name="Popular posts desktop">
+                  <fetch limit="5" resource="compat_posts" as="temporary_source_7" source="filtered" order="page-views" order_period="7d" from_regular_sections_other_than="editorial"/>
+                  <let name="popular_posts_desktop" value="temporary_source_7|slice:0:5" data-rm-post-count="5"/>
+                </data_source>
+              </when>
+              <otherwise>
+                <data_source data-rm-friendly-name="Popular posts mobile" rm-fetch-limit="5">
+                  <fetch limit="5" resource="compat_posts" as="temporary_source_7" source="filtered" from_regular_sections_other_than="editorial" order="page-views" order_period="{{global_settings.long_order_period}}"/>
+                  <let name="popular_posts_mobile" value="temporary_source_7|slice:0:5" data-rm-post-count="5"/>
+                </data_source>
+              </otherwise>
+            </choose>
+            <choose>
+              <when test="(global_settings.is_ai_enabled)">
+                <data_source rm-fetch-limit="2">
+                  <fetch limit="2" resource="compat_posts" as="temporary_source" source="filtered" ai-engine="open-ai" ai-embeddings-version="2" ai-prompt="!select-related-posts({{page.post.id}})" order="newest" ai-collection="posts-collection"/>
+                  <let name="recirculation_posts" value="temporary_source|slice:0:2" data-rm-post-count="2"/>
+                </data_source>
+              </when>
+              <otherwise>
+                <data_source rm-fetch-limit="2">
+                  <fetch limit="2" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="{{page.section.full_url}} " from_regular_sections_other_than="editorial"/>
+                  <let name="recirculation_posts" value="temporary_source|slice:0:2" data-rm-post-count="2"/>
+                </data_source>
+              </otherwise>
+            </choose>
+            <data_source rm-fetch-limit="6">
+              <fetch limit="6" resource="compat_posts" as="temporary_source_8" source="filtered" from_regular_sections_other_than="editorial" from_regular_sections="glossary"/>
+              <let name="related_terms" value="temporary_source_8|slice:0:6" data-rm-post-count="6"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="normal" data-rm-friendly-name="Instagram"><![CDATA[ REBELMOUSE_STDLIB.createElementChangeListener(".rm-embed-instagram", function(embed){
+	let div = document.createElement("div");
+	div.classList.add("embed_blur_overflow");
+  	div.innerHTML = "<p>EXPAND</p>";
+  	div.addEventListener("click", function() {
+      div.closest(".rm-embed-instagram").style.height = "auto";
+      div.closest(".embed_blur_overflow").style.display = "none";
+    });
+	embed.append(div);
+})]]></javascript>
+            <javascript priority="active" data-rm-friendly-name="Outstream player, div inserted in ad js"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.aside-outstream',(item)=>{
+var outstream=document.createElement('script');
+outstream.src='https://tg1.aniview.com/api/adserver/spt?AV_TAGID=664b4ede1711da1eb80a44d5&AV_PUBLISHERID=65d6d941b0221db749026097';
+outstream.id='AV664b4ede1711da1eb80a44d5';
+outstream.type='text/javascript';
+outstream.async=true;
+item.append(outstream);
+})]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles data-rm-friendly-name="Post Page CSS"><![CDATA[.columns {
+  display: flex;
+}
+.single_column.sticky_toc_share {
+  display: block;
+  width: auto;
+  background-color: var(--cards-card-background-color);
+  z-index: 9;
+}
+.column-post {
+  width: 620px;
+  margin: auto;
+}
+.post_headline {
+  margin-top: 0 !important;
+}
+.post-author-list {
+  padding: 8px 0;
+}
+@media (min-width: 768px) {
+  .single_column.sticky_toc_share > div {
+    position: sticky;
+    top: 280px;
+  }
+  .most_popular_mobile {
+    display: none !important;
+  }
+  .related_terms h3 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 1023px) {
+  .sticky-share .widget .widget__shares {
+    display: none;
+  }
+  .post-page-container .sidebar {
+    order: 2;
+  }
+  .post-page-container .aside-below-post {
+    order: 1;
+    width: 100vw !important;
+    margin-left: var(--splash-post-mobile-adjustment-margin);
+    margin-right: var(--splash-post-mobile-adjustment-margin);
+  }
+}
+@media (max-width: 767px) {
+  .post_article {
+    display: grid;
+  }
+  .post_lead_media {
+    order: 2;
+  }
+  .recirculation-item .post_lead_media {
+    order: unset;
+  }
+  .vertical_teaser .post_lead_media {
+    width: 100vw !important;
+    margin-left: calc(-50vw + 50%) !important;
+    margin-right: calc(-50vw + 50%) !important;
+    max-width: unset !important;
+  }
+  .columns {
+    display: flex;
+    flex-direction: column;
+  }
+  .main-column > .newsletter {
+    width: 100vw !important;
+    margin-left: var(--splash-post-mobile-adjustment-margin);
+    margin-right: var(--splash-post-mobile-adjustment-margin);
+  }
+  .column-post {
+    width: unset;
+  }
+  .current_post {
+    width: unset !important;
+  }
+  .recirculation-image {
+    object-fit: cover;
+  }
+  .post_body-container {
+    min-width: 0;
+  }
+  .sidebar_column,
+  .most_popular_mobile {
+    .post_lead_media {
+      order: unset;
+    }
+  }
+}
+]]></styles>
+            <styles data-rm-friendly-name="Glossary styles"><![CDATA[.tldr {
+  background-color: var(--top-5-top-5-background-color);
+  display: grid;
+  padding: 16px;
+}
+.tldr:empty {
+  display: none;
+}
+.article-sources-container {
+  background-color: #f7f7f7;
+  display: grid;
+  grid-gap: 16px;
+  padding: 16px;
+}
+.article-sources-title {
+  border-bottom: 2px solid var(--section-headline-section-headline-border-color);
+  padding-bottom: 8px;
+}
+.source-list {
+  display: grid;
+  grid-gap: 16px;
+}
+.related_term_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  .post_brief * {
+    font-size: 14px !important;
+  }
+}
+@media (min-width: 768px) {
+  .related_term_wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+]]></styles>
+            <if test="(getparams.ads == 'incontent')" data-test-structured="{&#10;  &quot;left&quot;: &quot;(getparams.ads&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;'incontent')&quot;&#10;}">
+              <styles><![CDATA[@media (min-width: 1200px) {
+  .body .placeholder-a-block {
+    margin-left: -54px;
+    margin-right: -54px;
+  }
+}
+]]></styles>
+            </if>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+      <abtest name="Untitled Test" query-param="podcast" query-value="3" data-rm-created-by="27385441" data-rm-created-on="Thu Jan 29 2026 12:20:53 GMT+0100 (West Africa Standard Time)" id="17417f31-f437-4b4d-949f-1fc0c7b2f487" data-rm-abtest-source="podcast:2" data-rm-abtest-source-modified-date="Mon, 05 Jan 2026 16:35:28 GMT" data-rm-show="true" data-rm-collapsed="true">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <call_block name="Top Bar"/>
+            <call_block name="CSS Articles"/>
+            <attribute_set id="sidebar_recent" element="posts"/>
+            <element_wrapper data-rm-friendly-name="container postpage-content" element_classes="container post-page-container wide container_with_sidebar wide module desktop-small-margin" data-rm-collapsed="false">
+              <row class="">
+                <column desktop="8" tablet="12" mobile="12" class="main-column">
+                  <breadcrumb all_element_order="home_page,section,subsection,post" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_section="show" layout_subsection="show" layout_post="show"/>
+                  <element_wrapper>
+                    <element_wrapper element_classes="post-with-sticky-share">
+                      <element_wrapper element_classes="glossary-post-container">
+                        <current_post layout_all_headline_tag="h1" layout_all_subheadline_tag="h2" all_element_order="photo_caption,photo_credit,headline,subheadline,snark_line,body" show_around_the_web="true" disable_a_tag="true" show_full_post_body="true" data-rm-advanced="true" use_smart_keep_reading="true" element_classes="article splash_post post-image-author medium-large-post-headline custom-desktop-large-post-headline post-body-wrap" all_share_buttons="Facebook,Twitter,Linkedin,Separator,Email,Tumblr,GooglePlus,Pinterest,Whatsapp,Reddit,CopyLink,Flipboard,SMS,Slack" layout_Linkedin="inactive" layout_Separator="inactive" layout_Tumblr="inactive" layout_GooglePlus="inactive" layout_Pinterest="inactive" layout_Whatsapp="inactive" layout_Reddit="inactive" layout_CopyLink="active" layout_Flipboard="inactive" layout_SMS="inactive" layout_Slack="inactive" layout_photo_credit="over" layout_photo_caption="over" use_tag_image_for_lead_media="true" layout_all_image_crop="16x9" layout_all_date_format="%b %d, %Y" layout_snark_line="bottom" data-rm-ecomerce="true" layout_subheadline="top" layout_headline="top" layout_body="bottom">
+                          <filters>
+                            <load_site_specific_data_for_authors/>
+                            <add_text as="homepage_coverline"><![CDATA[<div class="post-author-list">
+  {% for author in post.roar_authors %}
+{% if post.roar_authors|length == 1 %}
+  <div class="post-author"><div class="author_image"><a href="{{author.profile_href}}"><img lazy-loadable="true" alt="{{author.title}}" height="60" width="60" data-runner-src="{{author.avatar}}" /></a></div><div class="author-date-byline"><span class="">By <a href="{{author.profile_href}}" class="post-author__name " data-type="text">{{author.title}}</a></span><span class="post-date">{{libs.datetime.datetime.fromtimestamp(post.created_ts).strftime('%b %d, %Y')}}</span></div><div class="author_details_wrapper"><div class="author_details_border"><div class="author_details_inner"><div class="author_details"><div class="author_title">{{author.title}}</div>
+                 {% if author.site_specific_data and author.site_specific_data.jobTitle%}
+                 <div class="author_job_title">{{author.site_specific_data.jobTitle}}</div>
+                 {% endif %}
+                 <div class="author_about_html">{{author.about_html|safe}}</div><div class="full_bio_n_social"><a href="{{author.profile_href}}" class="full_bio"> See Full Bio <span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="10" viewBox="0 0 15 10" fill="none"><path d="M15 4.9475L9.375 0.625V4.125H7.6495e-08L0 5.875H9.375V9.375L15 4.9475Z" fill="#2088D1"/></svg></span></a>
+                 {% set author_social= author.site_specific_data %}
+                    {% if author.site_specific_data and (author_social.fb_profile or author_social.tw_profile or author_social.pinterest_profile or author_social.linkedin_profile or author_social.yt_profile or author_social.ig_profile or author_social.email_address)%}
+                    <div class="profilepage__socials ">
+                     Follow:
+                     <div class="social-links">
+                     
+                       {% if author.site_specific_data.fb_profile %}
+                       <a class="social-links__link profilepage__social-link share-facebook" href="{{author.site_specific_data.fb_profile}}" target="_blank" aria-label="Facebook" title=" Facebook profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.tw_profile %}
+                       <a class="social-links__link profilepage__social-link share-twitter" href="{{author.site_specific_data.tw_profile}}" target="_blank" aria-label="Twitter" title=" Twitter profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.linkedin_profile %}
+                       <a class="social-links__link profilepage__social-link share-linkedin" href="{{author.site_specific_data.linkedin_profile}}" target="_blank" aria-label="Linkedin" title="Linkedin profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.yt_profile %}
+                       <a class="social-links__link profilepage__social-link share-youtube" href="{{author.site_specific_data.yt_profile}}" target="_blank" aria-label="Youtube" title="Youtube page"></span></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.pinterest_profile %}
+                       <a class="social-links__link profilepage__social-link share-pinterest" href="{{author.site_specific_data.pinterest_profile}}" target="_blank" aria-label="Pinterest" title="Pinterest profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.ig_profile %}
+                       <a class="social-links__link profilepage__social-link share-instagram" href="{{author.site_specific_data.ig_profile}}" target="_blank" aria-label="Instagram" title="Instagram profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.email_address %}
+                       <a class="social-links__link profilepage__social-link share-email" href="mailto:{{author.site_specific_data.email_address}}" target="_blank" aria-label="Email" title="Email Address"></a>
+                       {%-endif-%}
+                       
+                       </div></div>
+                    {% endif%}
+                 </div></div></div></div></div></div>
+  {% else %}
+  <div class="post-author multiple-author"><div class="author-date-byline"><span class="">{% if loop.first %}By {% endif %}<a href="{{author.profile_href}}" class="post-author__name " data-type="text">{{author.title}}</a>{{", " if not loop.last}}</span></div>{% if loop.first %}<div class="author_details_wrapper first-author-info">{% else %}<div class="author_details_wrapper">{% endif %}<div class="author_details_border"><div class="author_details_inner"><div class="author_details"><div class="author_title">{{author.title}}</div>
+                 {% if author.site_specific_data and author.site_specific_data.jobTitle%}
+                 <div class="author_job_title">{{author.site_specific_data.jobTitle}}</div>
+                 {% endif %}
+                 <div class="author_about_html">{{author.about_html|safe}}</div><div class="full_bio_n_social"><a href="{{author.profile_href}}" class="full_bio"> See Full Bio <span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="10" viewBox="0 0 15 10" fill="none"><path d="M15 4.9475L9.375 0.625V4.125H7.6495e-08L0 5.875H9.375V9.375L15 4.9475Z" fill="#2088D1"/></svg></span></a>
+                 {% set author_social= author.site_specific_data %}
+                    {% if author.site_specific_data and (author_social.fb_profile or author_social.tw_profile or author_social.pinterest_profile or author_social.linkedin_profile or author_social.yt_profile or author_social.ig_profile or author_social.email_address)%}
+                    <div class="profilepage__socials ">
+                     Follow:
+                     <div class="social-links">
+                     
+                       {% if author.site_specific_data.fb_profile %}
+                       <a class="social-links__link profilepage__social-link share-facebook" href="{{author.site_specific_data.fb_profile}}" target="_blank" aria-label="Facebook" title=" Facebook profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.tw_profile %}
+                       <a class="social-links__link profilepage__social-link share-twitter" href="{{author.site_specific_data.tw_profile}}" target="_blank" aria-label="Twitter" title=" Twitter profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.linkedin_profile %}
+                       <a class="social-links__link profilepage__social-link share-linkedin" href="{{author.site_specific_data.linkedin_profile}}" target="_blank" aria-label="Linkedin" title="Linkedin profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.yt_profile %}
+                       <a class="social-links__link profilepage__social-link share-youtube" href="{{author.site_specific_data.yt_profile}}" target="_blank" aria-label="Youtube" title="Youtube page"></span></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.pinterest_profile %}
+                       <a class="social-links__link profilepage__social-link share-pinterest" href="{{author.site_specific_data.pinterest_profile}}" target="_blank" aria-label="Pinterest" title="Pinterest profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.ig_profile %}
+                       <a class="social-links__link profilepage__social-link share-instagram" href="{{author.site_specific_data.ig_profile}}" target="_blank" aria-label="Instagram" title="Instagram profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.email_address %}
+                       <a class="social-links__link profilepage__social-link share-email" href="mailto:{{author.site_specific_data.email_address}}" target="_blank" aria-label="Email" title="Email Address"></a>
+                       {%-endif-%}
+                       
+                       </div></div>
+                    {% endif%}
+                 </div></div></div></div></div></div>
+          
+  {% endif %}
+  
+  {% endfor%}
+</div>
+  {% if post.roar_authors|length > 1 %}
+  <span class="post-date">{{libs.datetime.datetime.fromtimestamp(post.created_ts).strftime('%b %d, %Y')}}</span>
+    {% endif %}]]></add_text>
+                            <add_text as="test"><![CDATA[whatever]]></add_text>
+                          </filters>
+                        </current_post>
+                        <jinja data-rm-friendly-name="Article Sources"><![CDATA[<div class="article-sources-container" id="tooltip-ordered-list">
+
+      <div class="article-sources-title text-medium">
+        Article Sources
+      </div>
+  <div class="source-list-wrapper text-article-paragraph">
+    <div class="source-list">
+      {% for key,item in context.post.shortcodes.items() %}
+        {{item.replace('data-tooltip-','tooltip-')|safe}}
+      {%endfor%}
+    </div>
+  </div>
+</div>]]></jinja>
+                      </element_wrapper>
+                      <element_wrapper element_classes="article sticky-share" data-rm-collapsed="false">
+                        <element_wrapper element_classes="sticky-item">
+                          <element_wrapper element_classes="playlist-wrapper">
+                            <user_code><![CDATA[<div class="text-small border-bottom playlist-heading">Table of Contents</div>
+]]></user_code>
+                            <playlist/>
+                          </element_wrapper>
+                          <current_post layout_all_headline_tag="h1" layout_all_subheadline_tag="h2" all_element_order="post_shares" show_around_the_web="true" disable_a_tag="true" show_full_post_body="true" data-rm-advanced="true" use_smart_keep_reading="true" element_classes="share-item" all_share_buttons="Facebook,Twitter,Linkedin,Separator,Email,Tumblr,GooglePlus,Pinterest,Whatsapp,Reddit,CopyLink,Flipboard,SMS,Slack" layout_Linkedin="inactive" layout_Separator="inactive" layout_Tumblr="inactive" layout_GooglePlus="inactive" layout_Pinterest="inactive" layout_Whatsapp="inactive" layout_Reddit="inactive" layout_CopyLink="inactive" layout_Flipboard="inactive" layout_SMS="inactive" layout_Slack="inactive" use_tag_image_for_lead_media="true" layout_all_image_crop="3x2" layout_all_date_format="%b %d, %Y" layout_remove_image="true" layout_post_shares="bottom" layout_Email="active"/>
+                        </element_wrapper>
+                      </element_wrapper>
+                      <jinja data-rm-friendly-name="Insert ads in post body in script so we do it instantly to avoid cls"><![CDATA[<script>
+window.addElementAfterParagraphs= (element, paragraphNumber)=> {
+      if (allArticleParapgraphs[paragraphNumber-1]) {
+        return allArticleParapgraphs[paragraphNumber-1].insertAdjacentElement('afterend', element);
+      }
+  }
+  const allArticleParapgraphs = document.querySelectorAll('.post-body-wrap .body-description > p:not(:empty),.post-body-wrap .body-description > ol,.post-body-wrap .body-description > ul,.post-body-wrap .body-description > .rm-shortcode,.post-body-wrap .body-description > blockquote, .post-body-wrap .rebellt-item');
+
+  var ad_div=`<aside class="placeholder-a-block"><div class="rblad-{{ context.global_settings.ad_class_site_id }}_content"></div></aside>`
+   if (allArticleParapgraphs[5]) {
+   allArticleParapgraphs[5].insertAdjacentHTML('afterend',ad_div);
+   }
+    {% if context.is_desktop==True%}
+  var outstream=`<aside class="aside-outstream"></aside>`;
+  var outstream_placeholder=document.createElement('div');
+  if (allArticleParapgraphs[0]) {
+   allArticleParapgraphs[0].insertAdjacentHTML('afterend',outstream);
+   }
+  {% endif %}
+</script>]]></jinja>
+                    </element_wrapper>
+                  </element_wrapper>
+                </column>
+                <column mobile="12" tablet="12" desktop="4" class="sidebar sticky-wrapper ">
+                  <if test="is_mobile==False" data-test-structured="{&#10;  &quot;left&quot;: &quot;is_mobile&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;False&quot;&#10;}">
+                    <element_wrapper element_classes="sticky-item" data-rm-friendly-name="sticky item">
+                      <create_element type="AdWrapper" skin="Default" ad_suffix="sidebar" ad_place_holder_class="sidebar-a sticky-sidebar-a"/>
+                    </element_wrapper>
+                  </if>
+                </column>
+              </row>
+            </element_wrapper>
+            <element_wrapper element_classes="container glossary-module" data-rm-collapsed="false">
+              <element_wrapper data-rm-friendly-name="Related Article" element_classes="glossary-related-article">
+                <element_wrapper element_classes="text-medium-module-headline custom-desktop-medium-large-module-headline">
+                  <create_element type="component_heading_element" skin="Default" headline="Related Terms" href=""/>
+                </element_wrapper>
+                <posts source="filtered" use_tag_image_for_lead_media="true" limit="6" all_element_order="headline,body" ai-engine="open-ai" ai-embeddings-version="2" ai-collection="posts-collection" ai-prompt="{{post.headline}}" order="similarity" period="lifetime" layout_headline="bottom" layout_remove_image="true" layout_body="bottom" element_classes="two-in-a-row text-small-post-headline custom-desktop-text-medium-post-headline ">
+                  <filters>
+                    <add_text as="description"><![CDATA[
+{% if  '<listicle'  in post.brief%}
+{% for item in post.listicle.get('items',[]) %}
+{% if item.id==1%}
+{{item.description|striptags | truncate(150, end="")}}. <a class="more-btn" href="{{ post.postLink }}"> More</a>
+{%endif%}
+{%endfor%}
+   
+{% else %}
+ {{ post.brief| striptags | truncate(150, end="") }}. <a class="more-btn" href="{{ post.postLink }}"> More</a>
+{% endif %}
+]]></add_text>
+                  </filters>
+                </posts>
+                <call_block name="glossary nav"/>
+              </element_wrapper>
+            </element_wrapper>
+            <element_wrapper data-rm-friendly-name="ad-block  module" element_classes="placeholder-a-block module" data-rm-collapsed="false">
+              <user_code><![CDATA[<div class="rblad-{{global_settings.ad_class_site_id}}_infinite"></div>
+]]></user_code>
+            </element_wrapper>
+            <element_wrapper element_classes="hidden" data-rm-friendly-name="hidden">
+              <create_element type="newsletter" skin="default"/>
+            </element_wrapper>
+            <attribute_set id="article_teaser" element="posts" raw_fields="" attributes="from_regular_sections_other_than" from_regular_sections_other_than="editorial/non-content,glossary,product-review">
+              <attribute name="from_regular_sections_other_than" value="editorial/non-content,glossary,product-review"/>
+            </attribute_set>
+            <attribute_set id="sidebar_popular" element="posts" attributes="order,order_period,from_regular_sections_other_than" order="page-views" order_period="{{global_settings.long_order_period}}" from_regular_sections_other_than="editorial/non-content">
+              <attribute name="order" value="page-views"/>
+              <attribute name="order_period" value="{{global_settings.long_order_period}}"/>
+              <attribute name="from_regular_sections_other_than" value="editorial/non-content"/>
+            </attribute_set>
+            <element_wrapper data-rm-friendly-name="Cards - 1/5[Splash with - Sidebar posts]" element_classes="module" data-rm-collapsed="true">
+              <element_wrapper data-rm-friendly-name="container with sidebar" element_classes="container wide container_with_sidebar">
+                <row class="">
+                  <column desktop="9" tablet="12" mobile="12" class="main-column">
+                    <create_element type="component_heading_element" skin="Default" headline="{{global_settings.article_infinite_scroll_label}}" href=""/>
+                    <create_element type="component_vertical_post_teaser" skin="vertical with body" attribute_sets="article_teaser" count="1" image_position="headline-top" theme="custom-desktop-large-post-headline "/>
+                  </column>
+                  <column desktop="3" tablet="12" mobile="12" class="sidebar sticky-wrapper row-span-2">
+                    <create_element type="component_heading_element" skin="Default" headline="{{global_settings.article_2nd_sidebar_label}}" href=""/>
+                    <create_element type="component_horizontal_post_teaser" skin="Horizontal" use_subheadline="" use_author_date="" attribute_sets="sidebar_popular" count="6" theme="sidebar-teaser"/>
+                    <if test="is_mobile==False" data-test-structured="{&#10;  &quot;left&quot;: &quot;is_mobile&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;False&quot;&#10;}">
+                      <element_wrapper element_classes="sticky-item" data-rm-friendly-name="sticky item">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="sidebar_2" ad_place_holder_class="sidebar-a sticky-sidebar-a"/>
+                        <call_block name="newsletter_block"/>
+                      </element_wrapper>
+                    </if>
+                  </column>
+                  <column desktop="9" tablet="12" mobile="12" class="main-column">
+                    <if model="{&quot;and&quot;:[{&quot;is_mobile&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(is_mobile)" data-test-structured="{&#10;  &quot;left&quot;: &quot;(is_mobile)&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                      <create_element type="component_vertical_post_teaser" skin="vertical with body" attribute_sets="article_teaser" count="1" image_position="headline-top" theme="custom-desktop-large-post-headline "/>
+                      <call_block name="newsletter_block"/>
+                    </if>
+                    <element_wrapper element_classes="load-more-scroll-wrapper" load_more="button" load_more_button_text="Load More" data-rm-friendly-name="infinite scroll wrapper">
+                      <create_element type="component_vertical_post_teaser" skin="vertical with body" attribute_sets="article_teaser" count="1" image_position="headline-top" theme="custom-desktop-large-post-headline "/>
+                      <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class=""/>
+                      <create_element type="component_vertical_post_teaser" skin="vertical with body" attribute_sets="article_teaser" count="2" image_position="headline-top" theme="custom-desktop-large-post-headline "/>
+                      <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class=""/>
+                      <create_element type="component_vertical_post_teaser" skin="vertical with body" attribute_sets="article_teaser" count="1" image_position="headline-top" theme="custom-desktop-large-post-headline "/>
+                    </element_wrapper>
+                  </column>
+                </row>
+              </element_wrapper>
+            </element_wrapper>
+            <call_block name="Footer"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="active" data-rm-friendly-name="Tooltip related JS/playlist js"><![CDATA[const triggers = document.querySelectorAll(
+  "a[href^='#tooltip']:not(.tooltip a)"
+);
+const tooltips = document.querySelectorAll(".body-description .tooltip-placeholder");
+let timeoutId = null;
+if (triggers && tooltips) {
+  triggers.forEach((trigger) => {
+    const tooltipId = trigger.getAttribute("href").replace("#", "");
+
+    const setTooltip = () => document.querySelector(`[data-tooltip-id="${tooltipId}"]`);
+
+    let tooltip = setTooltip();
+    tooltip.classList.add('processed')
+    //move shortcodes to locations
+    trigger.parentNode.insertBefore(tooltip, trigger.nextSibling);
+    if( navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0){
+      //trigger.setAttribute("onclick", "return false");
+      handleTouchDevice();
+      trigger.addEventListener('click', function(e){
+        tooltip.classList.add('active');
+      })
+    }
+    else{
+      trigger.addEventListener('click', function(e){
+        document.querySelector(`[tooltip-id="${tooltipId}"]`).scrollIntoView({ behavior: "smooth", block: "center"});
+        setTimeout(function(){
+           document.querySelector(`[tooltip-id="${tooltipId}"]`).scrollIntoView({ behavior: "smooth", block: "center"});
+        },100)
+      })
+        trigger.addEventListener("mouseenter", () => showTooltip());
+        trigger.addEventListener("mouseleave", () => hideTooltip());
+        tooltip.addEventListener("mouseleave", () => hideTooltip());
+    }
+    function handleTouchDevice(){
+      
+      tooltip.querySelector('.tooltip').insertAdjacentHTML("afterbegin",`<span class="close-tooltip">&times;</span>`)
+      tooltip.querySelector('.close-tooltip').addEventListener('click',function(){
+        tooltip.classList.remove('active')
+      })
+    }
+    function showTooltip() {
+      clearHideTimeout();
+      const tooltip = setTooltip();
+
+      tooltip.classList.add("visible");
+    }
+
+    function hideTooltip() {
+      timeoutId = setTimeout(() => {
+        if (!isHovering()) {
+          const tooltip = setTooltip();
+
+          tooltip.classList.remove("visible");
+        }
+      }, 10);
+    }
+
+    function isHovering() {
+      const tooltip = setTooltip();
+      return (
+        trigger.matches(":hover") || (tooltip && tooltip.matches(":hover"))
+      );
+    }
+
+    function clearHideTimeout() {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+    }
+  });
+}
+REBELMOUSE_STDLIB.createElementChangeListener('.playlist-wrapper',function(item){
+  item.querySelector('.playlist-heading').addEventListener('click',function(){
+    item.classList.toggle('show-playlist')
+  })
+})
+const playListLink=document.querySelectorAll('.playlist--link');
+REBELMOUSE_STDLIB.onElementInViewport({
+  onetime:false,
+    selector: 'div[id^="rebelltitem"]',
+    onIntersect: function(entry) {
+        item=entry.target;
+       // debugger;
+        if(document.querySelector('.playlist--link.in-view')){
+          document.querySelector('.playlist--link.in-view').classList.remove('in-view')
+        }
+        playListLink.forEach(function(link){
+          var activeLink=link.href;
+          if(activeLink.includes(item.id)){
+            link.classList.add('in-view')
+          }
+        })
+    },
+    threshold: 0,
+    onAboveViewport: function(element){
+      // console.log("This element is above the viewport!", element);
+    }
+    });]]></javascript>
+            <javascript priority="active" data-rm-friendly-name="inject ads with viewport method"><![CDATA[var adDivSelector=".rblad-{{ context.global_settings.ad_class_site_id }}_content";
+var adNumber=1;
+{% set adDensity ='100' if context.is_mobile  else '75'%}//reduce number according to get more ads
+var adDistance=window.innerHeight*(1+{{adDensity}}/100);
+REBELMOUSE_STDLIB.onElementInViewport({
+    threshold: 0,
+    oneTime: true,
+    selector: adDivSelector,
+    onIntersect: (entry) => {
+        injectAdAndObserve();
+    },
+  });
+
+  function injectAdAndObserve() {
+	let firstPbelow = findFirstPBelowViewport();
+	adNumber++;
+	var ad = `<aside class="placeholder-a-block"><div class="rblad-{{ context.global_settings.ad_class_site_id }}_content"></div></aside>`;
+	if (!firstPbelow) return;
+
+	firstPbelow.insertAdjacentHTML('afterend', ad);
+	console.log('New ad injected: '+adNumber);
+}
+
+function findFirstPBelowViewport(selector) {
+	const elements = allArticleParapgraphs;
+	for (let element of elements) {
+		const rect = element.getBoundingClientRect();
+		if(element.classList.contains('col2')||element.classList.contains('col3')){}
+		else if (rect.top > adDistance) {
+			console.log("ad distannce: "+rect.top);
+			return element;
+		}
+	}
+	return null;
+}]]></javascript>
+            <javascript priority="normal" data-rm-friendly-name="Instagram"><![CDATA[ REBELMOUSE_STDLIB.createElementChangeListener(".rm-embed-instagram", function(embed){
+	let div = document.createElement("div");
+	div.classList.add("embed_blur_overflow");
+  	div.innerHTML = "<p>EXPAND</p>";
+  	div.addEventListener("click", function() {
+      div.closest(".rm-embed-instagram").style.height = "auto";
+      div.closest(".embed_blur_overflow").style.display = "none";
+    });
+	embed.append(div);
+})]]></javascript>
+            <javascript priority="active" data-rm-friendly-name="Outstream player, div inserted in ad js"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.aside-outstream',(item)=>{
+var outstream=document.createElement('script');
+outstream.src='https://tg1.aniview.com/api/adserver/spt?AV_TAGID=664b4ede1711da1eb80a44d5&AV_PUBLISHERID=65d6d941b0221db749026097';
+outstream.id='AV664b4ede1711da1eb80a44d5';
+outstream.type='text/javascript';
+outstream.async=true;
+//item.append(outstream);
+})]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles data-rm-friendly-name="Post Page CSS"><![CDATA[.rm-breadcrumb__item:last-child .rm-breadcrumb__link,
+.rm-breadcrumb__link.disabled {
+  pointer-events: none;
+  color: var(--secondary-text-color);
+}
+.body-description > *:first-child:empty,
+.share-item .widget:not(:has(.widget__head)) .row .col:before {
+  display: none;
+}
+.body-description .tooltip-placeholder:not(.processed) {
+  display: none;
+}
+.post-with-sticky-share {
+  padding-top: 0;
+  display: grid;
+}
+.post-image-author .widget .widget__subheadline {
+  margin: 16px 0 0;
+}
+.container_with_sidebar .widget__subheadline {
+  display: block !important;
+}
+.post-body-wrap .body {
+  margin-bottom: 16px;
+}
+.playlist-heading {
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--secondary-accent-color);
+  margin-bottom: 24px;
+}
+.playlist--list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-gap: 12px;
+}
+.playlist--list a {
+  color: var(--primary-text-color);
+  font-size: 14px;
+  text-transform: capitalize;
+  line-height: 1.25;
+}
+.playlist--container li:first-child {
+  display: none;
+}
+.post-image-author .widget .body {
+  padding-top: 24px;
+}
+@media (min-width: 1024px) {
+  .post-image-author .widget .widget__head + .widget__body,
+  .post-image-author .widget .body {
+    padding-top: 16px;
+  }
+  .post-with-sticky-share {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    grid-gap: 32px;
+  }
+  .sticky-share {
+    order: -1;
+  }
+  .sticky-share .sticky-item {
+    order: -1;
+    position: sticky;
+    top: 80px;
+    width: 100%;
+  }
+  .sticky-share .widget {
+    border: 0;
+  }
+  .sticky-share .widget .widget__body {
+    padding: 0;
+  }
+  .sticky-share .widget .widget__shares::before {
+    width: 100%;
+    text-align: center;
+    margin: 32px 0 8px;
+  }
+  .sticky-share .widget .widget__shares {
+    justify-content: center;
+    display: grid;
+    grid-gap: 8px;
+    margin: 0;
+  }
+  .sticky-share .widget .widget__shares a,
+  .sticky-share .widget .widget__shares .share {
+    margin: auto;
+  }
+  .sticky-share .widget .widget__shares a + a,
+  .sticky-share .widget .widget__shares .share + .share {
+    margin: auto;
+  }
+  .playlist--link.in-view {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--primary-accent-color);
+    font-weight: bold;
+  }
+  .playlist--link.in-view::before {
+    content: "";
+    display: inline-flex;
+    width: 5px;
+    height: 5px;
+    border-right: 2px solid var(--primary-accent-color);
+    border-bottom: 2px solid var(--primary-accent-color);
+    transform: rotate(-45deg);
+    margin-left: 4px;
+    margin-right: 4px;
+  }
+}
+@media (max-width: 1023px) {
+  .sticky-share {
+    order: -1;
+  }
+  .share-item {
+    display: none;
+  }
+  .post-page-container .sidebar {
+    order: 2;
+  }
+  .playlist-wrapper {
+    margin-bottom: 16px;
+  }
+  .playlist-heading {
+    display: flex;
+    padding: 8px 16px;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--additional);
+    background: white;
+    margin-bottom: 8px;
+  }
+  .playlist-heading::after {
+    content: "";
+    display: inline-flex;
+    width: 0;
+    height: 0;
+    vertical-align: middle;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid var(--primary-text-color);
+  }
+  .playlist--container {
+    display: none;
+  }
+  .show-playlist .playlist--container {
+    display: block;
+    padding: 8px 16px;
+  }
+  .playlist-wrapper.show-playlist {
+    border: 1px solid var(--additional);
+  }
+}
+@media (max-width: 767px) {
+  .main-column > .newsletter {
+    width: 100vw !important;
+    margin-left: var(--splash-post-mobile-adjustment-margin);
+    margin-right: var(--splash-post-mobile-adjustment-margin);
+  }
+}
+]]></styles>
+            <styles data-rm-friendly-name="Glossary styles and Over rides" data-fullscreen-CDATA="inline"><![CDATA[.article-sources-container {
+  background-color: #F7F7F7;
+  display: grid;
+  grid-gap: 16px;
+  padding: 16px;
+}
+.article-sources-title {
+  border-bottom: 2px solid var(--secondary-accent-color);
+  padding-bottom: 8px;
+}
+.source-list {
+  display: grid;
+  grid-gap: 16px;
+}
+.source-list a {
+  color: #1579C0;
+  text-decoration: underline;
+}
+.source-list .link-to-list {
+  display: none;
+}
+#tooltip-ordered-list,
+div[id*="tooltip"] {
+  scroll-margin-top: 100px;
+}
+a[href*="tooltip"]:not(.tooltip a),
+div.tooltip-button {
+  color: var(--primary-accent-color);
+  vertical-align: super;
+  font-size: 0.8em;
+  font-weight: bold;
+}
+/* tooltip design */
+.body-description .tooltip-placeholder {
+  display: inline-block;
+  opacity: 0;
+}
+.body-description .tooltip-placeholder.visible,
+.body-description .tooltip-placeholder.active {
+  opacity: 1;
+}
+.body-description .tooltip {
+  position: absolute;
+  display: grid;
+  width: 200px;
+  padding: 16px;
+  grid-gap: 16px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow: 0px 4px 14px 0px rgba(0, 0, 0, 0.25);
+  gap: 12px;
+  transform: translate(-50%, calc(-100% - 20px));
+  z-index: 1000;
+  background: #fff;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.body-description .tooltip .tooltip-description {
+  margin: 0;
+}
+.body-description .link-to-list {
+  font-weight: bold;
+}
+.close-tooltip {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: var(--secondary-text-color);
+  color: #fff;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  line-height: 1;
+}
+/* key take aways */
+.article #rebelltitem1 {
+  background: var(--light-gray);
+  display: grid;
+  padding: 16px;
+}
+.article .#rebelltitem1 [data-role="headline"] {
+  font-size: 20px;
+  font-weight: 600px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--tertiary-accent-color);
+  margin-bottom: 12px;
+}
+.article .body .#rebelltitem1 ul li:not(:last-child) {
+  margin-bottom: 16px;
+}
+.article .body #rebelltitem1 ul li::before {
+  background-color: var(--primary-text-color);
+}
+]]></styles>
+            <styles><![CDATA[.glossary-related-article,
+.glossary-module {
+  display: grid;
+  grid-gap: 24px;
+}
+.glossary-related-article .posts-wrapper {
+  grid-gap: 24px;
+}
+.glossary-related-article .widget:not(.post-partial):not(:has(.widget__head)) .row .col:before {
+  display: none;
+}
+.glossary-related-article .widget .widget__body {
+  padding: 0;
+}
+.glossary-related-article .widget__headline {
+  font-size: 16px;
+  font-weight: 700;
+}
+.glossary-related-article .posts-custom .widget .body {
+  font-size: 14px;
+  line-height: 160%;
+  margin-top: 8px;
+}
+.glossary-related-article .body .rebellt-item {
+  display: none;
+}
+.glossary-related-article .body a.more-btn,
+.glossary-related-article .widget__headline .widget__headline-text {
+  color: var(--primary-accent-color);
+  text-decoration: underline;
+}
+.post-page-container .main-column {
+  margin-bottom: 0;
+}
+@media (min-width: 768px) {
+  .glossary-related-article .widget__headline {
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .glossary-module {
+    margin: 52px auto;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

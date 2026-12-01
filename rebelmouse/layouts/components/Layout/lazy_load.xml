@@ -1,0 +1,71 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="lazy_load" type="components_2" path="/Layout/">
+    <rm_component removable="false" type="lazy_load">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition type="string" name="trigger" friendly_name="On" description="Select the event that triggers the rendering of the lazy loaded content of this component." default_value="page_load">
+            <dropdown removable="false">
+              <dropdown_item caption="Entering Screen" value="scroll"/>
+              <dropdown_item caption="Page Load" value="page_load"/>
+            </dropdown>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions>
+          <slot_definition name="content" label="Content" description="Content that loads when scrolled into view. Use for heavy components below the fold to improve initial page load."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="lazy_load">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="1ed7e796-7124-4f5d-a76b-2fc25be42214" data-rm-collapsed="false" data-rm-current-child-index="1" data-rm-created-by="27385441" data-rm-created-on="Fri Feb 06 2026 21:37:44 GMT+0100 (West Africa Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <slot name="content" loading="lazy"/>
+                <span class="lazyload_anchor"/>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const componentId = instance?.getAttribute('data-node-id');
+if (componentId) {
+  function loadContent() {
+    window.REBELMOUSE_STDLIB?.components
+      ?.loadLazySlots(componentId)
+      .then((res) => {
+        const slot_content = instance.querySelector("[data-slot-name='content'] ");
+        if (slot_content) {
+          slot_content.innerHTML = res?.content?.innerHTML;
+        }
+      })
+      .catch(console.error);
+  }
+
+  if (props.trigger == 'scroll') {
+    window.REBELMOUSE_STDLIB.onElementInViewport({
+    selector: `div[data-node-id="${componentId}"] .lazyload_anchor`,
+      threshold: 300,
+      oneTime: true,
+      onIntersect: function (entry) {
+        loadContent();
+      },
+    });
+  } else {
+    loadContent();
+  }
+}
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.lazyload_anchor {
+  height: 0;
+  width: 0;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

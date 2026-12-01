@@ -1,0 +1,152 @@
+<blocks data-rm-device-mode="desktop" data-rm-mode="select" data-rm-mouseover="true">
+  <block name="Global">
+    <element_wrapper data-rm-friendly-name="Social Profiles" data-rm-collapsed="false">
+      <variable name="facebook_default_href" caption="Facebook Page URL" type="url" value="https://www.facebook.com/"/>
+      <variable name="twitter_default_href" caption="Twitter Profile URL" type="url" value="https://twitter.com/"/>
+      <variable name="instagram_default_href" caption="Instagram Profile URL" type="url" value="https://instagram.com/"/>
+      <variable name="linkedin_default_href" caption="LinkedIn Profile URL" type="url" value="https://www.linkedin.com"/>
+      <variable name="youtube_default_href" caption="Youtube Channel URL" type="url" value="https://www.youtube.com/"/>
+      <variable name="pinterest_default_href" caption="Pinterest Profile URL" type="url" value="https://www.pinterest.com/"/>
+      <variable name="tumblr_default_href" caption="Tumblr Channel URL" type="url" value="https://www.tumblr.com/"/>
+    </element_wrapper>
+    <element_wrapper data-rm-friendly-name="Site Behaviour" data-rm-collapsed="false">
+      <variable caption="Short Order Period" name="small_order_period" value="1d"/>
+      <variable caption="Long Order Period" name="long_order_period" value="7d"/>
+      <variable caption="Homepage H1" name="homepage_h1" value="New Template Runner"/>
+      <variable caption="Recirculation Module Heading" name="recirculation_heading" value="Go Deeper"/>
+      <variable caption="Use AI" name="is_ai_enabled" type="boolean"/>
+      <variable caption="AI Powered Label" name="ai_powered_label" value="AI Powered"/>
+      <variable caption="Number of items in carousel" name="number_of_items_in_carousel" value="6"/>
+      <variable caption="Ad Class Site ID" name="ad_class_site_id" value="rmdev"/>
+      <variable caption="Display Article Tags" name="display_tags_in_post_page" type="boolean" value="true"/>
+      <variable caption="Article 1st Sidebar Heading" name="article_1st_sidebar_label" value="The Latest"/>
+      <variable caption="Article 2nd Sidebar Heading" name="article_2nd_sidebar_label" value="Most Popular"/>
+      <variable caption="Article Infinite Scroll Heading" name="article_infinite_scroll_label" value="More For You"/>
+      <variable caption="Use Sticky Footer CTA" name="use_sticky_footer_cta" type="boolean"/>
+      <variable caption="Enable Sticky Footer Ad on Desktop" name="use_sticky_footer_ad" type="boolean"/>
+      <variable caption="Show listen to links on Podcasts" name="show_listen_to_links" type="boolean" value="true"/>
+      <variable caption="Podcast Provider Title 1" name="podcast_provider_title_1" value="Apple Podcasts"/>
+      <variable caption="Podcast Provider Title 2" name="podcast_provider_title_2" value="Spotify"/>
+    </element_wrapper>
+    <element_wrapper data-rm-friendly-name="Design System - Typography" data-rm-collapsed="true">
+      <variable caption="Large Line Height" name="large_line_height" value="1.6"/>
+      <variable caption="Normal Line Height" name="normal_line_height" value="1.45"/>
+      <variable caption="Small Line Height" name="small_line_height" value="1.25"/>
+      <variable caption="Primary Font Family" name="primary_font_family" value="Poppins, sans-serif"/>
+      <variable caption="Secondary Font Family" name="secondary_font_family" value=" Merriweather, sans-serif"/>
+      <variable caption="Tertiary Font Family" name="tertiary_font_family" value=" Helvetica, sans-serif"/>
+    </element_wrapper>
+    <element_wrapper data-rm-friendly-name="Design System - Spacing" data-rm-collapsed="true">
+      <variable caption="Container Width" name="conainer_width" value="1440px"/>
+      <variable caption="Small Container Width" name="small_conainer_width" value="1250px"/>
+      <variable caption="Container Minimum Padding" name="conainer_min_padding" value="16px"/>
+      <variable caption="Splash Post Mobile Adjustment Marginr" name="splash_post_mobile_adjustment_margin" value="-16px"/>
+      <variable caption="Container Minimum Padding Tablet" name="conainer_min_padding_tablet" value="24px"/>
+      <variable caption="Container Minimum Padding Desktop" name="conainer_min_padding_desktop" value="40px"/>
+    </element_wrapper>
+    <variable caption="AB Tests Sorting" name="tests-sorter" type="string" value="defaultElementSorter"/>
+    <variable caption="Skip Sections" name="skip_sections" type="boolean" value="true"/>
+    <variable caption="Site Favicon" name="favicon" type="favicon" value="" removable="false"/>
+    <variable caption="Twitter Site Name" name="twitter-site" type="string" value=""/>
+    <variable caption="Twitter Site ID" name="twitter-site-id" type="string" value=""/>
+    <variable caption="Facebook Page ID" name="facebook-page-id" type="string" value=""/>
+    <cookie_variants removable="false" data-rm-collapsed="true">
+      <cookie_variant id="a" removable="false"/>
+      <cookie_variant id="b" removable="false"/>
+      <cookie_variant id="c" removable="false"/>
+      <cookie_variant id="d" removable="false"/>
+      <cookie_variant id="e" removable="false"/>
+      <cookie_variant id="f" removable="false"/>
+      <cookie_variant id="g" removable="false"/>
+      <cookie_variant id="h" removable="false"/>
+    </cookie_variants>
+    <roar_specific_post_data removable="false" custom_element_order="">
+      <custom_field removable="false" name="event_location" title="Event Location" type="location" visibility="" gated="false"/>
+      <custom_field removable="false" name="event_datetime" title="Event Date and Time" type="datetime_timestamp" visibility="" gated="false"/>
+      <custom_field removable="false" name="event_end_datetime" title="Event End Date and Time" type="datetime_timestamp" visibility="" gated="false"/>
+      <custom_field removable="false" name="event_full_day" title="Event full day/days" type="checkbox" visibility="" gated="false"/>
+      <custom_field removable="false" name="event_category" title="Event Category" type="input" visibility="" options="Sports,Music,Tech" gated="false"/>
+      <custom_field removable="false" name="event_rec_type" title="Event Recurrent Type" type="dropdown" visibility="" options="None,Weekly,Monthly,Bi-Weekly" gated="false"/>
+      <custom_field removable="false" name="event_rec_day" title="Event Recurrent on Days" type="input" visibility="" options="None,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday" gated="false"/>
+      <custom_field removable="false" name="event_rec_monthly" title="Event Recurrent on Date" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="event_recurrent_week_in_month" title="Event Recurrent on First/Second/Third/Last" type="input" visibility="" required="true" gated="false"/>
+      <custom_field removable="false" name="event_cta_title" title="Event CTA Title" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="event_cta_link" title="Event CTA Link" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="tldr" title="TLDR" type="richtext" visibility="" gated="false" richtext="true"/>
+      <custom_field removable="false" name="article_sources" title="Article Sources" type="richtext" visibility="" gated="false" richtext="true"/>
+      <custom_field removable="false" name="product_name" title="Product Name" type="input" visibility="" grouping="Product Review" gated="false"/>
+      <custom_field removable="false" name="product_brand" title="Product Brand" type="input" visibility="" grouping="Product Review" gated="false"/>
+      <custom_field removable="false" name="product_image" title="Product Image" type="image" visibility="" grouping="Product Review" gated="false"/>
+      <custom_field removable="false" name="product_pros" title="Product Pros" type="richtext" visibility="" gated="false"/>
+      <custom_field removable="false" name="product_cons" title="Product Cons" type="richtext" visibility="" gated="false"/>
+      <custom_field removable="false" name="product_rating_1" title="Product Ratng 1" type="input" visibility="" grouping="Product Review" gated="false"/>
+      <custom_field removable="false" name="product_rating_label_1" title="Rating Type 1" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="product_rating_2" title="Product Ratng  2" type="input" visibility="" grouping="Product Review" gated="false"/>
+      <custom_field removable="false" name="product_rating_label_2" title="Rating Type 2" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="product_rating_3" title="Product Ratng  3" type="input" visibility="" grouping="Product Review" gated="false"/>
+      <custom_field removable="false" name="product_rating_label_3" title="Rating Type 3" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="product_rating_4" title="Product Ratng 4" type="input" visibility="" grouping="Product Review" gated="false"/>
+      <custom_field removable="false" name="product_rating_label_4" title="Rating Type 4" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="product_avg_rating" title="Product Average Rating" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="product_vendor" title="Product Vendor" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="product_price" title="Product Price" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="product_buy_link" title="Product Buy Link" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="pdf" title="PDF" type="pdf" visibility="" gated="false"/>
+    </roar_specific_post_data>
+    <extra_asset_fields removable="false"/>
+    <extra_section_fields removable="false">
+      <custom_field removable="false" name="disable_recent_module" title="Disable Recent Module" type="checkbox" visibility="" gated="false"/>
+      <custom_field removable="false" name="disable_popular_module" title="Disable Popular Module" type="checkbox" visibility="" gated="false"/>
+      <custom_field removable="false" name="podcastproviderurl1" title="Podcast Provider URL 1" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="podcastproviderurl2" title="Podcast Provider URL 2" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="podcastproviderurl3" title="Podcast Provider URL 3" type="input" visibility="" gated="false"/>
+      <custom_field removable="false" name="test" title="Test" type="input" visibility="" gated="false"/>
+    </extra_section_fields>
+    <extra_attribute_links_fields removable="false"/>
+    <extra_tags_fields removable="false"/>
+    <post_types_supported removable="false">
+      <post_type type="article" title="Article"/>
+      <post_type type="event" title="Event"/>
+    </post_types_supported>
+    <integrations>
+      <integration removable="false" name="open-ai">
+        <integration_field name="api_key" removable="false" value=""/>
+      </integration>
+    </integrations>
+    <site_specific_data_schema removable="false">
+      <site_specific_data_property name="jobTitle" description="Job Title" grouping="" visibility="" type="string" default=""/>
+      <site_specific_data_property name="fb_profile" description="Facebook profile url" grouping="" visibility="" type="string" default=""/>
+      <site_specific_data_property name="tw_profile" description="Twitter profile url" grouping="" visibility="" type="string" default=""/>
+      <site_specific_data_property name="pinterest_profile" description="Pinterest profile url" grouping="" visibility="" type="string" default=""/>
+      <site_specific_data_property name="ig_profile" description="Instagram profile url" grouping="" visibility="" type="string" default=""/>
+      <site_specific_data_property name="yt_profile" description="Youtube channel url" grouping="" visibility="" type="string" default=""/>
+      <site_specific_data_property name="linkedin_profile" description="Linkedin Proffile" grouping="" visibility="" type="string" default=""/>
+      <site_specific_data_property name="email_address" description="Email Address" grouping="" visibility="" type="string" default=""/>
+    </site_specific_data_schema>
+    <post_image_settings removable="false" _9x16="true" _3x1="true" _3x2="true" _1x1="true" _3x4="true" _16x9="true" _4x3="true" _2x1="true"/>
+    <variable removable="false" name="applenews_api_key" type="config" caption="Apple news API key"/>
+    <variable removable="false" name="applenews_api_secret" type="config" caption="Apple news API secret"/>
+    <variable removable="false" name="applenews_article_by_default" type="config" caption="Apple News switched ON by default"/>
+    <variable removable="false" name="applenews_channel_id" type="config" caption="Apple News channel id"/>
+    <variable removable="false" name="company_name" type="config" caption="Company name" value="Company name, site extra"/>
+    <variable removable="false" name="disable_stats_emails" type="config" caption="Disable stats emails"/>
+    <variable removable="false" name="disable_utm_params" type="config" caption="Disable default UTM Params (Default: False; it will allow to render Defaults UTM Data)" value="true"/>
+    <variable removable="false" name="facebook_app_id" type="config" caption="Facebook app id"/>
+    <variable removable="false" name="facebook_app_secret" type="config" caption="Facebook app secret"/>
+    <variable removable="false" name="facebook_page_id" type="config" caption="Facebook page id"/>
+    <variable removable="false" name="facebook_page_token" type="config" caption="Facebook page token"/>
+    <variable removable="false" name="use_applenews_article" type="config" caption="Use Apple News API" value="true"/>
+    <variable removable="false" name="redirect_mobile_traffic_to_amp" type="config" caption="AMP Only on Mobile"/>
+    <variable removable="false" name="twitter_api_key" type="config" caption="Twitter Consumer Key (API Key)"/>
+    <variable removable="false" name="twitter_api_secret" type="config" caption="Twitter Consumer Secret (API Secret)"/>
+    <variable removable="false" name="instagram_client_id" type="config" caption="Instagram OAuth Client ID"/>
+    <variable removable="false" name="instagram_client_secret" type="config" caption="Instagram OAuth Client Secret"/>
+    <variable removable="false" name="robotstxt" type="config" caption="robots.txt content" value="User-agent: *&#10;Disallow: /"/>
+    <variable removable="false" name="sw_extra_data" type="config" caption="Server Workers (sw.js and sw-out.js) Extra Data"/>
+    <variable removable="false" name="ga_custom_dimensions" type="config" caption="Custom Dimensions for Google Analytics" value="{&#10;  &quot;authorName&quot;: 1,&#10;  &quot;sections&quot;: 2,&#10;  &quot;postSections&quot;: 3,&#10;  &quot;postTags&quot;: 4,&#10;  &quot;postDate&quot;: 5,&#10;  &quot;layoutId&quot;: 6,&#10;  &quot;primaryTag&quot;: 7,&#10;  &quot;postID&quot;: 8&#10;}"/>
+    <variable removable="false" name="enable_silent_signup" type="config" caption="Enable silent login"/>
+    <variable removable="false" name="custom_form_email" type="config" caption="Email for sending data from Custom Form"/>
+    <variable removable="false" name="timezone" type="config" caption="Timezone"/>
+    <variable removable="false" name="language" type="config" caption="Language"/>
+  </block>
+</blocks>

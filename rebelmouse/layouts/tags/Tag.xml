@@ -1,0 +1,78 @@
+<blocks data-rm-device-mode="desktop" data-rm-mode="select">
+  <block name="Tag" removable="false">
+    <abtests>
+      <abtest name="Untitled Test" query-param="v" query-value="4" id="39c14253-2410-4574-9f89-a2db1cb14f68" data-rm-created-by="27385441" data-rm-created-on="Mon Feb 09 2026 12:05:23 GMT+0100 (West Africa Standard Time)" data-rm-abtest-source="v:3" data-rm-abtest-source-modified-date="Tue, 16 Dec 2025 18:33:04 GMT" data-rm-collapsed="false" data-rm-show="true">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" vertical_spacing="sm">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="{{page.tag.title}}" sub_heading="" href="" tag_type="h1" show_breadcrumbs="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="false" vertical_spacing="sm">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="headline-top" posts="featured_post"/>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar" posts="featured_post_sidebar"/>
+                    <call_block name="newsletter_block"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="false" title="Recent">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" post="recent_featured_post" headline_size="headline-large" image_position="" show_share_icons="false" summary_size="" posts="recent_featured_post"/>
+                    <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" show_author_date="true" posts="recent_posts_1"/>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class="" ad_unit="infinite_small" ad_provider="rm" mobile_ad_size="" ad_size=""/>
+                    <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" show_author_date="true" posts="recent_posts_2"/>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class="" ad_unit="infinite_small" ad_provider="rm" mobile_ad_size="" ad_size=""/>
+                    <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" show_author_date="true" posts="recent_posts_3"/>
+                    <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" show_author_date="true" posts="recent_posts_1"/>
+                    <create_element type="load_more" skin="outlined" trigger="button" label="LOAD MORE">
+                      <slot_content name="content">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class="" ad_unit="infinite_small" ad_provider="rm" mobile_ad_size="" ad_size=""/>
+                        <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" show_author_date="true" posts="recent_posts_2"/>
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class="" ad_unit="infinite_small" ad_provider="rm" mobile_ad_size="" ad_size=""/>
+                        <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" show_author_date="true" posts="recent_posts_3"/>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="sidebar" ad_provider="rm" mobile_ad_size="" ad_size="full_rightside" is_sticky="true"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="featured posts" rm-fetch-limit="15">
+              <fetch limit="15" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id="tag_posts" from_regular_tags="{{page.tag.slug}}"/>
+              <let name="featured_post" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:1:4" data-rm-post-count="3"/>
+              <let name="recent_featured_post" value="temporary_source[4]" data-rm-post-count="1"/>
+              <let name="recent_posts_1" value="temporary_source|slice:5:9" data-rm-post-count="4"/>
+              <let name="recent_posts_2" value="temporary_source|slice:9:13" data-rm-post-count="4"/>
+              <let name="recent_posts_3" value="temporary_source|slice:13:15" data-rm-post-count="2"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <title_skeleton><![CDATA[{{page.tag.title}}: Latest Updates | {{site.title}}]]></title_skeleton>
+            <add_to_content name="sharing_texts.facebook_title" value="{{page.tag.title}} | {{site.title}}"/>
+            <add_to_content value="Discover the latest on {{page.tag.title}} from {{site.title}}" name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_desc" value="Discover the latest on {{page.tag.title}} from {{site.title}}"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

@@ -1,0 +1,448 @@
+<blocks>
+  <block name="Product_Review_1">
+    <abtests>
+      <abtest id="0eabafe8-16de-4b0c-a4e6-379d06752b97" name="Product Review" query-param="product" query-value="review" data-rm-created-by="26819884" data-rm-created-on="Wed Apr 16 2025 13:49:14 GMT+0600 (Bangladesh Standard Time)" data-rm-abtest-source="no:2" data-rm-abtest-source-modified-date="Tue, 20 Aug 2024 16:46:38 GMT" data-rm-collapsed="true" data-rm-show="true" data-rm-should-go-live="false">
+        <entry_editor posts-abtest="podcast=6" posts-section="2275051270">
+          <element_wrapper element_classes="edit-mode-center" data-rm-collapsed="false">
+            <ee_right_rail_wrapper show_more_settings="true"/>
+            <ee_topbar>
+              <ee_topbar_buttons_wrapper>
+                <ee_topbar_button option="true" role="unpublish_button"/>
+                <ee_topbar_button option="true" role="preview_button"/>
+                <ee_topbar_button option="true" role="action_button"/>
+                <ee_topbar_button option="true" role="delete_button"/>
+              </ee_topbar_buttons_wrapper>
+            </ee_topbar>
+            <ee_leading_media/>
+            <element_wrapper element_classes="edit-mode-flexible">
+              <ee_headline/>
+              <ee_subhedline/>
+              <ee_authors/>
+              <element_wrapper data-rm-friendly-name="Product Rating Custom Fields" element_classes="product_rating_fields">
+                <user_code><![CDATA[<style>
+      .star-rating {
+      	direction: rtl;
+      	display: inline-flex;
+      	font-size: 2.5rem;
+      	user-select: none;
+      }
+
+      .star-rating input {
+      	display: none;
+      }
+
+      .star-rating label {
+      	color: #ccc;
+      	cursor: pointer;
+      	padding: 0 4px;
+      }
+
+      .star-rating input:checked~label,
+      .star-rating label:hover,
+      .star-rating label:hover~label {
+      	color: #F7B515;
+      }
+    .product_rating_fields .mdc-layout-grid__inner {
+        align-items:start;
+    }
+      .product_rating_fields {
+      	display: flex;
+      	padding: var(--4x, 16px);
+      	flex-direction: column;
+      	align-items: flex-start;
+      	gap: var(--4x, 16px);
+      	align-self: stretch;
+      	border-radius: var(--1x, 4px);
+      	border: 1px solid rgba(90, 88, 88, 0.10);
+      	background: rgba(90, 88, 88, 0.05);
+          margin:20px 0 64px
+      }
+
+      .product_rating_fields .mdc-layout-grid__cell {
+      	display: flex;
+      	flex-direction: column;
+      	justify-content: start;
+      	align-items: start;
+      	gap: var(--3x, 12px);
+      	flex: 1 0 0;
+      }
+      .product_rating_fields .mdc-layout-grid__cell > *,
+      .product_rating_fields .mdc-form-field,
+      .product_rating_fields .mdc-form-field > * {
+          flex-grow:1;
+          width:100%;
+          display:block
+      }
+      .product_rating_fields .roar-specific-data-wrp,
+      .product_rating_fields .mdc-textfield {
+      	margin: 0
+      }
+
+      .product_rating_fields .ui-text {
+      	color: var(--rm-dark-gray-333333, #333);
+      	font-family: Roboto;
+      	font-size: 15px;
+      	font-style: normal;
+      	font-weight: 400;
+      	line-height: normal;
+      }
+
+      .product_rating_fields .mdc-textfield:not(.mdc-textfield--upgraded):not(.mdc-textfield--multiline) .mdc-textfield__input {
+      	display: flex;
+      	padding: var(--3x, 12px) 12px;
+      	flex-direction: column;
+      	align-items: flex-start;
+      	gap: 10px;
+      	align-self: stretch;
+      	border-radius: 4px;
+      	border: 1px solid rgba(90, 88, 88, 0.10);
+      	background: #FFF;
+          width: 100%;
+              box-sizing: border-box;
+          line-height: 16px;
+          height: 40px;
+      }
+      .product_rating_fields .advanced-media-add .advanced-add-media__form {
+          padding:0;
+          min-height:0;
+          max-width:100%;
+          background: transparent;
+      }
+      .product_rating_fields .editor_api2 .advanced-media-add .advanced-add-media__form {
+          min-height:0;
+          max-width:100%;
+          background: transparent;
+      }
+      .product_rating_fields .mdc-typography--title {
+          display:none;
+      }
+       .product_rating_fields .mdc-layout-grid__cell > *.rating_container {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        grid-gap:24px
+       }
+       .rating_container .mdc-layout-grid__cell--span-6 {
+        grid-column-end:unset;
+        display:block;
+       }
+        .product_rating_fields .rating_container .mdc-layout-grid__cell > * {
+        display:inline-flex;
+       }
+       .product_rating_fields .rating_container .mdc-layout-grid__cell > *.rating-wrapper {
+          display:grid;
+          grid-gap:8px;
+       }
+       .rating-name,
+       .rating-wrapper .mdc-textfield:not(.mdc-textfield--upgraded):not(.mdc-textfield--multiline) .mdc-textfield__input {
+    padding: var(--2x, 8px) 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(90, 88, 88, 0.10);
+    background: #FFF;
+    display:block;
+    height:32px;
+    line-height:16px;
+    color: #5A5858;
+    font-family: Roboto;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    box-sizing: border-box;
+       }
+       .star-rating {
+        align-items:end;
+        jutsify-content:end;
+            height: 32px;
+        line-height: 32px;
+        font-size:22px;
+        gap:8px
+       }
+       .avg-rating-label{
+          color: #5A5858;
+  font-family: Roboto;
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+       }
+       .editor_api2 .redactor-box .redactor-editor {
+        padding:10px
+       }
+      .advanced-item .row-specific--fields:has([data-name*="product_"]) {
+        display:none !important;
+      }
+</style>
+]]></user_code>
+                <row>
+                  <column desktop="6" tablet="6" mobile="12">
+                    <ee_ui_text text="Name" ui_class="mdc-typography"/>
+                    <ee_post_specific_field extend-property="product_name"/>
+                  </column>
+                  <column desktop="6" tablet="6" mobile="12">
+                    <ee_ui_text text="Brand" ui_class="mdc-typography"/>
+                    <ee_post_specific_field extend-property="product_brand"/>
+                  </column>
+                  <column desktop="12" tablet="12" mobile="12">
+                    <ee_ui_text text="Image" ui_class="mdc-typography"/>
+                    <ee_post_specific_field extend-property="product_image"/>
+                  </column>
+                  <column desktop="6" tablet="6" mobile="12">
+                    <user_code><![CDATA[<div class="avg-rating-label">Rating</div>
+<div class="avg-ratings" data-avg-rating="0">
+  <div class="ratings">
+    <div class="empty-stars"></div>
+    <div class="full-stars" style="width:0"></div>
+  </div>
+</div>
+]]></user_code>
+                  </column>
+                  <column desktop="6" tablet="6" mobile="12">
+                    <row class="rating_container">
+                      <column desktop="6" tablet="6" mobile="6">
+                        <element_wrapper element_classes="rating-wrapper">
+                          <ee_post_specific_field extend-property="product_rating_label_1"/>
+                          <ee_post_specific_field extend-property="product_rating_label_2"/>
+                          <ee_post_specific_field extend-property="product_rating_label_3"/>
+                          <ee_post_specific_field extend-property="product_rating_label_4"/>
+                        </element_wrapper>
+                      </column>
+                      <column desktop="6" tablet="6" mobile="6">
+                        <element_wrapper element_classes="rating-wrapper">
+                          <user_code data-rm-friendly-name="Product Rating 1"><![CDATA[<div class="star-rating">
+  <input type="radio" id="star_1_5" name="product_rating_1" value="5" />
+  <label for="star_1_5" title="5 stars">★</label>
+
+  <input type="radio" id="star_1_4" name="product_rating_1" value="4" />
+  <label for="star_1_4" title="4 stars">★</label>
+
+  <input type="radio" id="star_1_3" name="product_rating_1" value="3" />
+  <label for="star_1_3"  title="3 stars">★</label>
+
+  <input type="radio" id="star_1_2" name="product_rating_1" value="2" />
+  <label for="star_1_2" title="2 stars">★</label>
+
+  <input type="radio" id="star_1_1" name="product_rating_1" value="1" />
+  <label for="star_1_1" title="1 star">★</label>
+</div>
+]]></user_code>
+                          <user_code data-rm-friendly-name="Product Rating 2"><![CDATA[<div class="star-rating">
+  <input type="radio" name="product_rating_2" value="5" id="star_2_5" />
+  <label for="star_2_5" title="5 stars">★</label>
+
+  <input type="radio" name="product_rating_2" value="4" id="star_2_4" />
+  <label for="star_2_4" title="4 stars">★</label>
+
+  <input type="radio" name="product_rating_2" value="3" id="star_2_3" />
+  <label for="star_2_3" title="3 stars">★</label>
+
+  <input type="radio" name="product_rating_2" value="2" id="star_2_2" />
+  <label for="star_2_2" title="2 stars">★</label>
+
+  <input type="radio" name="product_rating_2" value="1" id="star_2_1" />
+  <label for="star_2_1" title="1 star">★</label>
+</div>
+]]></user_code>
+                          <user_code data-rm-friendly-name="Product Rating 3"><![CDATA[<div class="star-rating">
+  <input type="radio" name="product_rating_3" value="5" id="star_3_5" />
+  <label for="star_3_5" title="5 stars">★</label>
+
+  <input type="radio" name="product_rating_3" value="4" id="star_3_4" />
+  <label for="star_3_4" title="4 stars">★</label>
+
+  <input type="radio" name="product_rating_3" value="3" id="star_3_3" />
+  <label for="star_3_3" title="3 stars">★</label>
+
+  <input type="radio" name="product_rating_3" value="2" id="star_3_2" />
+  <label for="star_3_2" title="2 stars">★</label>
+
+  <input type="radio" name="product_rating_3" value="1" id="star_3_1" />
+  <label for="star_3_1" title="1 star">★</label>
+</div>
+]]></user_code>
+                          <user_code data-rm-friendly-name="Product Rating 4"><![CDATA[<div class="star-rating">
+  <input type="radio" name="product_rating_4" value="5" id="star_4_5" />
+  <label for="star_4_5" title="5 stars">★</label>
+
+  <input type="radio" name="product_rating_4" value="4" id="star_4_4" />
+  <label for="star_4_4" title="4 stars">★</label>
+
+  <input type="radio" name="product_rating_4" value="3" id="star_4_3" />
+  <label for="star_4_3" title="3 stars">★</label>
+
+  <input type="radio"  name="product_rating_4" value="2" id="star_4_2" />
+  <label for="star_4_2" title="2 stars">★</label>
+
+  <input type="radio" name="product_rating_4" value="1" id="star_4_1" />
+  <label for="star_4_1" title="1 star">★</label>
+</div>
+]]></user_code>
+                          <user_code><![CDATA[<script>
+  function getAvgRating() {
+    const ratingBlocks = document.querySelectorAll('.star-rating');
+    let totalRating = 0;
+    count=0;
+
+    ratingBlocks.forEach(block => {
+      const checked = block.querySelector('input[type="radio"]:checked');
+      if (checked) {
+        totalRating += Number(checked.value);
+        count++;
+      }
+    });
+    avgRating=totalRating/count;
+    console.log("AVG Rating:", avgRating);
+    document.querySelector('.full-stars').style.width=avgRating*20+'%';
+     document.querySelector('.avg-ratings').dataset.avgRating = avgRating;
+    return avgRating;
+  }
+
+  // Optional: run when any star is selected
+  document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.addEventListener('change', getAvgRating);
+  });
+</script>
+]]></user_code>
+                        </element_wrapper>
+                      </column>
+                    </row>
+                  </column>
+                  <column desktop="6" tablet="6" mobile="12">
+                    <ee_ui_text text="Positive Notes:" ui_class="mdc-typography"/>
+                    <ee_post_specific_field extend-property="product_pros"/>
+                  </column>
+                  <column desktop="6" tablet="6" mobile="12">
+                    <ee_ui_text text="Negative Notes:" ui_class="mdc-typography"/>
+                    <ee_post_specific_field extend-property="product_cons"/>
+                  </column>
+                  <column desktop="4" tablet="4" mobile="12">
+                    <ee_ui_text text="Vendor" ui_class="mdc-typography"/>
+                    <ee_post_specific_field extend-property="product_vendor"/>
+                  </column>
+                  <column desktop="4" tablet="4" mobile="12">
+                    <ee_ui_text text="Price $" ui_class="mdc-typography"/>
+                    <ee_post_specific_field extend-property="product_price"/>
+                  </column>
+                  <column desktop="4" tablet="4" mobile="12">
+                    <ee_ui_text text="Buy" ui_class="mdc-typography"/>
+                    <ee_post_specific_field extend-property="product_buy_link"/>
+                  </column>
+                </row>
+              </element_wrapper>
+              <ee_body>
+                <ee_assembler_element assembler_element_order="assembler_settings,assembler_collapse_expand,assembler_delete" enable_headline_html="true">
+                  <assembler_classname title="Testing Class" value="redbg"/>
+                </ee_assembler_element>
+                <ee_rich_text_toolbar toolbar_element_order="assembler,annotations,keep_reading,formatting,lists,indentation,link,alignment,html,next_page,horizontal_rule,undo_redo,clear_formatting"/>
+              </ee_body>
+            </element_wrapper>
+            <element_wrapper data-rm-friendly-name="AMP DISABLER -- remove this if site will have AMP">
+              <user_code data-rm-friendly-name="CSS Styles to hide AMP buttons on Distribution tab"><![CDATA[<style>div > div:nth-child(2) > div.js-google-amp { display: none; }</style>
+]]></user_code>
+              <ee_extension name="Disable AMP on post creation">
+                <ee_extension_item on="on_post_creation"><![CDATA[editablePost.google_amp = false;
+return editablePost;
+]]></ee_extension_item>
+              </ee_extension>
+            </element_wrapper>
+            <ee_extension name="Rating Processeor">
+              <ee_extension_item on="pre_publish"><![CDATA[const inputs = document.querySelectorAll('input[type="radio"]:checked');
+
+inputs.forEach((input) => {
+  const name = input.name; // e.g., "product_rating_1"
+  const value = Number(input.value); // rating value
+  editablePost.roar_specific_data[name] = value;
+});
+if (
+  document.querySelector(".avg-ratings").dataset.avgRating &&
+  Number(document.querySelector(".avg-ratings").dataset.avgRating > 0)
+) {
+  editablePost.roar_specific_data.product_avg_rating =
+    document.querySelector(".avg-ratings").dataset.avgRating;
+}
+return editablePost;
+]]></ee_extension_item>
+              <ee_extension_item on="pre_save"><![CDATA[const inputs = document.querySelectorAll('input[type="radio"]:checked');
+
+inputs.forEach((input) => {
+  const name = input.name; // e.g., "product_rating_1"
+  const value = Number(input.value); // rating value
+  editablePost.roar_specific_data[name] = value;
+});
+if (
+  document.querySelector(".avg-ratings").dataset.avgRating &&
+  Number(document.querySelector(".avg-ratings").dataset.avgRating > 0)
+) {
+  editablePost.roar_specific_data.product_avg_rating =
+    document.querySelector(".avg-ratings").dataset.avgRating;
+}
+return editablePost;
+]]></ee_extension_item>
+              <ee_extension_item on="after_load"><![CDATA[function setRating(ratingName, value) {
+  const ratingInput = document.querySelector(`input[name="${ratingName}"][value="${value}"]`);
+  if (ratingInput) {
+    ratingInput.checked = true;
+  }
+}
+
+// Check for each product rating and set the selected radio button
+if (editablePost.roar_specific_data.product_rating_1) {
+  setRating("product_rating_1", editablePost.roar_specific_data.product_rating_1);
+}
+if (editablePost.roar_specific_data.product_rating_2) {
+  setRating("product_rating_2", editablePost.roar_specific_data.product_rating_2);
+}
+if (editablePost.roar_specific_data.product_rating_3) {
+  setRating("product_rating_3", editablePost.roar_specific_data.product_rating_3);
+}
+if (editablePost.roar_specific_data.product_rating_4) {
+  setRating("product_rating_4", editablePost.roar_specific_data.product_rating_4);
+}
+
+if (editablePost.roar_specific_data.product_avg_rating) {
+  document.querySelector(".full-stars").style.width =
+    editablePost.roar_specific_data.product_avg_rating * 20 + "%";
+  document.querySelector(".avg-ratings").dataset.avgRating =
+    editablePost.roar_specific_data.product_avg_rating;
+}
+]]></ee_extension_item>
+            </ee_extension>
+            <user_code><![CDATA[<style>
+    .ratings {
+      position: relative;
+      vertical-align: middle;
+      display: inline-block;
+      color: #b1b1b1;
+      overflow: hidden;
+  }
+  .full-stars {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      color: #F7B515;
+  }
+  .empty-stars:before, .full-stars:before {
+      content:"\\2605 \\2605 \\2605 \\2605 \\2605";
+      font-size: 32px;
+  }
+
+
+  /* Firefox */
+   @-moz-document url-prefix() {
+      .full-stars {
+          color: #F7B515;
+      }
+  }
+  /* IE */
+   <!--[if IE]> .full-stars {
+      color: #F7B515;
+  }
+  <![endif]-->
+</style>
+]]></user_code>
+          </element_wrapper>
+        </entry_editor>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

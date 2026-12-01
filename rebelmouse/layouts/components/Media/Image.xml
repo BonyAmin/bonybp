@@ -1,0 +1,42 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Image" type="components_2" path="Media" previewUrl="https://assets.rbl.ms/66941754/origin.png">
+    <rm_component removable="false" type="Image">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false"/>
+        <slot_definitions removable="false">
+          <slot_definition type="image" grid_placement="1, 2, 6, 1" name="image" label="Image" description="Displays a single image within the component."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Image">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="b9e31910-a50f-4a45-a55d-4676356f5253" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Wed Apr 22 2026 12:27:34 GMT+0100 (West Africa Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <div class="media_img">
+                  <slot name="image">
+                    <img class="element__img" src="/media-library/image.png?id=65445183" alt="module_placeholder"/>
+                  </slot>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.media_img {
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

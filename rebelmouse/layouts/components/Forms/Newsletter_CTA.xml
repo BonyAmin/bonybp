@@ -1,0 +1,201 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Newsletter_CTA" type="components_2" path="/Forms/" previewUrl="https://assets.rbl.ms/66892785/origin.png">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="title" friendly_name="Title" type="string" description="Defines the primary headline displayed for the newsletter signup form." default_value="Don't Miss Out"/>
+          <prop_definition name="subheadline" friendly_name="Subheadline" type="string" description="Defines supporting text that explains the value or benefits of subscribing." default_value="Get the latest updates and insights delivered to your inbox."/>
+          <prop_definition name="submit_text" friendly_name="Submit text" type="string" description="Defines the text displayed on the newsletter signup button." default_value="I'm in"/>
+          <prop_definition name="image" friendly_name="Image" type="string" description="Displays an optional image associated with the newsletter signup form. Hides the image when none is provided.">
+            <cropped_image_url/>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="default" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false" data-rm-current-child-index="0">
+        <skin name="default" description="Subtle skin." type="newsletter">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="fc295d7f-32e8-4f6e-9d6f-4a98902448cb" data-rm-current-child-index="2" data-rm-created-by="27442573" data-rm-created-on="Wed May 20 2026 17:10:08 GMT+0400 (Samara Standard Time)" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div class="newsletter_card cta bg-accent-secondary p-16 text-color-inverse">
+                  <div class="cta-top">
+                    <if condition="props.image">
+                      <img src="{{props.image}}" alt="Newsletter Icon"/>
+                    </if>
+                    <h3 class="headline font-primary display-sm">{{props.title}}</h3>
+                    <p class="description font-secondary text-size-xl">{{props.subheadline}}</p>
+                  </div>
+                  <newsletter input_placeholder="Enter your email" button_text="{{props.submit_text}}"/>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript data-fullscreen="inline"><![CDATA[/* Your Scripts */
+document.querySelectorAll('.newsletter-element__submit').forEach((el) => {
+  el.classList.add('buttons', 'primary', 'universal');
+});
+document.querySelectorAll('.newsletter-element__input').forEach((el) => {
+  el.classList.add('text-fields', 'universal');
+});
+
+document.addEventListener('click', (event) => {
+  subscribe = event.target;
+  if (subscribe.classList.contains('newsletter-element__submit')) {
+    window.subscribeElement = subscribe;
+  }
+});
+
+REBELMOUSE_STDLIB.createElementChangeListener(
+  '.sticky-newsletter__close',
+  (item) => {
+    item.addEventListener('click', () => {
+      item.parentNode.remove();
+    });
+  },
+  false,
+  instance
+);
+
+REBELMOUSE_STDLIB.createElementChangeListener(
+  'body > #notification li',
+  (item) => {
+    var qqq = subscribeElement.parentElement.querySelector('.notification');
+    qqq ? qqq.remove() : '';
+    item = item.parentElement;
+    var mmessage = item.cloneNode(true);
+    mmessage.removeAttribute('id');
+    if (window.subscribeElement) {
+      subscribeElement.insertAdjacentElement('afterend', mmessage);
+      setTimeout(() => {
+        mmessage.remove();
+      }, 5000);
+    }
+  },
+  false,
+  instance
+);
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.newsletter_card.cta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16, 16px);
+  border-radius: var(--border-radius-16, 16px);
+  h3 {
+    margin: 0;
+    font-weight: 700;
+  }
+  .newsletter-element__form {
+    display: grid;
+    gap: var(--spacing-16, 16px);
+  }
+  .newsletter-element__input {
+    /* height: var(--ui-element-height-50); */
+    height: var(--spacing-44);
+    padding: var(--spacing-4) var(--spacing-16);
+    border-radius: var(--border-radius-4, 4px);
+    border: 1px solid var(--colors-dark-500);
+    background: var(--colors-white);
+    color: var(--colors-dark-600);
+    font-family: var(--font-family-font-secondary, Roboto);
+    font-size: var(--font-size-14, 14px);
+    line-height: var(--line-height-16, 16px);
+    font-weight: 400;
+    box-sizing: border-box;
+  }
+  .newsletter-element__submit {
+    cursor: pointer;
+    height: var(--spacing-44);
+    box-sizing: border-box;
+    border-radius: var(--border-radius-12, 12px);
+    border: 2px solid var(--colors-primary-accent);
+    position: static;
+    width: 100%;
+    padding: var(--spacing-2, 2px) var(--spacing-24, 24px);
+    background: var(--colors-primary-accent);
+    color: var(--colors-white);
+    font-family: var(--font-family-font-secondary, Roboto);
+    font-size: var(--font-size-16, 16px);
+    line-height: var(--line-height-18, 18px);
+    font-weight: 600;
+  }
+  .notification {
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .success {
+    color: green;
+  }
+}
+/* Notification */
+.notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.notification li {
+  min-width: 250px;
+  max-width: 90vw;
+  padding: 14px 20px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: toast-in 0.35s ease forwards, toast-out 0.35s ease forwards 3s;
+}
+.notification li.error {
+  background: #e53935;
+}
+.notification li.success {
+  background: #43a047;
+}
+@keyframes toast-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+@media (min-width: 1024px) {
+  .newsletter-element__input {
+    font-size: var(--font-size-16, 16px);
+    line-height: var(--line-height-18, 18px);
+  }
+  .newsletter-element__submit {
+    font-size: var(--font-size-18, 18px);
+    line-height: var(--line-height-20, 20px);
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

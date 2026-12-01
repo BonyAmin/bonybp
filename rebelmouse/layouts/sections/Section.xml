@@ -1,0 +1,135 @@
+<blocks data-rm-device-mode="desktop" data-rm-mode="select">
+  <block name="Section" removable="false" data-rm-mouseover="true">
+    <abtests>
+      <abtest name="Untitled Test" query-param="v" query-value="2" id="fa551a97-7b8c-426b-a157-0de4cc930379" data-rm-created-by="27443231" data-rm-created-on="2026-11-01T06:51:25.823Z" data-rm-collapsed="false" data-rm-abtest-source="v:3" data-rm-abtest-source-modified-date="Wed, 01 Jul 2026 08:19:04 GMT" data-variant-id="1">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <jinja><![CDATA[{{context.page.href}}]]></jinja>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="1">
+              <fetch limit="1" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="{{page.section.full_url}}" from_regular_sections_other_than="editorial"/>
+              <let name="featured_post" value="temporary_source[0]" data-rm-post-count="1"/>
+            </data_source>
+            <data_source rm-fetch-limit="11">
+              <fetch limit="11" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="{{page.section.full_url}}" from_regular_sections_other_than="editorial"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:1:4" data-rm-post-count="3"/>
+              <let name="recent_featured_post" value="temporary_source[4]" data-rm-post-count="1"/>
+              <let name="recent_posts_1" value="temporary_source|slice:5:7" data-rm-post-count="2"/>
+              <let name="recent_posts_2" value="temporary_source|slice:7:9" data-rm-post-count="2"/>
+              <let name="recent_posts_3" value="temporary_source|slice:9:11" data-rm-post-count="2"/>
+            </data_source>
+            <data_source rm-fetch-limit="6">
+              <fetch limit="6" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial" order="page-views" order_period="lifetime"/>
+              <let name="popular_posts" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <choose>
+              <when test="page.section.about_html"/>
+              <otherwise>
+                <add_to_content name="sharing_texts.facebook_desc" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+                <add_to_content name="currentpage_meta_description" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+              </otherwise>
+            </choose>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+      <abtest name="version 3" query-param="v" query-value="3" id="0a1b7730-3768-4ebc-8e08-237640ba7afb" data-rm-created-by="27443231" data-rm-created-on="Wed Jul 01 2026 14:19:04 GMT+0600 (Bangladesh Standard Time)" data-rm-collapsed="false" data-rm-abtest-source="media:layout" data-rm-abtest-source-modified-date="Thu, 17 Apr 2025 15:19:01 GMT" data-variant-id="2">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="true" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" vertical_spacing="sm">
+                  <slot_content name="Content">
+                    <breadcrumb all_element_order="home_page,tag" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_tag="show"/>
+                    <create_element type="heading" skin="default" headline="{{tag_title_seo}} test tag" sub_heading="" url="/" tag_type="h1"/>
+                  </slot_content>
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" show_breadcrumbs="true" headline_tag="h1" headline="{{page.section.title}}" description="{{page.section.about_html}}"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="false" vertical_spacing="sm">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="headline-top" posts="featured_post" show_share_icons="false"/>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" post_vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar" posts="featured_post_sidebar" subheadline_size=""/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+                <if test="(page.section.extras.disablePopularModule==False  or page.section.extras.disableRecentModule==False)" data-test-structured="{&#10;  &quot;left&quot;: &quot;(page.section.extras.disablePopularModule&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;False  or page.section.extras.disableRecentModule==False)&quot;&#10;}">
+                  <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                </if>
+                <if test="(not page.section.extras.disablePopularModule )" data-test-structured="{&#10;  &quot;left&quot;: &quot;(not page.section.extras.disablePopularModule )&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                  <create_element type="module_component" skin="default" width="" title="Popular">
+                    <slot_content name="main">
+                      <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="popular_posts" theme="three-in-a-row"/>
+                    </slot_content>
+                  </create_element>
+                </if>
+                <if test="(not page.section.extras.disableRecentModule )" data-test-structured="{&#10;  &quot;left&quot;: &quot;(not page.section.extras.disableRecentModule )&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                  <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="false" title="Test">
+                    <slot_content name="main">
+                      <create_element type="vertical_card" skin="default" post="recent_featured_post" headline_size="headline-large" image_position="" show_share_icons="false" summary_size="" posts="recent_featured_post"/>
+                      <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" post_vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" use_author_date="true" posts="recent_posts_1"/>
+                      <create_element type="load_more" skin="outlined" trigger="button" label="LOAD MORE">
+                        <slot_content name="content">
+                          <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class="" ad_unit="infinite_small" ad_provider="rm" mobile_ad_size="" ad_size=""/>
+                          <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" post_vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" use_author_date="true" posts="recent_posts_2"/>
+                          <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class="" ad_unit="infinite_small" ad_provider="rm" mobile_ad_size="" ad_size=""/>
+                          <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" post_vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" use_author_date="true" posts="recent_posts_3"/>
+                        </slot_content>
+                      </create_element>
+                    </slot_content>
+                    <slot_content name="sidebar">
+                      <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="sidebar" ad_provider="rm" mobile_ad_size="" ad_size="full_rightside" is_sticky="true"/>
+                    </slot_content>
+                  </create_element>
+                </if>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+            <create_element type="vertical_card" skin="default"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="1">
+              <fetch limit="1" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="{{page.section.full_url}}" from_regular_sections_other_than="editorial"/>
+              <let name="featured_post" value="temporary_source[0]" data-rm-post-count="1"/>
+            </data_source>
+            <data_source rm-fetch-limit="11">
+              <fetch limit="11" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="{{page.section.full_url}}" from_regular_sections_other_than="editorial"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:1:4" data-rm-post-count="3"/>
+              <let name="recent_featured_post" value="temporary_source[4]" data-rm-post-count="1"/>
+              <let name="recent_posts_1" value="temporary_source|slice:5:7" data-rm-post-count="2"/>
+              <let name="recent_posts_2" value="temporary_source|slice:7:9" data-rm-post-count="2"/>
+              <let name="recent_posts_3" value="temporary_source|slice:9:11" data-rm-post-count="2"/>
+            </data_source>
+            <data_source rm-fetch-limit="6">
+              <fetch limit="6" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial" order="page-views" order_period="lifetime"/>
+              <let name="popular_posts" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <choose>
+              <when test="page.section.about_html"/>
+              <otherwise>
+                <add_to_content name="sharing_texts.facebook_desc" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+                <add_to_content name="currentpage_meta_description" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+              </otherwise>
+            </choose>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

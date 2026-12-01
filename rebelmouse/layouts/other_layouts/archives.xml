@@ -1,0 +1,123 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="archives">
+    <abtests>
+      <abtest name="Dynamic" query-param="dynamic" query-value="true" data-rm-created-by="18995040" data-rm-created-on="Tue Jan 14 2020 15:52:30 GMT+0300 (Moscow Standard Time)" data-rm-show="true" id="6b5a79d6163c1a7c6bfd9de938a84565">
+        <choose>
+          <when test="path_params.year and path_params.month">
+            <element_wrapper data-rm-friendly-name="Relative Wrapper" element_classes="main">
+              <call_block name="Top Bar"/>
+              <user_code data-rm-friendly-name="CSS" id="05eae45664e963d316e95f070790a5fe"><![CDATA[<style>
+  .month-01:before {
+	content: "January";
+  }
+  .month-02:before {
+	content: "February";
+  }
+  .month-03:before {
+	content: "March";
+  }
+  .month-04:before {
+	content: "April";
+  }
+  .month-05:before {
+	content: "May";
+  }
+  .month-06:before {
+	content: "June";
+  }
+  .month-07:before {
+	content: "July";
+  }
+  .month-08:before {
+	content: "August";
+  }
+  .month-09:before {
+	content: "September";
+  }
+  .month-10:before {
+	content: "October";
+  }
+  .month-11:before {
+	content: "November";
+  }
+  .month-12:before {
+	content: "December";
+  }
+  .widget__brief img {
+    display: none; 
+  }
+  /*.widget__brief > div:first-child {
+    height: 9.31em;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 7;
+    display: -webkit-box; 
+  }*/
+  .body .widget__show-more {
+    clear: right;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .widget .widget__head {
+    max-width: 150px;
+    width: 25%;
+    float: left;
+    margin: 0 25px 20px 0;
+  }
+  .rm-breadcrumb__item:last-child .rm-breadcrumb__link {
+    pointer-events: auto;
+    color: {{primary-color}}
+  }
+  .rm-breadcrumb__item:last-child .rm-breadcrumb__separator {
+    display: initial;
+  }
+  @media (min-width: 980px){
+    .widget__brief > div:first-child {
+      height: 6.4em;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      display: -webkit-box; 
+    }
+    .default-posts .widget__headline {
+      margin-bottom: 15px;
+    }
+  }
+</style>]]></user_code>
+              <call_block name="_widget_move-ahead"/>
+              <element_wrapper data-rm-friendly-name="Container" element_classes="container archives-page" style_element-wrapper_all_default_margin-top="30px" style_element-wrapper_mobile_default_margin-top="0">
+                <breadcrumb all_element_order="home_page,section,subsection,post,author,tag,community,search_page,search_phrase,custom_field_get_quote,custom_field_breadcrumb_title" anchor_text="GoPenske Home" separator="&gt; Archives" layout_home_page="show" layout_section="show"/>
+                <heading headline_text="Archives for &lt;span class=&quot;month-{{path_params.month}}&quot;&gt;&lt;/span&gt; {{path_params.year}}" style_headline-text_all_default_margin-bottom="15px"/>
+                <posts source="filtered" from_sections="blog" published_after="{{path_params.year}}-{{path_params.month}}" published_before="{{path_params.year}}-{{path_params.month}}]" all_element_order="headline,date,body,all_sections,tags,section,subheadline,badges,badges_sponsored,photo_credit,snark_line,page_views,post_shares,follow_button,community_comments,like_button,source_link,author,primary_tag,main_author,custom_field_get_quote,collection_button,community_name,photo_caption,custom_field_is_assembler_dropdown,custom_field_breadcrumb_title" limit="20" layout_all_image_crop="3x2" layout_headline="top" layout_date="top" layout_body="bottom" layout_tags="bottom" style_post-image_all_default_padding-bottom="100px !important" show_more_button_text="[Read more...]" load_more="scroll" layout_all_date_format="%B %d, %Y" data-rm-advanced="true" style_post-widget_all_default_border-bottom="1px solid #d5d5d5" style_post-widget_all_default_margin-bottom="15px" style_post-widget_all_default_padding-bottom="15px" load_more_button_text="Load more" element_classes="default-posts" style_post-wrapper_all_default_margin-bottom="50px" load_more_button_loading_text="Loading..." allow_crop_override="true" layout_all_sections="bottom" style_post-wrapper_desktop_default_max-width="630px" load_more_scroll_placeholder="Loading posts..." style_post-body-text_all_default_-webkit-box-orient="vertical" style_post-body-text_all_default_-webkit-line-clamp="4"/>
+              </element_wrapper>
+              <call_block name="Footer"/>
+            </element_wrapper>
+          </when>
+          <otherwise>
+            <if test="page.section.url!='archives'">
+              <call_block name="Top Bar"/>
+              <call_block name="_widget_move-ahead"/>
+              <element_wrapper element_classes="container" style_element-wrapper_all_default_margin-bottom="0">
+                <breadcrumb all_element_order="home_page,section,subsection,post,author,tag,community,search_page,search_phrase,custom_field_get_quote,custom_field_breadcrumb_title" anchor_text="GoPenske Home" separator="&gt; Archives" layout_home_page="show"/>
+              </element_wrapper>
+            </if>
+            <element_wrapper data-rm-friendly-name="Container" element_classes="container archives-page">
+              <heading headline_text="Archives"/>
+              <jinja><![CDATA[<ul class="archives-list">
+    {% set date_stream = libs.dateutil.rrule.rrule(libs.dateutil.rrule.MONTHLY, until=libs.datetime.datetime.utcnow(), dtstart=libs.datetime.datetime(2010, 11, 01)) -%}
+    {% for date in date_stream|reverse -%}
+       <li class="archives-list__item"><a href="{{date.strftime('/%Y/%m/')}}">{{date.strftime('%B %Y')}}</a></li>
+    {% endfor -%}
+</ul>]]></jinja>
+            </element_wrapper>
+            <if test="page.section.url!='archives'">
+              <element_wrapper element_classes="" data-rm-friendly-name="Relative Wrapper" style_element-wrapper_all_default_position="relative">
+                <call_block name="Footer"/>
+              </element_wrapper>
+            </if>
+          </otherwise>
+        </choose>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

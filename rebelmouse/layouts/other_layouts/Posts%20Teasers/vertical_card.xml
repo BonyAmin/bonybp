@@ -1,0 +1,920 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="vertical_card" friendly_name="Vertical Card" description="A vertically-oriented card component that displays content with an image, headline, and optional metadata in a stacked layout, ideal for article previews, product listings, and content grids." type="components_2" path="/Posts Teasers/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="posts" friendly_name="Posts" type="data" datatype="post[]" description="Content items displayed as vertical cards."/>
+          <!-- Appearance -->
+          <prop_definition name="headline_size" friendly_name="Headline size" type="string" description="Font size for card headlines." default_value="lg">
+            <dropdown>
+              <dropdown_item caption="Extra large" value="xl"/>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Medium" value="md"/>
+              <dropdown_item caption="Small" value="sm"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="headline_tag" friendly_name="Headline tag" type="string" description="Semantic HTML heading level for card headlines." default_value="h2">
+            <dropdown>
+              <dropdown_item caption="H1" value="h1"/>
+              <dropdown_item caption="H2" value="h2"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="summary_size" friendly_name="Summary size" type="string" description="Font size for post summary text. Set to hidden to not display." default_value="hidden">
+            <dropdown>
+              <dropdown_item caption="Medium" value="paragraph-medium"/>
+              <dropdown_item caption="Small" value="paragraph-small"/>
+              <dropdown_item caption="Hidden" value="hidden"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="summary_position" friendly_name="Summary position" type="string" description="Where the summary text appears relative to other card elements." default_value="none">
+            <dropdown>
+              <dropdown_item caption="Bottom of card" value="bottom"/>
+              <dropdown_item caption="Between image and content" value="top"/>
+              <dropdown_item caption="None" value="none"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="image_position" friendly_name="Image position" type="string" description="Whether the image appears above or below the headline." default_value="top">
+            <dropdown>
+              <dropdown_item caption="Top" value="headline-top"/>
+              <dropdown_item caption="Bottom" value="bottom"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="theme" friendly_name="Theme" type="string" description="Overall card layout style." default_value="vertical">
+            <dropdown>
+              <dropdown_item caption="Vertical" value="custom-desktop-large-post-headline "/>
+              <dropdown_item caption="Side by side" value="three-in-a-row"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="vertical_spacing" friendly_name="Vertical spacing" type="string" description="Space between stacked cards." default_value="md">
+            <dropdown>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Medium" value="md"/>
+              <dropdown_item caption="Small" value="sm"/>
+              <dropdown_item caption="None" value="none"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="horizontal_spacing" friendly_name="Horizontal spacing" type="string" description="Space between cards when displayed side by side." default_value="md">
+            <dropdown>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Medium" value="md"/>
+              <dropdown_item caption="Small" value="sm"/>
+            </dropdown>
+          </prop_definition>
+          <!-- Behavior -->
+          <prop_definition name="show_share_icons" friendly_name="Show share icons" type="boolean" description="Display social share buttons on each card." default_value="false"/>
+          <prop_definition name="show_author" friendly_name="Show author" type="boolean" description="Display author name and publication date on each card." default_value="true"/>
+          <prop_definition name="show_subheadline" friendly_name="Show subheadline" type="boolean" description="Display the post subheadline below the headline." default_value="false"/>
+          <prop_definition name="show_section" friendly_name="Show section" type="boolean" description="Display the post's section as a clickable link." default_value="true"/>
+          <prop_definition name="play_video" friendly_name="Play video directly" type="boolean" description="Play videos inline on the card instead of navigating to the post." default_value="false"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="default" description=""/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false" data-rm-current-child-index="0">
+        <skin name="default" type="vertical_card">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="ef85c9a4-f7ec-4139-84ff-463fa3f5d41d" data-rm-created-by="27385441" data-rm-created-on="Fri Feb 06 2026 11:08:40 GMT+0100 (West Africa Standard Time)" data-rm-current-child-index="0" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true" data-rm-collapsed="true">
+                <!-- Your HTML -->
+                <div class="post_wrapper  vertical_teaser {{props.theme}} {{props.image_position}} horizontal-{{props.horizontal_spacing}} vertical-{{props.vertical_spacing}}">
+                  <if condition="props.posts.headline">
+                    <let name="posts" value="[props.posts]"/>
+                  </if>
+                  <else>
+                    <let name="posts" value="props.posts"/>
+                  </else>
+                  <for_each in="posts" item="post">
+                    <div>
+                      <article data-post-id="{{post.id}}" data-user-prefs="{{post.id}}" elid="{{post.id}}" class="post_article card">
+                        <div class="post_lead_media">
+                          <div>
+                            <!-- video start -->
+                            <if condition="post.type == 'video' and props.play_video ">
+                              <div class="rm-widget-image-holder rm-video-crop-16x9 rm-video-{{post.video_provider}}">
+                                <!--The picture will be rendered as the poster of the video/iframe -->
+                                <picture>
+                                  <source srcset="{{post.image1245x700}} 3x, {{post.image1245x700}} 2x, {{post.image1245x700}} 1x"/>
+                                  <img fetchpriority="high" role="img" alt="{{post.title}}" aria-label="{{post.title}}" src="{{post.image1245x700}}" style="object-fit: cover;" class="rm-lazyloadable-image rm-hero-media" width="1245" height="700"/>
+                                </picture>
+                                <a href="javascript:;" class="widget__play js-show-video" data-simple-popup="true" title="play button">
+                                  <!-- this SVG can be whatever you want/need  -->
+                                  <svg role="img" class="svg-icon--play" width="70" height="70" viewBox="0 0 28 28" style="fill: white; height: 100%;">
+                                    <title>play icon</title>
+                                    <path fill-rule="nonzero" d="M25.5 14c0-6.351-5.149-11.5-11.5-11.5S2.5 7.649 2.5 14 7.649 25.5 14 25.5 25.5 20.351 25.5 14zM0 14C0 6.268 6.268 0 14 0s14 6.268 14 14-6.268 14-14 14S0 21.732 0 14z"/>
+                                    <path d="M11 20V8l9 6z"/>
+                                  </svg>
+                                </a>
+                                <div class="lazyload-placeholder">
+                                  <div class="runner-spinner">
+                                    <svg class="runner-spinner-circular" viewBox="25 25 50 50">
+                                      <circle class="runner-spinner-path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10"/>
+                                    </svg>
+                                  </div>
+                                </div>
+                                <template>
+                                  <!-- this is the video you will load, it needs to be inside the template  -->
+                                  <iframe src="{{post.video}}{{'&amp;autoplay=1' if ('youtube' in post.video) else ''}}" width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen="true" allow="autoplay; fullscreen; encrypted-media"/>
+                                </template>
+                              </div>
+                            </if>
+                            <else>
+                              <a href="{{post.post_url}}">
+                                <img class="image" src="{{post.image1245x700}}" alt="{{post.headline}}"/>
+                              </a>
+                              <if condition="post.type == 'video'">
+                                <i class="icon video-icon"/>
+                              </if>
+                              <elif condition="post.layout_name == 'Podcast' ">
+                                <i class="icon podcast-icon"/>
+                              </elif>
+                            </else>
+                          </div>
+                          <div class="photo-credit">
+                            <dangerously_set_inner_html>
+                              <span class="credit">{{ post.photo_credit }}</span>
+                              <span class="caption hidden"><if condition="post.photo_credit and post.photo_caption"><span>/</span></if>{{ post.photo_caption }}</span>
+                            </dangerously_set_inner_html>
+                          </div>
+                        </div>
+                        <div class="post_content">
+                          <if condition="props.show_section">
+                            <div class="post_sections section">
+                              <for_each in="post.subpages_objects" item="section">
+                                <if condition="section.id == post.primary_section">
+                                  <a class="section" href="{{section.href}}">{{section.title}}</a>
+                                </if>
+                              </for_each>
+                            </div>
+                          </if>
+                          <dynamic_tag tag="{{props.headline_tag}}" class="post_headline headline {{props.headline_size}}">
+                            <a href="{{post.post_url}}">{{post.headline}}</a>
+                          </dynamic_tag>
+                          <if condition="props.show_subheadline">
+                            <dangerously_set_inner_html>
+                              <h2 class="subheadlines sub-space extra-large">{{post.subheadline}}</h2>
+                            </dangerously_set_inner_html>
+                          </if>
+                          <if condition="props.show_author">
+                            <div class="post_authors_and_date horizontal-sm">
+                              <span class="post_authors">
+                                <span class="author-text">By</span>
+                                <for_each in="post.roar_authors" item="author">
+                                  <span class="link author author-link">
+                                    <a href="{{author.profile_href}}">{{author.title}}</a>
+                                  </span>
+                                </for_each>
+                              </span>
+                              <span class="date">{{post.formated_full_created_ts}}</span>
+                              <if condition="props.show_share_icons">
+                                <!-- Share buttons -->
+                                <create_element type="post_social_share" skin="default" share_facebook="true" share_twitter="true" share_reddit="true" post="post"/>
+                              </if>
+                            </div>
+                          </if>
+                        </div>
+                      </article>
+                    </div>
+                    <if condition="props.summary_position == 'bottom'">
+                      <dangerously_set_inner_html>
+                        <div class="post_brief widget__brief paragraph pargraph-medium {{post.summary_size}} {{ props.summary_position}}">
+                          <if condition="post.continue_reading">
+                            <span>{{post.body|split:"&lt;hr&gt;"[0]}}</span>
+                          </if>
+                          <elif condition="post.brief">
+                            <span>{{post.brief|slice:0:300}}</span>
+                          </elif>
+                          <else>
+                            <span>{{post.body|split:"&lt;/p&gt;"[3]}}</span>
+                          </else>
+                          <a class="text-link keep-reading" href="{{post.post_link}}">Keep Reading</a>
+                        </div>
+                      </dangerously_set_inner_html>
+                    </if>
+                  </for_each>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript data-fullscreen="inline"><![CDATA[/* Your Scripts */
+// kickstart the RM video player so the user will not have to double click to play a video
+if (props.play_video) {
+  REBELMOUSE_STDLIB.createElementChangeListener(
+    '.post_wrapper.vertical_teaser .rm-widget-image-holder:not(.rm-playing):has(.widget__play)',
+    function (unplayedVideo) {
+      const playBtn = unplayedVideo.querySelector('.widget__play');
+      setTimeout(() => {
+        playBtn?.click();
+      }, 1000);
+    },
+  );
+}
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.post_content .share-sticky {
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.post_content .post_authors_and_date {
+  align-items: center;
+}
+.section {
+  text-transform: uppercase;
+  margin-top: var(--spacing-24);
+}
+.keep-reading {
+  color: var(--cards-card-link-text-color) !important;
+  padding-left: 116px;
+  margin-left: -116px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #fff 112px);
+}
+.keep-reading::after {
+  content: "\2192";
+}
+.sub-space {
+  margin-bottom: var(--spacing-32);
+}
+.photo-credit {
+  padding: var(--spacing-8);
+}
+.post_lead_media > div {
+  position: relative;
+}
+.post_lead_media .icon,
+.post_lead_media .widget__play svg {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 40px;
+  height: 40px;
+  &.video-icon {
+    background-color: var(--basics-surface-icon-background-color-video, #d02b25);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20' viewBox='0 0 17 20' fill='none'%3E%3Cpath d='M0 1.98407C0 0.41695 1.73366 -0.529547 3.05189 0.317884L15.3569 8.22824C16.5698 9.00794 16.5698 10.7809 15.3569 11.5606L3.05189 19.471C1.73366 20.3184 0 19.3719 0 17.8048V1.98407Z' fill='white'/%3E%3C/svg%3E");
+  }
+}
+.post_lead_media .widget__play svg {
+  inset: 0;
+  height: 40px !important;
+  content-visibility: hidden;
+  background-color: var(--basics-surface-icon-background-color-video, #d02b25);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20' viewBox='0 0 17 20' fill='none'%3E%3Cpath d='M0 1.98407C0 0.41695 1.73366 -0.529547 3.05189 0.317884L15.3569 8.22824C16.5698 9.00794 16.5698 10.7809 15.3569 11.5606L3.05189 19.471C1.73366 20.3184 0 19.3719 0 17.8048V1.98407Z' fill='white'/%3E%3C/svg%3E");
+}
+.post_wrapper.vertical_teaser {
+  img {
+    width: 100%;
+  }
+  .post_headline,
+  .post_authors_and_date {
+    display: flex;
+    /* margin:
+              var(--vertical-spacing-between-post-items) 0 0; */
+    margin: var(--spacing-16) 0 0;
+    padding-bottom: var(--spacing-24);
+  }
+  .post_authors_and_date {
+    margin-top: 0;
+  }
+  .post_brief.paragraph.top {
+    order: 1;
+    margin-top: 0;
+  }
+  .post_brief.paragraph.bottom {
+    order: 2;
+    padding: 0 var(--spacing-16, 16px);
+  }
+  .share_component::before {
+    content: none;
+  }
+  .post_authors {
+    display: flex;
+    gap: 4px;
+  }
+  /* videos */
+  .post_lead_media {
+    .widget__play {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      svg {
+        display: block;
+        margin: auto;
+      }
+    }
+    .lazyload-placeholder {
+      position: absolute;
+      inset: 0;
+    }
+    .rm-video-holder {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .post_brief.paragraph.bottom {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .post_wrapper.vertical_teaser {
+    .post_authors_and_date {
+      flex-wrap: wrap;
+    }
+    .share-label {
+      display: none;
+    }
+  }
+}
+@media (min-width: 768px) {
+  .post_wrapper.vertical_teaser {
+    &.three-in-a-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .post_brief.paragraph.bottom {
+      padding: var(--spacing-24) var(--spacing-32);
+    }
+    .share-panel {
+      margin-left: auto;
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .headline-top .post_article {
+    display: grid;
+    .post_lead_media {
+      order: 2;
+    }
+    .post_content {
+      order: 1;
+    }
+  }
+  .post_lead_media .widget__play svg {
+    width: 103px;
+    height: 103px !important;
+    background-size: 46.218px 59.423px;
+  }
+}
+.three-in-a-row {
+  display: grid;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+            <abtest name="Untitled Test" query-param="component" query-value="z" id="779a4d6e-8be6-407d-b492-c5d72a1fb053" data-rm-created-by="27385441" data-rm-created-on="Wed Feb 04 2026 11:23:18 GMT+0100 (West Africa Standard Time)" data-rm-current-child-index="0" data-rm-collapsed="true" data-rm-show="true" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="Tue, 03 Feb 2026 11:45:19 GMT">
+              <component_file type="html" skl_unwrap="true" data-rm-collapsed="true">
+                <!-- Your HTML -->
+                <div class="post_wrapper  vertical_teaser {{props.theme}} {{props.image_position}} horizontal-{{props.horizontal_spacing}} vertical-{{props.vertical_spacing}}">
+                  <let name="show_author" value="props.show_author"/>
+                  <let name="show_subheadline" value="props.show_subheadline"/>
+                  <let name="show_section" value="props.show_section"/>
+                  <if condition="props.posts.headline">
+                    <let name="posts" value="[props.posts]"/>
+                  </if>
+                  <else>
+                    <let name="posts" value="props.posts"/>
+                  </else>
+                  <for_each in="posts" item="post">
+                    <div>
+                      <article data-post-id="{{post.id}}" data-user-prefs="{{post.id}}" elid="{{post.id}}" class="post_article card">
+                        <div class="post_lead_media">
+                          <div>
+                            <!-- video start -->
+                            <if condition="post.type == 'video' and props.play_video ">
+                              <div class="rm-widget-image-holder rm-video-crop-16x9 rm-video-{{post.video_provider}}">
+                                <!--The picture will be rendered as the poster of the video/iframe -->
+                                <picture>
+                                  <source srcset="{{post.image1245x700}} 3x, {{post.image1245x700}} 2x, {{post.image1245x700}} 1x"/>
+                                  <img fetchpriority="high" role="img" alt="{{post.title}}" aria-label="{{post.title}}" src="{{post.image1245x700}}" style="object-fit: cover;" class="rm-lazyloadable-image rm-hero-media" width="1245" height="700"/>
+                                </picture>
+                                <a href="javascript:;" class="widget__play js-show-video" data-simple-popup="true" title="play button">
+                                  <!-- this SVG can be whatever you want/need  -->
+                                  <svg role="img" class="svg-icon--play" width="70" height="70" viewBox="0 0 28 28" style="fill: white; height: 100%;">
+                                    <title>play icon</title>
+                                    <path fill-rule="nonzero" d="M25.5 14c0-6.351-5.149-11.5-11.5-11.5S2.5 7.649 2.5 14 7.649 25.5 14 25.5 25.5 20.351 25.5 14zM0 14C0 6.268 6.268 0 14 0s14 6.268 14 14-6.268 14-14 14S0 21.732 0 14z"/>
+                                    <path d="M11 20V8l9 6z"/>
+                                  </svg>
+                                </a>
+                                <div class="lazyload-placeholder">
+                                  <div class="runner-spinner">
+                                    <svg class="runner-spinner-circular" viewBox="25 25 50 50">
+                                      <circle class="runner-spinner-path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10"/>
+                                    </svg>
+                                  </div>
+                                </div>
+                                <template>
+                                  <!-- this is the video you will load, it needs to be inside the template  -->
+                                  <iframe src="{{post.video}}{{'&amp;autoplay=1' if ('youtube' in post.video) else ''}}" width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen="true" allow="autoplay; fullscreen; encrypted-media"/>
+                                </template>
+                              </div>
+                            </if>
+                            <else>
+                              <a href="{{post.post_url}}">
+                                <img class="image" src="{{post.image1245x700}}" alt="{{post.headline}}"/>
+                              </a>
+                              <if condition="post.type == 'video'">
+                                <i class="icon video-icon"/>
+                              </if>
+                              <elif condition="post.layout_name == 'Podcast' ">
+                                <i class="icon podcast-icon"/>
+                              </elif>
+                            </else>
+                          </div>
+                          <div class="photo-credit">
+                            <dangerously_set_inner_html>
+                              <span class="credit">{{ post.photo_credit }}</span>
+                              <span class="caption hidden"><if condition="post.photo_credit and post.photo_caption"><span>/</span></if>{{ post.photo_caption }}</span>
+                            </dangerously_set_inner_html>
+                          </div>
+                        </div>
+                        <div class="post_content">
+                          <if condition="show_section">
+                            <div class="post_sections section">
+                              <for_each in="post.subpages_objects" item="section">
+                                <if condition="section.id == post.primary_section">
+                                  <a class="section" href="{{section.href}}">{{section.title}}</a>
+                                </if>
+                              </for_each>
+                            </div>
+                          </if>
+                          <dynamic_tag tag="{{props.headline_tag}}" class="post_headline headline {{props.headline_size}}">
+                            <a href="{{post.post_url}}">{{post.headline}}</a>
+                          </dynamic_tag>
+                          <if condition="show_subheadline">
+                            <dangerously_set_inner_html>
+                              <h2 class="subheadlines sub-space extra-large">{{post.subheadline}}</h2>
+                            </dangerously_set_inner_html>
+                          </if>
+                          <if condition="show_author">
+                            <div class="post_authors_and_date horizontal-sm">
+                              <span class="post_authors">
+                                <span class="author-text">By</span>
+                                <for_each in="post.roar_authors" item="author">
+                                  <span class="link author author-link">
+                                    <a href="{{author.profile_href}}">{{author.title}}</a>
+                                  </span>
+                                </for_each>
+                              </span>
+                              <span class="date">{{post.formated_full_created_ts}}</span>
+                              <if condition="props.show_share_icons">
+                                <!-- Share buttons -->
+                                <create_element type="post_social_share" skin="default" share_facebook="true" share_twitter="true" share_reddit="true" post="post"/>
+                              </if>
+                            </div>
+                          </if>
+                          <!-- <if condition="props.body_font_size and props.summary_position == 'above'">
+      <dangerously_set_inner_html data-rm-ld-id="rm6827">
+       <div class="post_brief paragraph {{post.body_font_size}}">
+        {{post.brief}}
+       </div>
+      </dangerously_set_inner_html>
+     </if> 
+    
+     <if condition="props.body_font_size">
+      <dangerously_set_inner_html>
+       <div class="post_brief paragraph {{post.body_font_size}} {{ props.summary_position}}">
+        {{post.brief}}
+       </div>
+      </dangerously_set_inner_html>
+     </if>
+     -->
+                        </div>
+                      </article>
+                    </div>
+                    <if condition="props.summary_position == 'bottom'">
+                      <dangerously_set_inner_html>
+                        <div class="post_brief widget__brief paragraph pargraph-medium {{post.summary_size}} {{ props.summary_position}}">
+                          <if condition="post.body">
+                            <span>{{post.body|split:"/p&gt;"[3]}}</span>
+                          </if>
+                          <!-- <if condition="post.continue_reading"><span>{{post.body|split:"hr>"[0]}}</span></if>
+          <elif condition="not post.body|split:'hr>'[0]"><span>{{post.body|split:"/p>"[3]}}</span></elif>
+          <else> <span>{{post.brief|slice:0:300}</span>}</else> -->
+                          <a class="text-link keep-reading" href="{{post.post_link}}">Keep Reading</a>
+                        </div>
+                      </dangerously_set_inner_html>
+                    </if>
+                  </for_each>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript data-fullscreen="inline"><![CDATA[/* Your Scripts */
+// kickstart the RM video player so the user will not have to double click to play a video
+if (props.play_video) {
+  REBELMOUSE_STDLIB.createElementChangeListener(
+    '.post_wrapper.vertical_teaser .rm-widget-image-holder:not(.rm-playing):has(.widget__play)',
+    function (unplayedVideo) {
+      const playBtn = unplayedVideo.querySelector('.widget__play');
+      setTimeout(() => {
+        playBtn?.click();
+      }, 1000);
+    },
+  );
+}
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.post_content .share-sticky {
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.post_content .post_authors_and_date {
+  align-items: center;
+}
+.section {
+  text-transform: uppercase;
+  margin-top: var(--spacing-24);
+}
+.keep-reading {
+  color: var(--cards-card-link-text-color) !important;
+  padding-left: 116px;
+  margin-left: -116px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #fff 112px);
+}
+.keep-reading::after {
+  content: "\2192";
+}
+.sub-space {
+  margin-bottom: var(--spacing-32);
+}
+.photo-credit {
+  padding: var(--spacing-8);
+}
+.post_lead_media > div {
+  position: relative;
+}
+.post_lead_media .icon,
+.post_lead_media .widget__play svg {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 40px;
+  height: 40px;
+  &.video-icon {
+    background-color: var(--basics-surface-icon-background-color-video, #d02b25);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20' viewBox='0 0 17 20' fill='none'%3E%3Cpath d='M0 1.98407C0 0.41695 1.73366 -0.529547 3.05189 0.317884L15.3569 8.22824C16.5698 9.00794 16.5698 10.7809 15.3569 11.5606L3.05189 19.471C1.73366 20.3184 0 19.3719 0 17.8048V1.98407Z' fill='white'/%3E%3C/svg%3E");
+  }
+}
+.post_lead_media .widget__play svg {
+  inset: 0;
+  height: 40px !important;
+  content-visibility: hidden;
+  background-color: var(--basics-surface-icon-background-color-video, #d02b25);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20' viewBox='0 0 17 20' fill='none'%3E%3Cpath d='M0 1.98407C0 0.41695 1.73366 -0.529547 3.05189 0.317884L15.3569 8.22824C16.5698 9.00794 16.5698 10.7809 15.3569 11.5606L3.05189 19.471C1.73366 20.3184 0 19.3719 0 17.8048V1.98407Z' fill='white'/%3E%3C/svg%3E");
+}
+.post_wrapper.vertical_teaser {
+  img {
+    width: 100%;
+  }
+  .post_headline,
+  .post_authors_and_date {
+    display: flex;
+    /* margin:
+              var(--vertical-spacing-between-post-items) 0 0; */
+    margin: var(--spacing-16) 0 0;
+    padding-bottom: var(--spacing-24);
+  }
+  .post_authors_and_date {
+    margin-top: 0;
+  }
+  .post_brief.paragraph.top {
+    order: 1;
+    margin-top: 0;
+  }
+  .post_brief.paragraph.bottom {
+    order: 2;
+    padding: 0 var(--spacing-16, 16px);
+  }
+  .share_component::before {
+    content: none;
+  }
+  .post_authors {
+    display: flex;
+    gap: 4px;
+  }
+  /* videos */
+  .post_lead_media {
+    .widget__play {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      svg {
+        display: block;
+        margin: auto;
+      }
+    }
+    .lazyload-placeholder {
+      position: absolute;
+      inset: 0;
+    }
+    .rm-video-holder {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .post_brief.paragraph.bottom {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .post_wrapper.vertical_teaser {
+    .post_authors_and_date {
+      flex-wrap: wrap;
+    }
+    .share-label {
+      display: none;
+    }
+  }
+}
+@media (min-width: 768px) {
+  .post_wrapper.vertical_teaser {
+    &.three-in-a-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .post_brief.paragraph.bottom {
+      padding: var(--spacing-24) var(--spacing-32);
+    }
+    .share-panel {
+      margin-left: auto;
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .headline-top .post_article {
+    display: grid;
+    .post_lead_media {
+      order: 2;
+    }
+    .post_content {
+      order: 1;
+    }
+  }
+  .post_lead_media .widget__play svg {
+    width: 103px;
+    height: 103px !important;
+    background-size: 46.218px 59.423px;
+  }
+}
+.three-in-a-row {
+  display: grid;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+            <abtest name="Untitled Test" query-param="component" query-value="2" id="bfffee91-e294-4aed-9362-5607adb58629" data-rm-created-by="27385441" data-rm-created-on="Tue Jan 20 2026 11:06:27 GMT+0100 (West Africa Standard Time)" data-rm-current-child-index="0" data-rm-collapsed="true" data-rm-show="true" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="Tue, 20 Jan 2026 10:05:28 GMT">
+              <component_file type="html" skl_unwrap="true" data-rm-collapsed="true">
+                <!-- Your HTML -->
+                <div class="post_wrapper  vertical_teaser {{props.theme}} {{props.image_position}} {{props.horizontal_spacing if props.theme=='three-in-a-row' else props.vertical_spacing}}">
+                  <let name="hide_author" value="props.hide_author"/>
+                  <let name="show_subheadline" value="props.show_subheadline"/>
+                  <let name="hide_section" value="props.hide_section"/>
+                  <if condition="props.posts.headline">
+                    <let name="posts" value="[props.posts]"/>
+                  </if>
+                  <else>
+                    <let name="posts" value="props.posts"/>
+                  </else>
+                  <for_each in="posts" item="post">
+                    <div class="widget">
+                      <article data-post-id="{{post.id}}" elid="{{post.id}}" class="post_article card">
+                        <div class="post_lead_media">
+                          <div>
+                            <!-- video start -->
+                            <if condition="post.type == 'video' ">
+                              <div class="rm-widget-image-holder rm-video-crop-16x9 rm-video-{{post.video_provider}}">
+                                <!--The picture will be rendered as the poster of the video/iframe -->
+                                <picture>
+                                  <source srcset="{{post.image1245x700}} 3x, {{post.image1245x700}} 2x, {{post.image1245x700}} 1x"/>
+                                  <img fetchpriority="high" role="img" alt="{{post.title}}" aria-label="{{post.title}}" src="{{post.image1245x700}}" style="object-fit: cover;" class="rm-lazyloadable-image rm-hero-media" width="1245" height="700"/>
+                                </picture>
+                                <a href="javascript:;" class="widget__play js-show-video" data-simple-popup="true" title="play button">
+                                  <!-- this SVG can be whatever you want/need  -->
+                                  <svg role="img" class="svg-icon--play" width="70" height="70" viewBox="0 0 28 28" style="fill: white; height: 100%;">
+                                    <title>play icon</title>
+                                    <path fill-rule="nonzero" d="M25.5 14c0-6.351-5.149-11.5-11.5-11.5S2.5 7.649 2.5 14 7.649 25.5 14 25.5 25.5 20.351 25.5 14zM0 14C0 6.268 6.268 0 14 0s14 6.268 14 14-6.268 14-14 14S0 21.732 0 14z"/>
+                                    <path d="M11 20V8l9 6z"/>
+                                  </svg>
+                                </a>
+                                <div class="lazyload-placeholder">
+                                  <div class="runner-spinner">
+                                    <svg class="runner-spinner-circular" viewBox="25 25 50 50">
+                                      <circle class="runner-spinner-path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10"/>
+                                    </svg>
+                                  </div>
+                                </div>
+                                <template>
+                                  <!-- this is the video you will load, it needs to be inside the template  -->
+                                  <iframe src="{{post.video}}{{'&amp;autoplay=1' if ('youtube' in post.video) else ''}}" width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen="true" allow="autoplay; fullscreen; encrypted-media"/>
+                                </template>
+                              </div>
+                            </if>
+                            <else>
+                              <a href="{{post.post_url}}">
+                                <img class="image" src="{{post.image1245x700}}" alt="{{post.headline}}"/>
+                              </a>
+                              <if condition="post.type == 'video'">
+                                <i class="icon video-icon"/>
+                              </if>
+                              <elif condition="post.layout_name == 'Podcast' ">
+                                <i class="icon podcast-icon"/>
+                              </elif>
+                            </else>
+                          </div>
+                          <div class="photo-credit">
+                            <dangerously_set_inner_html>
+                              <span class="credit">{{ post.photo_credit }}</span>
+                              <span class="caption hidden"><if condition="post.photo_credit and post.photo_caption"><span>/</span></if>{{ post.photo_caption }}</span>
+                            </dangerously_set_inner_html>
+                          </div>
+                        </div>
+                        <div class="post_content">
+                          <if condition="not hide_section">
+                            <div class="post_sections section">
+                              <for_each in="post.subpages_objects" item="section">
+                                <if condition="section.id == post.primary_section">
+                                  <a class="section" href="{{section.href}}">{{section.title}}</a>
+                                </if>
+                              </for_each>
+                            </div>
+                          </if>
+                          <h1 class="post_headline headline {{props.headline_size}}">
+                            <a href="{{post.post_url}}">{{post.headline}}</a>
+                          </h1>
+                          <if condition="show_subheadline">
+                            <dangerously_set_inner_html>
+                              <h2 class="subheadlines sub-space extra-large">{{post.subheadline}}</h2>
+                            </dangerously_set_inner_html>
+                          </if>
+                          <if condition="not hide_author">
+                            <div class="post_authors_and_date horizontal-sm">
+                              <span class="post_authors">
+                                <span class="author-text">By</span>
+                                <for_each in="post.roar_authors" item="author">
+                                  <span class="link author author-link">
+                                    <a href="{{author.profile_href}}">{{author.title}}</a>
+                                  </span>
+                                </for_each>
+                              </span>
+                              <span class="date">{{post.formated_full_created_ts}}</span>
+                              <if condition="props.show_share_icons">
+                                <!-- Share buttons -->
+                                <create_element type="post_social_share" skin="default" post="post"/>
+                              </if>
+                            </div>
+                          </if>
+                          <!-- <if condition="props.body_font_size and props.body_position == 'above'">
+      <dangerously_set_inner_html data-rm-ld-id="rm6827">
+       <div class="post_brief paragraph {{post.body_font_size}}">
+        {{post.brief}}
+       </div>
+      </dangerously_set_inner_html>
+     </if> 
+    
+     <if condition="props.body_font_size">
+      <dangerously_set_inner_html>
+       <div class="post_brief paragraph {{post.body_font_size}} {{ props.body_position}}">
+        {{post.brief}}
+       </div>
+      </dangerously_set_inner_html>
+     </if>
+     -->
+                        </div>
+                      </article>
+                    </div>
+                    <if condition="props.body_position == 'bottom'">
+                      <dangerously_set_inner_html>
+                        <div class="post_brief widget__brief paragraph pargraph-medium {{post.body_font_size}} {{ props.body_position}}">{{post.brief|slice:0:300}}<a class="text-link keep-reading" href="{{post.post_link}}">Keep Reading</a></div>
+                      </dangerously_set_inner_html>
+                    </if>
+                  </for_each>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[
+                    /* Your Scripts */
+                  ]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.section {
+  text-transform: uppercase;
+  margin-top: var(--spacing-24);
+}
+.keep-reading {
+  color: var(--cards-card-link-text-color) !important;
+  padding-left: 116px;
+  margin-left: -116px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #fff 112px);
+}
+.keep-reading::after {
+  content: "\2192";
+}
+.sub-space {
+  margin-bottom: var(--spacing-32);
+}
+.photo-credit {
+  padding: var(--spacing-8);
+}
+.post_lead_media > div {
+  position: relative;
+}
+.post_lead_media .icon {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 40px;
+  height: 40px;
+  &.video-icon {
+    background-color: var(--basics-surface-icon-background-color-video, #d02b25);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20' viewBox='0 0 17 20' fill='none'%3E%3Cpath d='M0 1.98407C0 0.41695 1.73366 -0.529547 3.05189 0.317884L15.3569 8.22824C16.5698 9.00794 16.5698 10.7809 15.3569 11.5606L3.05189 19.471C1.73366 20.3184 0 19.3719 0 17.8048V1.98407Z' fill='white'/%3E%3C/svg%3E");
+  }
+}
+.post_wrapper.vertical_teaser {
+  img {
+    width: 100%;
+  }
+  .post_headline,
+  .post_authors_and_date {
+    display: flex;
+    /* margin:
+              var(--vertical-spacing-between-post-items) 0 0; */
+    margin: var(--spacing-16) 0 0;
+    padding-bottom: var(--spacing-24);
+  }
+  .post_authors_and_date {
+    margin-top: 0;
+  }
+  .post_brief.paragraph.top {
+    order: 1;
+    margin-top: 0;
+  }
+  .post_brief.paragraph.bottom {
+    order: 2;
+    padding: 0 var(--spacing-16, 16px);
+  }
+  .share_component::before {
+    content: none;
+  }
+  .post_authors {
+    display: flex;
+    gap: 4px;
+  }
+}
+@media (max-width: 767px) {
+  .post_brief.paragraph.bottom {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+@media (min-width: 768px) {
+  .post_wrapper.vertical_teaser {
+    &.three-in-a-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .post_brief.paragraph.bottom {
+      padding: var(--spacing-24) var(--spacing-32);
+    }
+    .share-panel {
+      margin-left: auto;
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .headline-top .post_article {
+    display: grid;
+    .post_lead_media {
+      order: 2;
+    }
+    .post_content {
+      order: 1;
+    }
+  }
+}
+.three-in-a-row {
+  display: grid;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

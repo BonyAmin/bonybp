@@ -1,0 +1,131 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="AdWrapper" friendly_name="Ad Unit" type="components_2" path="/Elements/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Appearance -->
+          <prop_definition name="ad_size" friendly_name="Ad size" type="string" description="Ad slot dimensions used on desktop and tablet (768px and wider)." default_value="full_width">
+            <dropdown>
+              <dropdown_item caption="Top leaderboard" value="top_leaderboard"/>
+              <dropdown_item caption="Full width" value="full_width"/>
+              <dropdown_item caption="Full rightside" value="full_rightside"/>
+              <dropdown_item caption="Part width" value="part_width"/>
+              <dropdown_item caption="Part rightside" value="part_rightside"/>
+              <dropdown_item caption="Bottom sticky" value="bottom_sticky"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="mobile_ad_size" friendly_name="Mobile ad size" type="string" description="Ad slot dimensions used on mobile devices. If not set, uses desktop size." default_value="same_as_desktop">
+            <dropdown>
+              <dropdown_item caption="Same as desktop" value="same_as_desktop"/>
+              <dropdown_item caption="Top leaderboard" value="top_leaderboard"/>
+              <dropdown_item caption="Full width" value="full_width"/>
+              <dropdown_item caption="Full rightside" value="full_rightside"/>
+              <dropdown_item caption="Part width" value="part_width"/>
+              <dropdown_item caption="Part rightside" value="part_rightside"/>
+              <dropdown_item caption="Bottom sticky" value="bottom_sticky"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="ad_unit" friendly_name="Ad unit type" type="string" description="Context where the ad appears, affects targeting and pricing." default_value="content">
+            <dropdown>
+              <dropdown_item caption="Homepage" value="homepage"/>
+              <dropdown_item caption="Gate" value="gate"/>
+              <dropdown_item caption="Content" value="content"/>
+              <dropdown_item caption="Infinite" value="infinite"/>
+              <dropdown_item caption="Smaller infinite" value="infinite_small"/>
+              <dropdown_item caption="Sidebar" value="sidebar"/>
+              <dropdown_item caption="Leaderboard" value="leaderboard"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="ad_provider" friendly_name="Ad provider" type="string" description="Network that serves this ad unit." default_value="rm">
+            <dropdown>
+              <dropdown_item caption="RebelMouse" value="rm"/>
+              <dropdown_item caption="Adgrid" value="adgrid"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="ad_placeholder_class" friendly_name="Placeholder class" type="string" description="Custom CSS class applied to the ad placeholder container. Optional."/>
+          <!-- Behavior -->
+          <prop_definition name="is_sticky" friendly_name="Enable sticky behavior" type="boolean" description="Ad follows the user's scroll position within its container." default_value="false"/>
+        </props_definitions>
+        <slot_definitions/>
+        <skins_definitions>
+          <skin_definition name="Default" description=""/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false" data-rm-current-child-index="0">
+        <skin name="Default" type="AdWrapper">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="9aeaa8b1-5487-4905-baf7-b30641032865" data-rm-created-by="27385441" data-rm-created-on="Thu Feb 05 2026 12:33:54 GMT+0100 (West Africa Standard Time)" data-rm-current-child-index="1" data-rm-show="true" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <let name="ad_size" value="props.mobile_ad_size if(is_mobile and props.mobile_ad_size) else props.ad_size"/>
+                <div class="{{ 'sticky-item' if props.is_sticky else ''}} ad_unit">
+                  <div class="placeholder-a-block {{props.ad_placeholder_class}} ">
+                    <if condition="props.ad_provider == 'adgrid'">
+                      <let name="ad_unit_base_url" value=" '/6850/Out.display' "/>
+                      <div class="ad-tag">
+                        <span class="ad-tag__inner">
+                          <div class="adgrid {{ad_size}}_ad" data-adgrid-iuparts="{{ad_unit_base_url}}/{{props.ad_unit}}/{{ad_size}}" style="{{props.ad_inline_style}}"/>
+                        </span>
+                      </div>
+                    </if>
+                    <else>
+                      <div class="rblad-{{global_settings.ad_class_site_id}}_{{props.ad_unit}} {{ad_size}}"/>
+                    </else>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[/* Your Scripts */
+setTimeout(() => {
+  document.querySelectorAll('.topbar-sticky').forEach((el) => {
+    el.classList.remove('topbar-sticky');
+  });
+}, 5000);
+
+//remove ads after empty posts block
+REBELMOUSE_STDLIB.createElementChangeListener(
+  '.mb-2:empty + .placeholder-a-block,div:has(.mb-2:empty)+.placeholder-a-block, div:has(.mb-2:empty) + .rm-component>.placeholder-a-block',
+  function (item) {
+    item.remove();
+  },false, instance
+);]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.ad_unit {
+  display: flex;
+  padding: 10px 3px 15px 3px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+}
+.rblad-rmdev_infinite {
+  display: block;
+}
+.ad_unit:has(.topbar-sticky) {
+  position: sticky;
+  top: 0px;
+  display: grid;
+  background: white; /*rgba(0, 0, 0, 0.7);*/
+  z-index: 9999;
+}
+.sticky-item .rm-component.AdWrapper_Default > div {
+  margin-bottom: inherit;
+}
+@media (min-width: 1024px) {
+  .ad_unit.sticky-item {
+    position: sticky;
+    top: 71px;
+    display: grid;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

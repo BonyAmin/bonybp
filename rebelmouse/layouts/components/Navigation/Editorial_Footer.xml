@@ -1,0 +1,238 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Editorial_Footer" type="components_2" path="/Navigation/" previewUrl="https://assets.rbl.ms/66986165/origin.png">
+    <rm_component removable="false" type="Editorial Footer">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false"/>
+        <slot_definitions removable="false">
+          <slot_definition name="social_links" label="Social Links" description="Displays links to social media profiles. Supports up to 7 social links." grid_placement="1, 3, 1, 1" type="component" allowed_components="Social_Link" max_children="7" min_children="0"/>
+          <slot_definition type="image" grid_placement="1, 1, 1, 1" name="logo" label="Logo" description="Displays the site's logo or primary brand image."/>
+          <slot_definition type="inline_rich_text" grid_placement="1, 2, 1, 1" name="description" label="Site Description" description="Displays a short description of the site, organization, or brand."/>
+          <slot_definition type="inline_rich_text" grid_placement="4, 1, 1, 1" name="column_1_heading" label="Quick Links Colum 1 Heading" description="Displays the heading for the first group of navigation links."/>
+          <slot_definition type="component" grid_placement="4, 2, 1, 1" name="column_1_links" label="Quick Links Colum 1 Links" allowed_components="Link" description="Displays navigation links in the first footer column. Supports Link components."/>
+          <slot_definition type="inline_rich_text" grid_placement="5, 1, 1, 1" name="column_2_heading" label="Quick Links Colum 2 Heading" description="Displays the heading for the second group of navigation links."/>
+          <slot_definition type="component" grid_placement="5, 2, 1, 1" name="column_2_links" label="Quick Links Colum 2 Links" allowed_components="Link" description="Displays navigation links in the second footer column. Supports Link components."/>
+          <slot_definition type="inline_rich_text" grid_placement="6, 1, 1, 1" name="column_3_heading" label="Quick Links Colum 3 Heading" description="Displays the heading for the third group of navigation links."/>
+          <slot_definition type="component" grid_placement="6, 2, 1, 1" name="column_3_links" label="Quick Links Colum 3 Links" allowed_components="Link" description="Displays navigation links in the third footer column. Supports Link components."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Editorial Footer">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="f4bfb289-ab06-46ce-a19d-9a945affc40d" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27423611" data-rm-created-on="2026-06-22T14:16:59.099Z">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <footer class="footer">
+                  <div class="footer-inner">
+                    <div class="footer-left">
+                      <div class="footer-left-top">
+                        <div class="footer-logo">
+                          <slot name="logo">
+                            <create_element type="Image">
+                              <slot_content name="image">
+                <img class="element__img" width="96" height="51" data-og-width="96" data-height="51" src="/media-library/image.png?id=65663363" alt="Site logo" style="width: fit-content; filter: contrast(0) brightness(10);"/>
+              </slot_content>
+                            </create_element>
+                          </slot>
+                        </div>
+                        <div class="footer-description">
+                          <slot name="description">
+                            <span>Descriptive line about what your company does.</span>
+                          </slot>
+                        </div>
+                        <div class="text">
+                          <span>© Copyright {{cur_year}}</span>
+                        </div>
+                      </div>
+                      <div class="footer-social">
+                        <slot name="social_links"/>
+                      </div>
+                    </div>
+                    <div class="footer-right">
+                      <div class="footer-links-column">
+                        <div class="footer-links-heading">
+                          <slot name="column_1_heading">
+                            <span>First column Heading</span>
+                          </slot>
+                        </div>
+                        <div class="footer-links">
+                          <slot name="column_1_links"/>
+                        </div>
+                      </div>
+                      <div class="footer-links-column">
+                        <div class="footer-links-heading">
+                          <slot name="column_2_heading">
+                            <span>Second column Heading</span>
+                          </slot>
+                        </div>
+                        <div class="footer-links">
+                          <slot name="column_2_links"/>
+                        </div>
+                      </div>
+                      <div class="footer-links-column">
+                        <div class="footer-links-heading">
+                          <slot name="column_3_heading">
+                            <span>Third column Heading</span>
+                          </slot>
+                        </div>
+                        <div class="footer-links">
+                          <slot name="column_3_links"/>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Right -->
+                </footer>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Design system import */
+/* Footer */
+.footer {
+  background-color: var(--colors-dark-900, rgb(0, 0, 0));
+  border-style: solid;
+  border-color: var(--colors-dark-800, rgb(34, 31, 32));
+  border-width: var(--border-width-2, 2px);
+  color: var(--colors-light-900, rgb(255, 255, 255));
+  font-family: var(--font-family-font-primary, "Open Sans");
+  a {
+    color: inherit;
+  }
+  /* Links */
+  .links {
+    color: var(--colors-light-900, rgb(255, 255, 255));
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--font-size-12, 12px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-14, 14px);
+  }
+  /* Text */
+  .text {
+    color: var(--colors-light-900, rgb(255, 255, 255));
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--font-size-12, 12px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-14, 14px);
+  }
+  /* Social icons */
+  .social-icons {
+    background-color: var(--colors-light-900, rgb(255, 255, 255));
+    color: var(--colors-dark-900, rgb(19, 18, 18));
+  }
+}
+/* Design system import end */
+.rblad-rmdev_sticky .ams-sticky {
+  left: 0;
+}
+.single_column .placeholder-a-block {
+  padding: 0px;
+}
+.footer-wrap {
+  .ad_unit {
+    padding: 0;
+  }
+}
+/* FOOTER WRAPPER */
+.footer {
+  width: 100%;
+  /* INNER */
+  .footer-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--spacing-24, 24px) var(--spacing-40, 40px);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-52, 52px);
+  }
+  /* LEFT */
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-52, 52px);
+  }
+  .footer-left-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16, 16px);
+  }
+  /* RIGHT */
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-32, 32px);
+  }
+  .footer-links-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-24, 24px);
+  }
+  .footer-links-heading {
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--font-size-16, 16px);
+    line-height: var(--font-size-20, 20px);
+    font-style: normal;
+    font-weight: 700;
+  }
+  /* LINKS */
+  .footer-links {
+    display: flex;
+    gap: var(--spacing-16, 16px);
+    flex-wrap: wrap;
+  }
+  /* SOCIAL */
+  .footer-social {
+    display: flex;
+    gap: var(--spacing-16, 16px);
+  }
+  .social-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    position: relative;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+}
+/* RESPONSIVE */
+@media (min-width: 1024px) {
+  .footer {
+    .footer-right {
+      flex-direction: row;
+      gap: var(--spacing-52, 52px);
+    }
+    .footer-description {
+      max-width: 500px;
+    }
+    .footer-links {
+      flex-direction: column;
+    }
+  }
+}
+@media (min-width: 1200px) {
+  .footer {
+    .footer-description {
+      max-width: 750px;
+    }
+  }
+}
+@media (max-width: 1023px) {
+  .footer {
+    .footer-inner {
+      flex-direction: column;
+      gap: var(--spacing-52, 52px);
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

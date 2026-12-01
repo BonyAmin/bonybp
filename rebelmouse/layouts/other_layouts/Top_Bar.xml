@@ -1,0 +1,128 @@
+<blocks data-rm-device-mode="desktop" data-rm-mode="select" data-rm-mouseover="true">
+  <block name="Top Bar" removable="false">
+    <abtests show_archives="false">
+      <abtest name="Tester" query-param="new" query-value="tester" data-rm-created-by="27385260" data-rm-created-on="Wed Feb 11 2026 14:56:16 GMT+0100 (Central European Standard Time)" id="0ad117d5-f8d2-4323-9cb1-1996ba30ee86" data-rm-abtest-source="new:buttons" data-rm-abtest-source-modified-date="Thu, 15 Jan 2026 20:28:19 GMT" data-rm-collapsed="false">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <call_block name="Head"/>
+            <if test="not (post and post.layout_name == 'Static Page Layout')" data-test-structured="{&#10;  &quot;left&quot;: &quot;post and post.layout_name != 'Static Page Layout'&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+              <create_element type="AdWrapper" skin="Default" ad_size="leaderboard" ad_provider="rm" is_sticky="false" ad_unit="leaderboard" ad_place_holder_class="topbar-sticky"/>
+            </if>
+            <create_element type="announcment_banner" friendly_name="Announcement Banner" skin="default" post="announcement_bar_post" open_in_new_tab="false"/>
+            <create_element type="nav_bar" skin="default" social_url_fb="#" social_url_tw="#" social_url_ln="#" data-rm-collapsed="false">
+              <slot_content name="logo">
+                <div>
+                  <a href="/" style="color: var(--color-palette-text-link-link)">Logo</a>
+                </div>
+              </slot_content>
+              <slot_content name="primary_links">
+                <create_element type="link" skin="default" label="Text Link" url="/"/>
+                <create_element type="link" skin="default" label="Text Link" url="/"/>
+                <create_element type="link" skin="default" label="Text Link" url="/"/>
+              </slot_content>
+              <slot_content name="action_buttons">
+                <create_element type="modal_button" skin="outlined" icon="search">
+                  <slot_content name="modal_content">
+                    <create_element type="heading" skin="default" headline="Search" description="Human content, AI powered search." headline_tag="h2"/>
+                    <create_element type="search_widget" skin="default" title="Search" button_text="Search"/>
+                    <call_block name="search modal latest stories"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="drawer_button" skin="outlined" icon="email" label="Sign Me Up">
+                  <slot_content name="Drawer">
+                    <create_element type="newsletter" skin="default" image="https://assets.rebelmouse.io/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbWFnZSI6Imh0dHBzOi8vYXNzZXRzLnJibC5tcy82MjYzOTgyMi9vcmlnaW4ucG5nIiwiZXhwaXJlc19hdCI6MTgyMDQ1NDg1Nn0.VQYRsz4NXHScUrMPoer-P41I-2s6MZAEer-6GNGlX2Y/img.png" image_source="https://assets.rebelmouse.io/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbWFnZSI6Imh0dHBzOi8vYXNzZXRzLnJibC5tcy82MjYzOTgyMi9vcmlnaW4ucG5nIiwiZXhwaXJlc19hdCI6MTgyMDQ1NDg1Nn0.VQYRsz4NXHScUrMPoer-P41I-2s6MZAEer-6GNGlX2Y/img.png" rm_img_original_value="https://assets.rebelmouse.io/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbWFnZSI6Imh0dHBzOi8vYXNzZXRzLnJibC5tcy82MjYzOTgyMi9vcmlnaW4ucG5nIiwiZXhwaXJlc19hdCI6MTgyMDQ1NDg1Nn0.VQYRsz4NXHScUrMPoer-P41I-2s6MZAEer-6GNGlX2Y/img.png" rm_img_edits_value=""/>
+                  </slot_content>
+                  <slot_content name="drawer_content">
+                    <create_element type="newsletter" skin="default" image="https://assets.rebelmouse.io/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbWFnZSI6Imh0dHBzOi8vYXNzZXRzLnJibC5tcy82MjYzOTgyMi9vcmlnaW4ucG5nIiwiZXhwaXJlc19hdCI6MTgyMDQ1NDg1Nn0.VQYRsz4NXHScUrMPoer-P41I-2s6MZAEer-6GNGlX2Y/img.png" image_source="https://assets.rebelmouse.io/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbWFnZSI6Imh0dHBzOi8vYXNzZXRzLnJibC5tcy82MjYzOTgyMi9vcmlnaW4ucG5nIiwiZXhwaXJlc19hdCI6MTgyMDQ1NDg1Nn0.VQYRsz4NXHScUrMPoer-P41I-2s6MZAEer-6GNGlX2Y/img.png" rm_img_original_value="https://assets.rebelmouse.io/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbWFnZSI6Imh0dHBzOi8vYXNzZXRzLnJibC5tcy82MjYzOTgyMi9vcmlnaW4ucG5nIiwiZXhwaXJlc19hdCI6MTgyMDQ1NDg1Nn0.VQYRsz4NXHScUrMPoer-P41I-2s6MZAEer-6GNGlX2Y/img.png" rm_img_edits_value=""/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="secondary_links">
+                <create_element type="dropdown_link" skin="default" label="Section Link" url="/" link_type="section-link">
+                  <slot_content name="sub_links">
+                    <create_element type="link" skin="default" label="Text Link" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                    <create_element type="link" skin="default" label="Text Link" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                    <create_element type="link" skin="default" label="Text Link" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                  </slot_content>
+                  <slot_content name="Sub Links">
+                    <create_element type="link" skin="default" label="Text Link" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                    <create_element type="link" skin="default" label="Text Link" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                    <create_element type="link" skin="default" label="Text Link" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="dropdown_link" skin="default" label="Section Link" url="/" link_type="section-link">
+                  <slot_content name="sub_links">
+                    <create_element type="link" skin="default" label="Text Link" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                    <create_element type="link" skin="default" label="Test" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                  </slot_content>
+                  <slot_content name="Sub Links">
+                    <create_element type="link" skin="default" label="Text Link" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                    <create_element type="link" skin="default" label="Test" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="dropdown_link" skin="default" label="Section Link" url="/" link_type="section-link">
+                  <slot_content name="sub_links">
+                    <create_element type="link" skin="default" label="Text Link" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                  </slot_content>
+                  <slot_content name="Sub Links">
+                    <create_element type="link" skin="default" label="Text Link" url="/" custom_class="sub-section-link dropdown-links" link_type="dropdown-links"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="dropdown_link" skin="default" link_type="section-link" label="Test" url="/" open_in_new_tab="true"/>
+              </slot_content>
+              <slot_content name="hamburger_links">
+                <create_element type="link" skin="default" label="About Us" url="#" custom_class=""/>
+                <create_element type="link" skin="default" label="Privacy Policy" url="#" custom_class=""/>
+                <create_element type="link" skin="default" label="Terms of Use" url="#" custom_class=""/>
+                <create_element type="link" skin="default" label="Jobs" url="#" custom_class=""/>
+                <create_element type="link" skin="default" label="Contact Us" url="#" custom_class=""/>
+              </slot_content>
+              <slot_content name="social_links">
+                <create_element type="social_link" skin="outlined" platform="facebook"/>
+                <create_element type="social_link" skin="outlined" platform="x"/>
+                <create_element type="social_link" skin="outlined" platform="linkedin"/>
+              </slot_content>
+              <slot_content name="hamburger_search">
+                <create_element type="search_widget" skin="default"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="1">
+              <fetch limit="1" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="editorial/announcement-bar"/>
+              <let name="announcement_bar_post" value="temporary_source[0]" data-rm-post-count="1"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.social-icons-container {
+  gap: 6px !important;
+}
+.rm-component {
+  display: contents !important;
+}
+.content-hidden,
+.hidden {
+  visibility: hidden;
+  display: none;
+}
+p {
+  margin: 0;
+}
+.accesibility-hidden {
+  display: none;
+}
+.container_modal .section-headline .description {
+  color: white;
+}
+.container_modal .header_component {
+  max-width: 1000px;
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

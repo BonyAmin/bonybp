@@ -1,0 +1,273 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Posts_Horizontal_Card" type="components_2" path="Posts/Teasers" previewUrl="https://assets.rbl.ms/67031593/origin.png">
+    <rm_component removable="false" type="Posts Horizontal Card">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="posts" friendly_name="Posts" type="data" datatype="post[]" description="Provides the data for the posts displayed as horizontal content cards. Supports a single post or multiple posts."/>
+          <!-- Appearance -->
+          <prop_definition name="theme" friendly_name="Theme" type="string" description="Applies layouts optimized for standard content areas or narrower sidebar placements." default_value="default">
+            <dropdown>
+              <dropdown_item caption="Default" value="default"/>
+              <dropdown_item caption="Sidebar" value="sidebar"/>
+            </dropdown>
+          </prop_definition>
+          <!-- Behavior -->
+          <prop_definition name="show_author_date" friendly_name="Show author and date" type="boolean" description="Displays author names and publication dates for each post card." default_value="false"/>
+          <prop_definition type="boolean" name="show_subheadline" friendly_name="Show Subheadline" description="Displays the subheadline for each post card, providing additional context beyond the headline."/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Posts Horizontal Card">
+          <abtests>
+            <abtest name="Primary" query-param="v" query-value="final" id="2de5695d-6135-479d-865a-fa56b4f6b8ed" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Thu May 28 2026 21:05:16 GMT+0100 (West Africa Time)">
+              <component_file type="html" skl_unwrap="true">
+                <div class="post_wrapper  medium-large-post-headline horizontal_teaser {{props.theme}}" data-rm-collapsed="false">
+                  <if condition="props.posts.headline">
+                    <let name="posts" value="[props.posts]"/>
+                  </if>
+                  <else>
+                    <let name="posts" value="props.posts"/>
+                  </else>
+                  <for_each in="posts" item="mpost">
+                    <!-- <div class="widget" elid="{{post.id}}"> -->
+                    <article data-post-id="{{mpost.id}}" data-user-prefs="{{mpost.id}}" elid="{{mpost.id}}" class="post_article card widget">
+                      <div class="post_lead_media">
+                        <div>
+                          <a href="{{mpost.post_url}}" aria-label="{{mpost.headline}}">
+                            <img class="image border-radius-lg bg-accent-muted" src="{{mpost.image1245x700}}" alt="{{mpost.headline}}"/>
+                            <if condition="mpost.type == 'video'">
+                              <i class="icon video-icon"/>
+                            </if>
+                            <elif condition="mpost.layout_name == 'Podcast' ">
+                              <i class="icon podcast-icon"/>
+                            </elif>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="post_content">
+                        <div class="post_sections section">
+                          <if condition="mpost.subpages_objects">
+                            <for_each in="mpost.subpages_objects" item="section">
+                              <if condition="section.id == mpost.primary_section">
+                                <a class="section" href="{{section.href}}" aria-label="{{section.title}}">{{section.title}}</a>
+                              </if>
+                            </for_each>
+                          </if>
+                        </div>
+                        <h2 class="post_headline headline text-color-primary">
+                          <a href="{{mpost.post_url}}" aria-label="{{mpost.headline}}">{{mpost.headline}}</a>
+                        </h2>
+                        <if condition="props.show_subheadline">
+                          <dangerously_set_inner_html>
+                            <span class="subheadlines text-color-tertiary">{{ mpost.subheadline }}</span>
+                          </dangerously_set_inner_html>
+                        </if>
+                        <if condition="props.show_author_date">
+                          <div class="post_authors_and_date horizontal-sm text-color-tertiary">
+                            <span class="post_authors">
+                              <span class="author-text">By</span>
+                              <for_each in="mpost.roar_authors" item="author">
+                                <span class="link author author-link text-color-accent-primary">
+                                  <a href="{{author.profile_href}}" aria-label="{{author.title}}">{{author.title}}</a>
+                                </span>
+                              </for_each>
+                            </span>
+                            <span class="date">{{mpost.created_ts|dateformat:"%b %d, %Y"}}</span>
+                          </div>
+                        </if>
+                      </div>
+                    </article>
+                    <!-- </div> -->
+                  </for_each>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.post_wrapper.horizontal_teaser {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-32);
+  align-self: stretch;
+  .widget:hover .user-prefs {
+    z-index: 9;
+  }
+  &.sidebar {
+    gap: var(--spacing-16);
+  }
+  a {
+    color: inherit;
+    font-style: normal;
+    text-decoration: none;
+  }
+  img {
+    width: 100%;
+  }
+  img[src=""]:after {
+    top: 0;
+    content: "";
+    display: block;
+    position: absolute;
+    background: var(--colors-primary-accent-100);
+    width: 100%;
+    height: 100%;
+  }
+  img[src=""] {
+    aspect-ratio: 16 / 9;
+    position: relative;
+  }
+  .post_lead_media .icon {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 40px;
+    height: 40px;
+    &.video-icon {
+      background-color: var(--basics-surface-icon-background-color-video, #d02b25);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20' viewBox='0 0 17 20' fill='none'%3E%3Cpath d='M0 1.98407C0 0.41695 1.73366 -0.529547 3.05189 0.317884L15.3569 8.22824C16.5698 9.00794 16.5698 10.7809 15.3569 11.5606L3.05189 19.471C1.73366 20.3184 0 19.3719 0 17.8048V1.98407Z' fill='white'/%3E%3C/svg%3E");
+    }
+    &.podcast-icon {
+      background-image: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="27"%20height="26"%20viewBox="0%200%2027%2026"%20fill="none"><rect%20x="0.333252"%20width="26"%20height="26"%20rx="2"%20fill="%23B8E2FF"/><path%20d="M12.8332%2016.0625C13.673%2016.0625%2014.4785%2015.7289%2015.0723%2015.135C15.6662%2014.5411%2015.9998%2013.7357%2015.9998%2012.8958V6.56248C15.9998%205.72263%2015.6662%204.91717%2015.0723%204.32331C14.4785%203.72944%2013.673%203.39581%2012.8332%203.39581C11.9933%203.39581%2011.1879%203.72944%2010.594%204.32331C10.0001%204.91717%209.6665%205.72263%209.6665%206.56248V12.8958C9.6665%2013.7357%2010.0001%2014.5411%2010.594%2015.135C11.1879%2015.7289%2011.9933%2016.0625%2012.8332%2016.0625ZM11.2498%206.56248C11.2498%206.14255%2011.4167%205.73983%2011.7136%205.44289C12.0105%205.14596%2012.4132%204.97915%2012.8332%204.97915C13.2531%204.97915%2013.6558%205.14596%2013.9528%205.44289C14.2497%205.73983%2014.4165%206.14255%2014.4165%206.56248V12.8958C14.4165%2013.3157%2014.2497%2013.7185%2013.9528%2014.0154C13.6558%2014.3123%2013.2531%2014.4791%2012.8332%2014.4791C12.4132%2014.4791%2012.0105%2014.3123%2011.7136%2014.0154C11.4167%2013.7185%2011.2498%2013.3157%2011.2498%2012.8958V6.56248Z"%20fill="white"/><path%20d="M18.3748%2012.8959C18.3748%2012.6859%2018.2914%2012.4845%2018.143%2012.3361C17.9945%2012.1876%2017.7931%2012.1042%2017.5832%2012.1042C17.3732%2012.1042%2017.1718%2012.1876%2017.0234%2012.3361C16.8749%2012.4845%2016.7915%2012.6859%2016.7915%2012.8959C16.7915%2013.9457%2016.3745%2014.9525%2015.6321%2015.6948C14.8898%2016.4371%2013.883%2016.8542%2012.8332%2016.8542C11.7834%2016.8542%2010.7765%2016.4371%2010.0342%2015.6948C9.29187%2014.9525%208.87484%2013.9457%208.87484%2012.8959C8.87484%2012.6859%208.79143%2012.4845%208.64296%2012.3361C8.4945%2012.1876%208.29313%2012.1042%208.08317%2012.1042C7.87321%2012.1042%207.67184%2012.1876%207.52338%2012.3361C7.37491%2012.4845%207.2915%2012.6859%207.2915%2012.8959C7.29306%2014.2273%207.77395%2015.5137%208.64619%2016.5197C9.51842%2017.5257%2010.7237%2018.184%2012.0415%2018.3742V20.0209H11.6457C11.4357%2020.0209%2011.2343%2020.1043%2011.0859%2020.2527C10.9374%2020.4012%2010.854%2020.6026%2010.854%2020.8125C10.854%2021.0225%2010.9374%2021.2238%2011.0859%2021.3723C11.2343%2021.5208%2011.4357%2021.6042%2011.6457%2021.6042H14.0207C14.2306%2021.6042%2014.432%2021.5208%2014.5805%2021.3723C14.7289%2021.2238%2014.8123%2021.0225%2014.8123%2020.8125C14.8123%2020.6026%2014.7289%2020.4012%2014.5805%2020.2527C14.432%2020.1043%2014.2306%2020.0209%2014.0207%2020.0209H13.6248V18.3742C14.9426%2018.184%2016.1479%2017.5257%2017.0202%2016.5197C17.8924%2015.5137%2018.3733%2014.2273%2018.3748%2012.8959Z"%20fill="white"/></svg>');
+      z-index: 1;
+    }
+  }
+  .post_article {
+    display: grid;
+    /* grid-template-columns: 36.4% auto; */
+    grid-template-columns: 171.5px auto;
+    gap: var(--spacing-16);
+    position: relative;
+  }
+  .post_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-8);
+    padding: 0;
+  }
+  .post_headline,
+  .post_authors_and_date {
+    margin: 0;
+  }
+  .post_authors_and_date {
+    display: none;
+    align-items: baseline;
+    gap: 24px;
+    font-family: var(--font-family-font-secondary);
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-14);
+  }
+  .post_authors {
+    display: flex;
+    gap: 4px;
+  }
+  .subheadlines {
+    display: none;
+    font-family: var(--font-family-font-primary);
+    font-style: normal;
+    font-weight: 600;
+    line-height: 125%;
+  }
+  .section {
+    font-family: var(--font-family-font-secondary);
+    font-size: var(--font-size-13);
+    line-height: var(--line-height-15); /* 115.385% */
+    font-style: normal;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--colors-primary-accent);
+  }
+  .post_sections.section:empty {
+    display: none;
+  }
+  .post_headline {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    visibility: visible;
+    font-family: var(--font-family-font-primary);
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-20); /* 122.222% */
+    font-style: normal;
+    font-weight: 700;
+  }
+  .photo-credit {
+    font-family: var(--font-family-font-secondary);
+    font-weight: var(--font-weight-regular);
+    font-style: var(--font-style-italic);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-14);
+    color: var(--colors-dark-600);
+    padding: var(--spacing-8);
+  }
+}
+@media (min-width: 768px) {
+  .post_wrapper.horizontal_teaser {
+    &.default .post_article,
+    &.sidebar {
+      gap: var(--spacing-24);
+    }
+    .post_article {
+      display: grid;
+      grid-template-columns: minmax(171.5px, 385px) auto;
+    }
+    &.sidebar .post_article {
+      grid-template-columns: 55.6% minmax(171.5px, 249px) auto;
+      width: 100%;
+    }
+    .post_content {
+      gap: var(--spacing-16);
+    }
+    .section {
+      font-size: var(--font-size-16);
+      line-height: var(--line-height-17); /* 115.385% */
+    }
+    .post_headline {
+      font-size: var(--font-size-28);
+      line-height: var(--line-height-34); /* 122.222% */
+    }
+    &.sidebar .post_headline {
+      font-size: var(--font-size-18);
+      line-height: var(--line-height-22); /* 122.222% */
+    }
+    .post_authors_and_date {
+      display: flex;
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-16);
+    }
+    &.sidebar .post_content {
+      gap: var(--spacing-8);
+    }
+    .subheadlines {
+      display: block;
+      font-size: var(--font-size-20);
+    }
+    .photo-credit {
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-16);
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

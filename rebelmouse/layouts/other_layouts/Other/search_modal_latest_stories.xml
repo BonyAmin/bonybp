@@ -1,0 +1,46 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="search modal latest stories" path="/Other/">
+    <abtests>
+      <abtest id="3f966f22-f4c2-4966-a1f2-fc1cea44d808" name="version 3" query-param="v" query-value="3" data-rm-created-by="27385260" data-rm-created-on="Wed Jan 14 2026 11:28:33 GMT+0100 (Central European Standard Time)" data-rm-abtest-source="v:3" data-rm-abtest-source-modified-date="Tue, 30 Dec 2025 11:09:36 GMT" data-rm-show="true">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="module_component" skin="default" title="Latest Stories" vertical_spacing="md" custom_class="search_latest_stories">
+              <slot_content name="main">
+                <choose>
+                  <when model="{&quot;and&quot;:[{&quot;is_mobile&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(is_mobile)">
+                    <create_element type="horizontal_card" skin="Default" post="search_modal_posts" headline_size="headline-medium" vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" show_author_date="false" posts="search_modal_posts"/>
+                  </when>
+                  <otherwise>
+                    <create_element type="vertical_card" skin="default" post="search_modal_posts" headline_size="headline-large" image_position="" show_share_icons="false" summary_size="" posts="search_modal_posts" theme="three-in-a-row" vertical_spacing="lg" horizontal_spacing="lg"/>
+                  </otherwise>
+                </choose>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="3">
+              <fetch limit="3" resource="compat_posts" as="temporary_source" source="filtered" source_id="latest_stories-modal"/>
+              <let name="search_modal_posts" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.search_latest_stories {
+  .post_article .post_content {
+    padding: var(--spacing-24, 24px);
+  }
+  .photo-credit {
+    padding: var(--spacing-8);
+  }
+  .credit {
+    display: inline-flex;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

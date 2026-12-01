@@ -1,0 +1,854 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Video_Post_Layout">
+    <abtests>
+      <abtest id="82b5b338-54df-4ce5-b14c-65ce5b92e4a6" name="Untitled Test" query-param="v" query-value="3" data-rm-created-by="27385441" data-rm-created-on="Mon Feb 09 2026 12:48:18 GMT+0100 (West Africa Standard Time)" data-rm-abtest-source="test:1" data-rm-abtest-source-modified-date="Thu, 18 Dec 2025 23:07:59 GMT">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" vertical_spacing="sm">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Video" sub_heading="" url="" tag_type="h1" show_breadcrumbs="true" description="" headline_tag="h2"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="true" vertical_spacing="sm" title="">
+                  <slot_content name="main">
+                    <div id="featured" class="featured-video">
+                      <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-extra-large" image_position="" posts="featured_post" show_share_icons="false" show_subheadline="true" show_author="false" play_video="true" headline_tag="h1"/>
+                      <div class="author-share">
+                        <create_element type="author_popup" skin="default" post="featured_post"/>
+                        <create_element type="post_social_share" skin="default" share_facebook="true" share_twitter="true" post="featured_post" share_email="true" share_copy_link="false" share_reddit="false"/>
+                      </div>
+                      <create_element type="post_body" skin="outlined" post="featured_post" show_newsletter="false" show_recirculation="false" share_position="show-share share-left"/>
+                    </div>
+                    <create_element type="module_component" skin="default">
+                      <slot_content name="main"/>
+                    </create_element>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="heading" skin="default" headline="Up next" sub_heading="" url="" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar" posts="featured_post_sidebar" subheadline_size=""/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_component" skin="default" width="" title="">
+                  <slot_content name="main">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="heading" skin="default" headline="Video Section" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="horizontal_carousel">
+                      <slot_content name="card_header">
+                        <create_element type="vertical_card" skin="default" headline_size="headline-large" image_position="" posts="carousel_1" theme="three-in-a-row"/>
+                      </slot_content>
+                      <slot_content name="slides">
+                        <create_element type="vertical_card" skin="default" headline_size="headline-large" image_position="" posts="carousel_1" theme="three-in-a-row"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="heading" skin="default" headline="Video Section" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="horizontal_carousel">
+                      <slot_content name="card_header">
+                        <create_element type="vertical_card" skin="default" headline_size="headline-large" image_position="" posts="carousel_1" theme="three-in-a-row"/>
+                      </slot_content>
+                      <slot_content name="slides">
+                        <create_element type="vertical_card" skin="default" headline_size="headline-large" image_position="" posts="carousel_2" theme="three-in-a-row"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="heading" skin="default" headline="Video Section" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="horizontal_carousel">
+                      <slot_content name="card_header">
+                        <create_element type="vertical_card" skin="default" headline_size="headline-large" image_position="" posts="carousel_1" theme="three-in-a-row"/>
+                      </slot_content>
+                      <slot_content name="slides">
+                        <create_element type="vertical_card" skin="default" headline_size="headline-large" image_position="" posts="carousel_3" theme="three-in-a-row"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="16">
+              <fetch limit="16" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="video"/>
+              <let name="featured_post" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:1:4" data-rm-post-count="3"/>
+              <let name="carousel_1" value="temporary_source|slice:4:8" data-rm-post-count="4"/>
+              <let name="carousel_2" value="temporary_source|slice:8:12" data-rm-post-count="4"/>
+              <let name="carousel_3" value="temporary_source|slice:12:16" data-rm-post-count="4"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="Video Section Layout | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="Video Section Layout"/>
+            <add_to_content name="og.image_url"/>
+            <add_to_content name="sharing_texts.facebook_desc" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+            <add_to_content name="currentpage_meta_description" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="low"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener(".sidebar_column .post_headline a, .sidebar_column .post_lead_media a", function(articleLink){
+	articleLink.href += "#featured"
+})
+
+
+const videosOnPage = {};
+
+async function loadNextVideoSidebar() {
+  const url = `/res/custom_page/data.js?layout_name=load_next_video&resource_id=generic&page=1&section_name={{context.page.section.full_url}}`;
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+
+    const data = await response.json();
+
+    const div = document.createElement('div');
+    div.innerHTML = data.html;
+
+    console.log('the widget ', div);
+
+    return div.querySelector('.widget');
+  } catch (error) {
+    // rethrow so callers can handle it if needed
+    throw error;
+  }
+}
+
+async function loadNewVideo(query = 'section_name={{context.page.section.full_url}}', fallbackHTML) {
+  // remove these lines up to the return div below once custom page endpoint is working.
+  if (!fallbackHTML) return null;
+  const div = document.createElement('div');
+  div.innerHTML = fallbackHTML;
+
+  console.log('the widget ', div);
+
+  return div; // remove this line once custom page endpoint is working.
+
+  //uses custom page endpoint to either load a main vertical video or a horizontal sidebar video from the load_next_video shared element
+  const url = `/res/custom_page/data.js?layout_name=load_next_video&resource_id=generic&page=1&${query}`;
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+
+    const data = await response.json();
+
+    const div = document.createElement('div');
+    div.innerHTML = data.html;
+
+    console.log('the widget ', div);
+
+    return div.querySelector('.widget');
+  } catch (error) {
+    // rethrow so callers can handle it if needed
+    throw error;
+  }
+}
+
+async function playNextVideo(video) {
+  try {
+    // the horizontal posts are visible while duplicate vertical posts of the same ID are hidden.
+    //The idea is to replace the main current video with the vertical one once it's corresponding horizontal post is clicked.
+    const currentVideo = document.querySelector('.featured-video .widget');
+    const currentVideoPostId = currentVideo.querySelector('article')?.getAttribute('elid');
+    !videosOnPage[currentVideoPostId] && (videosOnPage[currentVideoPostId] = {});
+    !videosOnPage[currentVideoPostId]?.verticalCard && (videosOnPage[currentVideoPostId].verticalCard = currentVideo);
+    !videosOnPage[currentVideoPostId]?.horizontalCard &&
+      (videosOnPage[currentVideoPostId].horizontalCard = await loadNewVideo(
+        `post_id_horizontal=${currentVideoPostId}`,
+        `<div class="widget" elid="${currentVideoPostId}"><article data-post-id="${currentVideoPostId}" elid="${currentVideoPostId}" class="post_article card sm rm-stats-tracked"><div class="post_lead_media"><div><a href="/" class="rm-stats-tracked"><img class="image" src="${
+          currentVideo.querySelector('img')?.src
+        }" alt="Copy of This is a video post example 2"></a></div></div><div class="post_content"><div class="post_sections section"></div><h2 class="post_headline headline headline-small"><a href="/" class="rm-stats-tracked">${
+          currentVideo.querySelector('h1')?.textContent
+        }</a></h2></div></article><div class="user-prefs">
+            <div class="hover-menu-options"><span class="hover-menu edit " title="Edit">
+        <i class="material-icons">edit</i>
+    </span><span class="hover-menu editor-tab " title="Social Scheduling" data-tab-id="social_scheduling">
+        <i class="material-icons">share</i>
+    </span><span class="hover-menu editor-tab " title="Social Copy" data-tab-id="stats">
+        <i class="icons--social"></i>
+    </span><span class="hover-menu editor-tab " title="Stats" data-tab-id="social_scheduling">
+        <i class="material-icons">trending_up</i>
+    </span></div>
+        </div></div>`,
+      )); //remove the fallback html when custom page endpoint starts working
+
+    const selectedVideoPostId = video.querySelector('article')?.getAttribute('elid');
+    !videosOnPage[selectedVideoPostId]?.verticalCard &&
+      (videosOnPage[selectedVideoPostId].verticalCard = await loadNewVideo(
+        `post_id_vertical=${selectedVideoPostId}`,
+        `<div class="widget" elid="${selectedVideoPostId}"><article data-post-id="${selectedVideoPostId}" elid="${selectedVideoPostId}" class="post_article card sm rm-stats-tracked"><div class="post_lead_media"><div><a href="/" class="rm-stats-tracked"><img class="image" src="${
+          video.querySelector('img')?.src
+        }" alt="Copy of This is a video post example 2"></a></div></div><div class="post_content"><div class="post_sections section"></div><h2 class="post_headline headline headline-small"><a href="/" class="rm-stats-tracked">${
+          video.querySelector('.post_headline')?.textContent
+        }</a></h2></div></article><div class="user-prefs">
+            <div class="hover-menu-options"><span class="hover-menu edit " title="Edit">
+        <i class="material-icons">edit</i>
+    </span><span class="hover-menu editor-tab " title="Social Scheduling" data-tab-id="social_scheduling">
+        <i class="material-icons">share</i>
+    </span><span class="hover-menu editor-tab " title="Social Copy" data-tab-id="stats">
+        <i class="icons--social"></i>
+    </span><span class="hover-menu editor-tab " title="Stats" data-tab-id="social_scheduling">
+        <i class="material-icons">trending_up</i>
+    </span></div>
+        </div></div>`,
+      ));
+
+    console.log('the local video obj', videosOnPage);
+
+    // const selectedVideo = document.querySelector(
+    //   `.module_sidebar .sidebar_column .vertical_teaser .widget:has(article[elid="${selectedVideoPostId}"])`,
+    // );
+    const selectedVideo = videosOnPage[selectedVideoPostId]?.verticalCard;
+    currentVideo.replaceWith(selectedVideo);
+    // currentVideo.replaceWith(videosOnPage[selectedVideoPostId]?.verticalCard);
+    selectedVideo?.querySelector('.widget__play')?.click();
+    // once the replacement is done, the horizontal post is then removed from the DOM
+    video.remove();
+    // load another video into the sidebar
+    const nextVideo = await loadNewVideo();
+    nextVideo && document.querySelector('.module_sidebar .sidebar_column .horizontal_teaser ')?.append(nextVideo);
+    // move the replaced video to the bottom of the sidebar
+    videosOnPage[currentVideoPostId]?.horizontalCard &&
+      document
+        .querySelector('.module_sidebar .sidebar_column .horizontal_teaser ')
+        ?.append(videosOnPage[currentVideoPostId]?.horizontalCard);
+  } catch (error) {
+    // rethrow so callers can handle it if needed
+    throw error;
+  }
+}
+
+REBELMOUSE_STDLIB.createElementChangeListener(
+  '.module_sidebar .sidebar_column .horizontal_teaser .widget',
+  function (sidebarVideo) {
+    // make the links unclickable to stop navigation.
+    sidebarVideo.querySelectorAll('a').forEach((anchor) => {
+      anchor.href = 'javascript:;';
+    });
+
+    sidebarVideo.addEventListener('click', function (e) {
+      playNextVideo(sidebarVideo);
+    });
+
+    const postId = sidebarVideo.querySelector('article')?.getAttribute('elid');
+    videosOnPage[postId] = { horizontalCard: sidebarVideo };
+  },
+);
+]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.featured-video {
+  .author-share {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-16);
+  }
+  .author-share .share-sticky {
+    display: flex;
+    align-items: center;
+  }
+  .current_post {
+    max-width: 100%;
+  }
+}
+.module_sidebar .sidebar_column .vertical_teaser {
+  display: none;
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+      <abtest name="Version with components 2.0" query-param="v" query-value="2" data-rm-created-by="26883217" data-rm-created-on="Wed Aug 06 2025 18:19:24 GMT+0100 (West Africa Standard Time)" id="946fd557-896a-49c2-b17c-798fcd26455a" data-rm-abtest-source="video:layout" data-rm-abtest-source-modified-date="Mon, 23 Sep 2024 09:07:59 GMT" data-rm-collapsed="true">
+        <call_block name="Top Bar"/>
+        <call_block name="CSS Articles"/>
+        <call_block name="CSS Generic Slideshow"/>
+        <styles data-rm-friendly-name="VIDEO post styles [Post Page CSS]"><![CDATA[/* VIDEO post styles */
+iframe#player {
+  width: 100%;
+  height: 100%;
+}
+.flex-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.video-playlist .posts-wrapper .rm-col-center .widget__head .svg-icon--play path {
+  visibility: hidden;
+}
+.video-playlist .posts-wrapper .rm-col-center .widget__head .svg-icon--play {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='27' viewBox='0 0 26 27' fill='none'%3E%3Crect y='0.625488' width='26' height='26' rx='2' fill='%23B8E2FF'/%3E%3Cpath d='M8 10.2536C8 8.68648 9.73366 7.73998 11.0519 8.58741L17.0748 12.4593C18.2877 13.239 18.2877 15.012 17.0748 15.7917L11.0519 19.6636C9.73366 20.511 8 19.5645 8 17.9974V10.2536Z' fill='white'/%3E%3C/svg%3E");
+  width: 26px;
+  height: 26px !important;
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background-repeat: no-repeat;
+}
+.video-player-holder .widget__head + .widget__body {
+  margin-top: 16px;
+}
+@media (min-width: 1024px) {
+  .flex-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+  }
+}
+@media (max-width: 767px) {
+  .article .widget .widget__shares {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+]]></styles>
+        <styles data-rm-friendly-name="video play list Styles"><![CDATA[.video-playlist .widget__head .widget__body {
+  display: none;
+}
+.video-playlist .widget__head + .widget__body > * {
+  display: none;
+}
+.video-playlist .widget__head + .widget__body .widget__headline,
+.video-playlist .widget__head + .widget__body .widget__section {
+  display: inline-flex;
+}
+.video-playlist .widget__head,
+.video-playlist .widget__headline,
+.video-playlist .widget__section {
+  pointer-events: none;
+}
+.video-playlist .widget {
+  pointer-events: auto;
+  cursor: pointer;
+}
+]]></styles>
+        <javascript priority="normal" src="" data-rm-friendly-name="Video JS" data-fullscreen-CDATA="inline"><![CDATA[function load_post_data(widget) {
+   var widgetHead = widget.querySelector('.widget__head .widget__body');
+   var widgetBody = widget.querySelector('.widget__head + .widget__body');
+   var postHead = document.querySelector('.video-current-post .widget__head');
+
+   function moveWidgetElements() {
+       var clonedWidgetHead = widgetHead.cloneNode(true);
+       var clonedWidgetBody = widgetBody.cloneNode(true);
+
+       postHead.querySelector('.widget__body').remove();
+       postHead.append(clonedWidgetHead);
+
+       document.querySelector('.video-current-post .widget__head + .widget__body').remove();
+       postHead.insertAdjacentElement('afterend', clonedWidgetBody);
+   }
+   moveWidgetElements();
+   function handleNextVideo(newPost) {
+       if (newPost) {
+           document.querySelector('.video-playlist .posts-wrapper').append(newPost);
+       }
+       widget.remove();
+   }
+
+   load_next_video()
+       .then(handleNextVideo)
+       .catch(error => {
+           console.error('Error loading next video:', error);
+       });
+}
+
+function load_next_video() {
+   const url = `/res/custom_page/data.js?layout_name=load_next_video&resource_id=generic&page=1&exclude=${post_exclusion_list.join(',')}&section_name={{context.page.section.full_url}}`;
+
+   function handleJsonData(data) {
+       var div = document.createElement('div');
+       div.innerHTML = data.html;
+       return div.querySelector('.widget');
+   }
+
+   return fetch(url)
+       .then(response => {
+           if (!response.ok) {
+               throw new Error('Network response was not ok');
+           }
+           return response.json();
+       })
+       .then(handleJsonData);
+}
+
+REBELMOUSE_STDLIB.createElementChangeListener('.video-playlist .widget', item => {
+    let elid = parseInt(item.getAttribute('elid'));
+    post_exclusion_list.push(elid);
+    
+    item.addEventListener('click', () => {
+        stopVideo();
+        load_video(item);
+        {% if context.is_mobile == True %}
+            var playerElement = document.getElementById('player');
+            if (playerElement) {
+                playerElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        {% endif %}
+    });
+});
+
+
+{% set video = context.site.post_video %}
+{% if video and 'jwplayer' in video %}
+{% set video_id_player= video.split('players%2F')[1].replace(".js",'') %}
+{% set video_id = video_id_player.split('-')[0]%}
+{% set player_id = video_id_player.split('-')[1]%}
+REBELMOUSE_STDLIB.loadExternalScript('https://cdn.jwplayer.com/libraries/{{player_id}}.js',()=>{
+ var player_div_id='player'
+   setplayer(player_div_id);
+window.vid_player=jwplayer(player_div_id);
+   vid_player.setup({
+       "playlist": "https://content.jwplatform.com/v2/media/{{video_id}}",
+        autostart: true,
+   });
+   vid_player.on('ready',()=>{
+        vid_player.play();
+   })
+   vid_player.on('playlist',()=>{
+        vid_player.play();
+   })
+   vid_player.on('complete',()=>{
+       if(document.querySelector('.video-playlist .widget')){
+           stopVideo();
+      load_video(document.querySelector('.video-playlist .widget'))
+       }
+   })
+})
+window.stopVideo= ()=>{
+ vid_player.stop();
+}
+function load_video(widget){
+  let video_id=widget.querySelector('.video_info').getAttribute('data-video_id');
+   jwplayer('player').load(`https://content.jwplatform.com/v2/media/${video_id}`); 
+   load_post_data(widget);
+}
+{% endif%}
+
+{% set video = context.site.post_video %}
+{% if video and 'youtube' in video %}
+{% set video_id = video.split('embed/')[1].split('?')[0] %}
+var player_div_id='player'
+setplayer(player_div_id);
+var player_width=document.querySelector('.video-player-holder .widget__head').clientWidth;
+var player_height=document.querySelector('.video-player-holder .widget__head').clientHeight-document.querySelector('.video-player-holder .widget__head .widget__body').clientHeight;
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+window.vid_player="";
+window.onYouTubeIframeAPIReady= ()=> {
+   window.vid_player = new YT.Player(player_div_id, {
+     
+     enablejsapi:1,
+     videoId: '{{video_id}}',
+     playerVars: {
+        'playsinline': 1, 
+         autoplay:1,
+     },
+     events: {
+        'onReady': onPlayerReady,
+        'onStateChange': onPlayerStateChange
+     }
+  });
+}
+window.stopVideo= ()=>{
+ //vid_player.stop();
+}
+
+function onPlayerReady(event) {
+  vid_player.playVideo();
+  
+}
+
+function onPlayerStateChange(event) {
+  if (event.data==YT.PlayerState.ENDED) {
+    if(document.querySelector('.video-playlist .widget')){
+     stopVideo();
+      load_video(document.querySelector('.video-playlist .widget'))
+       }
+  }
+}
+function load_video(widget){
+ let video_id=widget.querySelector('.video_info').getAttribute('data-video_id');
+ vid_player.loadVideoById(video_id);
+ load_post_data(widget);
+}
+window.stopVideo= ()=>{
+ vid_player.stopVideo();
+}
+{% endif%}
+
+function setplayer(player_div_id){
+ var video_el=document.createElement('div');
+   video_el.className="rm-video-holder";
+   video_el.innerHTML=`<div id="${player_div_id}"></div>`;
+   document.querySelector('.video-player-holder .widget__head .rm-widget-image-holder').append(video_el);
+}]]></javascript>
+        <element_wrapper data-rm-friendly-name="container postpage-content" element_classes="container post-page-container wide container_with_sidebar wide module desktop-small-margin video-post">
+          <breadcrumb all_element_order="home_page,section" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_section="show"/>
+          <jinja data-rm-friendly-name="Video headline"><![CDATA[{% if context.post %}
+<div class="section_details_wrapper"><div class="module-headline"><h2 class="module-headline__text">Video</h2></div></div>
+{% else %}
+<div class="section_details_wrapper"><div class="module-headline"><h1 class="module-headline__text">Video</h1></div></div>
+{% endif %}]]></jinja>
+          <row class="" data-rm-collapsed="false">
+            <column desktop="8" tablet="12" mobile="12" class="main-column">
+              <element_wrapper data-rm-friendly-name="Post Author + Post shares" element_classes="flex-block article-content">
+                <choose>
+                  <when test="post_page==True">
+                    <current_post layout_all_headline_tag="h1" layout_all_subheadline_tag="h2" all_element_order="section,headline,subheadline,snark_line,post_shares,body,photo_caption,photo_credit" disable_a_tag="true" show_full_post_body="true" data-rm-advanced="true" use_smart_keep_reading="true" element_classes="video-player-holder article medium-large-post-headline custom-desktop-extra-large-post-headline video-current-post " all_share_buttons="Facebook,Twitter,Linkedin,Separator,Email,Tumblr,GooglePlus,Pinterest,Whatsapp,Reddit,CopyLink,Flipboard,SMS,Slack" layout_Linkedin="inactive" layout_Separator="inactive" layout_Tumblr="inactive" layout_GooglePlus="inactive" layout_Pinterest="inactive" layout_Whatsapp="inactive" layout_Reddit="inactive" layout_CopyLink="inactive" layout_Flipboard="inactive" layout_SMS="inactive" layout_Slack="inactive" use_tag_image_for_lead_media="true" layout_all_image_crop="3x2" layout_all_date_format="%b %d, %Y" layout_Email="active" layout_snark_line="bottom" layout_body="bottom" layout_post_shares="bottom" layout_section="bottom" layout_subheadline="bottom" layout_headline="bottom" layout_photo_caption="over" layout_photo_credit="over" layout_all_show_video="true" layout_all_video_crop="original">
+                      <filters>
+                        <load_site_specific_data_for_authors/>
+                        <add_text as="homepage_coverline"><![CDATA[<div class="post-author-list">
+  {% for author in post.roar_authors %}
+{% if post.roar_authors|length == 1 %}
+  <div class="post-author"><div class="author_image"><a href="{{author.profile_href}}"><img alt="{{author.title}}" height="60" width="60" data-runner-src="{{author.avatar}}" /></a></div><div class="author-date-byline"><span class="">By <a href="{{author.profile_href}}" class="post-author__name " data-type="text">{{author.title}}</a></span><span class="post-date">{{libs.datetime.datetime.fromtimestamp(post.created_ts).strftime('%b %d, %Y')}}</span></div><div class="author_details_wrapper"><div class="author_details_border"><div class="author_details_inner"><div class="author_details"><div class="author_title">{{author.title}}</div>
+                 {% if author.site_specific_data and author.site_specific_data.jobTitle%}
+                 <div class="author_job_title">{{author.site_specific_data.jobTitle}}</div>
+                 {% endif %}
+                 <div class="author_about_html">{{author.about_html|safe}}</div><div class="full_bio_n_social"><a href="{{author.profile_href}}" class="full_bio"> See Full Bio <span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="10" viewBox="0 0 15 10" fill="none"><path d="M15 4.9475L9.375 0.625V4.125H7.6495e-08L0 5.875H9.375V9.375L15 4.9475Z" fill="#2088D1"/></svg></span></a>
+                 {% set author_social= author.site_specific_data %}
+                    {% if author.site_specific_data and (author_social.fb_profile or author_social.tw_profile or author_social.pinterest_profile or author_social.linkedin_profile or author_social.yt_profile or author_social.ig_profile or author_social.email_address)%}
+                    <div class="profilepage__socials ">
+                     Follow:
+                     <div class="social-links">
+                     
+                       {% if author.site_specific_data.fb_profile %}
+                       <a class="social-links__link profilepage__social-link share-facebook" href="{{author.site_specific_data.fb_profile}}" target="_blank" aria-label="Facebook" title=" Facebook profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.tw_profile %}
+                       <a class="social-links__link profilepage__social-link share-twitter" href="{{author.site_specific_data.tw_profile}}" target="_blank" aria-label="Twitter" title=" Twitter profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.linkedin_profile %}
+                       <a class="social-links__link profilepage__social-link share-linkedin" href="{{author.site_specific_data.linkedin_profile}}" target="_blank" aria-label="Linkedin" title="Linkedin profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.yt_profile %}
+                       <a class="social-links__link profilepage__social-link share-youtube" href="{{author.site_specific_data.yt_profile}}" target="_blank" aria-label="Youtube" title="Youtube page"></span></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.pinterest_profile %}
+                       <a class="social-links__link profilepage__social-link share-pinterest" href="{{author.site_specific_data.pinterest_profile}}" target="_blank" aria-label="Pinterest" title="Pinterest profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.ig_profile %}
+                       <a class="social-links__link profilepage__social-link share-instagram" href="{{author.site_specific_data.ig_profile}}" target="_blank" aria-label="Instagram" title="Instagram profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.email_address %}
+                       <a class="social-links__link profilepage__social-link share-email" href="mailto:{{author.site_specific_data.email_address}}" target="_blank" aria-label="Email" title="Email Address"></a>
+                       {%-endif-%}
+                       
+                       </div></div>
+                    {% endif%}
+                 </div></div></div></div></div></div>
+  {% else %}
+  <div class="post-author multiple-author"><div class="author-date-byline"><span class="">{% if loop.first %}By {% endif %}<a href="{{author.profile_href}}" class="post-author__name " data-type="text">{{author.title}}</a>{{", " if not loop.last}}</span></div>{% if loop.first %}<div class="author_details_wrapper first-author-info">{% else %}<div class="author_details_wrapper">{% endif %}<div class="author_details_border"><div class="author_details_inner"><div class="author_details"><div class="author_title">{{author.title}}</div>
+                 {% if author.site_specific_data and author.site_specific_data.jobTitle%}
+                 <div class="author_job_title">{{author.site_specific_data.jobTitle}}</div>
+                 {% endif %}
+                 <div class="author_about_html">{{author.about_html|safe}}</div><div class="full_bio_n_social"><a href="{{author.profile_href}}" class="full_bio"> See Full Bio <span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="10" viewBox="0 0 15 10" fill="none"><path d="M15 4.9475L9.375 0.625V4.125H7.6495e-08L0 5.875H9.375V9.375L15 4.9475Z" fill="#2088D1"/></svg></span></a>
+                 {% set author_social= author.site_specific_data %}
+                    {% if author.site_specific_data and (author_social.fb_profile or author_social.tw_profile or author_social.pinterest_profile or author_social.linkedin_profile or author_social.yt_profile or author_social.ig_profile or author_social.email_address)%}
+                    <div class="profilepage__socials ">
+                     Follow:
+                     <div class="social-links">
+                     
+                       {% if author.site_specific_data.fb_profile %}
+                       <a class="social-links__link profilepage__social-link share-facebook" href="{{author.site_specific_data.fb_profile}}" target="_blank" aria-label="Facebook" title=" Facebook profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.tw_profile %}
+                       <a class="social-links__link profilepage__social-link share-twitter" href="{{author.site_specific_data.tw_profile}}" target="_blank" aria-label="Twitter" title=" Twitter profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.linkedin_profile %}
+                       <a class="social-links__link profilepage__social-link share-linkedin" href="{{author.site_specific_data.linkedin_profile}}" target="_blank" aria-label="Linkedin" title="Linkedin profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.yt_profile %}
+                       <a class="social-links__link profilepage__social-link share-youtube" href="{{author.site_specific_data.yt_profile}}" target="_blank" aria-label="Youtube" title="Youtube page"></span></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.pinterest_profile %}
+                       <a class="social-links__link profilepage__social-link share-pinterest" href="{{author.site_specific_data.pinterest_profile}}" target="_blank" aria-label="Pinterest" title="Pinterest profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.ig_profile %}
+                       <a class="social-links__link profilepage__social-link share-instagram" href="{{author.site_specific_data.ig_profile}}" target="_blank" aria-label="Instagram" title="Instagram profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.email_address %}
+                       <a class="social-links__link profilepage__social-link share-email" href="mailto:{{author.site_specific_data.email_address}}" target="_blank" aria-label="Email" title="Email Address"></a>
+                       {%-endif-%}
+                       
+                       </div></div>
+                    {% endif%}
+                 </div></div></div></div></div></div>
+          
+  {% endif %}
+  
+  {% endfor%}
+</div>
+  {% if post.roar_authors|length > 1 %}
+  <span class="post-date">{{libs.datetime.datetime.fromtimestamp(post.created_ts).strftime('%b %d, %Y')}}</span>
+    {% endif %}
+    <script>
+      window.post_exclusion_list=[{{post.id}}];
+      {%- set x=context.site.__setitem__("post_video", post.video ) -%}
+    </script>]]></add_text>
+                      </filters>
+                    </current_post>
+                  </when>
+                  <otherwise>
+                    <posts source="filtered" use_tag_image_for_lead_media="true" limit="1" all_element_order="section,headline,subheadline,snark_line,post_shares,body,photo_caption,photo_credit" element_classes="video-player-holder article medium-large-post-headline custom-desktop-extra-large-post-headline video-current-post " from_regular_sections="{{subpage.url}}" layout_all_image_crop="original" layout_all_show_video="true" layout_all_video_crop="original" layout_section="bottom" layout_headline="bottom" layout_subheadline="bottom" layout_snark_line="bottom" layout_post_shares="bottom" layout_body="bottom" layout_photo_caption="over" layout_photo_credit="over" layout_Separator="inactive" all_share_buttons="Facebook,Twitter,Linkedin,Separator,Email,Tumblr,GooglePlus,Pinterest,Whatsapp,Reddit,CopyLink,Flipboard,SMS,Slack" layout_Email="active" layout_Tumblr="inactive" layout_GooglePlus="inactive" layout_Pinterest="inactive" layout_Whatsapp="inactive" layout_Reddit="inactive" layout_Linkedin="inactive" layout_CopyLink="inactive" layout_Flipboard="inactive" layout_SMS="inactive" layout_Slack="inactive" layout_all_headline_tag="h2" show_full_post_body="true" update_url_on_post_view="true">
+                      <filters>
+                        <load_site_specific_data_for_authors/>
+                        <add_text as="homepage_coverline"><![CDATA[<div class="post-author-list">
+  {% for author in post.roar_authors %}
+  <div class="post-author"><div class="author_image"><a href="{{author.profile_href}}"><img alt="{{author.title}}" height="60" width="60" data-runner-src="{{author.avatar}}" /></a></div><div class="author-date-byline"><span class="">By <a href="{{author.profile_href}}" class="post-author__name " data-type="text">{{author.title}}</a></span><span class="post-date">{{libs.datetime.datetime.fromtimestamp(post.created_ts).strftime('%b %d, %Y')}}</span></div><div class="author_details_wrapper"><div class="author_details_border"><div class="author_details_inner"><div class="author_details"><div class="author_title">{{author.title}}</div>
+                 {% if author.site_specific_data and author.site_specific_data.jobTitle%}
+                 <div class="author_job_title">{{author.site_specific_data.jobTitle}}</div>
+                 {% endif %}
+                 <div class="author_about_html">{{author.about_html|safe}}</div><div class="full_bio_n_social"><a href="{{author.profile_href}}" class="full_bio"> See Full Bio <span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="10" viewBox="0 0 15 10" fill="none"><path d="M15 4.9475L9.375 0.625V4.125H7.6495e-08L0 5.875H9.375V9.375L15 4.9475Z" fill="#2088D1"/></svg></span></a>
+                 {% set author_social= author.site_specific_data %}
+                    {% if author.site_specific_data and (author_social.fb_profile or author_social.tw_profile or author_social.pinterest_profile or author_social.linkedin_profile or author_social.yt_profile or author_social.ig_profile or author_social.email_address)%}
+                    <div class="profilepage__socials ">
+                     Follow:
+                     <div class="social-links">
+                     
+                       {% if author.site_specific_data.fb_profile %}
+                       <a class="social-links__link profilepage__social-link share-facebook" href="{{author.site_specific_data.fb_profile}}" target="_blank" aria-label="Facebook" title=" Facebook profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.tw_profile %}
+                       <a class="social-links__link profilepage__social-link share-twitter" href="{{author.site_specific_data.tw_profile}}" target="_blank" aria-label="Twitter" title=" Twitter profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.linkedin_profile %}
+                       <a class="social-links__link profilepage__social-link share-linkedin" href="{{author.site_specific_data.linkedin_profile}}" target="_blank" aria-label="Linkedin" title="Linkedin profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.yt_profile %}
+                       <a class="social-links__link profilepage__social-link share-youtube" href="{{author.site_specific_data.yt_profile}}" target="_blank" aria-label="Youtube" title="Youtube page"></span></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.pinterest_profile %}
+                       <a class="social-links__link profilepage__social-link share-pinterest" href="{{author.site_specific_data.pinterest_profile}}" target="_blank" aria-label="Pinterest" title="Pinterest profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.ig_profile %}
+                       <a class="social-links__link profilepage__social-link share-instagram" href="{{author.site_specific_data.ig_profile}}" target="_blank" aria-label="Instagram" title="Instagram profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.email_address %}
+                       <a class="social-links__link profilepage__social-link share-email" href="mailto:{{author.site_specific_data.email_address}}" target="_blank" aria-label="Email" title="Email Address"></a>
+                       {%-endif-%}
+                       
+                       </div></div>
+                    {% endif%}
+                 </div></div></div></div></div></div>
+  {{" and " if not loop.last}}{% endfor%}
+</div>
+  {% if post.roar_authors|length > 1 %}
+  <span class="post-date">{{libs.datetime.datetime.fromtimestamp(post.created_ts).strftime('%b %d, %Y')}}</span>
+    {% endif %}
+ <script>
+      window.post_exclusion_list=[{{post.id}}];
+      {%- set x=context.site.__setitem__("post_video", post.video ) -%}
+    </script>]]></add_text>
+                      </filters>
+                    </posts>
+                  </otherwise>
+                </choose>
+              </element_wrapper>
+            </column>
+            <column mobile="12" tablet="12" desktop="4" class="sidebar sticky-wrapper ">
+              <element_wrapper element_classes="module-headline custom-desktop-medium-large-module-headline">
+                <user_code data-rm-friendly-name="Up Next"><![CDATA[<div class="module-headline"><h2 class="module-headline__text h2">Up Next</h2></div>
+]]></user_code>
+              </element_wrapper>
+              <choose>
+                <when model="{&quot;and&quot;:[{&quot;post_page&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(post_page)">
+                  <posts source="filtered" use_tag_image_for_lead_media="true" limit="5" all_element_order="section,headline,subheadline,snark_line,post_shares,body,photo_caption,photo_credit" element_classes="image-on-left extra-small-post-headline video-playlist playlist-container" layout_headline="bottom" layout_section="bottom" layout_all_image_crop="16x9" from_regular_sections_other_than="" layout_all_headline_tag="h3" from_regular_sections="{{page.section.full_url}}" layout_all_show_video="true" layout_all_video_crop="16x9" data-rm-advanced="true" data-rm-ecomerce="true" layout_snark_line="bottom" layout_subheadline="bottom" layout_post_shares="bottom" layout_body="bottom" layout_photo_caption="over" layout_photo_credit="over" layout_Linkedin="inactive" all_share_buttons="Facebook,Twitter,Linkedin,Separator,Email,Tumblr,GooglePlus,Pinterest,Whatsapp,Reddit,CopyLink,Flipboard,SMS,Slack" layout_Separator="inactive" layout_Tumblr="inactive" layout_GooglePlus="inactive" layout_Pinterest="inactive" layout_Whatsapp="inactive" layout_Reddit="inactive" layout_CopyLink="inactive" layout_Flipboard="inactive" layout_SMS="inactive" layout_Slack="inactive" show_full_post_body="true" update_url_on_post_view="true">
+                    <load_site_specific_data_for_authors/>
+                    <filters>
+                      <add_text as="homepage_coverline"><![CDATA[{% set video = post.video %}
+{% if video and 'jwplayer' in video %}
+{% set video_id_player= video.split('players%2F')[1].replace(".js",'') %}
+{% set video_id = video_id_player.split('-')[0]%}
+{% set player_id = video_id_player.split('-')[1]%}
+{% elif 'youtube' in video %}
+{% set video_id = video.split('embed/')[1].split('?')[0] %}
+{% endif%}
+<div class="content-hidden video_info" data-video_id="{{video_id}}"></div>
+<div class="post-author-list">
+  {% for author in post.roar_authors %}
+  <div class="post-author"><div class="author_image"><a href="{{author.profile_href}}"><img alt="{{author.title}}" height="60" width="60" data-runner-src="{{author.avatar}}" /></a></div><div class="author-date-byline"><span class="">By <a href="{{author.profile_href}}" class="post-author__name " data-type="text">{{author.title}}</a></span><span class="post-date">{{libs.datetime.datetime.fromtimestamp(post.created_ts).strftime('%b %d, %Y')}}</span></div><div class="author_details_wrapper"><div class="author_details_border"><div class="author_details_inner"><div class="author_details"><div class="author_title">{{author.title}}</div>
+                 {% if author.site_specific_data and author.site_specific_data.jobTitle%}
+                 <div class="author_job_title">{{author.site_specific_data.jobTitle}}</div>
+                 {% endif %}
+                 <div class="author_about_html">{{author.about_html|safe}}</div><div class="full_bio_n_social"><a href="{{author.profile_href}}" class="full_bio"> See Full Bio <span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="10" viewBox="0 0 15 10" fill="none"><path d="M15 4.9475L9.375 0.625V4.125H7.6495e-08L0 5.875H9.375V9.375L15 4.9475Z" fill="#2088D1"/></svg></span></a>
+                 {% set author_social= author.site_specific_data %}
+                    {% if author.site_specific_data and (author_social.fb_profile or author_social.tw_profile or author_social.pinterest_profile or author_social.linkedin_profile or author_social.yt_profile or author_social.ig_profile or author_social.email_address)%}
+                    <div class="profilepage__socials ">
+                     Follow:
+                     <div class="social-links">
+                     
+                       {% if author.site_specific_data.fb_profile %}
+                       <a class="social-links__link profilepage__social-link share-facebook" href="{{author.site_specific_data.fb_profile}}" target="_blank" aria-label="Facebook" title=" Facebook profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.tw_profile %}
+                       <a class="social-links__link profilepage__social-link share-twitter" href="{{author.site_specific_data.tw_profile}}" target="_blank" aria-label="Twitter" title=" Twitter profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.linkedin_profile %}
+                       <a class="social-links__link profilepage__social-link share-linkedin" href="{{author.site_specific_data.linkedin_profile}}" target="_blank" aria-label="Linkedin" title="Linkedin profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.yt_profile %}
+                       <a class="social-links__link profilepage__social-link share-youtube" href="{{author.site_specific_data.yt_profile}}" target="_blank" aria-label="Youtube" title="Youtube page"></span></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.pinterest_profile %}
+                       <a class="social-links__link profilepage__social-link share-pinterest" href="{{author.site_specific_data.pinterest_profile}}" target="_blank" aria-label="Pinterest" title="Pinterest profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.ig_profile %}
+                       <a class="social-links__link profilepage__social-link share-instagram" href="{{author.site_specific_data.ig_profile}}" target="_blank" aria-label="Instagram" title="Instagram profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.email_address %}
+                       <a class="social-links__link profilepage__social-link share-email" href="mailto:{{author.site_specific_data.email_address}}" target="_blank" aria-label="Email" title="Email Address"></a>
+                       {%-endif-%}
+                       
+                       </div></div>
+                    {% endif%}
+                 </div></div></div></div></div></div>
+  {{" and " if not loop.last}}{% endfor%}
+</div>]]></add_text>
+                    </filters>
+                  </posts>
+                </when>
+                <otherwise>
+                  <posts source="filtered" use_tag_image_for_lead_media="true" limit="5" all_element_order="section,headline,subheadline,snark_line,post_shares,body,photo_caption,photo_credit" element_classes="image-on-left extra-small-post-headline video-playlist playlist-container" layout_headline="bottom" layout_section="bottom" layout_all_image_crop="16x9" from_regular_sections_other_than="" layout_all_headline_tag="h3" from_regular_sections="{{page.section.full_url}}" layout_all_show_video="true" layout_all_video_crop="16x9" data-rm-advanced="true" data-rm-ecomerce="true" layout_snark_line="bottom" layout_subheadline="bottom" layout_post_shares="bottom" layout_body="bottom" layout_photo_caption="over" layout_photo_credit="over" layout_Linkedin="inactive" all_share_buttons="Facebook,Twitter,Linkedin,Separator,Email,Tumblr,GooglePlus,Pinterest,Whatsapp,Reddit,CopyLink,Flipboard,SMS,Slack" layout_Separator="inactive" layout_Tumblr="inactive" layout_GooglePlus="inactive" layout_Pinterest="inactive" layout_Whatsapp="inactive" layout_Reddit="inactive" layout_CopyLink="inactive" layout_Flipboard="inactive" layout_SMS="inactive" layout_Slack="inactive" show_full_post_body="true" update_url_on_post_view="true">
+                    <load_site_specific_data_for_authors/>
+                    <filters>
+                      <add_text as="homepage_coverline"><![CDATA[{% set video = post.video %}
+{% if video and 'jwplayer' in video %}
+{% set video_id_player= video.split('players%2F')[1].replace(".js",'') %}
+{% set video_id = video_id_player.split('-')[0]%}
+{% set player_id = video_id_player.split('-')[1]%}
+{% elif 'youtube' in video %}
+{% set video_id = video.split('embed/')[1].split('?')[0] %}
+{% endif%}
+<div class="content-hidden video_info" data-video_id="{{video_id}}"></div>
+<div class="post-author-list">
+  {% for author in post.roar_authors %}
+  <div class="post-author"><div class="author_image"><a href="{{author.profile_href}}"><img alt="{{author.title}}" height="60" width="60" data-runner-src="{{author.avatar}}" /></a></div><div class="author-date-byline"><span class="">By <a href="{{author.profile_href}}" class="post-author__name " data-type="text">{{author.title}}</a></span><span class="post-date">{{libs.datetime.datetime.fromtimestamp(post.created_ts).strftime('%b %d, %Y')}}</span></div><div class="author_details_wrapper"><div class="author_details_border"><div class="author_details_inner"><div class="author_details"><div class="author_title">{{author.title}}</div>
+                 {% if author.site_specific_data and author.site_specific_data.jobTitle%}
+                 <div class="author_job_title">{{author.site_specific_data.jobTitle}}</div>
+                 {% endif %}
+                 <div class="author_about_html">{{author.about_html|safe}}</div><div class="full_bio_n_social"><a href="{{author.profile_href}}" class="full_bio"> See Full Bio <span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="10" viewBox="0 0 15 10" fill="none"><path d="M15 4.9475L9.375 0.625V4.125H7.6495e-08L0 5.875H9.375V9.375L15 4.9475Z" fill="#2088D1"/></svg></span></a>
+                 {% set author_social= author.site_specific_data %}
+                    {% if author.site_specific_data and (author_social.fb_profile or author_social.tw_profile or author_social.pinterest_profile or author_social.linkedin_profile or author_social.yt_profile or author_social.ig_profile or author_social.email_address)%}
+                    <div class="profilepage__socials ">
+                     Follow:
+                     <div class="social-links">
+                     
+                       {% if author.site_specific_data.fb_profile %}
+                       <a class="social-links__link profilepage__social-link share-facebook" href="{{author.site_specific_data.fb_profile}}" target="_blank" aria-label="Facebook" title=" Facebook profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.tw_profile %}
+                       <a class="social-links__link profilepage__social-link share-twitter" href="{{author.site_specific_data.tw_profile}}" target="_blank" aria-label="Twitter" title=" Twitter profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.linkedin_profile %}
+                       <a class="social-links__link profilepage__social-link share-linkedin" href="{{author.site_specific_data.linkedin_profile}}" target="_blank" aria-label="Linkedin" title="Linkedin profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.yt_profile %}
+                       <a class="social-links__link profilepage__social-link share-youtube" href="{{author.site_specific_data.yt_profile}}" target="_blank" aria-label="Youtube" title="Youtube page"></span></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.pinterest_profile %}
+                       <a class="social-links__link profilepage__social-link share-pinterest" href="{{author.site_specific_data.pinterest_profile}}" target="_blank" aria-label="Pinterest" title="Pinterest profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.ig_profile %}
+                       <a class="social-links__link profilepage__social-link share-instagram" href="{{author.site_specific_data.ig_profile}}" target="_blank" aria-label="Instagram" title="Instagram profile"></a>
+                       {%-endif-%}
+                       {% if author.site_specific_data.email_address %}
+                       <a class="social-links__link profilepage__social-link share-email" href="mailto:{{author.site_specific_data.email_address}}" target="_blank" aria-label="Email" title="Email Address"></a>
+                       {%-endif-%}
+                       
+                       </div></div>
+                    {% endif%}
+                 </div></div></div></div></div></div>
+  {{" and " if not loop.last}}{% endfor%}
+</div>]]></add_text>
+                    </filters>
+                  </posts>
+                </otherwise>
+              </choose>
+              <call_block name="newsletter_block"/>
+            </column>
+          </row>
+        </element_wrapper>
+        <javascript priority="normal" data-rm-friendly-name="Insert ads in post body"><![CDATA[function addElementAfterParagraphs(element, paragraphNumber) {
+  const allArticleParapgraphs = document.querySelectorAll('.post-body-wrap .body-description > p:not(:empty),.post-body-wrap .rebellt-item');
+    if (allArticleParapgraphs[paragraphNumber-1]) {
+      return allArticleParapgraphs[paragraphNumber-1].insertAdjacentElement('afterend', element);
+    }
+ 
+}
+
+var ad_div=document.createElement('aside');
+var ad_placeholder=document.createElement('div')
+ad_placeholder.className="rblad-" + "{{ context.global_settings.ad_class_site_id }}" + "_content";
+ad_div.append(ad_placeholder);
+ad_div.className='placeholder-a-block';
+addElementAfterParagraphs(ad_div, 6);
+/*ad_div2=ad_div.cloneNode(true);
+addElementAfterParagraphs(ad_div2, 7);*/]]></javascript>
+        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+        <create_element type="component_module_wrapper" skin="Full width" data-rm-collapsed="false">
+          <slot_content name="Top content">
+            <create_element type="component_heading_element" skin="Default" headline="Video Section" href="/demo-blog"/>
+          </slot_content>
+          <slot_content name="Content">
+            <element_wrapper element_classes="video-teaser">
+              <attribute_set element="posts" id="video_carousel_1" attributes="from_regular_sections_other_than" from_regular_sections_other_than="editorial/non-content">
+                <attribute name="from_regular_sections_other_than" value="editorial/non-content"/>
+              </attribute_set>
+              <create_element type="component_vertical_post_teaser" skin="vertical teaser slideshow" count="{{global_settings.number_of_items_in_carousel}}" theme="three-in-a-row" attribute_sets="video_carousel_1"/>
+            </element_wrapper>
+          </slot_content>
+        </create_element>
+        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class="module"/>
+        <create_element type="component_module_wrapper" skin="Full width" data-rm-collapsed="false">
+          <slot_content name="Top content">
+            <create_element type="component_heading_element" skin="Default" headline="Video Section" href="/demo-blog"/>
+          </slot_content>
+          <slot_content name="Content">
+            <element_wrapper element_classes="video-teaser">
+              <attribute_set element="posts" id="video_carousel_2" attributes="from_regular_sections_other_than" from_regular_sections_other_than="editorial/non-content">
+                <attribute name="from_regular_sections_other_than" value="editorial/non-content"/>
+              </attribute_set>
+              <create_element type="component_vertical_post_teaser" skin="vertical teaser slideshow" count="{{global_settings.number_of_items_in_carousel}}" theme="three-in-a-row" attribute_sets="video_carousel_2"/>
+            </element_wrapper>
+          </slot_content>
+        </create_element>
+        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class="module"/>
+        <create_element type="component_module_wrapper" skin="Full width" data-rm-collapsed="false">
+          <slot_content name="Top content">
+            <create_element type="component_heading_element" skin="Default" headline="Video Section" href="/demo-blog"/>
+          </slot_content>
+          <slot_content name="Content">
+            <element_wrapper element_classes="video-teaser">
+              <attribute_set element="posts" id="video_carousel_3" attributes="from_regular_sections_other_than" from_regular_sections_other_than="editorial/non-content">
+                <attribute name="from_regular_sections_other_than" value="editorial/non-content"/>
+              </attribute_set>
+              <create_element type="component_vertical_post_teaser" skin="vertical teaser slideshow" count="{{global_settings.number_of_items_in_carousel}}" theme="three-in-a-row" attribute_sets="video_carousel_3"/>
+            </element_wrapper>
+          </slot_content>
+        </create_element>
+        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class="module"/>
+        <call_block name="Footer"/>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

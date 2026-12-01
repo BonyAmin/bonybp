@@ -1,0 +1,96 @@
+name: rm_vcs git signal
+
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'rebelmouse/**'
+      - '!rebelmouse/**.md'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  signal:
+    if: github.ref_type == 'branch' && github.event.deleted != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      # The site host is injected at ZIP export time.
+      - name: Signal pull
+        id: signal
+        env:
+          RM_VCS_REPOSITORY_KEY: ${{ secrets.RM_VCS_REPOSITORY_KEY }}
+          CONTENT_BRANCH: ${{ github.ref_name }}
+          CONTENT_COMMIT_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          response=$(jq -n --arg branch "$CONTENT_BRANCH" --arg commit "$CONTENT_COMMIT_SHA" \
+            '{branch: $branch, commit_sha: $commit}' | \
+            curl --disable --silent --show-error --fail --max-time 30 \
+              --header "Authorization: Bearer $RM_VCS_REPOSITORY_KEY" \
+              --header 'Content-Type: application/json' \
+              --data-binary @- "https://bonybp.rebelmouse.dev/r/rmvcs/git/v1/pulls")
+          pull_id=$(printf '%s' "$response" | jq -er '.pull_id')
+          status=$(printf '%s' "$response" | jq -er '.status')
+          printf 'pull_id=%s\n' "$pull_id" >> "$GITHUB_OUTPUT"
+          printf 'pull_id=%s status=%s\n' "$pull_id" "$status"
+      - name: Wait for pull
+        env:
+          RM_VCS_REPOSITORY_KEY: ${{ secrets.RM_VCS_REPOSITORY_KEY }}
+          PULL_ID: ${{ steps.signal.outputs.pull_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          response_file=$(mktemp)
+          trap 'rm -f "$response_file"' EXIT
+          deadline=$((SECONDS + 900))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            attempt=$(date +%s%3N)
+            http_code=$(curl --disable --silent --show-error --max-time 30 \
+              --output "$response_file" \
+              --write-out '%{http_code}' \
+              --header "Authorization: Bearer $RM_VCS_REPOSITORY_KEY" \
+              --header 'Accept: application/json' \
+              "https://bonybp.rebelmouse.dev/r/rmvcs/git/v1/pulls/${PULL_ID}?__attempt=${attempt}") || http_code=000
+            if [ "$http_code" = "200" ]; then
+              response=$(cat "$response_file")
+              status=$(printf '%s' "$response" | jq -er '.status')
+              printf 'pull %s status=%s\n' "$PULL_ID" "$status"
+              case "$status" in
+                succeeded)
+                  printf 'pull %s succeeded\n' "$PULL_ID"
+                  exit 0
+                  ;;
+                failed)
+                  error_code=$(printf '%s' "$response" | jq -r '.error_code // "unknown"')
+                  error_message=$(printf '%s' "$response" | jq -r '.error_message // "pull failed"')
+                  printf 'pull %s failed: %s: %s\n' "$PULL_ID" "$error_code" "$error_message" >&2
+                  exit 1
+                  ;;
+                pending|running)
+                  sleep 2
+                  ;;
+                *)
+                  printf 'pull %s reported unexpected status %s\n' "$PULL_ID" "$status" >&2
+                  exit 1
+                  ;;
+              esac
+            elif [ -z "$http_code" ] || [ "$http_code" = "000" ]; then
+              printf 'pull %s status request failed; retrying\n' "$PULL_ID" >&2
+              sleep 2
+            elif [ "${http_code#4}" != "$http_code" ]; then
+              printf 'pull %s status request returned HTTP %s\n' "$PULL_ID" "$http_code" >&2
+              exit 1
+            elif [ "${http_code#5}" != "$http_code" ]; then
+              printf 'pull %s status request returned HTTP %s; retrying\n' "$PULL_ID" "$http_code" >&2
+              sleep 2
+            else
+              printf 'pull %s status request returned HTTP %s\n' "$PULL_ID" "$http_code" >&2
+              exit 1
+            fi
+          done
+          printf 'pull %s did not reach a terminal status within 15 minutes\n' "$PULL_ID" >&2
+          exit 1

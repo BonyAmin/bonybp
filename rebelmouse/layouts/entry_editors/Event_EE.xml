@@ -1,0 +1,966 @@
+<blocks>
+  <block name="Event_EE">
+    <abtests>
+      <abtest id="3b6fd3e4-b7d4-4b4c-860f-daf4d5b8d830" name="Event EE" query-param="ee" query-value="event" data-rm-created-by="26819884" data-rm-created-on="Wed Oct 29 2025 15:39:36 GMT+0600 (Bangladesh Standard Time)" data-rm-abtest-source="no:2" data-rm-abtest-source-modified-date="Tue, 20 Aug 2024 16:46:38 GMT" data-rm-show="true" data-rm-collapsed="false" developer_link="?btest=no:3&amp;force_be_with_you=1">
+        <entry_editor posts-abtest="event=1">
+          <element_wrapper element_classes="edit-mode-center">
+            <ee_right_rail_wrapper show_more_settings="true"/>
+            <ee_topbar>
+              <ee_topbar_buttons_wrapper>
+                <ee_topbar_button option="true" role="unpublish_button"/>
+                <ee_topbar_button option="true" role="preview_button"/>
+                <ee_topbar_button option="true" role="action_button"/>
+                <ee_topbar_button option="true" role="delete_button"/>
+              </ee_topbar_buttons_wrapper>
+            </ee_topbar>
+            <ee_leading_media/>
+            <element_wrapper element_classes="edit-mode-flexible">
+              <ee_headline/>
+              <ee_subhedline/>
+              <ee_authors/>
+              <user_code><![CDATA[<style>
+  .date-field {
+      display: flex;
+      align-items: center;
+      padding-bottom: 15px;
+      padding-right: 20px;
+  }
+
+  .event-details {
+      display: flex;
+  }
+
+  .events-fields {
+      background-color: #eee;
+      padding: 10px;
+      margin: 5px 0;
+
+  }
+  .fullday-event {
+      display: flex;
+      align-items: center;
+  }
+  .event-cat {
+      display: inline-block;
+  }
+   .event-cat .mdc-textfield__input {
+    display: block;
+    margin: 0 12px;
+    border-bottom: 1px solid #aaa;
+    padding: 0;
+   }
+  .event-rows-padding {
+      padding: 10px 0;
+  }
+  .event-days-checks {
+      display: flex;
+  }
+  .event-day {
+      padding-right: 10px;
+  }
+  .event-day > input {
+      padding: 0 3px;
+  }
+  #day, #week {
+          height: unset;
+  }
+  .event-days, .event-date, .event-week {
+      display: none
+  }
+</style>
+<div class="events-fields">
+  <div class="event-details" style="padding: 10px 0;">
+    <div class="date-field">
+      <div class="f-row clearfix row-specific--fields">
+        <div class="mdc-typography--subheading2 mdc-typography--adjust">Event Start Date and Time:</div>
+        <section data-component="RoarSpecificDataDateTimeTimestamp" data-name="event_datetime" data-scope="view599">
+          <div class="f-row timestamp timestamp--below bootstrap-timepicker">
+            <div class="bootstrap-timepicker-widget dropdown-menu">
+              <table>
+                <tbody>
+                  <tr>
+                    <td>
+                      <a href="#" data-action="incrementHour"><i class="icon-chevron-up"></i></a>
+                    </td>
+                    <td class="separator">&nbsp;</td>
+                    <td>
+                      <a href="#" data-action="incrementMinute"><i class="icon-chevron-up"></i></a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" name="hour" class="bootstrap-timepicker-hour" maxlength="2" /></td>
+                    <td class="separator">:</td>
+                    <td><input type="text" name="minute" class="bootstrap-timepicker-minute" maxlength="2" /></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a href="#" data-action="decrementHour"><i class="icon-chevron-down"></i></a>
+                    </td>
+                    <td class="separator"></td>
+                    <td>
+                      <a href="#" data-action="decrementMinute"><i class="icon-chevron-down"></i></a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="clearfix change-date">
+              <input
+                type="text"
+                id="post-editable-date"
+                class="input-posttime post-editable__date input-small"
+                value=""
+                placeholder="Choose a date"
+                readonly="" />
+              <div class="pickadate__holder">
+                <div class="pickadate__frame">
+                  <div class="pickadate__wrap">
+                    <div class="pickadate__calendar">
+                      <div class="pickadate__header">
+                        <div class="pickadate__nav--prev" data-nav="-1">◀</div>
+                        <div class="pickadate__nav--next" data-nav="1">▶</div>
+                        <div class="pickadate__month">October</div>
+                        <div class="pickadate__year">2024</div>
+                      </div>
+                      <table class="pickadate__table">
+                        <thead>
+                          <tr>
+                            <th class="pickadate__weekday">Sun</th>
+                            <th class="pickadate__weekday">Mon</th>
+                            <th class="pickadate__weekday">Tue</th>
+                            <th class="pickadate__weekday">Wed</th>
+                            <th class="pickadate__weekday">Thu</th>
+                            <th class="pickadate__weekday">Fri</th>
+                            <th class="pickadate__weekday">Sat</th>
+                          </tr>
+                        </thead>
+                        <tbody class="pickadate__body">
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/9/29">29</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/9/30">30</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/1">1</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/2">2</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/3">3</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/4">4</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/5">5</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/6">6</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/7">7</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/8">8</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/9">9</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/10">10</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/11">11</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/12">12</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/13">13</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/14">14</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/15">15</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/16">16</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/17">17</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/18">18</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/19">19</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/20">20</div>
+                            </td>
+                            <td>
+                              <div
+                                class="
+                                  pickadate__day
+                                  pickadate__day--infocus
+                                  pickadate__day--today
+                                  pickadate__day--highlighted
+                                  pickadate__day--selected
+                                "
+                                data-date="2024/10/21">
+                                21
+                              </div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/22">22</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/23">23</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/24">24</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/25">25</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/26">26</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/27">27</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/28">28</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/29">29</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/30">30</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/31">31</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/1">1</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/2">2</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/3">3</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/4">4</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/5">5</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/6">6</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/7">7</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/8">8</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/9">9</div>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div class="pickadate__footer">
+                        <button class="pickadate__button--today" data-date="2024/10/21" tabindex="-1">Today</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" name="_submit" value="" />
+              <label for="post-editable-time-view612" class="at">at:</label>
+              <input
+                type="text"
+                id="post-editable-time-view612"
+                class="input-posttime post-editable__time input-small timefield"
+                value="" />
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="date-field">
+      <div class="f-row clearfix row-specific--fields">
+        <div class="mdc-typography--subheading2 mdc-typography--adjust">Event End Date and Time:</div>
+        <section data-component="RoarSpecificDataDateTimeTimestamp" data-name="event_end_datetime" data-scope="view514">
+          <div class="f-row timestamp timestamp--below bootstrap-timepicker">
+            <div class="bootstrap-timepicker-widget dropdown-menu">
+              <table>
+                <tbody>
+                  <tr>
+                    <td>
+                      <a href="#" data-action="incrementHour"><i class="icon-chevron-up"></i></a>
+                    </td>
+                    <td class="separator">&nbsp;</td>
+                    <td>
+                      <a href="#" data-action="incrementMinute"><i class="icon-chevron-up"></i></a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" name="hour" class="bootstrap-timepicker-hour" maxlength="2" /></td>
+                    <td class="separator">:</td>
+                    <td><input type="text" name="minute" class="bootstrap-timepicker-minute" maxlength="2" /></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a href="#" data-action="decrementHour"><i class="icon-chevron-down"></i></a>
+                    </td>
+                    <td class="separator"></td>
+                    <td>
+                      <a href="#" data-action="decrementMinute"><i class="icon-chevron-down"></i></a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="clearfix change-date">
+              <input
+                type="text"
+                id="post-editable-date"
+                class="input-posttime post-editable__date input-small"
+                value=""
+                placeholder="Choose a date"
+                readonly="" />
+              <div class="pickadate__holder">
+                <div class="pickadate__frame">
+                  <div class="pickadate__wrap">
+                    <div class="pickadate__calendar">
+                      <div class="pickadate__header">
+                        <div class="pickadate__nav--prev" data-nav="-1">◀</div>
+                        <div class="pickadate__nav--next" data-nav="1">▶</div>
+                        <div class="pickadate__month">October</div>
+                        <div class="pickadate__year">2024</div>
+                      </div>
+                      <table class="pickadate__table">
+                        <thead>
+                          <tr>
+                            <th class="pickadate__weekday">Sun</th>
+                            <th class="pickadate__weekday">Mon</th>
+                            <th class="pickadate__weekday">Tue</th>
+                            <th class="pickadate__weekday">Wed</th>
+                            <th class="pickadate__weekday">Thu</th>
+                            <th class="pickadate__weekday">Fri</th>
+                            <th class="pickadate__weekday">Sat</th>
+                          </tr>
+                        </thead>
+                        <tbody class="pickadate__body">
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/9/29">29</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/9/30">30</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/1">1</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/2">2</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/3">3</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/4">4</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/5">5</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/6">6</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/7">7</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/8">8</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/9">9</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/10">10</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/11">11</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/12">12</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/13">13</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/14">14</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/15">15</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/16">16</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/17">17</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/18">18</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/19">19</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/20">20</div>
+                            </td>
+                            <td>
+                              <div
+                                class="
+                                  pickadate__day
+                                  pickadate__day--infocus
+                                  pickadate__day--today
+                                  pickadate__day--highlighted
+                                  pickadate__day--selected
+                                "
+                                data-date="2024/10/21">
+                                21
+                              </div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/22">22</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/23">23</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/24">24</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/25">25</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/26">26</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/27">27</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/28">28</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/29">29</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/30">30</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--infocus" data-date="2024/10/31">31</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/1">1</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/2">2</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/3">3</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/4">4</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/5">5</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/6">6</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/7">7</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/8">8</div>
+                            </td>
+                            <td>
+                              <div class="pickadate__day pickadate__day--outfocus" data-date="2024/11/9">9</div>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div class="pickadate__footer">
+                        <button class="pickadate__button--today" data-date="2024/10/21" tabindex="-1">Today</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" name="_submit" value="" />
+              <label for="post-editable-time-view535" class="at">at:</label>
+              <input
+                type="text"
+                id="post-editable-time-view535"
+                class="input-posttime post-editable__time input-small timefield"
+                value="" />
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="fullday-event">
+      <label for="field-event_full_day">Event full day/days</label>
+      <div class="f-row clearfix row-specific--fields">
+        <section
+          data-component="RoarSpecificDataCheckbox"
+          data-name="event_full_day"
+          data-placeholder="Type here..."
+          data-title="Event full day/days"
+          data-scope="view523">
+          <div class="roar-specific-data-wrp">
+            <div class="mdc-form-field">
+              <div class="mdc-checkbox">
+                <input
+                  id="field-event_full_day"
+                  class="mdc-checkbox__native-control edit-field roar_specific_data_event_full_day"
+                  type="checkbox"
+                  data-model-field="roar_specific_data.event_full_day"
+                  data-model-field-type="checkbox"
+                  placeholder="Type here..." />
+                <div class="mdc-checkbox__background">
+                  <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                    <path
+                      class="mdc-checkbox__checkmark-path"
+                      fill="none"
+                      stroke="white"
+                      d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+                  </svg>
+                  <div class="mdc-checkbox__mixedmark"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="event-category event-rows-padding">
+    <div class="mdc-typography--subheading2 mdc-typography--adjust event-cat">Event Category:</div>
+    <select
+      id="field-event_category"
+      class="mdc-select edit-field roar_specific_data_event_category"
+      data-model-field="roar_specific_data.event_category"
+      data-model-field-type="select"
+      value=""></select>
+  </div>
+  <div class="event-rec-type event-rows-padding">
+    <div class="event-cat mdc-typography--subheading2 mdc-typography--adjust">Event Recurrent Type:</div>
+    <section
+      class="event-cat"
+      data-component="RoarSpecificDataDropdown"
+      data-name="event_rec_type"
+      data-options="None,Weekly,Monthly,Bi-Weekly"
+      data-scope="view536">
+      <select
+        id="field-event_rec_type"
+        class="mdc-select edit-field roar_specific_data_event_rec_type"
+        data-model-field="roar_specific_data.event_rec_type"
+        data-model-field-type="select"
+        value="">
+        <option value="None">None</option>
+        <option value="Weekly">Weekly</option>
+        <option value="Monthly">Monthly</option>
+        <option value="Bi-Weekly">Bi-Weekly</option>
+      </select>
+    </section>
+  </div>
+
+  <div class="event-date event-rows-padding event-days-checks">
+    <div class="mdc-typography--subheading2 mdc-typography--adjust">Event Recurrent on Date:</div>
+    <div class="days-select">
+      <select id="day" name="day">
+        <option value="none" selected>Select Day</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+        <option value="15">15</option>
+        <option value="16">16</option>
+        <option value="17">17</option>
+        <option value="18">18</option>
+        <option value="19">19</option>
+        <option value="20">20</option>
+        <option value="21">21</option>
+        <option value="22">22</option>
+        <option value="23">23</option>
+        <option value="24">24</option>
+        <option value="25">25</option>
+        <option value="26">26</option>
+        <option value="27">27</option>
+        <option value="28">28</option>
+        <option value="29">29</option>
+        <option value="30">30</option>
+        <option value="31">31</option>
+      </select>
+    </div>
+  </div>
+  <div class="event-week event-rows-padding event-days-checks">
+    <div class="mdc-typography--subheading2 mdc-typography--adjust">Event Recurrent on Week:</div>
+    <select id="week" name="week">
+      <option value="none" selected>Select Week</option>
+      <option value="1">First</option>
+      <option value="2">Second</option>
+      <option value="3">Third</option>
+      <option value="4">Fourth</option>
+      <option value="5">Last</option>
+    </select>
+  </div>
+  <div class="event-days event-rows-padding">
+    <div class="event-cat mdc-typography--subheading2 mdc-typography--adjust">Event Recurrent on Days:</div>
+    <div class="event-days-checks">
+      <div class="event-day">
+        <input class="" type="checkbox" name="days" value="1" />
+        Monday
+      </div>
+      <div class="event-day">
+        <input class="" type="checkbox" name="days" value="2" />
+        Tuesday
+      </div>
+      <div class="event-day">
+        <input class="" type="checkbox" name="days" value="3" />
+        Wednesday
+      </div>
+      <div class="event-day">
+        <input class="" type="checkbox" name="days" value="4" />
+        Thursday
+      </div>
+      <div class="event-day">
+        <input class="" type="checkbox" name="days" value="5" />
+        Friday
+      </div>
+      <div class="event-day">
+        <input class="" type="checkbox" name="days" value="6" />
+        Saturday
+      </div>
+      <div class="event-day">
+        <input class="" type="checkbox" name="days" value="0" />
+        Sunday
+      </div>
+    </div>
+  </div>
+  <div class="event-rec-type no-row-padding">
+    <div class="event-cat">Event CTA Title:</div>
+    <section
+      data-component="RoarSpecificDataField"
+      data-name="event_cta_title"
+      data-placeholder="Type here..."
+      data-scope="view220"
+      class="event-cat">
+      <input
+        id="field-event_cta_title"
+        class="mdc-textfield__input edit-field roar_specific_data_event_cta_title"
+        type="text"
+        data-model-field="roar_specific_data.event_cta_title"
+        data-model-field-type="input"
+        placeholder="Type here..."
+        value="" />
+    </section>
+  </div>
+  <div class="event-rec-type no-row-padding">
+    <div class="event-cat">Event CTA Link:</div>
+    <section
+      data-component="RoarSpecificDataField"
+      data-name="event_cta_link"
+      data-placeholder="Type here..."
+      data-scope="view220"
+      class="event-cat">
+      <input
+        id="field-event_cta_link"
+        class="mdc-textfield__input edit-field roar_specific_data_event_cta_link"
+        type="text"
+        data-model-field="roar_specific_data.event_cta_link"
+        data-model-field-type="input"
+        placeholder="Enter "
+        value="" />
+    </section>
+  </div>
+</div>
+]]></user_code>
+              <ee_post_specific_field extend-property="event_datetime"/>
+              <ee_extension>
+                <ee_extension_item on="after_load"><![CDATA[const editPost = window.REBELMOUSE_BOOTSTRAP_DATA.viewModelInstance.getEditablePost();
+function showHideFields(newValue) {
+  if (newValue.event_rec_type == "Weekly" || newValue.event_rec_type == "Bi-Weekly") {
+    document.querySelector(".event-days").style.display = "unset";
+    document.querySelector(".event-date").style.display = "none";
+    document.querySelector(".event-week").style.display = "none";
+  }
+  if (
+    newValue.event_rec_type == "Monthly" ||
+    newValue.event_rec_type == "None" ||
+    !newValue.event_rec_type
+  ) {
+    document.querySelector(".event-days").style.display = "none";
+  }
+  if (newValue.event_rec_type == "Monthly") {
+    document.querySelector(".event-date").style.display = "flex";
+    document.querySelector(".event-week").style.display = "flex";
+  }
+  console.log(newValue);
+  if (newValue.event_rec_type == "Monthly" && newValue.event_recurrent_week_in_month !== null) {
+    document.querySelector(".event-days").style.display = "unset";
+  }
+  if (!newValue.event_rec_type || newValue.event_rec_type == "None") {
+    document.querySelector(".event-days").style.display = "none";
+    document.querySelector(".event-date").style.display = "none";
+    document.querySelector(".event-week").style.display = "none";
+  }
+  checkSetCheckboxes(newValue.event_rec_day?.split(", ") || []);
+  if (newValue.event_recurrent_week_in_month) {
+    document.querySelector("#day").disabled = true;
+  }
+  if (
+    newValue.event_recurrent_week_in_month == null &&
+    newValue.event_rec_type == "Monthly" &&
+    newValue.event_rec_day !== null
+  ) {
+    document.querySelector("#week").disabled = true;
+  }
+  getSections().then((sections) => {
+    populateCategories(sections);
+  });
+}
+
+editPost.on("change:roar_specific_data", (model, newValue) => {
+  if (newValue) {
+    showHideFields(newValue);
+  }
+});
+
+const categoryDropdown = document.getElementById("field-event_category");
+
+categoryDropdown.addEventListener("change", (event) => {
+  const selectedValue = Number(event.target.value);
+  if (selectedValue == "") {
+    new_sections = [eventSectionId];
+    editPost.set("sections", new_sections);
+    editPost.set("primary_section", null);
+  } else {
+    new_sections = [eventSectionId];
+    new_sections.push(selectedValue);
+    editPost.set("sections", new_sections);
+    editPost.set("primary_section", selectedValue);
+  }
+});
+
+const weekDropdown = document.getElementById("week");
+weekDropdown.addEventListener("change", (event) => {
+  const selectedValue = event.target.value;
+  if (selectedValue == "none") {
+    let new_roar = {
+      ...editPost.get("roar_specific_data"),
+      event_recurrent_week_in_month: null,
+      event_rec_day: null,
+      event_rec_monthly: null,
+    };
+    editPost.set("roar_specific_data", new_roar);
+    clearCheckboxes();
+    document.querySelector("#day").disabled = false;
+  } else {
+    console.log("Selected week value:", selectedValue);
+    let new_roar = {
+      ...editPost.get("roar_specific_data"),
+      event_recurrent_week_in_month: event.target.value,
+      event_rec_day: null,
+      event_rec_monthly: null,
+    };
+    editPost.set("roar_specific_data", new_roar);
+    document.querySelector("#day").disabled = true;
+  }
+});
+
+const dayDropdown = document.getElementById("day");
+dayDropdown.addEventListener("change", (event) => {
+  const selectedValue = event.target.value;
+  if (selectedValue == "none") {
+    let new_roar = {
+      ...editPost.get("roar_specific_data"),
+      event_recurrent_week_in_month: null,
+      event_rec_day: null,
+      event_rec_monthly: null,
+    };
+    editPost.set("roar_specific_data", new_roar);
+    clearCheckboxes();
+    document.querySelector("#week").disabled = false;
+  } else {
+    console.log("Selected day value:", selectedValue);
+    let new_roar = {
+      ...editPost.get("roar_specific_data"),
+      event_recurrent_week_in_month: null,
+      event_rec_day: null,
+      event_rec_monthly: event.target.value,
+    };
+    editPost.set("roar_specific_data", new_roar);
+    document.querySelector("#week").disabled = true;
+  }
+});
+
+const checkboxes = document.querySelectorAll('.event-days-checks input[type="checkbox"]');
+
+function updateCheckedValues() {
+  const checkedValues = Array.from(checkboxes)
+    .filter((checkbox) => checkbox.checked)
+    .map((checkbox) => checkbox.value)
+    .join(", ");
+
+  let new_roar = {
+    ...editPost.get("roar_specific_data"),
+    event_rec_day: checkedValues,
+  };
+  editPost.set("roar_specific_data", new_roar);
+}
+
+// Add change event listener to each checkbox
+checkboxes.forEach((checkbox) => {
+  checkbox.addEventListener("change", updateCheckedValues);
+});
+
+function clearCheckboxes() {
+  checkboxes.forEach((checkbox) => {
+    checkbox.checked = false;
+  });
+}
+function checkSetCheckboxes(values) {
+  checkboxes.forEach((checkbox) => {
+    if (values.includes(checkbox.value)) {
+      checkbox.checked = true;
+    }
+  });
+}
+function checkSetWeekDropdown(value) {
+  weekDropdown.value = value;
+}
+function checkSetDayDropdown(value) {
+  dayDropdown.value = value;
+}
+
+const getEventsSectionId = async () => {
+  let events = await fetch(
+    "/core/v1/sections?__json__={%22filters%22:[{%22slugs%22: [%22events%22]}],%22extensions%22:{%22images%22:{%22limit%22:10}},%22chunk%22:{%22limit%22:10,%22offset%22:0}}"
+  )
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.sections.length > 0) {
+        return data.sections[0].id;
+      }
+    })
+    .catch((error) => {
+      console.error("Error:", error);
+    });
+  return events;
+};
+const getSections = async () => {
+  const eventsSection = await getEventsSectionId();
+  window.eventSectionId = eventsSection;
+  let sections = await fetch(
+    `/core/v1/sections?__json__={%22filters%22:[{%22exclude_home%22:{}},{%22children%22:{%22of%22:[${eventsSection}]}}],%22extensions%22:{%22images%22:{%22limit%22:10}},%22chunk%22:{%22limit%22:10,%22offset%22:0}}`
+  )
+    .then((response) => response.json())
+    .then((data) => {
+      return data.sections;
+    })
+    .catch((error) => {
+      console.error("Error:", error);
+    });
+  return sections;
+};
+
+function populateCategories(categories) {
+  const select = document.getElementById("field-event_category");
+  const def = document.createElement("option");
+  def.value = "";
+  def.text = "Select a category";
+  select.appendChild(def);
+
+  let postSections = editPost.get("sections");
+
+  categories.forEach((category) => {
+    const option = document.createElement("option");
+    option.value = category.id;
+    option.text = category.title;
+    if (postSections.includes(category.id)) {
+      option.selected = true;
+    }
+    select.appendChild(option);
+  });
+}
+
+console.log(editablePost);
+checkSetCheckboxes(editablePost.roar_specific_data.event_rec_day || []);
+checkSetWeekDropdown(editablePost.roar_specific_data.event_recurrent_week_in_month || "none");
+checkSetDayDropdown(editablePost.roar_specific_data.event_rec_monthly || "none");
+showHideFields(editablePost.roar_specific_data);
+]]></ee_extension_item>
+              </ee_extension>
+              <ee_body>
+                <ee_assembler_element assembler_element_order="assembler_settings,assembler_collapse_expand,assembler_delete" enable_headline_html="true">
+                  <assembler_classname title="Testing Class" value="redbg"/>
+                </ee_assembler_element>
+                <ee_rich_text_toolbar toolbar_element_order="assembler,annotations,keep_reading,formatting,lists,indentation,link,alignment,html,next_page,horizontal_rule,undo_redo,clear_formatting"/>
+              </ee_body>
+            </element_wrapper>
+            <element_wrapper data-rm-friendly-name="AMP DISABLER -- remove this if site will have AMP">
+              <user_code data-rm-friendly-name="CSS Styles to hide AMP buttons on Distribution tab"><![CDATA[<style>div > div:nth-child(2) > div.js-google-amp { display: none; }</style>
+]]></user_code>
+              <ee_extension name="Disable AMP on post creation">
+                <ee_extension_item on="on_post_creation"><![CDATA[editablePost.google_amp = false;
+return editablePost;
+]]></ee_extension_item>
+              </ee_extension>
+            </element_wrapper>
+          </element_wrapper>
+        </entry_editor>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

@@ -1,0 +1,808 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Analytics and Tracking codes" path="">
+    <abtests>
+      <abtest id="fcd7f75a-28dd-44f9-9e0f-9f736ef549aa" name="Analytics update" query-param="test" query-value="2" data-rm-created-by="26820676" data-rm-created-on="Tue Nov 11 2025 14:06:31 GMT-0300 (Horário Padrão de Brasília)" data-rm-show="true" data-rm-abtest-source="test:1" data-rm-abtest-source-modified-date="Tue, 29 Apr 2025 08:38:29 GMT" data-ticket-url="https://rebelmouse.atlassian.net/browse/CS-1521">
+        <javascript priority="active" data-rm-friendly-name="GA custom events " data-fullscreen-CDATA="inline"><![CDATA[//tracking function
+// window.setTracking=(name,cta,link_text,link_url,module_type,ai_mode,click_type)=>{
+//   gtag("event", name, {
+//           cta: cta,
+//           link_text: link_text,
+//           link_url: link_url,
+//           module_type:module_type,
+//           ai_mode:ai_mode,
+//           click_type:click_type 
+//         });
+  
+// }
+
+// Ensure dataLayer exists
+window.dataLayer = window.dataLayer || [];
+
+// Define a safe gtag fallback
+if (typeof gtag !== 'function') {
+  window.gtag = function () {
+    dataLayer.push(arguments);
+  };
+}
+
+// Unified tracking function
+window.setTracking = function (
+  name,
+  cta,
+  link_text,
+  link_url,
+  module_type,
+  ai_mode,
+  click_type
+) {
+  var eventData = {
+    cta: cta,
+    link_text: link_text,
+    link_url: link_url,
+    module_type: module_type,
+    ai_mode: ai_mode,
+    click_type: click_type
+  };
+
+  Object.keys(eventData).forEach(function(key) {
+    if (eventData[key] == null || eventData[key] === '') {
+      delete eventData[key];
+    }
+  });
+
+  gtag("event", name, eventData);
+  
+};]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="topbar footer/hamburger/socials  tracking code (params)=&gt; [name,cta,link_text,link_urlnl=false,recirc=false,recirc_click=false,mod_type,ai_mode]"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.breaking--news__banner .widget__headline-text',(item)=>{
+item.addEventListener('click', ()=>{
+    var link_url=item.href;
+    var link_text=item.innerText;
+    setTracking('header_click','topbar',link_text,link_url)
+})
+})
+REBELMOUSE_STDLIB.createElementChangeListener('.list__item,.menu_item a',(item)=>{
+item.addEventListener('click', ()=>{
+    var cta="";
+    var name=""
+    if(item.closest('.topbar')){
+       cta="header" ;
+       name="header_click"
+    }
+    if(item.closest('.footer')){
+       cta="footer" ;
+       name="footer_click"
+    }
+    if(item.closest('.hamburger')){
+       cta="hamburger" ;
+       name="hamburger_click"
+    }
+    var link_url=item.href;
+    var link_text=item.innerText;
+    setTracking(name,cta,link_text,link_url)
+})
+})
+REBELMOUSE_STDLIB.createElementChangeListener('.social-links .social-links__link',(item)=>{
+item.addEventListener('click', ()=>{
+    var cta="";
+    var name=""
+    if(item.closest('.footer')){
+       cta="footer" ;
+       name="footer_click"
+    }
+    if(item.closest('.hamburger')){
+       cta="hamburger" ;
+       name="hamburger_click"
+    }
+    if(item.closest('.post-author')){
+       cta="author_overlay" ;
+       name="author_socialfollow"
+    }
+    else if(item.closest('.profilepage__socials ')){
+       cta="profile" ;
+       name="author_socialfollow"
+    }
+    var link_url=item.href;
+    var link_text=item.getAttribute('aria-label').replace("Open","").trim();;
+    setTracking(name,cta,link_text,link_url)
+})
+})
+// REBELMOUSE_STDLIB.createElementChangeListener('.topbar .btn.subscribe',(item)=>{
+// item.addEventListener('click', ()=>{ 
+//     setTracking('newsletter_signup_click','topbar','','',true)
+// })
+// })]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="newsletter tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.newsletter-element__form',(item)=>{
+ var cta="topbar";
+    var name="newsletter_signup_impressions"
+    var selector= '.newsletter-element__form'
+    if(item.closest('.newsletter-aside')){
+       cta="in_body" ;
+       selector=".newsletter-aside "+selector
+    }
+    if(item.closest('.sidebar')){
+       cta="standard" ;
+       selector=".sidebar "+selector
+    }
+    if(item.closest('.newsletter-modal')){
+       cta="topbar" ;
+       selector=".newsletter-modal "+selector
+    }
+    //impresson
+    setTracking(name,cta)
+    //viewable
+   REBELMOUSE_STDLIB.onElementInViewport({
+      threshold: 0,
+      oneTime: true,
+      selector: selector,
+      onIntersect: (entry) => {
+      name="newsletter_signup_viewable"
+      setTracking(name,cta)  
+      },
+    });
+item.querySelector('button').addEventListener('click', (event)=>{ 
+   event.preventDefault();
+   if(validateEmail(item.querySelector('input').value)){
+      name="newsletter_signup_click"
+      setTracking(name,cta) 
+   }
+})
+})
+const validateEmail = (email) => {
+  return String(email)
+    .toLowerCase()
+    .match(
+      /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+    );
+};]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="recirculation tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.body .recirculation__module', (item) => {
+   var selector = '.body .recirculation__module'
+   var cta = "in_body";
+   var name = "recirculation_impressions"
+   var module_type = "related_trending";
+
+   //impresson
+   setTracking(name, cta, "", "", module_type, ai_mode)
+   //viewable
+   REBELMOUSE_STDLIB.onElementInViewport({
+      threshold: 0,
+      oneTime: true,
+      selector: selector,
+      onIntersect: (entry) => {
+         name = "recirculation_viewable"
+         setTracking(name, cta, "", "", module_type, ai_mode)
+      },
+   });
+   item.querySelectorAll('.widget__headline-text, .widget__head a').forEach((link) => {
+      link.addEventListener('click', () => {
+         name="recirculation_click"
+         var link_text = link.getAttribute('aria-label');
+         var link_url = link.href;
+         setTracking(name, cta, link_text, link_url, module_type, ai_mode)
+      })
+   })
+})
+ var ai_mode="{{'ai' if context.global_settings.is_ai_enabled else 'non_ai'}}";]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="share article"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.widget__shares .share', (item) => {
+    var link_url="{{context.post.post_url}}";
+    var link_text="{{context.post.headline}}";
+    var cta="sidebar";
+    if(item.closest('.topbar')){
+        cta="tobar"
+    }
+    else if(item.closest('.stream__article')){
+        var post_link_el=item.closest('.widget').querySelector('.widget__headline-text')
+        link_url=post_link_el.href;
+        link_text=post_link_el.getAttribute('aria-label');
+        cta="infinite_scroll";
+    }
+
+    item.addEventListener('click', ()=>{
+         setTracking('social_share',cta,link_text,link_url)
+    })
+})]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="load more tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.button-load-more', (item) => {
+    item.addEventListener('click', ()=>{
+         setTracking('load_more','footer')
+    })
+})]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="keep_reading  tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.keep_reading_link', (item) => {
+var link_text = item.getAttribute('aria-label');
+   var link_url = item.href;
+    item.addEventListener('click', ()=>{
+         setTracking('keep_reading','',link_text,link_url)
+    })
+})]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="author_profile_click  tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.post-author__name', (item) => {
+     var link_text =item.innerText;
+      var link_url = item.href;
+{% if context.post%}
+    link_url = "{{context.post.post_url}}";
+   {% endif%}
+    item.addEventListener('click', ()=>{
+         setTracking('author_profile_click','',link_text,link_url)
+    })
+})
+REBELMOUSE_STDLIB.createElementChangeListener('.full_bio_n_social .full_bio', (item) => {
+      var link_url = item.href;
+{% if context.post%}
+    link_url = "{{context.post.post_url}}";
+   {% endif%}
+    item.addEventListener('click', ()=>{
+         setTracking('author_seefullbio','author_overlay','',link_url)
+    })
+})
+REBELMOUSE_STDLIB.createElementChangeListener('.social-author__name', (item) => {
+     var link_text =item.innerText;
+    var link_url=item.closest('.widget').querySelector('.widget__headline-text').href;
+    item.addEventListener('click', ()=>{
+         setTracking('author_profile_click','',link_text,link_url)
+    })
+})]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="search/search pop-up  tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.search__wrapper__inner .search-widget__submit', (item) => {
+    item.addEventListener('click', ()=>{
+        var link_text = document.querySelector('.search__wrapper__inner .search-widget__input').value;
+         setTracking('search','search_popup',link_text, '', '', '', '')
+    })
+})
+
+
+REBELMOUSE_STDLIB.createElementChangeListener('.search-detail .search-widget__submit', (item) => {
+    item.addEventListener('click', ()=>{
+        var link_text = document.querySelector('.search-detail .search-widget__input').value;
+         setTracking('search','searchpage',link_text, '', '', '', '')
+    })
+})]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="searchpage tracking"><![CDATA[let search_page = document.querySelector(".search-page");
+
+if(search_page){
+var name = "searchpage_click";
+var module_type = "relevance";
+var ai_mode= "non-ai";
+var click_type;
+      
+// headline clicks
+search_page.querySelectorAll('.widget__headline-text').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "headline";
+         var link_text = link.getAttribute('aria-label');
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// image clicks
+search_page.querySelectorAll('.widget__head a').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "image";
+         var link_text = link.getAttribute('aria-label');
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// section clicks
+search_page.querySelectorAll('.widget__section').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "section";
+         var link_text = link.textContent;
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// author clicks
+search_page.querySelectorAll('.social-author__name').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "author";
+         var link_text = link.textContent;
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+}]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="404page tracking"><![CDATA[let notfound_page = document.querySelector(".notfound-page");
+
+if(notfound_page){
+var name = "404page_click";
+var module_type = "latest";
+var ai_mode= "non-ai";
+var click_type;
+
+// headline clicks
+notfound_page.querySelectorAll('.widget__headline-text').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "headline";
+         var link_text = link.getAttribute('aria-label');
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// image clicks
+notfound_page.querySelectorAll('.widget__head a').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "image";
+         var link_text = link.getAttribute('aria-label');
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// section clicks
+notfound_page.querySelectorAll('.widget__section').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "section";
+         var link_text = link.textContent;
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// author clicks
+notfound_page.querySelectorAll('.social-author__name').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "author";
+         var link_text = link.textContent;
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+
+// home clicks
+    var goToHomeElement = document.querySelector('.btn.go-to-home');
+    console.log(goToHomeElement);
+    if (goToHomeElement) {
+        goToHomeElement.addEventListener('click', () => {
+         click_type = "home";
+         var link_text = goToHomeElement.textContent;
+         var link_url = goToHomeElement.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+        })
+    }
+}
+
+
+
+
+]]></javascript>
+        <javascript priority="low" data-rm-friendly-name="First Ad viewable"><![CDATA[var firstAd = '.body-description .rbl-ad';
+  REBELMOUSE_STDLIB.onElementInViewport({
+    threshold: 0,
+    oneTime: true,
+    firstOnly: true,
+    selector: firstAd,  
+    onIntersect: (entry) => {
+      var cta = "in_body";
+      var name = "1st_ad_viewable";
+      setTracking(name, cta, "", "", "", "");
+    },
+  });
+
+// send the first ad impression event once whenever a page with a post ad is opened
+let hasMarkedFirstAdImpression = false;
+REBELMOUSE_STDLIB.createElementChangeListener(firstAd, function(_){
+   if (hasMarkedFirstAdImpression) return false;
+   setTracking('1st_ad_impression', "", "", "", "", "")
+   hasMarkedFirstAdImpression = true;
+})]]></javascript>
+        <javascript priority="low" data-rm-friendly-name="Top 5 tracking"><![CDATA[var selector = '.aside-top-5-module'
+REBELMOUSE_STDLIB.onElementInViewport({
+      threshold: 0,
+      oneTime: true,
+      selector: selector,
+      onIntersect: (entry) => {
+        var cta = "in_body";
+         var name = "top5_viewable"
+         setTracking(name, "", "", "", "", "")
+      },
+   });
+
+// send the top 5 impression event once whenever a page with the top 5 module is opened
+let hasMarkedTop5Impression = false;
+REBELMOUSE_STDLIB.createElementChangeListener(".aside-top-5-module", function(_){
+   if (hasMarkedTop5Impression) return false;
+   setTracking('top5_impression', "", "", "", "", "")
+   hasMarkedTop5Impression = true;
+})
+
+// track when top 5 is clicked
+REBELMOUSE_STDLIB.createElementChangeListener(".aside-top-5-module .numbered-post .posts-wrapper", function(postWrapper){
+	const postLinks = postWrapper.querySelectorAll('a[href]');
+	postLinks.forEach(link => {
+		if(link.href){
+			link.addEventListener('click', e =>{
+            setTracking('top5_click', "", "", "", "", "")
+			})
+		}
+	})
+})]]></javascript>
+        <if test="(post_page)" data-test-structured="{&#10;  &quot;left&quot;: &quot;(post_page)&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}" data-rm-collapsed="false">
+          <ad_header_script data-rm-friendly-name="Post Layout GA4 "><![CDATA[<script>
+  const post_layout = "{{ post.layout_name or 'Post Layout' }}"
+  window._ga_cd_params = window._ga_cd_params || {};
+  window._ga_cd_params["post_layout"] = post_layout;
+</script>
+
+]]></ad_header_script>
+        </if>
+      </abtest>
+      <abtest id="b5a9144d-ef56-4366-bb7e-61b23f4d4fac" name="Primary" query-param="test" query-value="1" data-rm-created-by="26821269" data-rm-created-on="Tue Apr 29 2025 10:38:29 GMT+0200 (Central European Summer Time)">
+        <javascript priority="active" data-rm-friendly-name="GA custom events " data-fullscreen-CDATA="inline"><![CDATA[//tracking function
+// window.setTracking=(name,cta,link_text,link_url,module_type,ai_mode,click_type)=>{
+//   gtag("event", name, {
+//           cta: cta,
+//           link_text: link_text,
+//           link_url: link_url,
+//           module_type:module_type,
+//           ai_mode:ai_mode,
+//           click_type:click_type 
+//         });
+  
+// }
+
+// Ensure dataLayer exists
+window.dataLayer = window.dataLayer || [];
+
+// Define a safe gtag fallback
+if (typeof gtag !== 'function') {
+  window.gtag = function () {
+    dataLayer.push(arguments);
+  };
+}
+
+// Unified tracking function
+window.setTracking = function (
+  name,
+  cta,
+  link_text,
+  link_url,
+  module_type,
+  ai_mode,
+  click_type
+) {
+  var eventData = {
+    cta: cta,
+    link_text: link_text,
+    link_url: link_url,
+    module_type: module_type,
+    ai_mode: ai_mode,
+    click_type: click_type
+  };
+
+  Object.keys(eventData).forEach(function(key) {
+    if (eventData[key] == null || eventData[key] === '') {
+      delete eventData[key];
+    }
+  });
+
+  gtag("event", name, eventData);
+  
+};]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="topbar footer/hamburger/socials  tracking code (params)=&gt; [name,cta,link_text,link_urlnl=false,recirc=false,recirc_click=false,mod_type,ai_mode]"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.breaking--news__banner .widget__headline-text',(item)=>{
+item.addEventListener('click', ()=>{
+    var link_url=item.href;
+    var link_text=item.innerText;
+    setTracking('header_click','topbar',link_text,link_url)
+})
+})
+REBELMOUSE_STDLIB.createElementChangeListener('.list__item,.menu_item a',(item)=>{
+item.addEventListener('click', ()=>{
+    var cta="";
+    var name=""
+    if(item.closest('.topbar')){
+       cta="header" ;
+       name="header_click"
+    }
+    if(item.closest('.footer')){
+       cta="footer" ;
+       name="footer_click"
+    }
+    if(item.closest('.hamburger')){
+       cta="hamburger" ;
+       name="hamburger_click"
+    }
+    var link_url=item.href;
+    var link_text=item.innerText;
+    setTracking(name,cta,link_text,link_url)
+})
+})
+REBELMOUSE_STDLIB.createElementChangeListener('.social-links .social-links__link',(item)=>{
+item.addEventListener('click', ()=>{
+    var cta="";
+    var name=""
+    if(item.closest('.footer')){
+       cta="footer" ;
+       name="footer_click"
+    }
+    if(item.closest('.hamburger')){
+       cta="hamburger" ;
+       name="hamburger_click"
+    }
+    if(item.closest('.post-author')){
+       cta="author_overlay" ;
+       name="author_socialfollow"
+    }
+    else if(item.closest('.profilepage__socials ')){
+       cta="profile" ;
+       name="author_socialfollow"
+    }
+    var link_url=item.href;
+    var link_text=item.getAttribute('aria-label').replace("Open","").trim();;
+    setTracking(name,cta,link_text,link_url)
+})
+})
+// REBELMOUSE_STDLIB.createElementChangeListener('.topbar .btn.subscribe',(item)=>{
+// item.addEventListener('click', ()=>{ 
+//     setTracking('newsletter_signup_click','topbar','','',true)
+// })
+// })]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="newsletter tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.newsletter-element__form',(item)=>{
+ var cta="topbar";
+    var name="newsletter_signup_impressions"
+    var selector= '.newsletter-element__form'
+    if(item.closest('.newsletter-aside')){
+       cta="in_body" ;
+       selector=".newsletter-aside "+selector
+    }
+    if(item.closest('.sidebar')){
+       cta="sidebar" ;
+       selector=".sidebar "+selector
+    }
+    if(item.closest('.newsletter-modal')){
+       cta="topbar" ;
+       selector=".newsletter-modal "+selector
+    }
+    //impresson
+    setTracking(name,cta)
+    //viewable
+   REBELMOUSE_STDLIB.onElementInViewport({
+      threshold: 0,
+      oneTime: true,
+      selector: selector,
+      onIntersect: (entry) => {
+      name="newsletter_signup_viewable"
+      setTracking(name,cta)  
+      },
+    });
+item.querySelector('button').addEventListener('click', (event)=>{ 
+   event.preventDefault();
+   if(validateEmail(item.querySelector('input').value)){
+      name="newsletter_signup_click"
+      setTracking(name,cta) 
+   }
+})
+})
+const validateEmail = (email) => {
+  return String(email)
+    .toLowerCase()
+    .match(
+      /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+    );
+};]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="recirculation tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.body .recirculation__module', (item) => {
+   var selector = '.body .recirculation__module'
+   var cta = "in_body";
+   var name = "recirculation_impressions"
+   var module_type = "related_trending";
+
+   //impresson
+   setTracking(name, cta, "", "", module_type, ai_mode)
+   //viewable
+   REBELMOUSE_STDLIB.onElementInViewport({
+      threshold: 0,
+      oneTime: true,
+      selector: selector,
+      onIntersect: (entry) => {
+         name = "recirculation_viewable"
+         setTracking(name, cta, "", "", module_type, ai_mode)
+      },
+   });
+   item.querySelectorAll('.widget__headline-text, .widget__head a').forEach((link) => {
+      link.addEventListener('click', () => {
+         name="recirculation_click"
+         var link_text = link.getAttribute('aria-label');
+         var link_url = link.href;
+         setTracking(name, cta, link_text, link_url, module_type, ai_mode)
+      })
+   })
+})
+ var ai_mode="{{'ai' if context.global_settings.is_ai_enabled else 'non_ai'}}";]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="share article"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.widget__shares .share', (item) => {
+    var link_url="{{context.post.post_url}}";
+    var link_text="{{context.post.headline}}";
+    var cta="sidebar";
+    if(item.closest('.topbar')){
+        cta="tobar"
+    }
+    else if(item.closest('.stream__article')){
+        var post_link_el=item.closest('.widget').querySelector('.widget__headline-text')
+        link_url=post_link_el.href;
+        link_text=post_link_el.getAttribute('aria-label');
+        cta="infinite_scroll";
+    }
+
+    item.addEventListener('click', ()=>{
+         setTracking('social_share',cta,link_text,link_url)
+    })
+})]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="load more tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.button-load-more', (item) => {
+    item.addEventListener('click', ()=>{
+         setTracking('load_more','footer')
+    })
+})]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="keep_reading  tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.keep_reading_link', (item) => {
+var link_text = item.getAttribute('aria-label');
+   var link_url = item.href;
+    item.addEventListener('click', ()=>{
+         setTracking('keep_reading','',link_text,link_url)
+    })
+})]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="author_profile_click  tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.post-author__name', (item) => {
+     var link_text =item.innerText;
+      var link_url = item.href;
+{% if context.post%}
+    link_url = "{{context.post.post_url}}";
+   {% endif%}
+    item.addEventListener('click', ()=>{
+         setTracking('author_profile_click','',link_text,link_url)
+    })
+})
+REBELMOUSE_STDLIB.createElementChangeListener('.full_bio_n_social .full_bio', (item) => {
+      var link_url = item.href;
+{% if context.post%}
+    link_url = "{{context.post.post_url}}";
+   {% endif%}
+    item.addEventListener('click', ()=>{
+         setTracking('author_seefullbio','author_overlay','',link_url)
+    })
+})
+REBELMOUSE_STDLIB.createElementChangeListener('.social-author__name', (item) => {
+     var link_text =item.innerText;
+    var link_url=item.closest('.widget').querySelector('.widget__headline-text').href;
+    item.addEventListener('click', ()=>{
+         setTracking('author_profile_click','',link_text,link_url)
+    })
+})]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="search/search pop-up  tracking"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.search__wrapper__inner .search-widget__submit', (item) => {
+    item.addEventListener('click', ()=>{
+        var link_text = document.querySelector('.search__wrapper__inner .search-widget__input').value;
+         setTracking('search','search_popup',link_text, '', '', '', '')
+    })
+})
+
+
+REBELMOUSE_STDLIB.createElementChangeListener('.search-detail .search-widget__submit', (item) => {
+    item.addEventListener('click', ()=>{
+        var link_text = document.querySelector('.search-detail .search-widget__input').value;
+         setTracking('search','searchpage',link_text, '', '', '', '')
+    })
+})]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="searchpage tracking"><![CDATA[let search_page = document.querySelector(".search-page");
+
+if(search_page){
+var name = "searchpage_click";
+var module_type = "relevance";
+var ai_mode= "non-ai";
+var click_type;
+      
+// headline clicks
+search_page.querySelectorAll('.widget__headline-text').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "headline";
+         var link_text = link.getAttribute('aria-label');
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// image clicks
+search_page.querySelectorAll('.widget__head a').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "image";
+         var link_text = link.getAttribute('aria-label');
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// section clicks
+search_page.querySelectorAll('.widget__section').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "section";
+         var link_text = link.textContent;
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// author clicks
+search_page.querySelectorAll('.social-author__name').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "author";
+         var link_text = link.textContent;
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+}]]></javascript>
+        <javascript priority="active" data-rm-friendly-name="404page tracking"><![CDATA[let notfound_page = document.querySelector(".notfound-page");
+
+if(notfound_page){
+var name = "404page_click";
+var module_type = "latest";
+var ai_mode= "non-ai";
+var click_type;
+
+// headline clicks
+notfound_page.querySelectorAll('.widget__headline-text').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "headline";
+         var link_text = link.getAttribute('aria-label');
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// image clicks
+notfound_page.querySelectorAll('.widget__head a').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "image";
+         var link_text = link.getAttribute('aria-label');
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// section clicks
+notfound_page.querySelectorAll('.widget__section').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "section";
+         var link_text = link.textContent;
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+// author clicks
+notfound_page.querySelectorAll('.social-author__name').forEach((link) => {
+      link.addEventListener('click', () => {
+         click_type = "author";
+         var link_text = link.textContent;
+         var link_url = link.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+      })
+})
+
+// home clicks
+    var goToHomeElement = document.querySelector('.btn.go-to-home');
+    console.log(goToHomeElement);
+    if (goToHomeElement) {
+        goToHomeElement.addEventListener('click', () => {
+         click_type = "home";
+         var link_text = goToHomeElement.textContent;
+         var link_url = goToHomeElement.href;
+         setTracking(name, '', link_text, link_url, module_type, ai_mode, click_type)
+        })
+    }
+}
+
+
+
+
+]]></javascript>
+        <javascript priority="low" data-rm-friendly-name="First Ad viewable"><![CDATA[var firstAd = '.body-description .rbl-ad';
+  REBELMOUSE_STDLIB.onElementInViewport({
+    threshold: 0,
+    oneTime: true,
+    firstOnly: true,
+    selector: firstAd,  
+    onIntersect: (entry) => {
+      var cta = "in_body";
+      var name = "1st_ad_viewable";
+      setTracking(name, cta, "", "", "", "");
+    },
+  });
+]]></javascript>
+        <javascript priority="low" data-rm-friendly-name="Top 5 tracking"><![CDATA[var selector = '.aside-top-5-module'
+REBELMOUSE_STDLIB.onElementInViewport({
+      threshold: 0,
+      oneTime: true,
+      selector: selector,
+      onIntersect: (entry) => {
+        var cta = "in_body";
+         var name = "top5_viewable"
+         setTracking(name, cta, "", "", "", "")
+      },
+   });]]></javascript>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

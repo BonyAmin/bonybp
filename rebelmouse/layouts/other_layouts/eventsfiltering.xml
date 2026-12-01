@@ -1,0 +1,48 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="eventsfiltering">
+    <abtests>
+      <abtest id="5610cfdd-a9a3-40ba-be7d-a6eaa51e265b" name="Primary" query-param="test" query-value="1" data-rm-created-by="26819884" data-rm-created-on="Tue Jan 14 2025 15:41:32 GMT+0600 (Bangladesh Standard Time)">
+        <element_wrapper>
+          <search id="eventsindex" index="events_v12" _scan_limit="1000">
+            <order type="field" field="post-custom-field:event_datetime" reverse="false"/>
+            <filters>
+              <if test="request.GET.search_phrase" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.search_phrase&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                <phrase syntax="simple" weights="8,7,5,1">{{ request.GET.search_phrase }}</phrase>
+              </if>
+              <if test="request.GET.location" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.location&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                <phrase syntax="simple" weights="0, 7, 0">{{ request.GET.location }}</phrase>
+              </if>
+              <if test="request.GET.category" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.category&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                <any_label>
+                  <value field="post-custom-field:event_category">{{ request.GET.category }}</value>
+                </any_label>
+              </if>
+              <any_label>
+                <regular_sections>{{ request.GET.sectionId }}</regular_sections>
+              </any_label>
+              <any_label>
+                <regular_sections>{{ request.GET.sectionId }}</regular_sections>
+                <value field="post-custom-field:event_rec_type">Monthly</value>
+                <value field="post-custom-field:event_rec_type">Weekly</value>
+                <value field="post-custom-field:event_rec_type">Bi-Weekly</value>
+              </any_label>
+              <if test="request.GET.startOfDay" data-test-structured="{&#10;  &quot;left&quot;: &quot;request.GET.date&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+                <any_range>
+                  <custom_field less_than="{{ request.GET.endOfDay }}" path="event_datetime"/>
+                </any_range>
+              </if>
+            </filters>
+          </search>
+          <posts source="search" search_id="eventsindex" use_tag_image_for_lead_media="true" limit="200" all_element_order="headline,snark_line,custom_field_event_location" element_classes="image-on-right extra-small-post-headline desktop-large-teaser custom-desktop-medium-large-post-headline" layout_headline="bottom" layout_all_image_crop="16x9" layout_all_date_format="%b %d, %Y" layout_all_headline_tag="h3" layout_custom_field_event_location="bottom" layout_snark_line="bottom">
+            <filters>
+              <add_text as="homepage_coverline"><![CDATA[{%
+  set datetime = libs.datetime.datetime.strftime(libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime),'%Y-%m-%d %I:%M')
+%}
+{{datetime}}]]></add_text>
+            </filters>
+          </posts>
+        </element_wrapper>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

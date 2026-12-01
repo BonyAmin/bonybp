@@ -1,0 +1,107 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Static">
+    <abtests>
+      <abtest id="d6c65401-6fb5-4695-919e-27f7120c73a7" name="Primary" query-param="test" query-value="1" data-rm-created-by="27385260" data-rm-created-on="Mon Feb 02 2026 16:34:22 GMT+0100 (Central European Standard Time)" data-rm-collapsed="false">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <call_block name="CSS Articles"/>
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" vertical_spacing="sm" custom_class="current_post">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" headline_size="headline-extra-large" summary_position="none" show_author="false" show_section="false" posts="current_post"/>
+                    <create_element type="post_body" skin="outlined" post="current_post" share_position=""/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="1" data-rm-friendly-name="current post">
+              <fetch limit="1" resource="compat_current_post" as="temporary_source" source="filtered"/>
+              <let name="current_post" value="temporary_source" data-rm-post-count="1"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="{{current_post.headline}}"/>
+            <add_to_content name="currentpage_meta_description" value="{{current_post.subheadline}}"/>
+            <add_to_content name="sharing_texts.facebook_title" value="{{current_post.headline}}"/>
+            <add_to_content name="sharing_texts.facebook_desc" value="{{current_post.subheadline}}"/>
+            <add_to_content name="og.image_url"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles data-rm-friendly-name="Post Page CSS"><![CDATA[.current_post {
+  max-width: 100% !important;
+  place-self: center;
+  padding: 0;
+}
+.post_headline {
+  padding-bottom: 0 !important;
+}
+@media (min-width: 720px) {
+  .current_post {
+    max-width: 620px !important;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+      <abtest id="7bf2ddc1-24dd-4fb4-8eb2-c876e1ff2daa" name="Adjusted" query-param="version" query-value="adj" data-rm-created-by="27400729" data-rm-created-on="Fri Jan 16 2026 08:01:10 GMT-0400 (Venezuela Time)" data-rm-show="true" data-rm-abtest-source="test:1" data-rm-abtest-source-modified-date="Mon, 05 Jan 2026 17:17:55 GMT">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" vertical_spacing="vertical-sm">
+                  <slot_content name="Content">
+                    <breadcrumb all_element_order="home_page,tag" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_tag="show"/>
+                    <create_element type="component_heading_element" skin="default" headline="{{tag_title_seo}} test tag" sub_heading="" href="" tag_type="h1"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="heading" skin="default" headline="{{post.headline}}" show_breadcrumbs="true"/>
+                    <create_element type="post_body" skin="outlined" post_data="current_post" share_position=""/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="1" data-rm-friendly-name="current post">
+              <fetch limit="1" resource="compat_current_post" as="temporary_source" source="filtered"/>
+              <let name="current_post" value="temporary_source" data-rm-post-count="1"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="Static | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="Static"/>
+            <add_to_content name="sharing_texts.facebook_desc"/>
+            <add_to_content name="og.image_url"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles data-rm-friendly-name="Post Page CSS"><![CDATA[.current_post .post_article .post_content {
+  max-width: 680px;
+  place-self: center;
+  padding: 0;
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

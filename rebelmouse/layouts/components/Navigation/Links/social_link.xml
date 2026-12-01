@@ -1,0 +1,64 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="social_link" type="components_2" path="/Navigation/Links/" previewUrl="https://assets.rbl.ms/66892817/origin.png">
+    <rm_component removable="false" type="Social Link">
+      <interface removable="false">
+        <props_definitions>
+          <prop_definition name="url" friendly_name="Profile URL" type="string" description="Specifies the URL of the social media profile or page opened when the icon is clicked."/>
+          <prop_definition name="platform" friendly_name="Platform" type="string" description="Displays the icon and branding for a supported social media platform, including Facebook, X, LinkedIn, and Instagram." default_value="facebook">
+            <dropdown>
+              <dropdown_item caption="Facebook" value="facebook"/>
+              <dropdown_item caption="X" value="x"/>
+              <dropdown_item caption="LinkedIn" value="linkedin"/>
+              <dropdown_item caption="Instagram" value="instagram"/>
+            </dropdown>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Social Link">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="453ba505-e900-4c9a-94fa-f206b6e94c39" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Thu Apr 23 2026 01:05:51 GMT+0100 (West Africa Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <if test="props.platform == 'facebook'" data-test-structured="{&#10;  &quot;left&quot;: &quot;props.platform&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;'facebook'&quot;&#10;}">
+                  <a href="{{props.url}}" class="social social-icon fb" aria-label="{{props.platform}}"/>
+                </if>
+                <if test="props.platform == 'x'" data-test-structured="{&#10;  &quot;left&quot;: &quot;props.platform&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;'x'&quot;&#10;}">
+                  <a href="{{props.url}}" class="social social-icon tw" aria-label="{{props.platform}}"/>
+                </if>
+                <if test="props.platform == 'linkedin'" data-test-structured="{&#10;  &quot;left&quot;: &quot;props.platform&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;'linkedin'&quot;&#10;}">
+                  <a href="{{props.url}}" class="social social-icon ln" aria-label="{{props.platform}}"/>
+                </if>
+                <if test="props.platform == 'instagram'" data-test-structured="{&#10;  &quot;left&quot;: &quot;props.platform&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;'instagram'&quot;&#10;}">
+                  <a href="{{props.url}}" class="social social-icon ig" aria-label="{{props.platform}}"/>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.social.fb {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24Z' fill='%23D5D5D5'/%3E%3Cpath d='M8.54589 12.943H10.1648V19.6079C10.1648 19.7395 10.2715 19.8461 10.4031 19.8461H13.148C13.2796 19.8461 13.3862 19.7395 13.3862 19.6079V12.9744H15.2474C15.3684 12.9744 15.4702 12.8836 15.484 12.7634L15.7667 10.3097C15.7744 10.2422 15.753 10.1746 15.7079 10.1239C15.6627 10.0732 15.598 10.0442 15.5301 10.0442H13.3863V8.50613C13.3863 8.04247 13.636 7.80735 14.1284 7.80735C14.1986 7.80735 15.5301 7.80735 15.5301 7.80735C15.6617 7.80735 15.7683 7.70068 15.7683 7.56914V5.31688C15.7683 5.18529 15.6617 5.07867 15.5301 5.07867H13.5984C13.5848 5.078 13.5545 5.0769 13.5099 5.0769C13.1748 5.0769 12.0098 5.1427 11.0895 5.98931C10.0698 6.92749 10.2116 8.05081 10.2454 8.24557V10.0442H8.54589C8.4143 10.0442 8.30768 10.1508 8.30768 10.2824V12.7047C8.30768 12.8363 8.4143 12.943 8.54589 12.943Z' fill='black'/%3E%3C/svg%3E");
+}
+.social.tw {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24Z' fill='%23D5D5D5'/%3E%3Cpath d='M15.235 7.74976H16.9601L13.1913 12.0572L17.625 17.9187H14.153L11.4339 14.3638L8.32275 17.9187H6.59663L10.6277 13.3114L6.375 7.74976H9.93414L12.3919 10.9991L15.234 7.74976H15.235ZM14.6296 16.8862H15.5855L9.41526 8.72806H8.3895L14.6296 16.8862Z' fill='black'/%3E%3C/svg%3E");
+}
+.social.ln {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24Z' fill='%23D5D5D5'/%3E%3Cpath d='M8.68555 9.98438V18H6.19824V9.98438H8.68555ZM15.0166 9.78516C17.5349 9.78516 18 11.4454 18 13.6035V18H15.5146V14.1016C15.5146 13.1717 15.4975 11.9766 14.2227 11.9766C12.9284 11.9766 12.7305 12.9896 12.7305 14.0352V18H10.2451V9.98438H12.6309V11.0791H12.6641C12.9961 10.4492 13.8071 9.78521 15.0166 9.78516ZM7.44238 6C8.23739 6.00003 8.88379 6.6476 8.88379 7.44434C8.8836 8.24149 8.23728 8.88864 7.44238 8.88867C6.64536 8.88867 6.00019 8.24152 6 7.44434C6 6.64758 6.64525 6 7.44238 6Z' fill='black'/%3E%3C/svg%3E");
+}
+.social.ig {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24Z' fill='%23D5D5D5'/%3E%3Cpath d='M11.997 5.85119C14 5.85119 14.2351 5.86012 15.0268 5.89583C15.7589 5.92857 16.1548 6.05059 16.4196 6.15476C16.7708 6.29167 17.0208 6.45238 17.2827 6.71428C17.5446 6.97619 17.7083 7.22619 17.8423 7.57738C17.9435 7.84226 18.0685 8.23809 18.1012 8.97023C18.1369 9.7619 18.1458 9.99702 18.1458 12C18.1458 14.003 18.1369 14.2381 18.1012 15.0298C18.0685 15.7619 17.9464 16.1577 17.8423 16.4226C17.7054 16.7738 17.5446 17.0238 17.2827 17.2857C17.0208 17.5476 16.7708 17.7113 16.4196 17.8452C16.1548 17.9464 15.7589 18.0714 15.0268 18.1042C14.2351 18.1399 14 18.1488 11.997 18.1488C9.99405 18.1488 9.75893 18.1399 8.96726 18.1042C8.23512 18.0714 7.83929 17.9494 7.5744 17.8452C7.22321 17.7083 6.97321 17.5476 6.71131 17.2857C6.4494 17.0238 6.28571 16.7738 6.15179 16.4226C6.0506 16.1577 5.9256 15.7619 5.89286 15.0298C5.85714 14.2381 5.84821 14.003 5.84821 12C5.84821 9.99702 5.85714 9.7619 5.89286 8.97023C5.9256 8.23809 6.04762 7.84226 6.15179 7.57738C6.28869 7.22619 6.4494 6.97619 6.71131 6.71428C6.97321 6.45238 7.22321 6.28869 7.5744 6.15476C7.83929 6.05357 8.23512 5.92857 8.96726 5.89583C9.75893 5.85714 9.99702 5.85119 11.997 5.85119ZM11.997 4.5C9.96131 4.5 9.70536 4.50893 8.90476 4.54464C8.10714 4.58036 7.5625 4.70833 7.08631 4.89286C6.59226 5.08333 6.1756 5.34226 5.75893 5.75893C5.34226 6.17559 5.08631 6.59524 4.89286 7.08631C4.70833 7.5625 4.58036 8.10714 4.54464 8.90773C4.50893 9.70535 4.5 9.9613 4.5 11.997C4.5 14.0327 4.50893 14.2887 4.54464 15.0893C4.58036 15.8869 4.70833 16.4315 4.89286 16.9107C5.08333 17.4047 5.34226 17.8214 5.75893 18.2381C6.1756 18.6547 6.59524 18.9107 7.08631 19.1042C7.5625 19.2887 8.10714 19.4167 8.90774 19.4524C9.70833 19.4881 9.96131 19.497 12 19.497C14.0387 19.497 14.2917 19.4881 15.0923 19.4524C15.8899 19.4167 16.4345 19.2887 16.9137 19.1042C17.4077 18.9137 17.8244 18.6547 18.2411 18.2381C18.6577 17.8214 18.9137 17.4018 19.1071 16.9107C19.2917 16.4345 19.4196 15.8899 19.4554 15.0893C19.4911 14.2887 19.5 14.0357 19.5 11.997C19.5 9.95833 19.4911 9.70535 19.4554 8.90476C19.4196 8.10714 19.2917 7.5625 19.1071 7.08333C18.9167 6.58928 18.6577 6.17262 18.2411 5.75595C17.8244 5.33929 17.4048 5.08333 16.9137 4.88988C16.4375 4.70536 15.8929 4.57738 15.0923 4.54167C14.2887 4.50893 14.0327 4.5 11.997 4.5Z' fill='black'/%3E%3Cpath d='M11.997 8.14881C9.87202 8.14881 8.14583 9.87202 8.14583 12C8.14583 14.128 9.86904 15.8512 11.997 15.8512C14.125 15.8512 15.8482 14.128 15.8482 12C15.8482 9.87202 14.125 8.14881 11.997 8.14881ZM11.997 14.497C10.6161 14.497 9.49702 13.378 9.49702 11.997C9.49702 10.6161 10.6161 9.49702 11.997 9.49702C13.378 9.49702 14.497 10.6161 14.497 11.997C14.497 13.378 13.378 14.497 11.997 14.497Z' fill='black'/%3E%3Cpath d='M16 8.89285C16.4964 8.89285 16.8988 8.49044 16.8988 7.99404C16.8988 7.49764 16.4964 7.09523 16 7.09523C15.5036 7.09523 15.1012 7.49764 15.1012 7.99404C15.1012 8.49044 15.5036 8.89285 16 8.89285Z' fill='black'/%3E%3C/svg%3E");
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

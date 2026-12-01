@@ -1,0 +1,98 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Facebook_Embed" type="components_2" path="/Social/" previewUrl="https://assets.rbl.ms/66892776/origin.png">
+    <rm_component removable="false" type="Facebook Embed">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition name="post_url" friendly_name="Post URL" type="string" description="URL of the Facebook post, video, or reel to embed. Supports direct links to Facebook content and does not support share URLs." default_value="https://www.facebook.com/photo?fbid=954328900058032&amp;set=a.646186820872243"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Facebook Embed">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="50aeb443-ba0d-453c-99fa-e4e53e8c16ea" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27442860" data-rm-created-on="Mon Apr 20 2026 11:02:53 GMT-0300 (Argentina Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.post_url">
+                  <div id="error-msg" class="error hidden"/>
+                  <div class="fb__wrapper">
+                    <iframe id="fb-embed" data-href="{{props.post_url}}" width="500" height="600" style="border:none;overflow:hidden;width:100%;max-width:500px;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay;clipboard-write;encrypted-media;picture-in-picture;web-share"/>
+                  </div>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const FACEBOOK_PREFIXES = [
+  'https://www.facebook.com/',
+  'http://www.facebook.com/',
+  'https://facebook.com/',
+  'http://facebook.com/',
+  'https://m.facebook.com/',
+  'http://m.facebook.com/',
+];
+
+const VIDEO_SEGMENTS = ['videos', 'reel', 'live'];
+
+function normalizeUrl(inputValue) {
+  const trimmed = inputValue.trim();
+
+  let path = null;
+  for (let i = 0; i < FACEBOOK_PREFIXES.length; i++) {
+    if (trimmed.indexOf(FACEBOOK_PREFIXES[i]) === 0) {
+      path = trimmed.slice(FACEBOOK_PREFIXES[i].length);
+      break;
+    }
+  }
+
+  if (!path) return { error: 'invalid' };
+  if (path.indexOf('share/') !== -1) return { error: 'share' };
+
+  const pluginType = VIDEO_SEGMENTS.indexOf(path.split('/')[0]) !== -1 ? 'video' : 'post';
+
+  return { url: trimmed, pluginType: pluginType };
+}
+
+const iframe = document.getElementById('fb-embed');
+const errorMsg = document.getElementById('error-msg');
+
+if (iframe) {
+  const rawUrl = iframe.getAttribute('data-href');
+  const result = normalizeUrl(rawUrl);
+
+  if (result.error === 'share') {
+    errorMsg.textContent = 'Share links (facebook.com/share/...) are not supported. Use the direct post URL.';
+    errorMsg.classList.remove('hidden');
+    iframe.parentElement.style.display = 'none';
+  } else if (result.error) {
+    errorMsg.textContent = 'Invalid URL. Use a Facebook post, video, or reel URL.';
+    errorMsg.classList.remove('hidden');
+    iframe.parentElement.style.display = 'none';
+  } else {
+    const plugin = result.pluginType === 'video' ? 'video.php' : 'post.php';
+    iframe.src =
+      'https://www.facebook.com/plugins/' +
+      plugin +
+      '?href=' +
+      encodeURIComponent(result.url) +
+      '&show_text=true&width=500';
+  }
+}
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.fb__wrapper {
+  background-color: #fff;
+  max-width: 500px;
+  min-height: clamp(400px, 120vw, 600px);
+  width: 100%;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

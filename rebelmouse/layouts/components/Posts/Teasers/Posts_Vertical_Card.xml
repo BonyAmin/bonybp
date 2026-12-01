@@ -1,0 +1,511 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Posts_Vertical_Card" type="components_2" path="/Posts/Teasers/" previewUrl="https://assets.rbl.ms/67031630/origin.png">
+    <rm_component removable="false" type="Posts Vertical Card">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="posts" friendly_name="Posts" type="data" datatype="post[]" description="Posts rendered by the component. Each post is displayed as an individual content card."/>
+          <!-- Appearance -->
+          <prop_definition name="headline_tag" friendly_name="Headline tag" type="string" description="Defines the semantic heading level used for post headlines. H1 should only be used when the card contains the page's primary heading." default_value="h2">
+            <dropdown>
+              <dropdown_item caption="H1" value="h1"/>
+              <dropdown_item caption="H2" value="h2"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="image_position" friendly_name="Image position" type="string" description="Controls if the featured images are displayed above or below post headlines." default_value="bottom">
+            <dropdown>
+              <dropdown_item caption="Top" value="bottom"/>
+              <dropdown_item caption="Bottom" value="headline-top"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="theme" friendly_name="Theme" type="string" description="Controls the card layout. Vertical stacks cards vertically on top of each other, while Side by Side positions cards horizontally next to each other." default_value="vertical">
+            <dropdown>
+              <dropdown_item caption="Vertical" value="default"/>
+              <dropdown_item caption="Side by side" value="three-in-a-row"/>
+            </dropdown>
+          </prop_definition>
+          <!-- Behavior -->
+          <prop_definition name="show_author" friendly_name="Show author" type="boolean" description="Controls the display of author names and publication dates." default_value="true"/>
+          <prop_definition type="boolean" name="show_brief" friendly_name="Show Brief" description="Controls the display of article summaries beneath post headlines."/>
+          <prop_definition name="show_section" friendly_name="Show section" type="boolean" description="Controls the display of each post's primary section or category." default_value="true"/>
+          <prop_definition name="show_share_icons" friendly_name="Show share icons" type="boolean" description="Controls the display of social sharing actions on each card." default_value="false"/>
+          <prop_definition name="show_subheadline" friendly_name="Show subheadline" type="boolean" description="Controls the display of post subheadlines when available." default_value="false"/>
+          <prop_definition name="play_video" friendly_name="Play video directly" type="boolean" description="Controls whether video posts play directly within the card instead of opening the post page." default_value="false"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Posts Vertical Card">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="3af3d875-b7b8-4fc7-9759-132b48e02562" data-rm-current-child-index="0" data-rm-created-by="27442573" data-rm-created-on="Wed Jun 17 2026 18:27:01 GMT+0400 (Samara Standard Time)" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div class="post_wrapper vertical_teaser {{props.theme}} {{props.image_position}} horizontal-{{props.horizontal_spacing}} vertical-{{props.vertical_spacing}}">
+                  <if condition="props.posts.headline">
+                    <let name="posts" value="[props.posts]"/>
+                  </if>
+                  <else>
+                    <let name="posts" value="props.posts"/>
+                  </else>
+                  <if condition="props.posts">
+                    <for_each in="posts" item="post_item">
+                      <!-- DO NOT REMOVE this empty / classless div below. It is necessary for the teaser to work in the carousels  -->
+                      <div>
+                        <article data-post-id="{{post_item.id}}" data-user-prefs="{{post_item.id}}" elid="{{post_item.id}}" class="post_article card widget">
+                          <if condition="post_item.roar_specific_data.event_datetime">
+                            <div class="event-date">
+                              <div class="month">
+                {{ post_item.roar_specific_data.event_datetime|dateformat:"%b" }}
+              </div>
+                              <div class="day">{{ post_item.roar_specific_data.event_datetime|dateformat:"%d" }}</div>
+                              <div class="year">{{ post_item.roar_specific_data.event_datetime|dateformat:"%Y" }}</div>
+                            </div>
+                          </if>
+                          <div class="post_lead_media">
+                            <div>
+                              <!-- video start -->
+                              <if condition="post_item.type == 'video' and props.play_video ">
+                                <div class="rm-widget-image-holder rm-video-crop-16x9 rm-video-{{post_item.video_provider}}">
+                                  <!--The picture will be rendered as the poster of the video/iframe -->
+                                  <picture>
+                                    <source srcset="{{post_item.image1245x700}} 3x, {{post_item.image1245x700}} 2x, {{post_item.image1245x700}} 1x"/>
+                                    <img fetchpriority="high" role="img" alt="{{post_item.title}}" aria-label="{{post_item.title}}" src="{{post_item.image1245x700}}" style="object-fit: cover;" class="rm-lazyloadable-image rm-hero-media border-radius-lg bg-accent-muted" width="1245" height="700"/>
+                                  </picture>
+                                  <a href="javascript:;" class="widget__play js-show-video" data-simple-popup="true" title="play button">
+                                    <!-- this SVG can be whatever you want/need  -->
+                                    <svg role="img" class="svg-icon--play" width="70" height="70" viewBox="0 0 28 28" style="fill: white; height: 100%;">
+                                      <title>play icon</title>
+                                      <path fill-rule="nonzero" d="M25.5 14c0-6.351-5.149-11.5-11.5-11.5S2.5 7.649 2.5 14 7.649 25.5 14 25.5 25.5 20.351 25.5 14zM0 14C0 6.268 6.268 0 14 0s14 6.268 14 14-6.268 14-14 14S0 21.732 0 14z"/>
+                                      <path d="M11 20V8l9 6z"/>
+                                    </svg>
+                                  </a>
+                                  <div class="lazyload-placeholder">
+                                    <div class="runner-spinner">
+                                      <svg class="runner-spinner-circular" viewBox="25 25 50 50">
+                                        <circle class="runner-spinner-path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10"/>
+                                      </svg>
+                                    </div>
+                                  </div>
+                                  <template>
+                                    <!-- this is the video you will load, it needs to be inside the template  -->
+                                    <iframe src="{{post_item.video}}{{'&amp;autoplay=1' if ('youtube' in post_item.video) else ''}}" width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen="true" allow="autoplay; fullscreen; encrypted-media"/>
+                                  </template>
+                                </div>
+                              </if>
+                              <else>
+                                <a href="{{post_item.post_url}}" aria-label="{{post_item.headline}}">
+                                  <img class="image border-radius-lg bg-accent-muted" src="{{post_item.image1245x700}}" alt="{{post_item.headline}}"/>
+                                  <if condition="post_item.type == 'video'">
+                                    <i class="icon video-icon"/>
+                                  </if>
+                                  <elif condition="post_item.layout_name == 'Podcast' ">
+                                    <i class="icon podcast-icon"/>
+                                  </elif>
+                                </a>
+                              </else>
+                            </div>
+                            <div class="photo-credit text-color-tertiary">
+                              <dangerously_set_inner_html>
+                                <if condition="post_item.photo_credit">
+                                  <div class="credit">{{ post_item.photo_credit }}</div>
+                                </if>
+                                <if condition="post_item.photo_caption">
+                                  <div class="caption">
+                                    <span>{{post_item.photo_caption}}</span>
+                                  </div>
+                                </if>
+                              </dangerously_set_inner_html>
+                            </div>
+                          </div>
+                          <div class="post_content">
+                            <if condition="props.show_section">
+                              <div class="post_sections section">
+                                <for_each in="post_item.subpages_objects" item="section">
+                                  <if condition="section.id == post_item.primary_section">
+                                    <a class="section" href="{{section.href}}" aria-label="{{section.title}}">
+                      {{section.title}}
+                    </a>
+                                  </if>
+                                </for_each>
+                              </div>
+                            </if>
+                            <dynamic_tag tag="{{props.headline_tag}}" class="post_headline headline text-color-primary">
+                              <a href="{{post_item.post_url}}" aria-label="{{post_item.headline}}">{{post_item.headline}}</a>
+                            </dynamic_tag>
+                            <if condition="props.show_subheadline">
+                              <dangerously_set_inner_html>
+                                <h2 class="subheadlines sub-space extra-large text-color-secondary headline-md font-primary">
+                  {{post_item.subheadline}}
+                </h2>
+                              </dangerously_set_inner_html>
+                            </if>
+                            <if condition="props.show_author">
+                              <div class="post_authors_and_date horizontal-sm text-color-tertiary">
+                                <span class="post_authors">
+                                  <span class="author-text">By</span>
+                                  <for_each in="post_item.roar_authors" item="author">
+                                    <span class="link author author_link text-color-accent-primary">
+                                      <a href="{{author.profile_href}}" aria-label="{{author.title}}">
+                        {{author.title}}
+                      </a>
+                                    </span>
+                                  </for_each>
+                                </span>
+                                <span class="date">{{post_item.created_ts|dateformat:"%b %d, %Y"}}</span>
+                                <if condition="props.show_share_icons">
+                                  <!-- Share buttons -->
+                                  <create_element type="Post Social Share Buttons" skin="default" share_facebook="true" share_twitter="true" share_reddit="true" post="post"/>
+                                </if>
+                              </div>
+                            </if>
+                          </div>
+                        </article>
+                        <if condition="props.show_brief">
+                          <dangerously_set_inner_html>
+                            <div class="post_brief widget__brief paragraph text-color-secondary paragraph-md">
+                              <if condition="post_item.continue_reading">
+                                <div class="post_brief-wrapper">{{post_item.body|split:"&lt;hr&gt;"[0]}}</div>
+                              </if>
+                              <elif condition="post_item.brief">
+                                <div class="post_brief-wrapper">{{post_item.brief|slice:0:300}}</div>
+                              </elif>
+                              <else>
+                                <div class="post_brief-wrapper">{{post_item.body|split:"&lt;/p&gt;"[3]}}</div>
+                              </else>
+                              <a class="keep-reading" href="{{post_item.post_link}}" aria-label="{{post_item.headline}}">
+                Keep Reading
+              </a>
+                            </div>
+                          </dangerously_set_inner_html>
+                        </if>
+                      </div>
+                    </for_each>
+                  </if>
+                  <else>
+                    <!-- <h2 data-rm-ld-id="rm1178">No Posts</h2> -->
+                  </else>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[/* Your Scripts */
+// kickstart the RM video player so the user will not have to double click to play a video
+if (props.play_video) {
+  REBELMOUSE_STDLIB.createElementChangeListener(
+    '.post_wrapper.vertical_teaser .rm-widget-image-holder:not(.rm-playing):has(.widget__play)',
+    function (unplayedVideo) {
+      const playBtn = unplayedVideo.querySelector('.widget__play');
+      setTimeout(() => {
+        playBtn?.click();
+      }, 1000);
+    },
+  );
+}
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+h1 a {
+  pointer-events: none;
+}
+.post_content .share-sticky {
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+a {
+  color: inherit;
+  font-style: normal;
+  text-decoration: none;
+}
+.post_content .post_authors_and_date {
+  align-items: center;
+}
+.section {
+  text-transform: uppercase;
+  /* margin-top: var(--spacing-24); */
+}
+.keep-reading {
+  color: var(--colors-primary-accent) !important;
+  padding-left: 116px;
+  margin-left: -116px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #fff 112px);
+  display: none !important;
+}
+.post_brief-wrapper:has(p) + .keep-reading {
+  display: inline !important;
+}
+.keep-reading::after {
+  content: "\2192";
+}
+.sub-space {
+  font-weight: 400;
+}
+.photo-credit {
+  font-family: var(--font-family-font-secondary);
+  font-weight: var(--font-weight-regular);
+  font-style: var(--font-style-italic);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-14);
+  color: var(--colors-dark-600);
+  padding: var(--spacing-8);
+  a {
+    color: var(--colors-primary-accent);
+    text-decoration: underline;
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+.credit + .caption:before {
+  content: " / ";
+  font-style: normal;
+}
+.photo-credit * {
+  display: inline;
+}
+.credit:empty,
+.caption:empty {
+  display: none;
+}
+.post_lead_media > div {
+  position: relative;
+}
+.post_lead_media .icon,
+.post_lead_media .widget__play svg {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 40px;
+  height: 40px;
+  &.video-icon {
+    background-color: var(--basics-surface-icon-background-color-video, #d02b25);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20' viewBox='0 0 17 20' fill='none'%3E%3Cpath d='M0 1.98407C0 0.41695 1.73366 -0.529547 3.05189 0.317884L15.3569 8.22824C16.5698 9.00794 16.5698 10.7809 15.3569 11.5606L3.05189 19.471C1.73366 20.3184 0 19.3719 0 17.8048V1.98407Z' fill='white'/%3E%3C/svg%3E");
+  }
+  &.podcast-icon {
+    background-image: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="27"%20height="26"%20viewBox="0%200%2027%2026"%20fill="none"><rect%20x="0.333252"%20width="26"%20height="26"%20rx="2"%20fill="%23B8E2FF"/><path%20d="M12.8332%2016.0625C13.673%2016.0625%2014.4785%2015.7289%2015.0723%2015.135C15.6662%2014.5411%2015.9998%2013.7357%2015.9998%2012.8958V6.56248C15.9998%205.72263%2015.6662%204.91717%2015.0723%204.32331C14.4785%203.72944%2013.673%203.39581%2012.8332%203.39581C11.9933%203.39581%2011.1879%203.72944%2010.594%204.32331C10.0001%204.91717%209.6665%205.72263%209.6665%206.56248V12.8958C9.6665%2013.7357%2010.0001%2014.5411%2010.594%2015.135C11.1879%2015.7289%2011.9933%2016.0625%2012.8332%2016.0625ZM11.2498%206.56248C11.2498%206.14255%2011.4167%205.73983%2011.7136%205.44289C12.0105%205.14596%2012.4132%204.97915%2012.8332%204.97915C13.2531%204.97915%2013.6558%205.14596%2013.9528%205.44289C14.2497%205.73983%2014.4165%206.14255%2014.4165%206.56248V12.8958C14.4165%2013.3157%2014.2497%2013.7185%2013.9528%2014.0154C13.6558%2014.3123%2013.2531%2014.4791%2012.8332%2014.4791C12.4132%2014.4791%2012.0105%2014.3123%2011.7136%2014.0154C11.4167%2013.7185%2011.2498%2013.3157%2011.2498%2012.8958V6.56248Z"%20fill="white"/><path%20d="M18.3748%2012.8959C18.3748%2012.6859%2018.2914%2012.4845%2018.143%2012.3361C17.9945%2012.1876%2017.7931%2012.1042%2017.5832%2012.1042C17.3732%2012.1042%2017.1718%2012.1876%2017.0234%2012.3361C16.8749%2012.4845%2016.7915%2012.6859%2016.7915%2012.8959C16.7915%2013.9457%2016.3745%2014.9525%2015.6321%2015.6948C14.8898%2016.4371%2013.883%2016.8542%2012.8332%2016.8542C11.7834%2016.8542%2010.7765%2016.4371%2010.0342%2015.6948C9.29187%2014.9525%208.87484%2013.9457%208.87484%2012.8959C8.87484%2012.6859%208.79143%2012.4845%208.64296%2012.3361C8.4945%2012.1876%208.29313%2012.1042%208.08317%2012.1042C7.87321%2012.1042%207.67184%2012.1876%207.52338%2012.3361C7.37491%2012.4845%207.2915%2012.6859%207.2915%2012.8959C7.29306%2014.2273%207.77395%2015.5137%208.64619%2016.5197C9.51842%2017.5257%2010.7237%2018.184%2012.0415%2018.3742V20.0209H11.6457C11.4357%2020.0209%2011.2343%2020.1043%2011.0859%2020.2527C10.9374%2020.4012%2010.854%2020.6026%2010.854%2020.8125C10.854%2021.0225%2010.9374%2021.2238%2011.0859%2021.3723C11.2343%2021.5208%2011.4357%2021.6042%2011.6457%2021.6042H14.0207C14.2306%2021.6042%2014.432%2021.5208%2014.5805%2021.3723C14.7289%2021.2238%2014.8123%2021.0225%2014.8123%2020.8125C14.8123%2020.6026%2014.7289%2020.4012%2014.5805%2020.2527C14.432%2020.1043%2014.2306%2020.0209%2014.0207%2020.0209H13.6248V18.3742C14.9426%2018.184%2016.1479%2017.5257%2017.0202%2016.5197C17.8924%2015.5137%2018.3733%2014.2273%2018.3748%2012.8959Z"%20fill="white"/></svg>');
+    z-index: 1;
+  }
+}
+.post_lead_media .widget__play svg {
+  inset: 0;
+  height: 40px !important;
+  content-visibility: hidden;
+  background-color: var(--basics-surface-icon-background-color-video, #d02b25);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20' viewBox='0 0 17 20' fill='none'%3E%3Cpath d='M0 1.98407C0 0.41695 1.73366 -0.529547 3.05189 0.317884L15.3569 8.22824C16.5698 9.00794 16.5698 10.7809 15.3569 11.5606L3.05189 19.471C1.73366 20.3184 0 19.3719 0 17.8048V1.98407Z' fill='white'/%3E%3C/svg%3E");
+}
+.post_wrapper.vertical_teaser {
+  display: grid;
+  gap: var(--spacing-32);
+  max-width: 1440px;
+  margin: auto;
+  width: 100%;
+  .post_article {
+    display: grid;
+    gap: var(--spacing-24);
+    position: relative;
+  }
+  .widget:hover .user-prefs {
+    z-index: 9;
+  }
+  /* headline sizes */
+  .headline {
+    font-family: var(--font-family-font-primary);
+    font-style: normal;
+    font-weight: 700;
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-28);
+  }
+  &.three-in-a-row .post_headline {
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-28);
+  }
+  .section {
+    font-family: var(--font-family-font-secondary);
+    font-size: var(--font-size-13);
+    line-height: var(--line-height-15); /* 115.385% */
+    font-style: normal;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--colors-primary-accent);
+  }
+  img {
+    width: 100%;
+  }
+  img[src=""]:after {
+    top: 0;
+    content: "";
+    display: block;
+    position: absolute;
+    background: var(--colors-primary-accent-100);
+    width: 100%;
+    height: 100%;
+  }
+  img[src=""] {
+    aspect-ratio: 16 / 9;
+    position: relative;
+  }
+  .post_content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+  }
+  &.three-in-a-row .post_content {
+    padding-bottom: var(--spacing-24);
+  }
+  .post_headline,
+  .post_authors_and_date {
+    display: flex;
+    /* margin:
+              var(--vertical-spacing-between-post-items) 0 0; */
+    /* margin: var(--spacing-16) 0 0;
+    padding-bottom: var(--spacing-24); */
+  }
+  .post_authors_and_date {
+    margin-top: 0;
+    /* display: none; */
+    /* align-items: baseline; */
+    align-items: center;
+    gap: 24px;
+    font-family: var(--font-family-font-secondary);
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-14);
+    .date {
+      margin-right: auto;
+    }
+  }
+  .share-label {
+    display: none;
+  }
+  .post_brief.paragraph {
+    padding: var(--spacing-16) var(--spacing-24);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    font-family: var(--font-family-font-secondary);
+    color: var(--colors-dark-600);
+  }
+  .post_brief.paragraph * {
+    display: inline;
+  }
+  .share_component::before {
+    content: none;
+  }
+  .post_authors {
+    display: flex;
+    gap: 4px;
+  }
+  /* events */
+  .event-date {
+    display: none;
+  }
+  /* videos */
+  .post_lead_media {
+    .widget__play {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      svg {
+        display: block;
+        margin: auto;
+      }
+    }
+    .lazyload-placeholder {
+      position: absolute;
+      inset: 0;
+    }
+    .rm-video-holder {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+    }
+  }
+  &.headline-top .post_article {
+    display: grid;
+    .post_lead_media {
+      order: 2;
+    }
+    .post_content {
+      order: 1;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .post_wrapper.vertical_teaser {
+    .post_authors_and_date {
+      flex-wrap: wrap;
+    }
+    .share-label {
+      display: none;
+    }
+  }
+}
+@media (min-width: 768px) {
+  .post_wrapper.vertical_teaser {
+    &.three-in-a-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    /* .share-panel {
+      margin-left: auto;
+    } */
+  }
+  .post_wrapper.vertical_teaser {
+    .section {
+      font-size: var(--font-size-16);
+      line-height: var(--line-height-17); /* 115.385% */
+    }
+    .photo-credit {
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-16);
+    }
+    .post_authors_and_date {
+      display: flex;
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-16);
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .post_lead_media .widget__play svg {
+    width: 103px;
+    height: 103px !important;
+    background-size: 46.218px 59.423px;
+  }
+  .post_wrapper.vertical_teaser {
+    .post_headline {
+      font-size: var(--font-size-28);
+      line-height: var(--line-height-34);
+    }
+    &.three-in-a-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    &.three-in-a-row .post_headline {
+      font-size: var(--font-size-28);
+      line-height: var(--line-height-34);
+    }
+    .post_brief.paragraph {
+      font-size: var(--font-size-18);
+      line-height: var(--line-height-26);
+    }
+  }
+}
+.three-in-a-row {
+  display: grid;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

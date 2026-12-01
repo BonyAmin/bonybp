@@ -1,0 +1,701 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="horizontal_carousel" type="components_2" path="/Layout/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Appearance -->
+          <prop_definition name="slides_to_show" friendly_name="Slides to show" type="int" description="Number of slides visible at once on desktop. Mobile shows fewer automatically." default_value="3">
+            <numeric_stepper min="3" max="12" step="1"/>
+          </prop_definition>
+          <!-- Behavior -->
+          <prop_definition name="show_dots" friendly_name="Show navigation dots" type="boolean" description="Display dot indicators for slide position." default_value="true"/>
+        </props_definitions>
+        <slot_definitions>
+          <slot_definition name="slides" label="Slides" description="Individual slide content. Each direct child becomes one carousel slide."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="horizontal_carousel">
+          <abtests>
+            <abtest name="Untitled Test" query-param="component" query-value="2" id="64ebfb4b-899a-4987-b1a3-86c443f368dc" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27385260" data-rm-created-on="Mon Feb 02 2026 15:50:58 GMT+0100 (Central European Standard Time)" data-rm-show="true" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="Mon, 19 Jan 2026 20:01:38 GMT">
+              <component_file type="html" skl_unwrap="true">
+                <div class="horizontal_slider">
+                  <slot name="slides"/>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const conditions = ['window.REBELMOUSE_STDLIB.rebelSlider', '.horizontal_slider .post_wrapper'];
+
+const RMScriptsOnPage = document.querySelectorAll('script.rm-i-script');
+let slideshowScriptAlreadyOnPage = false;
+
+for (script of RMScriptsOnPage) {
+  slideshowScriptAlreadyOnPage = conditions.every((text) => script.textContent.includes(text));
+  if (slideshowScriptAlreadyOnPage) break;
+}
+// if(!slideshowScriptAlreadyOnPage){
+window.REBELMOUSE_STDLIB.rebelSlider({
+  selector: '.horizontal_slider .post_wrapper:has(article)',
+  infinite: false,
+  dots: props.show_dots,
+  slidesToShow: props.slides_to_show,
+  slidesToScroll: 1,
+  initialSlide: 0,
+  autoplay: false,
+  autoplaySpeed: 3000,
+  prevArrow: '<div class="slick-prev fa fa-chevron-left buttons"></div>',
+  nextArrow: '<div class="slick-next fa fa-chevron-right buttons"></div>',
+  responsive: [
+    {
+      breakpoint: 767,
+      settings: {
+        slidesToShow: 1,
+        slidesToScroll: 1,
+      },
+    },
+    {
+      breakpoint: 1023,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 1,
+      },
+    },
+  ],
+});
+// }
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.horizontal_slider {
+  position: relative;
+  /* overflow: hidden; */
+  width: 100%;
+  margin: auto;
+  .slick-arrow {
+    position: absolute;
+    max-height: 60px;
+    top: 25%;
+    transform: translateY(-50%);
+    opacity: 1;
+    width: 32px;
+    height: 32px;
+    z-index: 99;
+    text-align: center;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background: var(--basics-surface-icon-text-color-arrow, #000);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none'%3E%3Cg clip-path='url(%23clip0_16644_369)'%3E%3Cpath d='M21.4751 41.475L32.9251 30L21.4751 18.525L25.0001 15L40.0001 30L25.0001 45L21.4751 41.475Z' fill='white'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_16644_369'%3E%3Crect width='60' height='60' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E");
+    &::before {
+      content: none;
+    }
+  }
+  .slick-prev {
+    transform: rotate(180deg);
+    left: -20px;
+  }
+  .slick-next {
+    right: -20px;
+  }
+  .slick-track {
+    display: flex !important;
+    gap: 32px;
+    text-wrap: auto;
+  }
+  .post_wrapper {
+    grid-template-columns: 1fr !important;
+  }
+  .widget {
+    flex-basis: auto;
+    flex-shrink: 0;
+    flex-grow: 0;
+  }
+  .slick-dots {
+    display: flex !important;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+  .slick-dots li {
+    list-style: none;
+  }
+  .slick-dots li button {
+    content-visibility: hidden;
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .slick-dots li.slick-active button {
+    background-color: var(--buttons-primary-button-background-color-primary);
+  }
+}
+@media (min-width: 1024px) {
+  .horizontal_slider {
+    .slick-arrow {
+      height: 60px;
+      width: 60px;
+    }
+    .widget {
+      width: calc(33.333333% - 21.5px) !important;
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+            <abtest name="Primary" query-param="component" query-value="1" id="5260a113-5f5d-4488-bd74-c27a5fe85224" data-rm-collapsed="true" data-rm-current-child-index="1" data-rm-created-by="27385441" data-rm-created-on="Tue Jan 20 2026 00:36:44 GMT+0100 (West Africa Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <div class="horizontal_slider">
+                  <button class="nav prev" aria-label="Previous slide">‹</button>
+                  <slot name="Content"/>
+                  <!-- Navigation -->
+                  <!-- <button class="arrow prev">&lt;</button>
+  <button class="arrow next">&gt;</button> -->
+                  <button class="nav next" aria-label="Next slide">›</button>
+                  <!-- Pagination -->
+                  <div class="pagination"/>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const slider = document.querySelector('.horizontal_slider');
+const track = slider.querySelector('.post_wrapper');
+const slides = Array.from(slider.querySelectorAll('.widget'));
+const prevBtn = slider.querySelector('.prev');
+const nextBtn = slider.querySelector('.next');
+const pagination = slider.querySelector('.pagination');
+const sliderConfig = {
+  desktop: 3,
+  tablet: 2,
+  mobile: 1,
+};
+
+let slidesPerView = 1;
+let currentPage = 0;
+let totalPages = 0;
+let startX = 0;
+let isDragging = false;
+
+// Responsive slidesPerView
+function getSlidesPerView() {
+  const w = window.innerWidth;
+  if (w >= 1024) return sliderConfig.desktop;
+  if (w >= 768) return sliderConfig.tablet;
+  return sliderConfig.mobile;
+}
+
+// Setup layout
+function setup() {
+  slidesPerView = getSlidesPerView();
+
+  const gap = parseFloat(getComputedStyle(track).gap || 0);
+
+  const containerWidth = slider.offsetWidth;
+  const totalGapWidth = gap * (slidesPerView - 1);
+  const slideWidthPx = (containerWidth - totalGapWidth) / slidesPerView;
+
+  slides.forEach((slide) => {
+    slide.style.width = `${slideWidthPx}px`;
+  });
+
+  totalPages = Math.ceil(slides.length / slidesPerView);
+  currentPage = Math.min(currentPage, totalPages - 1);
+
+  buildPagination();
+  update();
+}
+
+// Update transform
+// function update() {
+//   const translateX = -(currentPage * 100);
+//   track.style.transform = `translateX(${translateX}%)`;
+
+//   pagination.querySelectorAll('button').forEach((btn, i) => {
+//     btn.classList.toggle('active', i === currentPage);
+//   });
+// }
+
+// function update() {
+//   const offset = currentPage * (slides[0].offsetWidth + parseFloat(getComputedStyle(track).gap));
+
+//   track.style.transform = `translateX(-${offset}px)`;
+
+//   pagination.querySelectorAll('button').forEach((btn, i) => {
+//     btn.classList.toggle('active', i === currentPage);
+//   });
+// }
+
+function update() {
+  const gap = parseFloat(getComputedStyle(track).gap) || 0;
+  const slideWidth = slides[0].offsetWidth;
+  const viewportWidth = slider.offsetWidth;
+
+  let offset =
+    currentPage * (slideWidth + gap) * slidesPerView;
+
+  const maxOffset =
+    track.scrollWidth - viewportWidth;
+
+  offset = Math.min(offset, maxOffset);
+
+  track.style.transform = `translateX(-${offset}px)`;
+
+  pagination.querySelectorAll("button").forEach((btn, i) => {
+    btn.classList.toggle("active", i === currentPage);
+  });
+}
+
+
+// Pagination
+function buildPagination() {
+  pagination.innerHTML = '';
+  for (let i = 0; i < totalPages; i++) {
+    const btn = document.createElement('button');
+    btn.textContent = i + 1;
+    btn.addEventListener('click', () => {
+      currentPage = i;
+      update();
+    });
+    pagination.appendChild(btn);
+  }
+}
+
+// Navigation
+prevBtn.addEventListener('click', () => {
+  currentPage = Math.max(0, currentPage - 1);
+  update();
+});
+
+nextBtn.addEventListener('click', () => {
+  currentPage = Math.min(totalPages - 1, currentPage + 1);
+  update();
+});
+
+// Swipe support
+track.addEventListener('pointerdown', (e) => {
+  startX = e.clientX;
+  isDragging = true;
+  track.style.transition = 'none';
+});
+
+track.addEventListener('pointermove', (e) => {
+  if (!isDragging) return;
+  const diff = e.clientX - startX;
+  track.style.transform = `translateX(${-(currentPage * 100) + (diff / slider.offsetWidth) * 100}%)`;
+});
+
+track.addEventListener('pointerup', (e) => {
+  isDragging = false;
+  track.style.transition = '';
+
+  const diff = e.clientX - startX;
+  if (diff > 50) currentPage = Math.max(0, currentPage - 1);
+  if (diff < -50) currentPage = Math.min(totalPages - 1, currentPage + 1);
+
+  update();
+});
+
+track.addEventListener('pointerleave', () => {
+  if (isDragging) {
+    isDragging = false;
+    update();
+  }
+});
+
+// Resize handling
+window.addEventListener('resize', setup);
+
+// Init
+setup();
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.horizontal_slider {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin: auto;
+  /*
+   * {
+    box-sizing: border-box;
+  }
+  .post_wrapper,
+  slides {
+    display: flex;
+    transition: transform 0.35s ease-in-out;
+  }
+  .slide,
+  widget {
+    min-width: 100%;
+    padding: 30px;
+    text-align: center;
+    background: #ddd;
+    font-size: 1.8rem;
+  }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+  .prev {
+    left: 10px;
+  }
+  .next {
+    right: 10px;
+  }
+  .pagination {
+    text-align: center;
+    margin-top: 15px;
+  }
+  .pagination .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    background: #888;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .pagination .dot.active {
+    background: #333;
+  } */
+  /*  */
+  /*  */
+  /*  */
+  .viewport {
+    overflow: hidden;
+  }
+  .track,
+  .post_wrapper {
+    display: flex;
+    transition: transform 0.35s ease;
+    will-change: transform;
+    /* gap: 0; */
+  }
+  .widget,
+  .slide {
+    flex: 0 0 auto;
+    padding: 20px;
+    /* background: #eee; */
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 0;
+  }
+  .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .prev {
+    left: 8px;
+  }
+  .next {
+    right: 8px;
+  }
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .pagination button {
+    border: none;
+    background: #ccc;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .pagination button.active {
+    background: #333;
+    color: #fff;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+            <abtest name="Untitled Test" query-param="component" query-value="3" id="14ff2780-3c04-4fd5-8aea-2eef57bcaa9f" data-rm-collapsed="true" data-rm-current-child-index="1" data-rm-created-by="27385441" data-rm-created-on="Mon Jan 19 2026 23:13:53 GMT+0100 (West Africa Standard Time)" data-rm-show="true" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="Mon, 19 Jan 2026 22:13:49 GMT">
+              <component_file type="html" skl_unwrap="true">
+                <div class="horizontal_slider">
+                  <button class="nav prev" aria-label="Previous slide">‹</button>
+                  <slot name="Content"/>
+                  <!-- Navigation -->
+                  <!-- <button class="arrow prev">&lt;</button>
+  <button class="arrow next">&gt;</button> -->
+                  <button class="nav next" aria-label="Next slide">›</button>
+                  <!-- Pagination -->
+                  <div class="pagination"/>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const slider = document.querySelector('.horizontal_slider');
+const track = slider.querySelector('.post_wrapper');
+const slides = Array.from(slider.querySelectorAll('.widget'));
+const prevBtn = slider.querySelector('.prev');
+const nextBtn = slider.querySelector('.next');
+const pagination = slider.querySelector('.pagination');
+const sliderConfig = {
+  desktop: 3,
+  tablet: 2,
+  mobile: 1,
+};
+
+let slidesPerView = 1;
+let currentPage = 0;
+let totalPages = 0;
+let startX = 0;
+let isDragging = false;
+
+// Responsive slidesPerView
+function getSlidesPerView() {
+  const w = window.innerWidth;
+  if (w >= 1024) return sliderConfig.desktop;
+  if (w >= 768) return sliderConfig.tablet;
+  return sliderConfig.mobile;
+}
+
+// Setup layout
+function setup() {
+  slidesPerView = getSlidesPerView();
+  const slideWidth = 100 / slidesPerView;
+
+  //   const gap = parseFloat(
+  //   getComputedStyle(track).gap || 0
+  // );
+
+  slides.forEach((slide) => {
+    // slide.style.width = `calc(${slideWidth}% - 30px)`;
+    slide.style.width = `calc(${slideWidth}%)`;
+  });
+
+  totalPages = Math.ceil(slides.length / slidesPerView);
+  currentPage = Math.min(currentPage, totalPages - 1);
+
+  buildPagination();
+  update();
+}
+
+// Update transform
+// function update() {
+//   const translateX = -(currentPage * 100);
+//   track.style.transform = `translateX(${translateX}%)`;
+
+//   pagination.querySelectorAll('button').forEach((btn, i) => {
+//     btn.classList.toggle('active', i === currentPage);
+//   });
+// }
+
+function update() {
+  const offset =
+    currentPage *
+    (slides[0].offsetWidth + parseFloat(getComputedStyle(track).gap));
+
+  track.style.transform = `translateX(-${offset}px)`;
+
+  pagination.querySelectorAll("button").forEach((btn, i) => {
+    btn.classList.toggle("active", i === currentPage);
+  });
+}
+
+
+// Pagination
+function buildPagination() {
+  pagination.innerHTML = '';
+  for (let i = 0; i < totalPages; i++) {
+    const btn = document.createElement('button');
+    btn.textContent = i + 1;
+    btn.addEventListener('click', () => {
+      currentPage = i;
+      update();
+    });
+    pagination.appendChild(btn);
+  }
+}
+
+// Navigation
+prevBtn.addEventListener('click', () => {
+  currentPage = Math.max(0, currentPage - 1);
+  update();
+});
+
+nextBtn.addEventListener('click', () => {
+  currentPage = Math.min(totalPages - 1, currentPage + 1);
+  update();
+});
+
+// Swipe support
+track.addEventListener('pointerdown', (e) => {
+  startX = e.clientX;
+  isDragging = true;
+  track.style.transition = 'none';
+});
+
+track.addEventListener('pointermove', (e) => {
+  if (!isDragging) return;
+  const diff = e.clientX - startX;
+  track.style.transform = `translateX(${-(currentPage * 100) + (diff / slider.offsetWidth) * 100}%)`;
+});
+
+track.addEventListener('pointerup', (e) => {
+  isDragging = false;
+  track.style.transition = '';
+
+  const diff = e.clientX - startX;
+  if (diff > 50) currentPage = Math.max(0, currentPage - 1);
+  if (diff < -50) currentPage = Math.min(totalPages - 1, currentPage + 1);
+
+  update();
+});
+
+track.addEventListener('pointerleave', () => {
+  if (isDragging) {
+    isDragging = false;
+    update();
+  }
+});
+
+// Resize handling
+window.addEventListener('resize', setup);
+
+// Init
+setup();
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.horizontal_slider {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin: auto;
+  /*
+   * {
+    box-sizing: border-box;
+  }
+  .post_wrapper,
+  slides {
+    display: flex;
+    transition: transform 0.35s ease-in-out;
+  }
+  .slide,
+  widget {
+    min-width: 100%;
+    padding: 30px;
+    text-align: center;
+    background: #ddd;
+    font-size: 1.8rem;
+  }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+  .prev {
+    left: 10px;
+  }
+  .next {
+    right: 10px;
+  }
+  .pagination {
+    text-align: center;
+    margin-top: 15px;
+  }
+  .pagination .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    background: #888;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .pagination .dot.active {
+    background: #333;
+  } */
+  /*  */
+  /*  */
+  /*  */
+  .viewport {
+    overflow: hidden;
+  }
+  .track,
+  .post_wrapper {
+    display: flex;
+    transition: transform 0.35s ease;
+    will-change: transform;
+    gap: 0;
+  }
+  .widget,
+  .slide {
+    flex: 0 0 auto;
+    padding: 20px;
+    /* background: #eee; */
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.2rem;
+  }
+  .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .prev {
+    left: 8px;
+  }
+  .next {
+    right: 8px;
+  }
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .pagination button {
+    border: none;
+    background: #ccc;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .pagination button.active {
+    background: #333;
+    color: #fff;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

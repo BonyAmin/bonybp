@@ -1,0 +1,319 @@
+<blocks data-rm-mode="select" data-rm-device-mode="desktop">
+  <block name="Post">
+    <abtests>
+      <abtest name="Version 3" query-param="v" query-value="3" data-rm-created-by="27443231" data-rm-created-on="Wed Jul 29 2026 13:48:51 GMT+0600 (Bangladesh Standard Time)" id="04f9ecd0-42a8-4acb-af18-9ac124fd391c" data-rm-abtest-source="empty:5" data-rm-abtest-source-modified-date="Tue, 23 Dec 2025 12:47:48 GMT" data-variant-id="1">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_with_sidebar_component" skin="default" vertical_spacing="sm" show_mobile_sidebar="false">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="" show_breadcrumbs="true"/>
+                    <create_element type="vertical_card" skin="default" posts="current_post" summary_size="paragraph-medium" image_position="headline-top" summary_position="top" show_author="false" show_subheadline="true" headline_size="headline-extra-large" show_section="false" vertical_spacing="sm" headline_tag="h1" play_video="true"/>
+                    <create_element type="author_popup" skin="default" post="current_post"/>
+                    <div class="columns">
+                      <create_element type="post_social_share" skin="default" share_facebook="true" share_twitter="true" post="current_post" share_email="true" share_copy_link="true" share_reddit="true"/>
+                      <div class="column-post">
+                        <create_element type="post_body" skin="outlined" post="current_post" show_newsletter="true" show_recirculation="true" share_position="show-share share-left">
+                          <slot_content name="inline_break_1">
+                            <create_element type="recirculation_element" skin="outlined" title="Go Deeper" ai_label="AI Powered" posts="recirculation_posts"/>
+                          </slot_content>
+                          <slot_content name="inline_break_2">
+                            <create_element type="newsletter" skin="default"/>
+                          </slot_content>
+                          <slot_content name="inline_break_repeating">
+                            <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size=""/>
+                          </slot_content>
+                        </create_element>
+                        <create_element type="post_tags_and_sections" skin="outlined" show_tags="true" post="current_post" show_sections="false"/>
+                      </div>
+                    </div>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="heading" skin="default" headline="The Latest" headline_tag="h2"/>
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar" posts="featured_post_sidebar" subheadline_size=""/>
+                    <create_element type="AdWrapper" skin="Default" ad_size="full_rightside" ad_unit="sidebar" ad_provider="rm" is_sticky="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="module_component" skin="default" width="full_width" custom_class="top-5-module">
+                  <slot_content name="main">
+                    <create_element type="aside_5" skin="outlined" top_5_posts="top_5_posts"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_size="full_width" ad_unit="infinite" ad_provider="rm" is_sticky="false"/>
+                <create_element type="module_with_sidebar_component" skin="default" show_mobile_sidebar="false">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="More for you"/>
+                    <create_element type="vertical_card" skin="default" posts="popular_posts_1" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false"/>
+                    <create_element type="module_component" skin="default" custom_class="most_popular_mobile">
+                      <slot_content name="main">
+                        <create_element type="heading" skin="default" headline="Most Popular"/>
+                        <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar" posts="popular_posts_mobile" subheadline_size=""/>
+                        <create_element type="AdWrapper" skin="Default" ad_size="full_rightside" ad_unit="sidebar" ad_provider="rm" is_sticky="false"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="vertical_card" skin="default" posts="popular_posts_2" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false"/>
+                    <create_element type="module_component" skin="default" custom_class="most_popular_mobile">
+                      <slot_content name="main">
+                        <create_element type="newsletter" skin="default"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_size="" ad_unit="infinite" ad_provider="rm" is_sticky="false"/>
+                    <create_element type="vertical_card" skin="default" posts="popular_posts_3" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false" show_subheadline="false"/>
+                    <create_element type="load_more" skin="outlined" trigger="button" label="LOAD MORE">
+                      <slot_content name="content">
+                        <create_element type="AdWrapper" skin="Default" ad_size="" ad_unit="infinite" ad_provider="rm" is_sticky="false"/>
+                        <create_element type="vertical_card" skin="default" posts="popular_posts_4" summary_size="paragraph-medium" image_position="headline-top" show_share_icons="true" summary_position="bottom" show_section="false" show_subheadline="false"/>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="heading" skin="default" headline="Most Popular"/>
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar" posts="popular_posts_desktop" subheadline_size=""/>
+                    <create_element type="AdWrapper" skin="Default" ad_size="full_rightside" ad_unit="sidebar" ad_provider="rm" is_sticky="false"/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+            <current_post use_tag_image_for_lead_media="true" layout_all_headline_tag="h1" layout_all_subheadline_tag="h2" layout_custom_field_pdf="bottom" all_element_order="custom_field_pdf"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Current post" rm-fetch-limit="1" include_authors_extended_data="true">
+              <fetch limit="1" resource="compat_current_post" as="temporary_source" source="filtered"/>
+              <let name="current_post" value="temporary_source" data-rm-post-count="1"/>
+            </data_source>
+            <data_source data-rm-friendly-name="Featured posts " rm-fetch-limit="3">
+              <fetch limit="3" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+            </data_source>
+            <data_source data-rm-friendly-name="Popular posts " rm-fetch-limit="6">
+              <fetch limit="6" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial" from_regular_sections="{{page.section.full_url}}"/>
+              <let name="popular_posts_1" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="popular_posts_2" value="temporary_source[1]" data-rm-post-count="1"/>
+              <let name="popular_posts_3" value="temporary_source|slice:2:4" data-rm-post-count="2"/>
+              <let name="popular_posts_4" value="temporary_source|slice:4:6" data-rm-post-count="2"/>
+            </data_source>
+            <choose>
+              <when model="{&quot;and&quot;:[{&quot;is_desktop&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(is_desktop)">
+                <data_source rm-fetch-limit="5" data-rm-friendly-name="Popular posts desktop">
+                  <fetch limit="5" resource="compat_posts" as="temporary_source_7" source="filtered" order="page-views" order_period="7d" from_regular_sections_other_than="editorial"/>
+                  <let name="popular_posts_desktop" value="temporary_source_7|slice:0:5" data-rm-post-count="5"/>
+                </data_source>
+              </when>
+              <otherwise>
+                <data_source data-rm-friendly-name="Popular posts mobile" rm-fetch-limit="5">
+                  <fetch limit="5" resource="compat_posts" as="temporary_source_7" source="filtered" from_regular_sections_other_than="editorial" order="page-views" order_period="{{global_settings.long_order_period}}"/>
+                  <let name="popular_posts_mobile" value="temporary_source_7|slice:0:5" data-rm-post-count="5"/>
+                </data_source>
+              </otherwise>
+            </choose>
+            <data_source data-rm-friendly-name="Top-5-posts" rm-fetch-limit="5">
+              <fetch limit="5" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial" order_period="lifetime" source_id="top-5-posts" allow_duplicates="true"/>
+              <let name="top_5_posts" value="temporary_source|slice:0:5" data-rm-post-count="5"/>
+            </data_source>
+            <choose>
+              <when test="(global_settings.is_ai_enabled)">
+                <data_source rm-fetch-limit="2">
+                  <fetch limit="2" resource="compat_posts" as="temporary_source" source="filtered" ai-engine="open-ai" ai-embeddings-version="2" ai-prompt="!select-related-posts({{page.post.id}})" order="newest" ai-collection="posts-collection"/>
+                  <let name="recirculation_posts" value="temporary_source|slice:0:2" data-rm-post-count="2"/>
+                </data_source>
+              </when>
+              <otherwise>
+                <data_source rm-fetch-limit="2">
+                  <fetch limit="2" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="{{page.section.full_url}} " from_regular_sections_other_than="editorial"/>
+                  <let name="recirculation_posts" value="temporary_source|slice:0:2" data-rm-post-count="2"/>
+                </data_source>
+              </otherwise>
+            </choose>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="normal" data-rm-friendly-name="Instagram"><![CDATA[ REBELMOUSE_STDLIB.createElementChangeListener(".rm-embed-instagram", function(embed){
+	let div = document.createElement("div");
+	div.classList.add("embed_blur_overflow");
+  	div.innerHTML = "<p>EXPAND</p>";
+  	div.addEventListener("click", function() {
+      div.closest(".rm-embed-instagram").style.height = "auto";
+      div.closest(".embed_blur_overflow").style.display = "none";
+    });
+	embed.append(div);
+})]]></javascript>
+            <javascript priority="active" data-rm-friendly-name="Outstream player, div inserted in ad js"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.aside-outstream',(item)=>{
+var outstream=document.createElement('script');
+outstream.src='https://tg1.aniview.com/api/adserver/spt?AV_TAGID=664b4ede1711da1eb80a44d5&AV_PUBLISHERID=65d6d941b0221db749026097';
+outstream.id='AV664b4ede1711da1eb80a44d5';
+outstream.type='text/javascript';
+outstream.async=true;
+item.append(outstream);
+})]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles data-rm-friendly-name="Post Page CSS"><![CDATA[.columns {
+  display: flex;
+}
+.column-post {
+  width: 620px;
+  margin: auto;
+}
+.post_headline {
+  margin-top: 0 !important;
+}
+.post-author-list {
+  padding: 8px 0;
+}
+@media (min-width: 768px) {
+  .most_popular_mobile {
+    display: none !important;
+  }
+}
+@media (max-width: 1023px) {
+  .sticky-share .widget .widget__shares {
+    display: none;
+  }
+  .post-page-container .sidebar {
+    order: 2;
+  }
+  .post-page-container .aside-below-post {
+    order: 1;
+    width: 100vw !important;
+    margin-left: var(--splash-post-mobile-adjustment-margin);
+    margin-right: var(--splash-post-mobile-adjustment-margin);
+  }
+}
+@media (max-width: 767px) {
+  .post_article {
+    display: grid;
+  }
+  .post_lead_media {
+    order: 2;
+  }
+  .recirculation-item .post_lead_media {
+    order: unset;
+  }
+  .vertical_teaser .post_lead_media {
+    width: 100vw !important;
+    margin-left: calc(-50vw + 50%) !important;
+    margin-right: calc(-50vw + 50%) !important;
+    max-width: unset !important;
+  }
+  .columns {
+    display: flex;
+    flex-direction: column;
+  }
+  .main-column > .newsletter {
+    width: 100vw !important;
+    margin-left: var(--splash-post-mobile-adjustment-margin);
+    margin-right: var(--splash-post-mobile-adjustment-margin);
+  }
+  .column-post {
+    width: unset;
+  }
+  .current_post {
+    width: unset !important;
+  }
+  .recirculation-image {
+    object-fit: cover;
+  }
+  .post_body-container {
+    min-width: 0;
+  }
+  .sidebar_column,
+  .most_popular_mobile {
+    .post_lead_media {
+      order: unset;
+    }
+  }
+}
+/*
+.post-image-author .widget .widget__subheadline {
+  margin: 0 0 16px;
+}
+.container_with_sidebar .widget__subheadline {
+  display: block !important;
+}
+@media (min-width: 1024px) {
+  .post-with-sticky-share {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    grid-gap: 16px;
+  }
+  .sticky-share {
+    order: -1;
+  }
+  .sticky-share .posts-custom {
+    order: -1;
+    position: sticky;
+    top: 70px;
+    width: 60px;
+  }
+  .sticky-share .widget {
+    border: 0;
+  }
+  .sticky-share .widget .widget__body {
+    padding: 0;
+  }
+  .sticky-share .widget .widget__shares::before {
+    width: 100%;
+    text-align: center;
+    margin: 30px 0 8px;
+  }
+  .sticky-share .widget .widget__shares {
+    justify-content: center;
+    display: grid;
+    grid-gap: 8px;
+    margin: auto;
+  }
+  .sticky-share .widget .widget__shares a,
+  .sticky-share .widget .widget__shares .share {
+    margin: auto;
+  }
+  .sticky-share .widget .widget__shares a + a,
+  .sticky-share .widget .widget__shares .share + .share {
+    margin: auto;
+  }
+}
+@media (max-width: 1023px) {
+  .sticky-share .widget .widget__shares {
+    display: none;
+  }
+  .post-page-container .sidebar {
+    order: 2;
+  }
+  .post-page-container .aside-below-post {
+    order: 1;
+    width: 100vw !important;
+    margin-left: var(--splash-post-mobile-adjustment-margin);
+    margin-right: var(--splash-post-mobile-adjustment-margin);
+  }
+}
+@media (max-width: 767px) {
+  .main-column > .newsletter {
+    width: 100vw !important;
+    margin-left: var(--splash-post-mobile-adjustment-margin);
+    margin-right: var(--splash-post-mobile-adjustment-margin);
+  }
+}
+*/
+]]></styles>
+            <if test="(getparams.ads == 'incontent')" data-test-structured="{&#10;  &quot;left&quot;: &quot;(getparams.ads&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;'incontent')&quot;&#10;}">
+              <styles><![CDATA[@media (min-width: 1200px) {
+  .body .placeholder-a-block {
+    margin-left: -54px;
+    margin-right: -54px;
+  }
+}
+]]></styles>
+            </if>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

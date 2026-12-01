@@ -1,0 +1,94 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Google_Map_Embed" type="components_2" path="/Social/" previewUrl="https://assets.rbl.ms/66892779/origin.png">
+    <rm_component removable="false" type="Google Map Embed">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition name="location" friendly_name="Location" type="string" description="Defines the location displayed on the map. Supports place names, addresses, and geographic coordinates." default_value="new york"/>
+          <prop_definition type="int" name="zoom_lvl" friendly_name="Zoom" description="Controls the map zoom level. Higher values display a closer view of the selected location. Accepted values range from 0 to 100." default_value="50">
+            <numeric_stepper removable="false" step="1" min="0" max="100"/>
+            <preview_data value="75"/>
+          </prop_definition>
+          <prop_definition type="int" name="corner_radius" friendly_name="Radius" description="Controls the roundness of the map corners. Higher values create a more rounded appearance. Accepted values range from 0 to 100." default_value="0">
+            <numeric_stepper removable="false" step="1" min="0" max="100"/>
+            <preview_data value="50"/>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Google Map Embed">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="7bbc81a2-e12e-4785-88de-6af141b17de9" data-rm-collapsed="false" data-rm-current-child-index="2" data-rm-created-by="27442573" data-rm-created-on="Fri May 08 2026 17:36:37 GMT+0400 (GMT+04:00)">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.location">
+                  <div id="error-msg" class="error hidden"/>
+                  <div class="map__wrapper">
+                    <iframe id="map-embed" data-location="{{props.location}}" data-zoom="{{props.zoom_lvl}}" data-radius="{{props.corner_radius}}" width="100%" height="100%" style="border:none;display:block;width:100%;height:100%;" allowfullscreen="true" loading="lazy" referrerpolicy="no-referrer-when-downgrade"/>
+                  </div>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[// Maps a 0-100 user value to Google Maps zoom (1-18)
+function toGoogleZoom(value) {
+  var n = parseInt(value, 10);
+  if (isNaN(n)) return 12;
+  var clamped = Math.max(0, Math.min(100, n));
+  return Math.round(1 + (clamped / 100) * 17);
+}
+
+// Clamps corner-radius to 0-100px
+function toRadius(value) {
+  var n = parseInt(value, 10);
+  if (isNaN(n)) return 0;
+  return Math.max(0, Math.min(100, n));
+}
+
+var iframe   = document.getElementById('map-embed');
+var errorMsg = document.getElementById('error-msg');
+
+if (iframe) {
+  var location = (iframe.getAttribute('data-location') || '').trim();
+
+  if (!location) {
+    errorMsg.textContent = 'No location provided.';
+    errorMsg.classList.remove('hidden');
+    iframe.parentElement.style.display = 'none';
+  } else {
+    var zoom   = toGoogleZoom(iframe.getAttribute('data-zoom'));
+    var radius = toRadius(iframe.getAttribute('data-radius'));
+
+    iframe.src =
+      'https://maps.google.com/maps?q=' + encodeURIComponent(location) +
+      '&z=' + zoom +
+      '&output=embed';
+
+    if (radius > 0) {
+      iframe.style.borderRadius = radius + 'px';
+      iframe.parentElement.style.borderRadius = radius + 'px';
+    }
+  }
+}]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.map__wrapper {
+  height: clamp(300px, 56vw, 500px);
+  max-width: 100%;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+.hidden {
+  display: none;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

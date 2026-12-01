@@ -1,0 +1,462 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Grid" type="components_2" path="/Layout/" previewUrl="https://assets.rbl.ms/67079873/origin.png">
+    <rm_component removable="false" type="Grid">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition type="string" name="layout" friendly_name="Column Count" description="Choose the grid layout pattern — from single column to multi-row arrangements (2×2, 3×3). Desktop uses 12 columns, mobile adapts to 4 columns automatically." default_value="grid-1">
+            <dropdown removable="false">
+              <dropdown_item caption="1" value="grid-1"/>
+              <dropdown_item caption="2" value="grid-2"/>
+              <dropdown_item caption="3" value="grid-3"/>
+              <dropdown_item caption="4" value="grid-4"/>
+              <dropdown_item caption="Main + Sidebar" value="grid-8-4"/>
+              <dropdown_item caption="Main ( Wide ) + Sidebar" value="grid-9-3"/>
+              <dropdown_item caption="Sidebar + Main" value="grid-4-8"/>
+            </dropdown>
+            <preview_data value="grid-2"/>
+          </prop_definition>
+          <prop_definition type="string" name="spacing" friendly_name="Spacing" description="Controls the spacing around the content inside the grid. Use Default for balanced padding, Hero for large immersive sections, or None for edge-to-edge layouts." default_value="has-padding">
+            <dropdown removable="false">
+              <dropdown_item caption="Default" value="has-padding"/>
+              <dropdown_item caption="Hero" value="full-bleed hero-80vh"/>
+              <dropdown_item caption="None" value="no-padding"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="color_scheme" friendly_name="Color Scheme" description="The color scheme for the grid" default_value="default">
+            <dropdown removable="false">
+              <dropdown_item caption="Lightest" value="lightest"/>
+              <dropdown_item caption="Lighter" value="lighter"/>
+              <dropdown_item caption="Darker" value="darker"/>
+              <dropdown_item caption="Darkest" value="darkest"/>
+              <dropdown_item caption="Default" value="default"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="alignment" friendly_name="Layout" description="Controls how the grid aligns within the page. Centered keeps content inside a contained width, while Full Bleed stretches content across the entire screen." default_value="center-content">
+            <dropdown removable="false">
+              <dropdown_item caption="Centered" value="center-content"/>
+              <dropdown_item caption="Full Bleed" value="full-bleed"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="bg" friendly_name="Background Mode" description="Controls how the background is displayed. Transparent allows underlying content to show through, while centered contains the background to the width of the content  and full bleed contains the background to the full width of the grid." default_value="bg-full-bleed">
+            <dropdown removable="false">
+              <dropdown_item caption="Transparent" value="bg-transparent"/>
+              <dropdown_item caption="Centered" value="bg-center"/>
+              <dropdown_item caption="Full Bleed" value="bg-full-bleed"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="bg_image" friendly_name="Background Image" description="Add an image behind your content. The image fills the entire area. Perfect for hero sections.">
+            <cropped_image_url removable="false"/>
+          </prop_definition>
+          <prop_definition type="string" name="load_stragegy" friendly_name="Load Stragegy" default_value="none" description="Choose how content should appear on the page.">
+            <dropdown removable="false">
+              <dropdown_item caption="Immediate" value="none"/>
+              <dropdown_item caption="Lazyload" value="lazyload"/>
+              <dropdown_item caption="Load More" value="load_more"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="lazyload_trigger" friendly_name="Lazyload Trigger" description="Select the event that triggers the rendering of the lazy loaded content of this component." default_value="page_load">
+            <dropdown removable="false">
+              <dropdown_item caption="Entering Screen" value="scroll"/>
+              <dropdown_item caption="Page Load" value="page_load"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="load_more_trigger" friendly_name="Load More Trigger" description="The type of element that triggers the load more" default_value="button">
+            <dropdown removable="false">
+              <dropdown_item caption="Button" value="button"/>
+              <dropdown_item caption="Entering Screen" value="scroll"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="grid_id" friendly_name="Grid ID" description="Sets a unique HTML id for this element so it can be targeted by links, scripts, or styles."/>
+          <prop_definition type="string" name="custom_class" friendly_name="Custom Class" description=" Add your own class name(s) here to change how this element looks or behaves using custom styles. Enter one name or multiple names separated by spaces."/>
+          <prop_definition type="boolean" name="darken_bg" friendly_name="Background Overlay" description="Darken the background image"/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition type="component" grid_placement="1, 1, 6, 1" name="children" label="Children" max_children="100" allowed_components="CTA_Card,Facebook_Embed,Google_Map_Embed,Instagram_Embed,Image,Profile_Card,X_Embed,Review_Card,Zigzag_Card,Text_Card,Grid,Button,Disclaimer_Card,Carousel_Slider,Section_Heading,Quote_Card,Vimeo_Embed,YouTube_Embed,Text_Block">
+            <preview_data>
+              <slot_content>
+     <create_element type="Image"/>
+    </slot_content>
+            </preview_data>
+          </slot_definition>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Grid">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="a5a4eeeb-8797-40e7-994e-cbcc00583005" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="24805030" data-rm-created-on="2026-07-01T14:34:34.712Z">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div id="{{props.element_id if props.element_id else ''}}" class="grid-container {{props.bg  if (props.bg != 'bg-center') else ''}}  {{props.color_scheme  if (props.bg != 'bg-center') else ''}}" style="background-image: {{'linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),' if props.darken_bg and props.bg != 'bg-center' else ''}} url('{{props.bg_image if props.bg != 'bg-center' else ''}}');" data-background-image="{{'true' if (props.bg_image and props.bg != 'bg-center') else 'false'}}">
+                  <div class="grid {{props.layout}}  {{props.spacing}}  {{props.alignment}}   {{'lazyload' if (props.load_stragegy == 'lazyload') else ''}}   {{'load_more_wrapper' if props.load_stragegy == 'load_more' else ''}} {{props.custom_class}}  {{props.bg  if (props.bg == 'bg-center') else ''}}  {{props.color_scheme  if (props.bg == 'bg-center') else ''}}" data-vertical-align="{{props.vertical_align}}" data-horizontal-align="{{props.horizontal_align}}" style="background-image:  {{'linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),' if props.darken_bg and props.bg == 'bg-center' else ''}} url('{{props.bg_image if props.bg == 'bg-center' else ''}}');" data-background-image="{{'true' if (props.bg_image and props.bg == 'bg-center') else 'false'}}">
+                    <if condition="props.load_stragegy == 'lazyload' ">
+                      <!-- Lazyload start -->
+                      <slot name="children" loading="lazy"/>
+                      <span class="lazyload_anchor"/>
+                      <!-- Lazyload end-->
+                    </if>
+                    <elif condition="props.load_stragegy == 'load_more' ">
+                      <!-- Load more start -->
+                      <slot name="children"/>
+                      <div class="load_more_anchor">
+                        <if condition="props.load_more_trigger == 'button' ">
+                          <create_element type="Button" accessibility_title="Click this button to load more content">
+                            <slot_content name="text">
+              <span>Load More</span>
+              <!-- <slot name="button_label" data-rm-ld-id="rm490">
+            </slot> -->
+            </slot_content>
+                          </create_element>
+                        </if>
+                      </div>
+                      <!-- Load more end-->
+                    </elif>
+                    <else>
+                      <!-- Default content start -->
+                      <slot name="children"/>
+                      <!-- Default content end-->
+                    </else>
+                    <!-- <slot name="children" data-rm-ld-id="rm526" /> -->
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[if (props.load_stragegy == 'lazyload') {
+  // Lazyload start
+  const componentId = instance?.getAttribute('data-node-id');
+  if (componentId) {
+    function loadContent() {
+      window.REBELMOUSE_STDLIB?.components
+        ?.loadLazySlots(componentId)
+        .then((res) => {
+          const slot_content = instance.querySelector("[data-slot-name='children'] ");
+          if (slot_content) {
+            console.log('the response log -->', res);
+            slot_content.innerHTML = res?.children?.innerHTML;
+          }
+        })
+        .catch(console.error);
+    }
+
+    if (props.lazyload_trigger == 'scroll') {
+      window.REBELMOUSE_STDLIB.onElementInViewport({
+        selector: `div[data-node-id="${componentId}"] .lazyload_anchor`,
+        threshold: 500,
+        oneTime: true,
+        onIntersect: function (entry) {
+          console.log('lazyload triggered -->');
+          loadContent();
+        },
+      });
+    } else {
+      loadContent();
+    }
+  }
+  // Lazyload end
+} else if (props.load_stragegy == 'load_more') {
+  // Load more start
+  const componentId = instance?.getAttribute('data-node-id');
+  const parentComponent = instance?.parentNode;
+  let pageNumber = 2;
+  let lastPostid = [...instance.querySelectorAll('article')].at(-1)?.getAttribute('elid');
+  const excludedPostsids = [...instance.querySelectorAll('article')].map((article) => article.getAttribute('elid'));
+  // const excludedPostsids = [...document.querySelectorAll('article')].map((article) => article.getAttribute('elid'));
+
+  console.log(excludedPostsids);
+  function updateLoadMoreParams(res) {
+    pageNumber += 1;
+    lastPostid = [...instance.querySelectorAll('article')].at(-1)?.getAttribute('elid');
+    res?.querySelectorAll('article')?.forEach((article) => {
+      excludedPostsids.push(article.getAttribute('elid'));
+    });
+  }
+  if (componentId) {
+    function toggleLoader() {
+      instance.querySelector('.load_more_wrapper')?.classList.toggle('loading');
+    }
+
+    function hideLoadMoreBtn() {
+      instance.querySelector('.load_more_wrapper')?.classList.add('last_page');
+    }
+
+    async function loadMore() {
+      try {
+        toggleLoader();
+        const res = await window.REBELMOUSE_STDLIB.components.loadNextPage(
+          componentId,
+          pageNumber,
+          excludedPostsids.join(),
+          lastPostid,
+        );
+
+        toggleLoader();
+        if (!res.querySelector('article')) {
+          hideLoadMoreBtn();
+          return;
+        }
+
+        const slotContent = instance.querySelector("[data-slot-name='children']");
+
+        if (slotContent) {
+          const newContent = res.querySelector("[data-slot-name='children']");
+
+          if (newContent) {
+            slotContent.innerHTML += newContent.innerHTML;
+          }
+
+          updateLoadMoreParams(res);
+        }
+      } catch (error) {
+        toggleLoader();
+        hideLoadMoreBtn();
+        console.error(error);
+      }
+    }
+
+    if (props.load_more_trigger == 'button') {
+      instance.querySelector('.load_more_anchor').addEventListener('click', async function () {
+        await loadMore();
+      });
+    } else {
+      window.REBELMOUSE_STDLIB.onElementInViewport({
+        selector: `div[data-node-id="${componentId}"] .load_more_anchor`,
+        threshold: 200,
+        oneTime: true,
+        onIntersect: async function (entry) {
+          await loadMore();
+        },
+      });
+    }
+  }
+  // Load more end
+}
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Grid Component CSS */
+/* Base Grid Styles */
+.grid {
+  display: grid;
+  gap: var(--spacing-24);
+  max-width: 1440px;
+  padding-inline: var(--spacing-16);
+  padding-block: var(--spacing-16);
+  margin-inline: auto;
+  width: 100%;
+  box-sizing: border-box;
+  &.has-padding {
+    padding-inline: var(--spacing-16);
+    padding-block: var(--spacing-16);
+  }
+}
+/* Grid Template Columns - Mobile First (default) */
+.grid-1 {
+  grid-template-columns: 1fr;
+}
+.grid-2 {
+  grid-template-columns: 1fr;
+}
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+.grid-4 {
+  grid-template-columns: 1fr;
+}
+.grid-8-4 {
+  grid-template-columns: 1fr;
+}
+.grid-4-8 {
+  grid-template-columns: 1fr;
+}
+.grid-9-3 {
+  grid-template-columns: 1fr;
+}
+/* Full Bleed Grid */
+.full-bleed.grid {
+  width: 100vw;
+  margin-inline: calc(-50vw + 50%);
+  padding: 0;
+  max-width: 100vw;
+}
+/* Full Bleed Inner Grid */
+.full-bleed-inner.grid {
+  width: 100vw;
+  margin-inline: calc(-50vw + 50%);
+  padding-inline: var(--spacing-16);
+  max-width: 100vw;
+}
+/* Hero 80vh Grid */
+.hero-80vh.grid {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  position: relative;
+  max-width: 100vw;
+  align-content: center;
+}
+/* No Padding Grid */
+.grid.no-padding {
+  padding-block: 0;
+  padding-inline: 0;
+  /* gap: 0; */
+}
+/* Medium Screens (md) */
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-8-4 {
+    grid-template-columns: 2fr 1fr;
+  }
+  .grid-4-8 {
+    grid-template-columns: 1fr 2fr;
+  }
+  .grid-9-3 {
+    grid-template-columns: 3fr 1fr;
+  }
+  .full-bleed-inner.grid {
+    padding-inline: max(var(--spacing-40), calc((100vw - 1360px) / 2));
+  }
+}
+/* Large Screens (lg) */
+@media (min-width: 1024px) {
+  .grid {
+    gap: var(--spacing-32);
+    padding-inline: var(--spacing-32);
+    padding-block: var(--spacing-32);
+    &.has-padding {
+      padding-inline: var(--spacing-32);
+      padding-block: var(--spacing-32);
+    }
+  }
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.grid-container {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  &.bg-full-bleed {
+    background-size: cover;
+  }
+  &.bg-transparent {
+    background: transparent !important;
+    background-size: cover;
+    background-position: center;
+  }
+}
+.grid {
+  align-self: start;
+  justify-self: stretch;
+  &.bg-center {
+    background-size: cover;
+  }
+  &.center-content {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+  &[data-vertical-align="center"] > .rm-slot > .rm-component > div {
+    align-self: center;
+  }
+  &[data-vertical-align="start"] > .rm-slot > .rm-component > div {
+    align-self: start;
+  }
+  &[data-vertical-align="end"] > .rm-slot > .rm-component > div {
+    align-self: end;
+  }
+  &[data-vertical-align="stretch"] > .rm-slot > .rm-component > div {
+    align-self: stretch;
+  }
+  &[data-horizontal-align="center"] > .rm-slot > .rm-component > div {
+    justify-self: center;
+  }
+  &[data-horizontal-align="start"] > .rm-slot > .rm-component > div {
+    justify-self: start;
+  }
+  &[data-horizontal-align="end"] > .rm-slot > .rm-component > div {
+    justify-self: end;
+  }
+  &[data-horizontal-align="stretch"] > .rm-slot > .rm-component > div {
+    justify-self: stretch;
+  }
+  &.sticky-item {
+    position: sticky;
+    top: 90px;
+  }
+  &.sticky-wrapper {
+    height: 100%;
+    align-content: flex-start;
+  }
+  /* Grid Component CSS */
+  /* lazyload start */
+  &.lazyload {
+    .lazyload_anchor {
+      height: 0;
+      width: 0;
+    }
+  }
+  /* lazyload end */
+  /* Load more start */
+  &.load_more_wrapper {
+    /* display: contents; */
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    &:has(.carousel_slider) .load_more_anchor,
+    &:not(:has(article)) .load_more_anchor,
+    &.last_page .load_more_anchor div[role="button"],
+    &.loading .load_more_anchor div[role="button"] {
+      display: none;
+    }
+    &.loading .load_more_anchor {
+      width: 44px;
+      height: 44px;
+      margin: 42px auto 0;
+      border: 2px solid rgba(0, 0, 0, 0.2);
+      border-top-color: var(--colors-primary-accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    .load_more_anchor {
+      margin: 0 0 var(--spacing-32, 32px);
+    }
+    .load_more_anchor div[role="button"] {
+      max-width: 343px;
+      text-align: center;
+      gap: 0;
+      margin: 0 auto;
+      border-radius: var(--border-radius-12);
+      border: 2px solid var(--colors-primary-accent);
+      font-weight: 600;
+      box-sizing: border-box;
+    }
+  }
+  /* Load more end */
+}
+/* Large Screens (lg) */
+@media (min-width: 1024px) {
+  .load_more_anchor {
+    margin: 0 0 var(--spacing-52, 52px);
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

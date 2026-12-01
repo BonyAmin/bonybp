@@ -1,0 +1,83 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="post_tags_and_sections" type="components_2" path="/Post Elements/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="post" friendly_name="Post" type="data" datatype="post" description="Post object used to extract tags and sections."/>
+          <!-- Behavior -->
+          <prop_definition name="show_tags" friendly_name="Show tags" type="boolean" description="Display the post's tags as clickable links." default_value="false"/>
+          <prop_definition name="show_sections" friendly_name="Show sections" type="boolean" description="Display the post's sections as clickable links." default_value="false"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="post_tags_and_sections">
+          <abtests>
+            <abtest name="Untitled Test" query-param="component" query-value="3" id="ecd6851e-6211-421b-bb8f-45707a3da640" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27385441" data-rm-created-on="Tue Feb 03 2026 11:13:16 GMT+0100 (West Africa Standard Time)" data-rm-show="true" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="Tue, 03 Feb 2026 08:50:33 GMT">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.show_tags and props.post.tags_info and props.post.public_tags">
+                  <div class="card article-tags-wrapper">
+                    <p class="tags-title headline">TAGS:</p>
+                    <div class="tags">
+                      <for_each in="props.post.tags_info" item="tag">
+                        <if condition="tag.is_public">
+                          <a class="article-tags rm-stats-tracked" href="/tag/{{tag.slug}}">{{tag.title}}</a>
+                        </if>
+                      </for_each>
+                    </div>
+                  </div>
+                </if>
+                <if condition="props.post.section and props.post.section.isPublic">
+                  <div class="card article-tags-wrapper">
+                    <p class="tags-title headline">SECTIONS:</p>
+                    <div class="tags">
+                      <for_each in="props.post.sections_info" item="section">
+                        <if condition="section.visibility == 'LISTED' ">
+                          <a class="article-tags rm-stats-tracked" href="{{section.path}}">{{section.title}}</a>
+                        </if>
+                      </for_each>
+                    </div>
+                  </div>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[
+                  ]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[a.article-tags {
+  color: var(--article-tags-article-tag-text-color);
+}
+.article-tags-wrapper {
+  margin-top: var(--spacing-16);
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+}
+.article-tags-wrapper .tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 8px;
+}
+.tags-title {
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 125%; /* 15px */
+  text-transform: uppercase;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

@@ -1,0 +1,7 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Components" type="components">
+    <abtests>
+      <abtest id="f1f84930-2d73-4ec1-8e27-44e43b5dfbab" name="Primary" query-param="test" query-value="1"/>
+    </abtests>
+  </block>
+</blocks>

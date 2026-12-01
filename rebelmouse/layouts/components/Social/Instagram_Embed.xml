@@ -1,0 +1,259 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Instagram_Embed" type="components_2" path="/Social/" previewUrl="https://assets.rbl.ms/66892787/origin.png">
+    <rm_component removable="false" type="Instagram Embed">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition name="post_url" friendly_name="Post URL" type="string" description="URL of the Instagram post or reel to embed. Profile URLs are not supported." default_value="https://www.instagram.com/p/C9u3Nz8JO-8">
+            <preview_data value="https://www.instagram.com/reel/DXDAnwBj4vZ/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA=="/>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Instagram Embed">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="2d3fa281-3ad1-4c81-872e-8a837e09760c" data-rm-collapsed="false" data-rm-current-child-index="2" data-rm-created-by="27442573" data-rm-created-on="Fri Apr 24 2026 12:14:54 GMT+0400 (GMT+04:00)">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.post_url">
+                  <div class="ig__wrapper ig__wrapper--expand">
+                    <div class="ig__error error hidden"/>
+                    <blockquote class="ig__embed instagram-media" data-instgrm-permalink="{{props.post_url}}" data-instgrm-version="14" style="width:100%"/>
+                  </div>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const VALID_TYPES = ['p', 'reel', 'tv'];
+
+const INSTAGRAM_PREFIXES = [
+  'https://www.instagram.com/',
+  'http://www.instagram.com/',
+  'https://instagram.com/',
+  'http://instagram.com/',
+];
+
+function normalizeUrl(inputValue) {
+  const trimmed = inputValue.trim();
+
+  let path = null;
+  for (let i = 0; i < INSTAGRAM_PREFIXES.length; i++) {
+    if (trimmed.indexOf(INSTAGRAM_PREFIXES[i]) === 0) {
+      path = trimmed.slice(INSTAGRAM_PREFIXES[i].length);
+      break;
+    }
+  }
+  if (!path) return null;
+
+  let end = path.length;
+  const q = path.indexOf('?');
+  if (q !== -1) end = q;
+  const h = path.indexOf('#');
+  if (h !== -1 && h < end) end = h;
+  path = path.slice(0, end);
+
+  const segments = path.split('/');
+  const contentType = segments[0];
+  const shortcode = segments[1];
+
+  if (!contentType || !shortcode) return null;
+  if (VALID_TYPES.indexOf(contentType) === -1) return null;
+
+  return 'https://www.instagram.com/' + contentType + '/' + shortcode + '/';
+}
+
+function initWrapper(wrapper) {
+  const embedBlock = wrapper.querySelector('.ig__embed');
+  const errorMessage = wrapper.querySelector('.ig__error');
+
+  if (!embedBlock) return;
+
+  const rawUrl = embedBlock.getAttribute('data-instgrm-permalink');
+  const cleanUrl = normalizeUrl(rawUrl);
+
+  if (!cleanUrl) {
+    errorMessage.textContent = 'Invalid URL. Use an Instagram post (/p/), reel (/reel/) or IGTV (/tv/) URL.';
+    errorMessage.classList.remove('hidden');
+    return;
+  }
+
+  embedBlock.setAttribute('data-instgrm-permalink', cleanUrl);
+
+  if (window.instgrm) {
+    window.instgrm.Embeds.process();
+  } else {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.instagram.com/embed.js';
+    document.body.appendChild(s);
+  }
+}
+
+document.querySelectorAll('.ig__wrapper').forEach(initWrapper);
+
+// const VALID_TYPES = ['p', 'reel', 'tv'];
+
+// const INSTAGRAM_PREFIXES = [
+//   'https://www.instagram.com/',
+//   'http://www.instagram.com/',
+//   'https://instagram.com/',
+//   'http://instagram.com/',
+// ];
+
+// function normalizeUrl(inputValue) {
+//   const trimmed = inputValue.trim();
+
+//   let path = null;
+//   for (let i = 0; i < INSTAGRAM_PREFIXES.length; i++) {
+//     if (trimmed.indexOf(INSTAGRAM_PREFIXES[i]) === 0) {
+//       path = trimmed.slice(INSTAGRAM_PREFIXES[i].length);
+//       break;
+//     }
+//   }
+//   if (!path) return null;
+
+//   let end = path.length;
+//   const q = path.indexOf('?');
+//   if (q !== -1) end = q;
+//   const h = path.indexOf('#');
+//   if (h !== -1 && h < end) end = h;
+//   path = path.slice(0, end);
+
+//   const segments = path.split('/');
+//   const contentType = segments[0];
+//   const shortcode = segments[1];
+
+//   if (!contentType || !shortcode) return null;
+//   if (VALID_TYPES.indexOf(contentType) === -1) return null;
+
+//   return 'https://www.instagram.com/' + contentType + '/' + shortcode + '/';
+// }
+
+// function initWrapper(wrapper) {
+//   const embedBlock = wrapper.querySelector('.ig__embed');
+//   const errorMessage = wrapper.querySelector('.ig__error');
+//   const expand = wrapper.querySelector('.embed_blur_overflow');
+
+//   if (!embedBlock) return;
+
+//   const rawUrl = embedBlock.getAttribute('data-instgrm-permalink');
+//   const cleanUrl = normalizeUrl(rawUrl);
+
+//   if (!cleanUrl) {
+//     errorMessage.textContent = 'Invalid URL. Use an Instagram post (/p/), reel (/reel/) or IGTV (/tv/) URL.';
+//     errorMessage.classList.remove('hidden');
+//     return;
+//   }
+
+//   embedBlock.setAttribute('data-instgrm-permalink', cleanUrl);
+
+//   if (window.instgrm) {
+//     window.instgrm.Embeds.process();
+//   } else {
+//     var s = document.createElement('script');
+//     s.async = true;
+//     s.src = 'https://www.instagram.com/embed.js';
+//     document.body.appendChild(s);
+//   }
+
+//   if (expand) {
+//     expand.addEventListener('click', function () {
+//       expand.style.display = 'none';
+//       wrapper.classList.remove('ig__wrapper--expand');
+//     });
+//   }
+// }
+
+// document.querySelectorAll('.ig__wrapper').forEach(initWrapper);
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.ig__wrapper {
+  width: 100%;
+  /* max-width: 540px; */
+  /* scales with viewport width like aspect-ratio 4/5 would, but allows growth beyond it */
+  /* min-height: clamp(300px, 125vw, 675px); */
+  /* min-height: 500px; */
+  position: relative;
+}
+/* .embed_blur_overflow p,
+.ig__wrapper.ig__wrapper--expand:after {
+  font-size: 12px;
+  font-weight: bold;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  letter-spacing: 2px;
+  color: var(--basics-surface-link-color);
+} */
+/* .ig__wrapper.ig__wrapper--expand .embed_blur_overflow {
+  background: linear-gradient(180deg, rgba(139, 167, 32, 0) 0%, rgba(255, 255, 255, 1) 100%);
+  background: transparent;
+  content: "";
+  cursor: pointer;
+  left: 0px;
+  max-height: 501px;
+  position: absolute;
+  right: 0px;
+  top: 0px;
+  width: calc(100% + 1px);
+  z-index: 2;
+} */
+/* Tranparency */
+/* .ig__wrapper.ig__wrapper--expand .ig__wrapper_mask {
+  mask-image: linear-gradient(to bottom, black 30%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 80%);
+  height: 100%;
+  position: absolute;
+}
+.ig__wrapper.ig__wrapper.ig__wrapper--expand:after {
+  content: "EXPAND";
+  pointer-events: none;
+  width: 100%;
+  text-align: center;
+  display: block;
+  position: absolute;
+  bottom: 10px;
+  mix-blend-mode: difference;
+  color: white;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+[data-background-image="true"] .ig__wrapper.ig__wrapper.ig__wrapper--expand:after {
+  mix-blend-mode: hard-light;
+} */
+/* Tranparency */
+/* expand */
+/* .ig__wrapper.ig__wrapper--expand {
+  max-height: 501px;
+}
+.ig__wrapper.ig__wrapper--expand iframe {
+  border: none;
+  max-height: 500px;
+  overflow-y: hidden;
+}
+.ig__wrapper {
+  height: auto;
+}
+.ig__wrapper .embed_blur_overflow {
+  display: none;
+}
+.ig__wrapper.ig__wrapper--expand .embed_blur_overflow {
+  display: block;
+  height: 501px;
+} */
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

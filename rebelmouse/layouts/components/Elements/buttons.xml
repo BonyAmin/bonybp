@@ -1,0 +1,98 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="buttons" type="components_2" path="/Elements/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="text" friendly_name="Text" type="string" description="Label displayed inside the button."/>
+          <prop_definition name="url" friendly_name="URL" type="string" description="Destination link when the button is clicked."/>
+          <prop_definition name="id" friendly_name="ID" type="string" description="HTML id attribute for JavaScript hooks. Must be unique on the page. Use kebab-case (e.g., 'subscribe-btn')."/>
+          <!-- Appearance -->
+          <prop_definition name="btype" friendly_name="Type" type="string" description="Visual style of the button." default_value="primary">
+            <dropdown>
+              <dropdown_item caption="Primary" value="primary"/>
+              <dropdown_item caption="Secondary" value="secondary"/>
+              <dropdown_item caption="Ghost" value="ghost"/>
+              <dropdown_item caption="Disabled" value="disabled"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="size" friendly_name="Size" type="string" description="Controls button padding and font size." default_value="lg">
+            <dropdown>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Small" value="sm"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="icon" friendly_name="Icon" type="string" description="Optional icon displayed alongside the button text." default_value="none">
+            <dropdown>
+              <dropdown_item caption="None" value="none"/>
+              <dropdown_item caption="Email" value="email"/>
+              <dropdown_item caption="Redirect" value="redirect"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="icon_size" friendly_name="Icon size" type="string" description="Size of the icon relative to button text." default_value="lg">
+            <dropdown>
+              <dropdown_item caption="Large" value="lg"/>
+              <dropdown_item caption="Small" value="sm"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="icon_position" friendly_name="Icon position" type="string" description="Whether the icon appears before or after the text." default_value="left">
+            <dropdown>
+              <dropdown_item caption="Left" value="left"/>
+              <dropdown_item caption="Right" value="right"/>
+            </dropdown>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="default" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false" data-rm-current-child-index="0">
+        <skin name="default" description="Subtle skin." type="buttons">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="e8d48f9c-f9e0-4bbf-ab4b-66cd2336d227" data-rm-current-child-index="0" data-rm-created-by="27385260" data-rm-created-on="Mon Feb 02 2026 12:44:57 GMT+0100 (Central European Standard Time)" data-rm-show="true" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <span title="{{props.text}} button" id="{{props.id}}" class="buttons {{props.size}} {{props.btype}} universal" role="button">
+                  <if condition="props.icon">
+                    <span class="icon {{props.icon}} {{props.icon_size}} {{props.icon_position}}"/>
+                  </if>
+                  <dynamic_tag tag="{{'a' if props.url else 'span'}}" href="{{props.url}}" class="btn_text">{{props.text}}</dynamic_tag>
+                </span>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[span.buttons {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  .icon-right {
+    order: 1;
+  }
+  .icon-redirect {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='17' viewBox='0 0 16 17' fill='none'%3E%3Cpath d='M6.6665 3.04187H3.99984C3.26346 3.04187 2.6665 3.63882 2.6665 4.3752V12.3752C2.6665 13.1116 3.26346 13.7085 3.99984 13.7085H11.9998C12.7362 13.7085 13.3332 13.1116 13.3332 12.3752V9.70854M7.99984 8.3752L13.3332 3.04187M13.3332 3.04187V6.3752M13.3332 3.04187H9.99984' stroke='white' stroke-width='1.33333' stroke-linecap='round' stroke-linejoin='round'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+}
+span.buttons:has(.icon) {
+  gap: var(--spacing-8, 8px);
+}
+span.buttons a {
+  width: 100%;
+  height: 100%;
+  align-content: center;
+  &:hover {
+    text-decoration: none;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

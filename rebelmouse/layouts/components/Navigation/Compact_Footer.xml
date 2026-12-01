@@ -1,0 +1,156 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Compact_Footer" type="components_2" path="/Navigation/" previewUrl="https://assets.rbl.ms/66898040/origin.png">
+    <rm_component removable="false" type="Compact Footer">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false"/>
+        <slot_definitions removable="false">
+          <slot_definition name="navigation_links" type="component" allowed_components="Link" label="Navigation Links" description="Displays navigation links within the footer. Supports Link components.">
+            <preview_data>
+              <slot_content>
+                <create_element type="Link"/>
+              </slot_content>
+            </preview_data>
+          </slot_definition>
+          <slot_definition name="social_links" type="component" label="Social Links" description="Displays links to social media profiles using the Social Link component. Supports up to 7 social links." allowed_components="Social_Link" max_children="7" min_children="0">
+            <preview_data>
+              <slot_content>
+                <create_element type="Social Link"/>
+              </slot_content>
+            </preview_data>
+          </slot_definition>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Compact Footer">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="a371959a-9500-4167-b814-5171c5ffd0ca" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27423611" data-rm-created-on="2026-06-22T13:51:01.913Z">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <footer class="footer">
+                  <div class="footer-inner">
+                    <div class="footer-left">
+                      <div class="footer-links links horizontal-md">
+                        <slot name="navigation_links"/>
+                      </div>
+                      <div class="text">© Copyright {{cur_year}}</div>
+                    </div>
+                    <div class="footer-social">
+                      <slot name="social_links"/>
+                    </div>
+                  </div>
+                  <!-- Right -->
+                </footer>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Design system import */
+/* Footer */
+.footer {
+  background-color: var(--colors-dark-900, rgb(19, 18, 18));
+  border-color: var(--colors-dark-800, rgb(34, 31, 32));
+  border-width: var(--border-width-2, 2px);
+  a {
+    color: inherit;
+  }
+  /* Links */
+  .links {
+    color: var(--colors-light-900, rgb(255, 255, 255));
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--font-size-12, 12px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-14, 14px);
+  }
+  /* Text */
+  .text {
+    color: var(--colors-light-900, rgb(255, 255, 255));
+    font-family: var(--font-family-font-primary, "Open Sans");
+    font-size: var(--font-size-12, 12px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-14, 14px);
+  }
+  /* Social icons */
+  .social-icons {
+    background-color: var(--colors-light-900, rgb(255, 255, 255));
+    color: var(--colors-dark-900, rgb(19, 18, 18));
+  }
+}
+/* Design system import end */
+.rblad-rmdev_sticky .ams-sticky {
+  left: 0;
+}
+.single_column .placeholder-a-block {
+  padding: 0px;
+}
+.footer-wrap {
+  .ad_unit {
+    padding: 0;
+  }
+}
+/* FOOTER WRAPPER */
+.footer {
+  width: 100%;
+  /* INNER */
+  .footer-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--spacing-24, 24px) var(--spacing-40, 40px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-24, 24px);
+  }
+  /* LEFT */
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16, 16px);
+  }
+  /* LINKS */
+  .footer-links {
+    display: flex;
+    gap: var(--spacing-16, 16px);
+    flex-wrap: wrap;
+  }
+  /* SOCIAL */
+  .footer-social {
+    display: flex;
+    gap: var(--spacing-16, 16px);
+  }
+  .social-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    position: relative;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+}
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .footer {
+    .footer-inner {
+      flex-direction: column;
+      text-align: center;
+      gap: var(--spacing-16, 16px);
+    }
+  }
+}
+/* L&D hover fix */
+.footer .rm-component[data-node-id*="/block[body]/"] .text-link {
+  border: 5px solid transparent;
+  margin: -5px;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

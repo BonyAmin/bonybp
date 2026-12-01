@@ -1,0 +1,131 @@
+<blocks data-rm-device-mode="desktop" data-rm-mode="select" data-rm-mouseover="true">
+  <block name="404" removable="false">
+    <abtests show_archives="true">
+      <abtest data-rm-created-by="27385441" data-rm-created-on="Mon Feb 09 2026 12:13:24 GMT+0100 (West Africa Standard Time)" data-rm-show="true" id="bcc79252-4ef5-4b3b-b82c-c7e8dbc4b11b" name="Version 3" query-param="v" query-value="3" data-rm-abtest-source="v:2" data-rm-abtest-source-modified-date="Mon, 28 Jul 2025 21:27:52 GMT" data-rm-collapsed="false">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="md" content_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" width="" title="" vertical_spacing="lg">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="main">
+                    <div class="card header-404">
+                      <h1 class="headline-404 404">404</h1>
+                      <div class="header-404-text md">
+                        <h2 class="headline headline-large">We can't find this page but maybe you'll be interested in the stories below:</h2>
+                        <create_element type="buttons" skin="default" btn_text="GO TO HOME" btn_type="primary" btn_size="large" btn_url="/" text="GO TO HOME" url="/"/>
+                      </div>
+                    </div>
+                    <create_element type="horizontal_card" skin="Default" posts="posts_1" headline_size="headline-large" subheadline_size="large" vertical_spacing="md" horizontal_spacing="md" show_author_date="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="load_more" skin="outlined" trigger="button" label="LOAD MORE">
+                  <slot_content name="content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="module_component" skin="default" width="">
+                      <slot_content name="Content">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                      </slot_content>
+                      <slot_content name="main">
+                        <create_element type="horizontal_card" skin="Default" posts="posts_2" headline_size="headline-large" subheadline_size="large" vertical_spacing="md" horizontal_spacing="md" show_author_date="true"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="module_component" skin="default" width="">
+                      <slot_content name="Content">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                      </slot_content>
+                      <slot_content name="main">
+                        <create_element type="horizontal_card" skin="Default" posts="posts_3" headline_size="headline-large" subheadline_size="large" vertical_spacing="md" horizontal_spacing="md" show_author_date="true"/>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Posts" rm-fetch-limit="9">
+              <fetch limit="9" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id=""/>
+              <let name="posts_1" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+              <let name="posts_2" value="temporary_source|slice:3:6" data-rm-post-count="3"/>
+              <let name="posts_3" value="temporary_source|slice:6:9" data-rm-post-count="3"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <title_skeleton><![CDATA[Not found - {{site_title}}]]></title_skeleton>
+            <add_to_content name="sharing_texts.facebook_title" value="Not found - {{site_title}}"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="normal" data-rm-friendly-name="highlighter"><![CDATA[is_higlighter_enables=false;
+{% if context.global_settings.is_ai_enabled %}
+is_higlighter_enables=true;
+const searchphrase = '{{context.page.path|replace('/'," ")|replace('-'," ")|replace('_'," ")|replace('+'," ")}}';
+const searchwords = searchphrase.split(' ');
+
+REBELMOUSE_STDLIB.createElementChangeListener('.post_headline, .post_headline a, .subheadlines ', (item) => {
+  searchwords.forEach((word) => {
+    word = word.trim();
+    if (word.length > 1) { // Ignore single character words
+      let regex = new RegExp(`${word}`, 'gi');
+      let text = item.innerHTML;
+      let replacedText = text.replace(regex, (match) => `<span class="highlight">${match}</span>`);
+      item.innerHTML = replacedText;
+    }
+  });
+});
+{% endif %}]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.header-404 {
+  display: grid;
+  text-align: center;
+  grid-gap: 0;
+  padding-top: var(--spacing-32);
+}
+.wrap-404 * {
+  margin: 0;
+}
+.headline-404 {
+  color: var(---404-404-text-color, #0065c9);
+}
+.header-404-text {
+  display: grid;
+}
+@media (min-width: 768px) {
+  div.post_wrapper.horizontal_teaser .post_article {
+    grid-template-columns: minmax(200px, 425px) auto;
+  }
+}
+@media (min-width: 1024px) {
+  .header-404 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 24px;
+    align-items: center;
+    flex-direction: column;
+    padding-top: var(--spacing-52);
+  }
+  .header-404-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-24, 24px);
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

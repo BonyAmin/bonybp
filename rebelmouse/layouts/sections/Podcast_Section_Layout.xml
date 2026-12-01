@@ -1,0 +1,216 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Podcast_Section_Layout">
+    <abtests>
+      <abtest id="00772547-32cd-4348-96d0-263c9757f8b5" name="Primary" query-param="test" query-value="1" data-rm-created-by="27385441" data-rm-created-on="Fri Dec 19 2025 00:29:06 GMT+0100 (West Africa Standard Time)">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <choose>
+              <when test="page.section.about_html"/>
+              <otherwise>
+                <add_to_content name="sharing_texts.facebook_desc" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+                <add_to_content name="currentpage_meta_description" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+              </otherwise>
+            </choose>
+            <call_block name="Top Bar"/>
+            <call_block name="CSS Generic Slideshow"/>
+            <element_wrapper data-rm-friendly-name="Section top" element_classes="module desktop-small-margin">
+              <element_wrapper data-rm-friendly-name="container with sidebar" element_classes="container wide container_with_sidebar">
+                <breadcrumb all_element_order="home_page,primary_section_path,section,subsection,post,author,tag,community,search_page,search_phrase,custom_field_user_email,custom_field_user_first_name,custom_field_user_last_name" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_section="show" layout_subsection="show"/>
+                <jinja data-rm-friendly-name="Section HTML"><![CDATA[<div class="section_details_wrapper"><div class="module-headline"><h1 class="page-headline__text">{{context.page.section.title}}</h1></div><div class="text-article-paragraph">{{context.page.section.about_html|safe}}</div></div>
+]]></jinja>
+              </element_wrapper>
+            </element_wrapper>
+            <element_wrapper element_classes=" module desktop-small-margin podcast-top-splash">
+              <element_wrapper data-rm-friendly-name="container postpage-content" element_classes="container post-page-container wide container_with_sidebar wide ">
+                <row class="">
+                  <column desktop="8" tablet="12" mobile="12" class="main-column">
+                    <posts source="current_page" use_tag_image_for_lead_media="true" limit="1" all_element_order="section,headline,subheadline" layout_headline="bottom" layout_subheadline="bottom" layout_section="bottom" element_classes="medium-large-post-headline custom-desktop-large-post-headline podcast-splash-teaser podcast-teaser" layout_all_image_crop="16x9"/>
+                    <styles><![CDATA[@media (min-width: 768px) {
+  .podcast-splash-teaser .widget {
+    position: relative;
+  }
+  .podcast-splash-teaser .widget .widget__head:before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ffffffaa;
+    content: "";
+    display: block;
+  }
+  .podcast-splash-teaser .widget .widget__body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    grid-gap: 0;
+    padding: 24px;
+    max-width: 620px;
+    margin: auto;
+  }
+  .podcast-splash-teaser .widget .widget__section {
+    margin-bottom: 8px;
+  }
+  .podcast-splash-teaser .widget .widget__headline {
+    margin-top: 0;
+  }
+  .podcast-splash-teaser .widget .widget__subheadline {
+    margin-top: 24px;
+  }
+}
+]]></styles>
+                  </column>
+                  <column mobile="12" tablet="12" desktop="4" class="sidebar ">
+                    <element_wrapper element_classes="module-headline custom-desktop-medium-large-module-headline">
+                      <user_code data-rm-friendly-name="Latest Podcast Episodes"><![CDATA[<div class="module-headline"><h2 class="module-headline__text h2">Latest Podcast Episodes</h2></div>
+]]></user_code>
+                    </element_wrapper>
+                    <posts source="filtered" use_tag_image_for_lead_media="true" limit="4" all_element_order="section,headline,author,date" element_classes="image-on-left extra-small-post-headline podcast-teaser" layout_headline="bottom" layout_section="bottom" layout_all_image_crop="16x9" layout_author="bottom" layout_date="bottom" from_regular_sections_other_than="editorial/non-content" layout_all_headline_tag="h3" from_regular_sections="podcast"/>
+                  </column>
+                </row>
+              </element_wrapper>
+            </element_wrapper>
+            <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+            <create_element type="component_module_wrapper" skin="Full width" data-rm-collapsed="false">
+              <slot_content name="Top content">
+                <create_element type="component_heading_element" skin="Default" headline="Podcast Name" href="/podcasts/series-1"/>
+              </slot_content>
+              <slot_content name="Content">
+                <element_wrapper element_classes="podcast-teaser">
+                  <attribute_set element="posts" id="podcast_series_1" attributes="from_regular_sections,from_regular_sections_other_than" from_regular_sections="podcasts/series-1" from_regular_sections_other_than="editorial/non-content">
+                    <attribute name="from_regular_sections" value="podcasts/series-1"/>
+                    <attribute name="from_regular_sections_other_than" value="editorial/non-content"/>
+                  </attribute_set>
+                  <create_element type="component_vertical_post_teaser" skin="vertical teaser slideshow" count="{{global_settings.number_of_items_in_carousel}}" theme="three-in-a-row" attribute_sets="podcast_series_1"/>
+                </element_wrapper>
+              </slot_content>
+            </create_element>
+            <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+            <create_element type="component_module_wrapper" skin="Full width" data-rm-collapsed="false">
+              <slot_content name="Top content">
+                <create_element type="component_heading_element" skin="Default" headline="Podcast Name" href="/podcasts/series-2"/>
+              </slot_content>
+              <slot_content name="Content">
+                <element_wrapper element_classes="podcast-teaser">
+                  <attribute_set element="posts" id="podcast_series_2" attributes="from_regular_sections_other_than" from_regular_sections_other_than="editorial/non-content">
+                    <attribute name="from_regular_sections_other_than" value="editorial/non-content"/>
+                  </attribute_set>
+                  <create_element type="component_vertical_post_teaser" skin="vertical teaser slideshow" count="{{global_settings.number_of_items_in_carousel}}" theme="three-in-a-row" attribute_sets="podcast_series_2"/>
+                </element_wrapper>
+              </slot_content>
+            </create_element>
+            <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+            <call_block name="Footer"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="Podcast Section Layout | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="Podcast Section Layout"/>
+            <add_to_content name="sharing_texts.facebook_desc"/>
+            <add_to_content name="og.image_url"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="active" data-rm-friendly-name="Remove empty load more and more episode"><![CDATA[REBELMOUSE_STDLIB.createElementChangeListener('.button-load-more',function(item){
+    var postItems=document.querySelectorAll('load-more-scroll-wrapper .widget');
+    if(postItems.length<2){
+        item.remove()
+    }
+})
+if(!document.querySelector('.main-column .image-on-left .widget')){
+    document.querySelectorAll('.main-column')[1].closest('.container ').remove()
+}]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.podcast-section-header {
+  position: relative;
+}
+.section-image {
+  aspect-ratio: 9/16;
+}
+.section-image img {
+  width: 100%;
+}
+.podcast-image {
+  /* margin-left: 10px;
+  margin-top: -36px; */
+  position: absolute;
+  left: 10px;
+  top: 10px;
+}
+.section-image {
+  aspect-ratio: 16/9;
+  background-color: #E7F5FF;
+}
+.podcast-section-detail {
+  margin: 34px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+  gap: 16px;
+  width: 100%;
+  flex-direction: column;
+}
+.podcast-name,
+.podcast-about {
+  margin: 0;
+}
+.image-on-left .widget .social-date {
+  display: inline-flex;
+}
+@media (min-width: 768px) {
+  .section-image img {
+    width: 100%;
+    height: 100%;
+  }
+  .podcast-image {
+    position: absolute;
+    margin: 0;
+    left: 20px;
+    top: 20px;
+  }
+  .podcast-section-detail {
+    position: absolute;
+    padding: 40px;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    max-width: 620px;
+    right: 0;
+    left: 0;
+  }
+  .podcast-links {
+    display: flex;
+    gap: 10px;
+  }
+}
+@media (min-width: 1024px) {
+  .container_with_sidebar .image-on-left.desktop-large-teaser .widget__subheadline {
+    display: block;
+  }
+  .container_with_sidebar .image-on-left.desktop-large-teaser .widget__subheadline * {
+    font-family: var(--primary-font-family);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: var(--normal-line-height);
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

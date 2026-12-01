@@ -1,0 +1,240 @@
+<blocks data-rm-device-mode="desktop" data-rm-mode="select">
+  <block name="Search" removable="false">
+    <abtests>
+      <abtest name="Untitled Test" query-param="v" query-value="4" data-rm-created-by="27443231" data-rm-created-on="2026-08-05T04:13:53.001Z" id="04cd0da3-e707-426c-917e-5ed0a2f32731" data-rm-abtest-source="v:3" data-rm-abtest-source-modified-date="Thu, 08 Jan 2026 12:29:31 GMT" data-rm-collapsed="false" data-variant-id="1">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="md" content_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" width="" title="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="main">
+                    <create_element type="search_widget" skin="default" title="" placeholder="Enter your search phrase....." button_text="Search"/>
+                    <create_element type="heading" skin="default" headline=" Search Results for  {{search_phrase}}" headline_tag="h1"/>
+                    <create_element type="horizontal_card" skin="Default" posts="results_1" headline_size="headline-large" subheadline_size="large" vertical_spacing="md" horizontal_spacing="md" show_author_date="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="load_more" skin="outlined" trigger="button" label="LOAD MORE">
+                  <slot_content name="content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="module_component" skin="default" width="">
+                      <slot_content name="Content">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                      </slot_content>
+                      <slot_content name="main">
+                        <create_element type="horizontal_card" skin="Default" posts="results_2" headline_size="headline-large" subheadline_size="large" vertical_spacing="md" horizontal_spacing="md" show_author_date="true"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="module_component" skin="default" width="">
+                      <slot_content name="Content">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                      </slot_content>
+                      <slot_content name="main">
+                        <create_element type="horizontal_card" skin="Default" posts="results_3" headline_size="headline-large" subheadline_size="large" vertical_spacing="md" horizontal_spacing="md" show_author_date="true"/>
+                      </slot_content>
+                    </create_element>
+                  <choose><when test="getparams.q.length==4">
+ <heading headline_text="{{getparams.q}}"/>
+</when><otherwise><heading headline_text="nah nah naha"/></otherwise></choose></slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Search results" rm-fetch-limit="8">
+              <fetch limit="8" resource="compat_posts" as="temporary_source" source="filtered" phrase="{{page.search_phrase}}" order="relevance" from_regular_sections_other_than="editorial/non-content"/>
+              <let name="results_1" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+              <let name="results_2" value="temporary_source|slice:3:6" data-rm-post-count="3"/>
+              <let name="results_3" value="temporary_source|slice:6:8" data-rm-post-count="2"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <title_skeleton><![CDATA[{{search_phrase}} on {{site_title}}]]></title_skeleton>
+            <add_to_content name="sharing_texts.facebook_title" value="{{search_phrase}} on {{site_title}}"/>
+            <add_to_content name="sharing_texts.facebook_desc" value="All the latest on '{{search_phrase}}' from {{site.title}}"/>
+            <add_to_content name="currentpage_meta_description" value="All the latest on '{{search_phrase}}' from {{site.title}}"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="normal" data-rm-friendly-name="Highlighter"><![CDATA[const searchphrase = '{{context.page.search_phrase}}';
+const searchwords = searchphrase.split(' ');
+
+REBELMOUSE_STDLIB.createElementChangeListener('.post_article  .post_headline, .post_article  .post_headline a, .post_article  .subheadlines ', (item) => {
+  searchwords.forEach((word) => {
+    word = word.trim();
+    
+    if (word.length > 1) {
+      let regex = new RegExp(`${word}`, 'gi');
+      let textNodes = getTextNodes(item);
+
+      textNodes.forEach((textNode) => {
+        let replacedText = textNode.nodeValue.replace(regex, (match) => {
+          return `<span class="highlight">${match}</span>`;
+        });
+        
+        if (replacedText !== textNode.nodeValue) {
+          const spanElement = document.createElement('span');
+          spanElement.innerHTML = replacedText;
+          textNode.parentNode.replaceChild(spanElement, textNode);
+        }
+      });      
+    }
+  });
+});
+
+function getTextNodes(element) {
+  let textNodes = [];
+  let walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
+  while (walker.nextNode()) {
+    textNodes.push(walker.currentNode);
+  }
+  return textNodes;
+}]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.container.search-detail {
+  max-width: 1000px;
+}
+.search_byline {
+  margin: 8px 0 0;
+}
+.search-detail .search-widget {
+  margin-bottom: 0;
+}
+.search-detail form {
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  div.post_wrapper.horizontal_teaser .post_article {
+    grid-template-columns: minmax(200px, 425px) auto;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+      <abtest name="Untitled Test" query-param="v" query-value="3" data-rm-created-by="27385260" data-rm-created-on="Thu Jan 08 2026 13:29:31 GMT+0100 (Central European Standard Time)" id="de42f578-27d8-4211-90f6-dd3854b05330" data-rm-abtest-source="v:2" data-rm-abtest-source-modified-date="Thu, 31 Jul 2025 11:44:51 GMT" data-rm-collapsed="true" data-variant-id="2">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="vertical-md" content_spacing="horizontal-lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" width="" title="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="search_widget" skin="default" title="Search me" input_placeholder="Enter your search phrase.....g"/>
+                    <create_element type="component_heading_element" skin="default" headline=" Search Results for  {{search_phrase}}" sub_heading="" href="" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h1"/>
+                    <create_element type="horizontal_card" skin="Default" posts="results_1" headline_size="headline-large" subheadline_size="large" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-md" use_author_date="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="horizontal_card" skin="Default" posts="results_2" headline_size="headline-large" subheadline_size="large" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-md" use_author_date="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="horizontal_card" skin="Default" posts="results_3" headline_size="headline-large" subheadline_size="large" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-md" use_author_date="true"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Search results" rm-fetch-limit="8">
+              <fetch limit="8" resource="compat_posts" as="temporary_source" source="filtered" phrase="{{page.search_phrase}}" order="relevance" from_regular_sections_other_than="editorial/non-content"/>
+              <let name="results_1" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+              <let name="results_2" value="temporary_source|slice:3:6" data-rm-post-count="3"/>
+              <let name="results_3" value="temporary_source|slice:6:8" data-rm-post-count="2"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <title_skeleton><![CDATA[{{search_phrase}} on {{site_title}}]]></title_skeleton>
+            <add_to_content name="sharing_texts.facebook_title" value="{{search_phrase}} on {{site_title}}"/>
+            <add_to_content name="sharing_texts.facebook_desc" value="All the latest on '{{search_phrase}}' from {{site.title}}"/>
+            <add_to_content name="currentpage_meta_description" value="All the latest on '{{search_phrase}}' from {{site.title}}"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true">
+            <javascript priority="normal" data-rm-friendly-name="Highlighter"><![CDATA[const searchphrase = '{{context.page.search_phrase}}';
+const searchwords = searchphrase.split(' ');
+
+REBELMOUSE_STDLIB.createElementChangeListener('.post_article  .post_headline, .post_article  .post_headline a, .post_article  .subheadlines ', (item) => {
+  searchwords.forEach((word) => {
+    word = word.trim();
+    
+    if (word.length > 1) {
+      let regex = new RegExp(`${word}`, 'gi');
+      let textNodes = getTextNodes(item);
+
+      textNodes.forEach((textNode) => {
+        let replacedText = textNode.nodeValue.replace(regex, (match) => {
+          return `<span class="highlight">${match}</span>`;
+        });
+        
+        if (replacedText !== textNode.nodeValue) {
+          const spanElement = document.createElement('span');
+          spanElement.innerHTML = replacedText;
+          textNode.parentNode.replaceChild(spanElement, textNode);
+        }
+      });      
+    }
+  });
+});
+
+function getTextNodes(element) {
+  let textNodes = [];
+  let walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
+  while (walker.nextNode()) {
+    textNodes.push(walker.currentNode);
+  }
+  return textNodes;
+}]]></javascript>
+          </rm_wrapper>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.container.search-detail {
+  max-width: 1000px;
+}
+.search_byline {
+  margin: 8px 0 0;
+}
+.search-detail .search-widget {
+  margin-bottom: 0;
+}
+.search-detail form {
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  div.post_wrapper.horizontal_teaser .post_article {
+    grid-template-columns: minmax(200px, 425px) auto;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

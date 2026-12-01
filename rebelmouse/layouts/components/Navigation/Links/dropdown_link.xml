@@ -1,0 +1,63 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="dropdown_link" type="components_2" path="/Navigation/Links/" previewUrl="https://assets.rbl.ms/66940973/origin.png">
+    <rm_component removable="false" type="Dropdown Link">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="url" friendly_name="URL" type="string" description="Specifies the destination URL opened when the link is clicked."/>
+          <!-- Appearance -->
+          <!-- Behavior -->
+          <prop_definition name="open_in_new_tab" friendly_name="Open in new tab" type="boolean" description="Specifies if the destination URL will be opened in a new browser tab instead of the current tab." default_value="false"/>
+        </props_definitions>
+        <slot_definitions>
+          <slot_definition type="component" allowed_components="Link" name="sub_links" label="Sub Links" description="Displays nested Link components for creating dropdown or multi-level navigation menus." grid_placement="1, 2, 6, 1"/>
+          <slot_definition type="inline_rich_text" grid_placement="1, 1, 6, 1" name="text" label="Link" description="Displays the visible text label of the navigation link."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Dropdown Link">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="0483a28e-c687-4d71-aba3-429c7778900b" data-rm-collapsed="false" data-rm-current-child-index="2" data-rm-created-by="27424535" data-rm-created-on="Thu May 28 2026 16:45:55 GMT+0100 (West Africa Time)">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div class="section-link dropdown">
+                  <a href="{{props.url}}" target="{{'_blank' if props.open_in_new_tab else '' }}" class="">
+                    <slot name="text">
+                      <span>Link</span>
+                    </slot>
+                  </a>
+                  <div class="chevron"/>
+                  <div class="dropdown-items">
+                    <slot name="sub_links">
+                      <create_element type="Link" url="/" link_type="dropdown-links">
+                        <slot_content name="text">
+          <span>Sub Link</span>
+        </slot_content>
+                      </create_element>
+                    </slot>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.navigation-links.dropdown:has(.dropdown-items:empty) .chevron {
+  display: none;
+}
+.section-link.dropdown {
+  position: relative;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

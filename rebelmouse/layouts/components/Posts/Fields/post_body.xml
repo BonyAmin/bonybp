@@ -1,0 +1,2516 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="post_body" type="components_2" path="/Posts/Fields/" previewUrl="https://assets.rbl.ms/66943313/origin.png">
+    <rm_component removable="false" type="Post Body">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <!-- Content -->
+          <prop_definition name="post" friendly_name="Post" type="data" datatype="post" description="Provides the post data used to retrieve and display the article body content."/>
+          <!-- Behavior -->
+          <prop_definition name="show_newsletter" friendly_name="Show in-content newsletter" type="boolean" description="Displays a newsletter signup form within the article body." default_value="false">
+            <preview_data value="true"/>
+          </prop_definition>
+          <prop_definition name="show_recirculation" friendly_name="Show recirculation module" type="boolean" description="Displays related content recommendations within the article body." default_value="false">
+            <preview_data value="true"/>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition name="inline_break_1" type="component" label="After Introduction" description="Displays content after the 2nd paragraph of the article body. Supports components such as newsletter signups, related content, or custom callouts." allowed_components="Posts_Inline_Card,newsletter,Text_Card,Posts_Top_5_Cards">
+            <preview_data>
+              <slot_content>
+     <create_element type="Posts Inline Card"/>
+    </slot_content>
+            </preview_data>
+          </slot_definition>
+          <slot_definition name="inline_break_2" type="component" label="Mid Content" description="Displays content after the 5th paragraph of the article body. Supports newsletter signups, related content, advertisement units and custom callouts." allowed_components="Posts_Inline_Card,newsletter,Text_Card,Posts_Top_5_Cards,Ad_Unit">
+            <preview_data>
+              <slot_content>
+     <create_element type="newsletter"/>
+    </slot_content>
+            </preview_data>
+          </slot_definition>
+          <slot_definition name="inline_break_repeating" type="component" label="Repeating" description="Displays recurring content every 3 paragraphs starting after the 8th paragraph. Supports newsletter signups, related content, ad placements and custom callouts." allowed_components="Posts_Inline_Card,newsletter,Text_Card,Ad_Unit"/>
+          <slot_definition type="component" name="slot_z" label="test slot" description=""/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Post Body">
+          <abtests>
+            <abtest name="Slideshow" query-param="v" query-value="slideshow" id="ecc64dbe-d301-4deb-b5fa-119cd779ae7e" data-rm-current-child-index="0" data-rm-created-by="27427234" data-rm-created-on="2026-06-30T15:30:22.904Z" data-rm-collapsed="false" data-rm-abtest-source="v:listicle" data-rm-abtest-source-modified-date="Mon, 01 Jun 2026 18:08:11 GMT">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.post">
+                  <div class="post_wrapper current_post">
+                    <article data-post-id="{{props.post.id}}" elid="{{props.post.id}}" class="post_article card">
+                      <div class="post_body-container article-description image-sharing" data-image-share-headline="{{props.post.headline}}">
+                        <dangerously_set_inner_html>
+                          <div class="post_before_listicles">
+            {{props.post.description_split.before_listicle}}
+          </div>
+                          <div class="post-listicles">
+                            <for_each in="props.post.listicle.groups" item="listicle_row">
+                              <if condition="listicle_row.settings.layout == 'slideshow'">
+                                <!-- Slideshow listicles -->
+                                <div class="listicle_slideshow loading">
+                                  <button class="close_fullscreen_btn" title="close fullscreen">X</button>
+                                  <for_each in="listicle_row.slides" item="listicle_index">
+                                    <let name="particle" value="props.post.listicle.items[listicle_index]"/>
+                                    <div class="slideshow_item slide_{{index + 1}}">
+                                      <h3>{{particle.headline or particle.headline_html}}</h3>
+                                      <div class="slide_img">{{particle.media_html}}</div>
+                                      <div class="slide_text">{{particle.description}}</div>
+                                    </div>
+                                  </for_each>
+                                </div>
+                              </if>
+                              <else>
+                                <!-- multicolumn listicles -->
+                                <div class="listicle_row columns_{{listicle_row.settings.columns}}">
+                                  <for_each in="listicle_row.slides" item="listicle_index">
+                                    <let name="particle" value="props.post.listicle.items[listicle_index]"/>
+                                    <div class="listicle_col col_{{index + 1}}"><h3>{{particle.headline or particle.headline_html}}</h3>
+                      {{particle.media_html}} {{particle.description}}
+                      <if condition="particle.product_price"><p>$ {{particle.product_price}}</p></if></div>
+                                  </for_each>
+                                </div>
+                              </else>
+                            </for_each>
+                          </div>
+                          <div class="post_after_listicles">{{props.post.description_split.after_listicle}}</div>
+                        </dangerously_set_inner_html>
+                        <div class="slots-placeholder hidden">
+                          <div class="inline_slot_1">
+                            <slot name="inline_break_1"/>
+                          </div>
+                          <div class="inline_slot_2">
+                            <slot name="inline_break_2"/>
+                          </div>
+                          <div class="inline_slot_repeating">
+                            <slot name="inline_break_repeating"/>
+                          </div>
+                        </div>
+                        <!-- <if condition="props.show_newsletter">
+        <div class="content_newsletter"><create_element type="newsletter" skin="default" /></div>
+      </if> -->
+                        <!-- <if condition="props.show_recirculation" data-rm-ld-id="rm520">
+          <div class="content_recirculation" data-rm-ld-id="rm521">
+            <create_element type="Posts Inline Card" posts="props.post" data-rm-ld-id="rm522" />
+          </div>
+        </if> -->
+                      </div>
+                    </article>
+                  </div>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[function moveInlineSlots() {
+  const container = document.querySelector('.post_body-container');
+  if (!container) return;
+
+  const allParagraphs = container.querySelectorAll(
+    '.post_before_listicles p, .post-listicles .listicle_row.columns_1 p, .post-listicles .listicle_row:not(.columns_1), .post_after_listicles p',
+  ); //modify this to determine the points you want to treat as paragraph points for possible injection.
+
+  function isValidInsertionPoint(element) {
+    if (!element) return false;
+
+    const excludedElements = ['IMG', 'BLOCKQUOTE'];
+    if (excludedElements.includes(element.tagName)) return false;
+    if (element.classList.contains('pullquote')) return false;
+    if (!element.classList.contains('listicle_row') && element.querySelector('img')) return false;
+
+    const nextSibling = element.nextSibling;
+    if (nextSibling) {
+      if (nextSibling.nodeType === 1) {
+        if (excludedElements.includes(nextSibling.tagName)) return false;
+        if (nextSibling.classList.contains('pullquote')) return false;
+        if (
+          nextSibling.querySelector &&
+          !nextSibling.classList.contains('listicle_row') &&
+          nextSibling.querySelector('img')
+        )
+          return false;
+      }
+    }
+
+    return true;
+  }
+
+  function findValidParagraph(startIndex) {
+    for (let i = startIndex; i < allParagraphs.length; i++) {
+      if (isValidInsertionPoint(allParagraphs[i])) {
+        return allParagraphs[i];
+      }
+    }
+    return null;
+  }
+
+  let slot1Moved = false;
+  let slot2Moved = false;
+
+  const slot1 = container.querySelector('.inline_slot_1');
+  if (slot1 && slot1.innerHTML.trim() !== '' && allParagraphs.length >= 2) {
+    const validParagraph = findValidParagraph(1);
+    if (validParagraph && !validParagraph.nextElementSibling?.classList?.contains('inline_slot_1')) {
+      validParagraph.parentNode.insertBefore(slot1, validParagraph.nextSibling);
+      slot1Moved = true;
+    }
+  }
+
+  const slot2 = container.querySelector('.inline_slot_2');
+  if (slot2 && slot2.innerHTML.trim() !== '' && allParagraphs.length >= 5) {
+    const validParagraph = findValidParagraph(4);
+    if (validParagraph && !validParagraph.nextElementSibling?.classList?.contains('inline_slot_2')) {
+      validParagraph.parentNode.insertBefore(slot2, validParagraph.nextSibling);
+      slot2Moved = true;
+    }
+  }
+
+  const repeatingSlotTemplate = container.querySelector('.inline_slot_repeating');
+  if (!repeatingSlotTemplate) return;
+
+  repeatingSlotTemplate.style.display = 'none';
+
+  let startIndex;
+  if (slot1Moved && slot2Moved) {
+    startIndex = 6;
+  } else if (slot1Moved || slot2Moved) {
+    startIndex = slot1Moved ? 4 : 7;
+  } else {
+    startIndex = 2;
+  }
+
+  const injectionPoints = [];
+  for (let i = startIndex; i < allParagraphs.length; i += 3) {
+    const validParagraph = findValidParagraph(i);
+    if (validParagraph && !injectionPoints.includes(validParagraph)) {
+      injectionPoints.push(validParagraph);
+      validParagraph.classList.add(`repeating-slot-marker-${injectionPoints.length}`);
+    }
+  }
+
+  let injectedCount = 0;
+  injectionPoints.forEach((paragraph, index) => {
+    window.REBELMOUSE_STDLIB.onElementInViewport({
+      threshold: 200,
+      selector: `.repeating-slot-marker-${index + 1}`,
+      oneTime: true,
+      onIntersect: (entry) => {
+        if (paragraph.nextElementSibling?.classList?.contains('inline_slot_repeating_injected')) {
+          return;
+        }
+
+        const clonedSlot = repeatingSlotTemplate.cloneNode(true);
+        clonedSlot.classList.remove('inline_slot_repeating');
+        clonedSlot.classList.add('inline_slot_repeating_injected');
+        clonedSlot.style.display = '';
+        clonedSlot.setAttribute('data-injected-index', injectedCount++);
+
+        const adElements = clonedSlot.querySelectorAll('[class*="rblad-"]');
+        adElements.forEach((adElement) => {
+          adElement.innerHTML = '';
+        });
+
+        paragraph.parentNode.insertBefore(clonedSlot, paragraph.nextSibling);
+      },
+    });
+  });
+}
+
+moveInlineSlots();
+
+//Shordcode captions fix
+document.querySelectorAll('.shortcode-media, .rebellt-item').forEach((container) => {
+  const caption = container.querySelector('.media-caption');
+  const credit = container.querySelector('.media-photo-credit');
+
+  if (!caption && !credit) return;
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'media-caption-wrapper';
+
+  const firstElement = caption || credit;
+  firstElement.parentNode.insertBefore(wrapper, firstElement);
+
+  if (caption) wrapper.appendChild(caption);
+  if (credit) wrapper.appendChild(credit);
+});
+
+// Slideshow Listicles
+const slideshows = instance.querySelectorAll('.listicle_slideshow');
+function setSlideshowLoader(slideshow, state) {
+  slideshow.classList?.[state ? 'add' : 'remove']('loading');
+}
+slideshows.forEach((container) => {
+  if (container.dataset.initialized) {
+    setSlideshowLoader(container);
+    return;
+  }
+
+  const slides = [...container.querySelectorAll('.slideshow_item')];
+
+  if (!slides.length) {
+    setSlideshowLoader(container);
+    return;
+  }
+
+  const slideData = slides.map((slide) => ({
+    title: slide.querySelector('h3')?.innerHTML || '',
+    text: slide.querySelector('.slide_text')?.innerHTML || '',
+    image: slide.querySelector('.slide_img img'),
+    sharePanel: slide.querySelector('.share-media-panel'),
+  }));
+
+  slides.forEach((slide) => {
+    slide.style.display = 'none';
+  });
+
+  let current = 0;
+
+  const viewer = document.createElement('div');
+  viewer.className = 'rm_listicle_viewer';
+
+  viewer.innerHTML = `
+      <div class="viewer_media">
+        <div class="viewer_stage">
+          <button class="viewer_prev">&#10094;</button>
+
+          <div class="viewer_controls">
+            <div class="viewer_counter"></div>
+            <button title="Toggle fullscreen" class="viewer_fullscreen">
+              ⛶
+            </button>
+          </div>
+
+          <img class="viewer_image">
+
+          <button class="viewer_next">&#10095;</button>
+        </div>
+
+        <div class="viewer_thumbs"></div>
+      </div>
+      <div class="viewer_content">
+        <h3 class="viewer_title"></h3>
+        <div class="viewer_text"></div>
+      </div>
+    `;
+
+  container.prepend(viewer);
+
+  const image = viewer.querySelector('.viewer_image');
+  const title = viewer.querySelector('.viewer_title');
+  const text = viewer.querySelector('.viewer_text');
+  const counter = viewer.querySelector('.viewer_counter');
+  const thumbs = viewer.querySelector('.viewer_thumbs');
+
+  slideData.forEach((slide, index) => {
+    const thumb = document.createElement('img');
+
+    thumb.src = slide.image.getAttribute('data-runner-src');
+    thumb.className = 'viewer_thumb';
+
+    thumb.addEventListener('click', () => {
+      setSlide(index);
+    });
+
+    thumbs.appendChild(thumb);
+  });
+
+  const thumbNodes = [...thumbs.children];
+
+  function toggleFullscreen() {
+    if (!document.startViewTransition) {
+      container.classList.toggle('fullscreen');
+      return;
+    }
+    document.startViewTransition(() => {
+      container.classList.toggle('fullscreen');
+    });
+  }
+
+  container.querySelector('.close_fullscreen_btn').addEventListener('click', () => {
+    toggleFullscreen();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (
+      event.key === 'Escape' &&
+      container.classList.contains('fullscreen')
+    ) {
+      toggleFullscreen();
+    }
+  });
+
+
+  function setSlide(index) {
+    current = index;
+
+    const slide = slideData[index];
+
+    image.src = slide.image.getAttribute('data-runner-src');
+
+    title.innerHTML = slide.title;
+    text.innerHTML = slide.text;
+
+    counter.textContent = `${index + 1}/${slideData.length}`;
+
+    thumbNodes.forEach((thumb, i) => {
+      thumb.classList.toggle('active', i === index);
+    });
+
+    const activeThumb = thumbNodes[index];
+
+    activeThumb.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'center',
+    });
+  }
+
+  viewer.querySelector('.viewer_prev').addEventListener('click', () => {
+    setSlide(current === 0 ? slideData.length - 1 : current - 1);
+  });
+
+  viewer.querySelector('.viewer_next').addEventListener('click', () => {
+    setSlide(current === slideData.length - 1 ? 0 : current + 1);
+  });
+
+  viewer.querySelector('.viewer_fullscreen').addEventListener('click', () => {
+    toggleFullscreen();
+  });
+
+  setSlide(0);
+
+  container.dataset.initialized = 'true';
+  setSlideshowLoader(container);
+});
+
+// /* Your Scripts */
+// window.allArticleParapgraphs = document.querySelectorAll(
+//   '.post_article .post_body > p:not(:empty),.post_article .post_body > ol,.post_article .post_body > ul,.post_article .post_body > .rm-shortcode,.post_article .post_body > blockquote, .post_body .rebellt-item',
+// );
+
+// window.addElementAfterParagraphs = (element, paragraphNumber) => {
+//   if (allArticleParapgraphs[paragraphNumber - 1]) {
+//     return allArticleParapgraphs[paragraphNumber - 1].insertAdjacentElement('afterend', element);
+//   }
+// };
+
+// var ad_div = `<aside class="placeholder-a-block"><div class="rblad-{{ context.global_settings.ad_class_site_id }}_content"></div></aside>`;
+
+// if (allArticleParapgraphs[2]) {
+//   //  allArticleParapgraphs[5].insertAdjacentHTML('afterend',ad_div);
+//   if (allArticleParapgraphs[1].classList.contains('col2') || allArticleParapgraphs[1].classList.contains('col3')) {
+//     allArticleParapgraphs[0].insertAdjacentHTML('afterend', ad_div);
+//     console.log('script #1, condition #1');
+//   } else {
+//     allArticleParapgraphs[1].insertAdjacentHTML('afterend', ad_div);
+//     console.log('script #1, condition #2');
+//   }
+// }
+
+// var adDivSelector = '.rblad-{{ context.global_settings.ad_class_site_id }}_content';
+// var adNumber = 1;
+
+// var isMobile = window.innerWidth < 768;
+// var adDistance = window.innerHeight * (1 + (isMobile ? 100 : 75) / 100);
+// REBELMOUSE_STDLIB.onElementInViewport({
+//   threshold: 0,
+//   oneTime: true,
+//   selector: adDivSelector,
+//   onIntersect: (entry) => {
+//     injectAdAndObserve();
+//   },
+// });
+
+// function injectAdAndObserve() {
+//   let firstPbelow = findFirstPBelowViewport();
+//   adNumber++;
+//   var ad = `<aside class="placeholder-a-block"><div class="rblad-{{ context.global_settings.ad_class_site_id }}_content"></div></aside>`;
+//   if (!firstPbelow) return;
+
+//   firstPbelow.insertAdjacentHTML('afterend', ad);
+//   console.log('New ad injected: ' + adNumber);
+// }
+
+// function findFirstPBelowViewport(selector) {
+//   const elements = allArticleParapgraphs;
+//   for (let element of elements) {
+//     const rect = element.getBoundingClientRect();
+//     if (element.classList.contains('col2') || element.classList.contains('col3')) {
+//     } else if (rect.top > adDistance) {
+//       console.log('ad distannce: ' + rect.top);
+//       return element;
+//     }
+//   }
+//   return null;
+// }
+
+// // newsletter
+// const content_newsletter = document.querySelector('.content_newsletter');
+// if (content_newsletter && addElementAfterParagraphs(content_newsletter, 4)) {
+//   content_newsletter.classList.add('ready');
+// }
+
+// // recirculation
+// const content_recirculation = document.querySelector('.content_recirculation');
+// if (content_recirculation && addElementAfterParagraphs(content_recirculation, 1)) {
+//   content_recirculation.classList.add('ready');
+// }
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.current_post {
+  max-width: 620px;
+  /* width: 100%; */
+  margin: auto;
+  blockquote {
+    margin: 0;
+    padding-right: 112px;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    align-self: stretch;
+    display: grid;
+    grid-gap: 12px;
+    grid-template-columns: 24px 1fr;
+  }
+  blockquote * {
+    display: contents;
+  }
+  h2,
+  h3,
+  h4,
+  h5 {
+    color: var(--colors-dark-900);
+    font-family: var(--font-family-font-primary);
+    font-style: normal;
+    font-weight: var(--font-weight-bold);
+  }
+  h2 {
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-28);
+  }
+  h3 {
+    font-size: var(--font-size-20);
+    line-height: var(--line-height-24);
+  }
+  p,
+  blockquote,
+  .ee-ol li,
+  .ee-ul li {
+    color: var(--colors-dark-700);
+    font-family: var(--font-family-font-secondary);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    a {
+      color: var(--colors-primary-accent);
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  blockquote {
+    font-family: var(--font-family-font-primary);
+    font-style: italic;
+  }
+}
+.pull-quote {
+  text-align: center;
+  padding: var(--spacing-16) 0;
+  position: relative;
+  display: inline-block;
+  margin: var(--spacing-24) 0;
+}
+.pull-quote::before,
+.pull-quote::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 102px;
+  height: 3px;
+  background-color: var(--colors-primary-accent);
+}
+.pull-quote::before {
+  top: 0;
+}
+.pull-quote::after {
+  bottom: 0;
+}
+.ee-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ee-ul li {
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+  line-height: 1.6;
+}
+.ee-ul li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--colors-primary-accent);
+  font-size: 1.5em;
+  line-height: 1;
+}
+.ee-ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: item;
+}
+.ee-ol li {
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+  line-height: 1.6;
+  counter-increment: item;
+}
+.ee-ol li::before {
+  content: counter(item) ".";
+  position: absolute;
+  left: 0;
+  color: var(--colors-primary-accent);
+}
+.post_before_listicles,
+.post_after_listicles,
+.post-listicles,
+.post-listicles .listicle_row,
+.post-listicles .listicle_col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+.post_after_listicles,
+.post-listicles {
+  padding-top: var(--spacing-16);
+}
+.post-listicles .listicle_col {
+  img {
+    border-radius: var(--border-radius-12);
+    width: 100%;
+  }
+}
+blockquote::before {
+  display: block;
+  content: "";
+  width: 24px;
+  height: 18px;
+  background: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="24"%20height="19"%20viewBox="0%200%2024%2019"%20fill="none"><path%20d="M2.13079%2016.5587C0.744364%2015.1189%200%2013.5041%200%2010.8864C0%206.28013%203.30723%202.15159%208.11666%200.110352L9.31868%201.92391C4.82961%204.29811%203.95199%207.37905%203.60202%209.32158C4.32485%208.95571%205.27111%208.82805%206.19854%208.91228C8.62681%209.13207%2010.5409%2011.0812%2010.5409%2013.5041C10.5409%2014.7257%2010.0445%2015.8974%209.16102%2016.7612C8.2775%2017.625%207.0792%2018.1104%205.82972%2018.1104C4.38542%2018.1104%203.00437%2017.4655%202.13079%2016.5587ZM15.5913%2016.5587C14.2048%2015.1189%2013.4605%2013.5041%2013.4605%2010.8864C13.4605%206.28013%2016.7677%202.15159%2021.5771%200.110352L22.7791%201.92391C18.2901%204.29811%2017.4124%207.37905%2017.0625%209.32158C17.7853%208.95571%2018.7316%208.82805%2019.659%208.91228C22.0873%209.13207%2024%2011.0812%2024%2013.5041C24%2014.7257%2023.5036%2015.8974%2022.6201%2016.7612C21.7366%2017.625%2020.5383%2018.1104%2019.2888%2018.1104C17.8445%2018.1104%2016.4635%2017.4655%2015.5899%2016.5587H15.5913Z"%20fill="%232088D1"/></svg>')
+    no-repeat 50% 50%;
+  margin-right: 12px;
+}
+.shortcode-media-rebelmouse-image {
+  padding: var(--spacing-8) var(--spacing-16);
+}
+.photo-credit,
+.media-caption,
+.media-photo-credit {
+  font-family: var(--font-family-font-secondary);
+  font-weight: var(--font-weight-regular);
+  font-style: var(--font-style-italic);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-14);
+  color: var(--colors-dark-600);
+  a {
+    color: var(--colors-primary-accent);
+    text-decoration: underline;
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+.photo-credit,
+.media-caption-wrapper {
+  padding: var(--spacing-8);
+  line-height: var(--line-height-14);
+}
+.media-caption-wrapper.media-caption-wrapper + p {
+  margin-top: 8px;
+}
+.media-caption + .media-photo-credit:before {
+  content: " / ";
+  font-style: normal;
+}
+.share-buttons i {
+  color: var(--cards-card-social-icon-background-color) !important;
+}
+.share-buttons .social-tab-i .share,
+.close-share-mobile,
+.show-share-mobile {
+  border: 1px solid var(--colors-primary-accent);
+  background-color: var(--colors-primary-accent);
+  color: var(--colors-white);
+}
+.post_body-container {
+  p:empty,
+  div:empty,
+  [class^="inline_slot_"]:has(.rm-slot:empty),
+  p:has(> br:first-child):has(> br:last-child) {
+    display: none;
+  }
+}
+/* slideshow */
+.listicle_slideshow {
+  transition: transform 1.3s ease;
+  position: relative;
+  &.loading {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    &::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto;
+      border: 2px solid rgba(0, 0, 0, 0.2);
+      border-top-color: var(--colors-primary-accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    * {
+      display: none;
+    }
+  }
+  &.fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    /* background: grey; */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    transform: scale(1.02);
+    .rm_listicle_viewer {
+      position: relative;
+      z-index: 100;
+    }
+  }
+  button {
+    outline: none;
+  }
+  .slideshow_item,
+  .close_fullscreen_btn {
+    display: none;
+  }
+  button,
+  .viewer_thumb {
+    transform: transform 0.5s ease;
+    &:hover {
+      transform: scale(0.95);
+    }
+  }
+  .rm_listicle_viewer {
+    display: grid;
+    gap: 24px;
+    .viewer_stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .viewer_image {
+      width: 100%;
+      min-height: 250px;
+      display: block;
+    }
+    .viewer_controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      background: white;
+      border-radius: 4px;
+      padding: 12px 16px;
+    }
+    .viewer_counter {
+      background: #fff;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .viewer_fullscreen {
+      background: transparent;
+      border: none;
+      border-left: 1px solid rgba(0, 0, 0, 0.4);
+      padding: 0;
+      padding-left: 8px;
+      align-self: start;
+      cursor: pointer;
+      display: none;
+      color: var(--colors-primary-accent);
+    }
+    .viewer_prev,
+    .viewer_next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      background: var(--colors-primary-accent);
+      color: var(--colors-white);
+    }
+    .viewer_prev {
+      left: 12px;
+    }
+    .viewer_next {
+      right: 12px;
+    }
+    .viewer_media {
+      overflow: hidden;
+    }
+    .viewer_thumbs {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 12px;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      .viewer_thumb {
+        flex: 0 0 100px;
+        height: 100px;
+        cursor: pointer;
+        opacity: 0.5;
+        border: 2px solid transparent;
+        transition: opacity 0.2s ease, border-color 0.2s ease;
+        object-fit: cover;
+        img {
+          width: 100%;
+          display: block;
+        }
+        &.active {
+          opacity: 1;
+          border: 4px solid var(--colors-primary-accent);
+          border-radius: 4px;
+        }
+      }
+    }
+    .viewer_content {
+      display: grid;
+      gap: 16px;
+      .viewer_title {
+        margin: 0;
+      }
+      .viewer_text {
+        line-height: 1.7;
+      }
+    }
+  }
+}
+@media (min-width: 768px) {
+  .listicle_slideshow {
+    &.fullscreen {
+      .close_fullscreen_btn {
+        display: block;
+        width: 32px;
+        height: 32px;
+        border-radius: 100%;
+        border: 1px solid var(--colors-primary-accent);
+        color: var(--colors-primary-accent);
+        position: absolute;
+        top: 60px;
+        right: 60px;
+        font-size: 16px;
+        font-family: serif;
+        cursor: pointer;
+        z-index: 100;
+      }
+      .rm_listicle_viewer {
+        max-width: 1440px;
+        grid-template-columns: 1fr 0.7fr;
+        height: 100%;
+        align-items: start;
+        place-content: center;
+        justify-self: center;
+        padding: 40px;
+        .viewer_image {
+          max-height: 1000px;
+        }
+      }
+    }
+    .rm_listicle_viewer {
+      .viewer_fullscreen {
+        display: block;
+      }
+      .viewer_image {
+        min-height: 450px;
+      }
+      .viewer_prev,
+      .viewer_next {
+        height: 100px;
+      }
+      .viewer_thumbs {
+        .viewer_thumb {
+          flex-basis: 140px;
+        }
+      }
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .current_post {
+    p,
+    blockquote,
+    .ee-ol li,
+    .ee-ul li {
+      font-size: var(--font-size-18);
+      line-height: var(--line-height-26);
+    }
+  }
+  h2 {
+    font-size: var(--font-size-28);
+    line-height: var(--line-height-34);
+  }
+  h3 {
+    font-size: var(--font-size-20);
+    line-height: var(--line-height-24);
+  }
+  .post_before_listicles,
+  .post_after_listicles {
+    gap: var(--spacing-24);
+  }
+  p,
+  blockquote {
+    font-size: var(--font-size-18);
+    line-height: var(--line-height-26);
+  }
+  .photo-credit,
+  .media-caption,
+  .media-photo-credit {
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-16);
+  }
+  .post-listicles .listicle_row {
+    display: grid;
+    &.columns_2 {
+      grid-template-columns: 1fr 1fr;
+      .share-buttons .social-tab-i .share {
+        width: 40px;
+        height: 40px;
+        line-height: 31px;
+      }
+    }
+    &.columns_3 {
+      grid-template-columns: 1fr 1fr 1fr;
+      .share-buttons .social-tab-i .share {
+        width: 40px;
+        height: 40px;
+        line-height: 31px;
+      }
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+            <abtest name="test interstitial" query-param="v" query-value="z" id="ff7973b0-0c8c-47d4-838d-f09728a5b364" data-rm-current-child-index="0" data-rm-created-by="27423611" data-rm-created-on="2026-06-23T15:59:03.061Z" data-rm-collapsed="true" data-rm-abtest-source="v:slideshow" data-rm-abtest-source-modified-date="2026-06-01T18:08:11.000Z">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.post">
+                  <div class="post_wrapper current_post">
+                    <article data-post-id="{{props.post.id}}" elid="{{props.post.id}}" class="post_article card">
+                      <div class="post_body-container article-description image-sharing" data-image-share-headline="{{props.post.headline}}">
+                        <dangerously_set_inner_html>
+                          <div class="post_before_listicles">
+            {{props.post.description_split.before_listicle}}
+          </div>
+                          <div class="post-listicles">
+                            <for_each in="props.post.listicle.groups" item="listicle_row">
+                              <if condition="listicle_row.settings.layout == 'slideshow'">
+                                <!-- Slideshow listicles -->
+                                <div class="listicle_slideshow loading">
+                                  <button class="close_fullscreen_btn" title="close fullscreen">X</button>
+                                  <for_each in="listicle_row.slides" item="listicle_index">
+                                    <let name="particle" value="props.post.listicle.items[listicle_index]"/>
+                                    <div class="slideshow_item slide_{{index + 1}}">
+                                      <h3>{{particle.headline or particle.headline_html}}</h3>
+                                      <div class="slide_img">{{particle.media_html}}</div>
+                                      <div class="slide_text">{{particle.description}}</div>
+                                    </div>
+                                  </for_each>
+                                </div>
+                              </if>
+                              <else>
+                                <!-- multicolumn listicles -->
+                                <div class="listicle_row columns_{{listicle_row.settings.columns}}">
+                                  <for_each in="listicle_row.slides" item="listicle_index">
+                                    <let name="particle" value="props.post.listicle.items[listicle_index]"/>
+                                    <div class="listicle_col col_{{index + 1}}"><h3>{{particle.headline or particle.headline_html}}</h3>
+                      {{particle.media_html}} {{particle.description}}
+                      <if condition="particle.product_price"><p>$ {{particle.product_price}}</p></if></div>
+                                  </for_each>
+                                </div>
+                              </else>
+                            </for_each>
+                          </div>
+                          <div class="post_after_listicles">{{props.post.description_split.after_listicle}}</div>
+                        </dangerously_set_inner_html>
+                        <div class="slots-placeholder hidden">
+                          <div class="inline_slot_1">
+                            <slot name="inline_break_1" loading="lazy"/>
+                          </div>
+                          <div class="inline_slot_2">
+                            <slot name="inline_break_2"/>
+                          </div>
+                          <div class="inline_slot_repeating">
+                            <slot name="inline_break_repeating"/>
+                          </div>
+                        </div>
+                        <!-- <if condition="props.show_newsletter">
+        <div class="content_newsletter"><create_element type="newsletter" skin="default" /></div>
+      </if> -->
+                        <!-- <if condition="props.show_recirculation" data-rm-ld-id="rm520">
+          <div class="content_recirculation" data-rm-ld-id="rm521">
+            <create_element type="Posts Inline Card" posts="props.post" data-rm-ld-id="rm522" />
+          </div>
+        </if> -->
+                      </div>
+                    </article>
+                    <div class="slot_z">
+                      <slot name="slot_z"/>
+                    </div>
+                  </div>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[function moveInlineSlots() {
+  const container = document.querySelector('.post_body-container');
+  if (!container) return;
+  console.log('interstitial placement -->');
+
+  const allParagraphs = container.querySelectorAll(
+    '.post_before_listicles p, .post-listicles .listicle_row.columns_1 p, .post-listicles .listicle_row:not(.columns_1), .post_after_listicles p',
+  ); //modify this to determine the points you want to treat as paragraph points for possible injection.
+
+  function isValidInsertionPoint(element) {
+    if (!element) return false;
+
+    const excludedElements = ['IMG', 'BLOCKQUOTE'];
+    if (excludedElements.includes(element.tagName)) return false;
+    if (element.classList.contains('pullquote')) return false;
+    if (!element.classList.contains('listicle_row') && element.querySelector('img')) return false;
+
+    const nextSibling = element.nextSibling;
+    if (nextSibling) {
+      if (nextSibling.nodeType === 1) {
+        if (excludedElements.includes(nextSibling.tagName)) return false;
+        if (nextSibling.classList.contains('pullquote')) return false;
+        if (
+          nextSibling.querySelector &&
+          !nextSibling.classList.contains('listicle_row') &&
+          nextSibling.querySelector('img')
+        )
+          return false;
+      }
+    }
+
+    return true;
+  }
+
+  function findValidParagraph(startIndex) {
+    for (let i = startIndex; i < allParagraphs.length; i++) {
+      if (isValidInsertionPoint(allParagraphs[i])) {
+        return allParagraphs[i];
+      }
+    }
+    return null;
+  }
+
+  let slot1Moved = false;
+  let slot2Moved = false;
+
+  const slot1 = container.querySelector('.inline_slot_1');
+  if (slot1 && slot1.innerHTML.trim() !== '' && allParagraphs.length >= 2) {
+    const validParagraph = findValidParagraph(1);
+    if (validParagraph && !validParagraph.nextElementSibling?.classList?.contains('inline_slot_1')) {
+      validParagraph.parentNode.insertBefore(slot1, validParagraph.nextSibling);
+      slot1Moved = true;
+    }
+  }
+
+  const slot2 = container.querySelector('.inline_slot_2');
+  if (slot2 && slot2.innerHTML.trim() !== '' && allParagraphs.length >= 5) {
+    const validParagraph = findValidParagraph(4);
+    if (validParagraph && !validParagraph.nextElementSibling?.classList?.contains('inline_slot_2')) {
+      validParagraph.parentNode.insertBefore(slot2, validParagraph.nextSibling);
+      slot2Moved = true;
+    }
+  }
+
+  const repeatingSlotTemplate = container.querySelector('.inline_slot_repeating');
+  if (!repeatingSlotTemplate) return;
+
+  repeatingSlotTemplate.style.display = 'none';
+
+  let startIndex;
+  if (slot1Moved && slot2Moved) {
+    startIndex = 6;
+  } else if (slot1Moved || slot2Moved) {
+    startIndex = slot1Moved ? 4 : 7;
+  } else {
+    startIndex = 2;
+  }
+
+  const injectionPoints = [];
+  for (let i = startIndex; i < allParagraphs.length; i += 3) {
+    const validParagraph = findValidParagraph(i);
+    if (validParagraph && !injectionPoints.includes(validParagraph)) {
+      injectionPoints.push(validParagraph);
+      validParagraph.classList.add(`repeating-slot-marker-${injectionPoints.length}`);
+    }
+  }
+
+  let injectedCount = 0;
+  injectionPoints.forEach((paragraph, index) => {
+    window.REBELMOUSE_STDLIB.onElementInViewport({
+      threshold: 200,
+      selector: `.repeating-slot-marker-${index + 1}`,
+      oneTime: true,
+      onIntersect: (entry) => {
+        if (paragraph.nextElementSibling?.classList?.contains('inline_slot_repeating_injected')) {
+          return;
+        }
+
+        const clonedSlot = repeatingSlotTemplate.cloneNode(true);
+        clonedSlot.classList.remove('inline_slot_repeating');
+        clonedSlot.classList.add('inline_slot_repeating_injected');
+        clonedSlot.style.display = '';
+        clonedSlot.setAttribute('data-injected-index', injectedCount++);
+
+        const adElements = clonedSlot.querySelectorAll('[class*="rblad-"]');
+        adElements.forEach((adElement) => {
+          adElement.innerHTML = '';
+        });
+
+        paragraph.parentNode.insertBefore(clonedSlot, paragraph.nextSibling);
+      },
+    });
+  });
+}
+
+moveInlineSlots();
+
+//Shordcode captions fix
+document.querySelectorAll('.shortcode-media, .rebellt-item').forEach((container) => {
+  const caption = container.querySelector('.media-caption');
+  const credit = container.querySelector('.media-photo-credit');
+
+  if (!caption && !credit) return;
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'media-caption-wrapper';
+
+  const firstElement = caption || credit;
+  firstElement.parentNode.insertBefore(wrapper, firstElement);
+
+  if (caption) wrapper.appendChild(caption);
+  if (credit) wrapper.appendChild(credit);
+});
+
+// Slideshow Listicles
+const slideshows = instance.querySelectorAll('.listicle_slideshow');
+function setSlideshowLoader(slideshow, state) {
+  slideshow.classList?.[state ? 'add' : 'remove']('loading');
+}
+slideshows.forEach((container) => {
+  if (container.dataset.initialized) {
+    setSlideshowLoader(container);
+    return;
+  }
+
+  const slides = [...container.querySelectorAll('.slideshow_item')];
+
+  if (!slides.length) {
+    setSlideshowLoader(container);
+    return;
+  }
+
+  const slideData = slides.map((slide) => ({
+    title: slide.querySelector('h3')?.innerHTML || '',
+    text: slide.querySelector('.slide_text')?.innerHTML || '',
+    image: slide.querySelector('.slide_img img'),
+    sharePanel: slide.querySelector('.share-media-panel'),
+  }));
+
+  slides.forEach((slide) => {
+    slide.style.display = 'none';
+  });
+
+  let current = 0;
+
+  const viewer = document.createElement('div');
+  viewer.className = 'rm_listicle_viewer';
+
+  viewer.innerHTML = `
+      <div class="viewer_media">
+        <div class="viewer_stage">
+          <button class="viewer_prev">&#10094;</button>
+
+          <div class="viewer_controls">
+            <div class="viewer_counter"></div>
+            <button title="Toggle fullscreen" class="viewer_fullscreen">
+              ⛶
+            </button>
+          </div>
+
+          <img class="viewer_image">
+
+          <button class="viewer_next">&#10095;</button>
+        </div>
+
+        <div class="viewer_thumbs"></div>
+      </div>
+      <div class="viewer_content">
+        <h3 class="viewer_title"></h3>
+        <div class="viewer_text"></div>
+      </div>
+    `;
+
+  container.prepend(viewer);
+
+  const image = viewer.querySelector('.viewer_image');
+  const title = viewer.querySelector('.viewer_title');
+  const text = viewer.querySelector('.viewer_text');
+  const counter = viewer.querySelector('.viewer_counter');
+  const thumbs = viewer.querySelector('.viewer_thumbs');
+
+  slideData.forEach((slide, index) => {
+    const thumb = document.createElement('img');
+
+    thumb.src = slide.image.getAttribute('data-runner-src');
+    thumb.className = 'viewer_thumb';
+
+    thumb.addEventListener('click', () => {
+      setSlide(index);
+    });
+
+    thumbs.appendChild(thumb);
+  });
+
+  const thumbNodes = [...thumbs.children];
+
+  function toggleFullscreen() {
+    if (!document.startViewTransition) {
+      container.classList.toggle('fullscreen');
+      return;
+    }
+    document.startViewTransition(() => {
+      container.classList.toggle('fullscreen');
+    });
+  }
+
+  container.querySelector('.close_fullscreen_btn').addEventListener('click', () => {
+    toggleFullscreen();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && container.classList.contains('fullscreen')) {
+      toggleFullscreen();
+    }
+  });
+
+  function setSlide(index) {
+    current = index;
+
+    const slide = slideData[index];
+
+    image.src = slide.image.getAttribute('data-runner-src');
+
+    title.innerHTML = slide.title;
+    text.innerHTML = slide.text;
+
+    counter.textContent = `${index + 1}/${slideData.length}`;
+
+    thumbNodes.forEach((thumb, i) => {
+      thumb.classList.toggle('active', i === index);
+    });
+
+    const activeThumb = thumbNodes[index];
+
+    activeThumb.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'center',
+    });
+  }
+
+  viewer.querySelector('.viewer_prev').addEventListener('click', () => {
+    setSlide(current === 0 ? slideData.length - 1 : current - 1);
+  });
+
+  viewer.querySelector('.viewer_next').addEventListener('click', () => {
+    setSlide(current === slideData.length - 1 ? 0 : current + 1);
+  });
+
+  viewer.querySelector('.viewer_fullscreen').addEventListener('click', () => {
+    toggleFullscreen();
+  });
+
+  setSlide(0);
+
+  container.dataset.initialized = 'true';
+  setSlideshowLoader(container);
+});
+
+// /* Your Scripts */
+// window.allArticleParapgraphs = document.querySelectorAll(
+//   '.post_article .post_body > p:not(:empty),.post_article .post_body > ol,.post_article .post_body > ul,.post_article .post_body > .rm-shortcode,.post_article .post_body > blockquote, .post_body .rebellt-item',
+// );
+
+// window.addElementAfterParagraphs = (element, paragraphNumber) => {
+//   if (allArticleParapgraphs[paragraphNumber - 1]) {
+//     return allArticleParapgraphs[paragraphNumber - 1].insertAdjacentElement('afterend', element);
+//   }
+// };
+
+// var ad_div = `<aside class="placeholder-a-block"><div class="rblad-{{ context.global_settings.ad_class_site_id }}_content"></div></aside>`;
+
+// if (allArticleParapgraphs[2]) {
+//   //  allArticleParapgraphs[5].insertAdjacentHTML('afterend',ad_div);
+//   if (allArticleParapgraphs[1].classList.contains('col2') || allArticleParapgraphs[1].classList.contains('col3')) {
+//     allArticleParapgraphs[0].insertAdjacentHTML('afterend', ad_div);
+//     console.log('script #1, condition #1');
+//   } else {
+//     allArticleParapgraphs[1].insertAdjacentHTML('afterend', ad_div);
+//     console.log('script #1, condition #2');
+//   }
+// }
+
+// var adDivSelector = '.rblad-{{ context.global_settings.ad_class_site_id }}_content';
+// var adNumber = 1;
+
+// var isMobile = window.innerWidth < 768;
+// var adDistance = window.innerHeight * (1 + (isMobile ? 100 : 75) / 100);
+// REBELMOUSE_STDLIB.onElementInViewport({
+//   threshold: 0,
+//   oneTime: true,
+//   selector: adDivSelector,
+//   onIntersect: (entry) => {
+//     injectAdAndObserve();
+//   },
+// });
+
+// function injectAdAndObserve() {
+//   let firstPbelow = findFirstPBelowViewport();
+//   adNumber++;
+//   var ad = `<aside class="placeholder-a-block"><div class="rblad-{{ context.global_settings.ad_class_site_id }}_content"></div></aside>`;
+//   if (!firstPbelow) return;
+
+//   firstPbelow.insertAdjacentHTML('afterend', ad);
+//   console.log('New ad injected: ' + adNumber);
+// }
+
+// function findFirstPBelowViewport(selector) {
+//   const elements = allArticleParapgraphs;
+//   for (let element of elements) {
+//     const rect = element.getBoundingClientRect();
+//     if (element.classList.contains('col2') || element.classList.contains('col3')) {
+//     } else if (rect.top > adDistance) {
+//       console.log('ad distannce: ' + rect.top);
+//       return element;
+//     }
+//   }
+//   return null;
+// }
+
+// // newsletter
+// const content_newsletter = document.querySelector('.content_newsletter');
+// if (content_newsletter && addElementAfterParagraphs(content_newsletter, 4)) {
+//   content_newsletter.classList.add('ready');
+// }
+
+// // recirculation
+// const content_recirculation = document.querySelector('.content_recirculation');
+// if (content_recirculation && addElementAfterParagraphs(content_recirculation, 1)) {
+//   content_recirculation.classList.add('ready');
+// }
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.current_post {
+  max-width: 620px;
+  /* width: 100%; */
+  margin: auto;
+  blockquote {
+    margin: 0;
+    padding-right: 112px;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    align-self: stretch;
+    display: grid;
+    grid-gap: 12px;
+    grid-template-columns: 24px 1fr;
+  }
+  blockquote * {
+    display: contents;
+  }
+  h2,
+  h3,
+  h4,
+  h5 {
+    color: var(--colors-dark-900);
+    font-family: var(--font-family-font-primary);
+    font-style: normal;
+    font-weight: var(--font-weight-bold);
+  }
+  h2 {
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-28);
+  }
+  h3 {
+    font-size: var(--font-size-20);
+    line-height: var(--line-height-24);
+  }
+  p,
+  blockquote,
+  .ee-ol li,
+  .ee-ul li {
+    color: var(--colors-dark-700);
+    font-family: var(--font-family-font-secondary);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    a {
+      color: var(--colors-primary-accent);
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  blockquote {
+    font-family: var(--font-family-font-primary);
+    font-style: italic;
+  }
+}
+.pull-quote {
+  text-align: center;
+  padding: var(--spacing-16) 0;
+  position: relative;
+  display: inline-block;
+  margin: var(--spacing-24) 0;
+}
+.pull-quote::before,
+.pull-quote::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 102px;
+  height: 3px;
+  background-color: var(--colors-primary-accent);
+}
+.pull-quote::before {
+  top: 0;
+}
+.pull-quote::after {
+  bottom: 0;
+}
+.ee-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ee-ul li {
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+  line-height: 1.6;
+}
+.ee-ul li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--colors-primary-accent);
+  font-size: 1.5em;
+  line-height: 1;
+}
+.ee-ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: item;
+}
+.ee-ol li {
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+  line-height: 1.6;
+  counter-increment: item;
+}
+.ee-ol li::before {
+  content: counter(item) ".";
+  position: absolute;
+  left: 0;
+  color: var(--colors-primary-accent);
+}
+.post_before_listicles,
+.post_after_listicles,
+.post-listicles,
+.post-listicles .listicle_row,
+.post-listicles .listicle_col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+.post_after_listicles,
+.post-listicles {
+  padding-top: var(--spacing-16);
+}
+.post-listicles .listicle_col {
+  img {
+    border-radius: var(--border-radius-12);
+    width: 100%;
+  }
+}
+blockquote::before {
+  display: block;
+  content: "";
+  width: 24px;
+  height: 18px;
+  background: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="24"%20height="19"%20viewBox="0%200%2024%2019"%20fill="none"><path%20d="M2.13079%2016.5587C0.744364%2015.1189%200%2013.5041%200%2010.8864C0%206.28013%203.30723%202.15159%208.11666%200.110352L9.31868%201.92391C4.82961%204.29811%203.95199%207.37905%203.60202%209.32158C4.32485%208.95571%205.27111%208.82805%206.19854%208.91228C8.62681%209.13207%2010.5409%2011.0812%2010.5409%2013.5041C10.5409%2014.7257%2010.0445%2015.8974%209.16102%2016.7612C8.2775%2017.625%207.0792%2018.1104%205.82972%2018.1104C4.38542%2018.1104%203.00437%2017.4655%202.13079%2016.5587ZM15.5913%2016.5587C14.2048%2015.1189%2013.4605%2013.5041%2013.4605%2010.8864C13.4605%206.28013%2016.7677%202.15159%2021.5771%200.110352L22.7791%201.92391C18.2901%204.29811%2017.4124%207.37905%2017.0625%209.32158C17.7853%208.95571%2018.7316%208.82805%2019.659%208.91228C22.0873%209.13207%2024%2011.0812%2024%2013.5041C24%2014.7257%2023.5036%2015.8974%2022.6201%2016.7612C21.7366%2017.625%2020.5383%2018.1104%2019.2888%2018.1104C17.8445%2018.1104%2016.4635%2017.4655%2015.5899%2016.5587H15.5913Z"%20fill="%232088D1"/></svg>')
+    no-repeat 50% 50%;
+  margin-right: 12px;
+}
+.shortcode-media-rebelmouse-image {
+  padding: var(--spacing-8) var(--spacing-16);
+}
+.photo-credit,
+.media-caption,
+.media-photo-credit {
+  font-family: var(--font-family-font-secondary);
+  font-weight: var(--font-weight-regular);
+  font-style: var(--font-style-italic);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-14);
+  color: var(--colors-dark-600);
+  a {
+    color: var(--colors-primary-accent);
+    text-decoration: underline;
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+.photo-credit,
+.media-caption-wrapper {
+  padding: var(--spacing-8);
+  line-height: var(--line-height-14);
+}
+.media-caption-wrapper.media-caption-wrapper + p {
+  margin-top: 8px;
+}
+.media-caption + .media-photo-credit:before {
+  content: " / ";
+  font-style: normal;
+}
+.share-buttons i {
+  color: var(--cards-card-social-icon-background-color) !important;
+}
+.share-buttons .social-tab-i .share,
+.close-share-mobile,
+.show-share-mobile {
+  border: 1px solid var(--colors-primary-accent);
+  background-color: var(--colors-primary-accent);
+  color: var(--colors-white);
+}
+.post_body-container {
+  p:empty,
+  div:empty,
+  [class^="inline_slot_"]:has(.rm-slot:empty),
+  p:has(> br:first-child):has(> br:last-child) {
+    display: none;
+  }
+}
+/* slideshow */
+.listicle_slideshow {
+  transition: transform 1.3s ease;
+  position: relative;
+  &.loading {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    &::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto;
+      border: 2px solid rgba(0, 0, 0, 0.2);
+      border-top-color: var(--colors-primary-accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    * {
+      display: none;
+    }
+  }
+  &.fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    /* background: grey; */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    transform: scale(1.02);
+    .rm_listicle_viewer {
+      position: relative;
+      z-index: 100;
+    }
+  }
+  button {
+    outline: none;
+  }
+  .slideshow_item,
+  .close_fullscreen_btn {
+    display: none;
+  }
+  button,
+  .viewer_thumb {
+    transform: transform 0.5s ease;
+    &:hover {
+      transform: scale(0.95);
+    }
+  }
+  .rm_listicle_viewer {
+    display: grid;
+    gap: 24px;
+    .viewer_stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .viewer_image {
+      width: 100%;
+      min-height: 250px;
+      display: block;
+    }
+    .viewer_controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      background: white;
+      border-radius: 4px;
+      padding: 12px 16px;
+    }
+    .viewer_counter {
+      background: #fff;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .viewer_fullscreen {
+      background: transparent;
+      border: none;
+      border-left: 1px solid rgba(0, 0, 0, 0.4);
+      padding: 0;
+      padding-left: 8px;
+      align-self: start;
+      cursor: pointer;
+      display: none;
+      color: var(--colors-primary-accent);
+    }
+    .viewer_prev,
+    .viewer_next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      background: var(--colors-primary-accent);
+      color: var(--colors-white);
+    }
+    .viewer_prev {
+      left: 12px;
+    }
+    .viewer_next {
+      right: 12px;
+    }
+    .viewer_media {
+      overflow: hidden;
+    }
+    .viewer_thumbs {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 12px;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      .viewer_thumb {
+        flex: 0 0 100px;
+        height: 100px;
+        cursor: pointer;
+        opacity: 0.5;
+        border: 2px solid transparent;
+        transition: opacity 0.2s ease, border-color 0.2s ease;
+        object-fit: cover;
+        img {
+          width: 100%;
+          display: block;
+        }
+        &.active {
+          opacity: 1;
+          border: 4px solid var(--colors-primary-accent);
+          border-radius: 4px;
+        }
+      }
+    }
+    .viewer_content {
+      display: grid;
+      gap: 16px;
+      .viewer_title {
+        margin: 0;
+      }
+      .viewer_text {
+        line-height: 1.7;
+      }
+    }
+  }
+}
+@media (min-width: 768px) {
+  .listicle_slideshow {
+    &.fullscreen {
+      .close_fullscreen_btn {
+        display: block;
+        width: 32px;
+        height: 32px;
+        border-radius: 100%;
+        border: 1px solid var(--colors-primary-accent);
+        color: var(--colors-primary-accent);
+        position: absolute;
+        top: 60px;
+        right: 60px;
+        font-size: 16px;
+        font-family: serif;
+        cursor: pointer;
+        z-index: 100;
+      }
+      .rm_listicle_viewer {
+        max-width: 1440px;
+        grid-template-columns: 1fr 0.7fr;
+        height: 100%;
+        align-items: start;
+        place-content: center;
+        justify-self: center;
+        padding: 40px;
+        .viewer_image {
+          max-height: 1000px;
+        }
+      }
+    }
+    .rm_listicle_viewer {
+      .viewer_fullscreen {
+        display: block;
+      }
+      .viewer_image {
+        min-height: 450px;
+      }
+      .viewer_prev,
+      .viewer_next {
+        height: 100px;
+      }
+      .viewer_thumbs {
+        .viewer_thumb {
+          flex-basis: 140px;
+        }
+      }
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .current_post {
+    p,
+    blockquote,
+    .ee-ol li,
+    .ee-ul li {
+      font-size: var(--font-size-18);
+      line-height: var(--line-height-26);
+    }
+  }
+  h2 {
+    font-size: var(--font-size-28);
+    line-height: var(--line-height-34);
+  }
+  h3 {
+    font-size: var(--font-size-20);
+    line-height: var(--line-height-24);
+  }
+  .post_before_listicles,
+  .post_after_listicles {
+    gap: var(--spacing-24);
+  }
+  p,
+  blockquote {
+    font-size: var(--font-size-18);
+    line-height: var(--line-height-26);
+  }
+  .photo-credit,
+  .media-caption,
+  .media-photo-credit {
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-16);
+  }
+  .post-listicles .listicle_row {
+    display: grid;
+    &.columns_2 {
+      grid-template-columns: 1fr 1fr;
+      .share-buttons .social-tab-i .share {
+        width: 40px;
+        height: 40px;
+        line-height: 31px;
+      }
+    }
+    &.columns_3 {
+      grid-template-columns: 1fr 1fr 1fr;
+      .share-buttons .social-tab-i .share {
+        width: 40px;
+        height: 40px;
+        line-height: 31px;
+      }
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+            <abtest name="test listicles" query-param="v" query-value="listicle" id="665f8471-3743-4799-ac18-d6ef81d506f3" data-rm-current-child-index="0" data-rm-created-by="27423611" data-rm-created-on="Wed Jun 17 2026 15:02:58 GMT+0100 (West Africa Time)" data-rm-collapsed="true" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="Tue, 26 May 2026 14:08:07 GMT">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.post">
+                  <div class="post_wrapper current_post">
+                    <article data-post-id="{{props.post.id}}" elid="{{props.post.id}}" class="post_article card">
+                      <div class="post_body-container article-description image-sharing" data-image-share-headline="{{props.post.headline}}">
+                        <dangerously_set_inner_html>
+                          <div class="post_before_listicles">
+            {{props.post.description_split.before_listicle}}
+          </div>
+                          <div class="post-listicles">
+                            <for_each in="props.post.listicle.groups" item="listicle_row">
+                              <div class="listicle_row columns_{{listicle_row.settings.columns}}">
+                                <for_each in="listicle_row.slides" item="listicle_index">
+                                  <let name="particle" value="props.post.listicle.items[listicle_index]"/>
+                                  <div class="listicle_col col_{{index + 1}}"><h3>{{particle.headline or particle.headline_html}}</h3>
+                    {{particle.media_html}} {{particle.description}}
+                    <if condition="particle.product_price"><p>$ {{particle.product_price}}</p></if></div>
+                                </for_each>
+                              </div>
+                            </for_each>
+                          </div>
+                          <div class="post_after_listicles">{{props.post.description_split.after_listicle}}</div>
+                        </dangerously_set_inner_html>
+                        <div class="slots-placeholder hidden">
+                          <div class="inline_slot_1">
+                            <slot name="inline_break_1" loading="lazy"/>
+                          </div>
+                          <div class="inline_slot_2">
+                            <slot name="inline_break_2"/>
+                          </div>
+                          <div class="inline_slot_repeating">
+                            <slot name="inline_break_repeating"/>
+                          </div>
+                        </div>
+                        <!-- <if condition="props.show_newsletter">
+        <div class="content_newsletter"><create_element type="newsletter" skin="default" /></div>
+      </if> -->
+                        <!-- <if condition="props.show_recirculation" data-rm-ld-id="rm520">
+          <div class="content_recirculation" data-rm-ld-id="rm521">
+            <create_element type="Posts Inline Card" posts="props.post" data-rm-ld-id="rm522" />
+          </div>
+        </if> -->
+                      </div>
+                    </article>
+                  </div>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[function moveInlineSlots() {
+  const container = document.querySelector('.post_body-container');
+  if (!container) return;
+
+  const allParagraphs = container.querySelectorAll('.post_before_listicles p, .post-listicles .listicle_row.columns_1 p, .post-listicles .listicle_row:not(.columns_1), .post_after_listicles p'); //modify this to determine the points you want to treat as paragraph points for possible injection.
+
+  function isValidInsertionPoint(element) {
+    if (!element) return false;
+
+    const excludedElements = ['IMG', 'BLOCKQUOTE'];
+    if (excludedElements.includes(element.tagName)) return false;
+    if (element.classList.contains('pullquote')) return false;
+    if (!element.classList.contains('listicle_row') && element.querySelector('img')) return false;
+
+    const nextSibling = element.nextSibling;
+    if (nextSibling) {
+      if (nextSibling.nodeType === 1) {
+        if (excludedElements.includes(nextSibling.tagName)) return false;
+        if (nextSibling.classList.contains('pullquote')) return false;
+        if (nextSibling.querySelector && !nextSibling.classList.contains('listicle_row') && nextSibling.querySelector('img')) return false;
+      }
+    }
+
+    return true;
+  }
+
+  function findValidParagraph(startIndex) {
+    for (let i = startIndex; i < allParagraphs.length; i++) {
+      if (isValidInsertionPoint(allParagraphs[i])) {
+        return allParagraphs[i];
+      }
+    }
+    return null;
+  }
+
+  let slot1Moved = false;
+  let slot2Moved = false;
+
+  const slot1 = container.querySelector('.inline_slot_1');
+  if (slot1 && slot1.innerHTML.trim() !== '' && allParagraphs.length >= 2) {
+    const validParagraph = findValidParagraph(1);
+    if (validParagraph && !validParagraph.nextElementSibling?.classList?.contains('inline_slot_1')) {
+      validParagraph.parentNode.insertBefore(slot1, validParagraph.nextSibling);
+      slot1Moved = true;
+    }
+  }
+
+  const slot2 = container.querySelector('.inline_slot_2');
+  if (slot2 && slot2.innerHTML.trim() !== '' && allParagraphs.length >= 5) {
+    const validParagraph = findValidParagraph(4);
+    if (validParagraph && !validParagraph.nextElementSibling?.classList?.contains('inline_slot_2')) {
+      validParagraph.parentNode.insertBefore(slot2, validParagraph.nextSibling);
+      slot2Moved = true;
+    }
+  }
+
+  const repeatingSlotTemplate = container.querySelector('.inline_slot_repeating');
+  if (!repeatingSlotTemplate) return;
+
+  repeatingSlotTemplate.style.display = 'none';
+
+  let startIndex;
+  if (slot1Moved && slot2Moved) {
+    startIndex = 6;
+  } else if (slot1Moved || slot2Moved) {
+    startIndex = slot1Moved ? 4 : 7;
+  } else {
+    startIndex = 2;
+  }
+
+  const injectionPoints = [];
+  for (let i = startIndex; i < allParagraphs.length; i += 3) {
+    const validParagraph = findValidParagraph(i);
+    if (validParagraph && !injectionPoints.includes(validParagraph)) {
+      injectionPoints.push(validParagraph);
+      validParagraph.classList.add(`repeating-slot-marker-${injectionPoints.length}`);
+    }
+  }
+
+  let injectedCount = 0;
+  injectionPoints.forEach((paragraph, index) => {
+    window.REBELMOUSE_STDLIB.onElementInViewport({
+      threshold: 200,
+      selector: `.repeating-slot-marker-${index + 1}`,
+      oneTime: true,
+      onIntersect: (entry) => {
+        if (paragraph.nextElementSibling?.classList?.contains('inline_slot_repeating_injected')) {
+          return;
+        }
+
+        const clonedSlot = repeatingSlotTemplate.cloneNode(true);
+        clonedSlot.classList.remove('inline_slot_repeating');
+        clonedSlot.classList.add('inline_slot_repeating_injected');
+        clonedSlot.style.display = '';
+        clonedSlot.setAttribute('data-injected-index', injectedCount++);
+
+        const adElements = clonedSlot.querySelectorAll('[class*="rblad-"]');
+        adElements.forEach((adElement) => {
+          adElement.innerHTML = '';
+        });
+
+        paragraph.parentNode.insertBefore(clonedSlot, paragraph.nextSibling);
+      },
+    });
+  });
+}
+
+moveInlineSlots();
+
+//Shordcode captions fix
+document.querySelectorAll('.shortcode-media, .rebellt-item').forEach((container) => {
+  const caption = container.querySelector('.media-caption');
+  const credit = container.querySelector('.media-photo-credit');
+
+  if (!caption && !credit) return;
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'media-caption-wrapper';
+
+  const firstElement = caption || credit;
+  firstElement.parentNode.insertBefore(wrapper, firstElement);
+
+  if (caption) wrapper.appendChild(caption);
+  if (credit) wrapper.appendChild(credit);
+});
+
+// /* Your Scripts */
+// window.allArticleParapgraphs = document.querySelectorAll(
+//   '.post_article .post_body > p:not(:empty),.post_article .post_body > ol,.post_article .post_body > ul,.post_article .post_body > .rm-shortcode,.post_article .post_body > blockquote, .post_body .rebellt-item',
+// );
+
+// window.addElementAfterParagraphs = (element, paragraphNumber) => {
+//   if (allArticleParapgraphs[paragraphNumber - 1]) {
+//     return allArticleParapgraphs[paragraphNumber - 1].insertAdjacentElement('afterend', element);
+//   }
+// };
+
+// var ad_div = `<aside class="placeholder-a-block"><div class="rblad-{{ context.global_settings.ad_class_site_id }}_content"></div></aside>`;
+
+// if (allArticleParapgraphs[2]) {
+//   //  allArticleParapgraphs[5].insertAdjacentHTML('afterend',ad_div);
+//   if (allArticleParapgraphs[1].classList.contains('col2') || allArticleParapgraphs[1].classList.contains('col3')) {
+//     allArticleParapgraphs[0].insertAdjacentHTML('afterend', ad_div);
+//     console.log('script #1, condition #1');
+//   } else {
+//     allArticleParapgraphs[1].insertAdjacentHTML('afterend', ad_div);
+//     console.log('script #1, condition #2');
+//   }
+// }
+
+// var adDivSelector = '.rblad-{{ context.global_settings.ad_class_site_id }}_content';
+// var adNumber = 1;
+
+// var isMobile = window.innerWidth < 768;
+// var adDistance = window.innerHeight * (1 + (isMobile ? 100 : 75) / 100);
+// REBELMOUSE_STDLIB.onElementInViewport({
+//   threshold: 0,
+//   oneTime: true,
+//   selector: adDivSelector,
+//   onIntersect: (entry) => {
+//     injectAdAndObserve();
+//   },
+// });
+
+// function injectAdAndObserve() {
+//   let firstPbelow = findFirstPBelowViewport();
+//   adNumber++;
+//   var ad = `<aside class="placeholder-a-block"><div class="rblad-{{ context.global_settings.ad_class_site_id }}_content"></div></aside>`;
+//   if (!firstPbelow) return;
+
+//   firstPbelow.insertAdjacentHTML('afterend', ad);
+//   console.log('New ad injected: ' + adNumber);
+// }
+
+// function findFirstPBelowViewport(selector) {
+//   const elements = allArticleParapgraphs;
+//   for (let element of elements) {
+//     const rect = element.getBoundingClientRect();
+//     if (element.classList.contains('col2') || element.classList.contains('col3')) {
+//     } else if (rect.top > adDistance) {
+//       console.log('ad distannce: ' + rect.top);
+//       return element;
+//     }
+//   }
+//   return null;
+// }
+
+// // newsletter
+// const content_newsletter = document.querySelector('.content_newsletter');
+// if (content_newsletter && addElementAfterParagraphs(content_newsletter, 4)) {
+//   content_newsletter.classList.add('ready');
+// }
+
+// // recirculation
+// const content_recirculation = document.querySelector('.content_recirculation');
+// if (content_recirculation && addElementAfterParagraphs(content_recirculation, 1)) {
+//   content_recirculation.classList.add('ready');
+// }
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.current_post {
+  max-width: 620px;
+  /* width: 100%; */
+  margin: auto;
+  blockquote {
+    margin: 0;
+    padding-right: 112px;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    align-self: stretch;
+    display: grid;
+    grid-gap: 12px;
+    grid-template-columns: 24px 1fr;
+  }
+  blockquote * {
+    display: contents;
+  }
+  h2,
+  h3,
+  h4,
+  h5 {
+    color: var(--colors-dark-900);
+    font-family: var(--font-family-font-primary);
+    font-style: normal;
+    font-weight: var(--font-weight-bold);
+  }
+  h2 {
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-28);
+  }
+  h3 {
+    font-size: var(--font-size-20);
+    line-height: var(--line-height-24);
+  }
+  p,
+  blockquote,
+  .ee-ol li,
+  .ee-ul li {
+    color: var(--colors-dark-700);
+    font-family: var(--font-family-font-secondary);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    a {
+      color: var(--colors-primary-accent);
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  blockquote {
+    font-family: var(--font-family-font-primary);
+    font-style: italic;
+  }
+}
+.pull-quote {
+  text-align: center;
+  padding: var(--spacing-16) 0;
+  position: relative;
+  display: inline-block;
+  margin: var(--spacing-24) 0;
+}
+.pull-quote::before,
+.pull-quote::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 102px;
+  height: 3px;
+  background-color: var(--colors-primary-accent);
+}
+.pull-quote::before {
+  top: 0;
+}
+.pull-quote::after {
+  bottom: 0;
+}
+.ee-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ee-ul li {
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+  line-height: 1.6;
+}
+.ee-ul li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--colors-primary-accent);
+  font-size: 1.5em;
+  line-height: 1;
+}
+.ee-ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: item;
+}
+.ee-ol li {
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+  line-height: 1.6;
+  counter-increment: item;
+}
+.ee-ol li::before {
+  content: counter(item) ".";
+  position: absolute;
+  left: 0;
+  color: var(--colors-primary-accent);
+}
+.post_before_listicles,
+.post_after_listicles,
+.post-listicles,
+.post-listicles .listicle_row,
+.post-listicles .listicle_col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+.post_after_listicles,
+.post-listicles {
+  padding-top: var(--spacing-16);
+}
+.post-listicles .listicle_col {
+  img {
+    border-radius: var(--border-radius-12);
+    width: 100%;
+  }
+}
+blockquote::before {
+  display: block;
+  content: "";
+  width: 24px;
+  height: 18px;
+  background: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="24"%20height="19"%20viewBox="0%200%2024%2019"%20fill="none"><path%20d="M2.13079%2016.5587C0.744364%2015.1189%200%2013.5041%200%2010.8864C0%206.28013%203.30723%202.15159%208.11666%200.110352L9.31868%201.92391C4.82961%204.29811%203.95199%207.37905%203.60202%209.32158C4.32485%208.95571%205.27111%208.82805%206.19854%208.91228C8.62681%209.13207%2010.5409%2011.0812%2010.5409%2013.5041C10.5409%2014.7257%2010.0445%2015.8974%209.16102%2016.7612C8.2775%2017.625%207.0792%2018.1104%205.82972%2018.1104C4.38542%2018.1104%203.00437%2017.4655%202.13079%2016.5587ZM15.5913%2016.5587C14.2048%2015.1189%2013.4605%2013.5041%2013.4605%2010.8864C13.4605%206.28013%2016.7677%202.15159%2021.5771%200.110352L22.7791%201.92391C18.2901%204.29811%2017.4124%207.37905%2017.0625%209.32158C17.7853%208.95571%2018.7316%208.82805%2019.659%208.91228C22.0873%209.13207%2024%2011.0812%2024%2013.5041C24%2014.7257%2023.5036%2015.8974%2022.6201%2016.7612C21.7366%2017.625%2020.5383%2018.1104%2019.2888%2018.1104C17.8445%2018.1104%2016.4635%2017.4655%2015.5899%2016.5587H15.5913Z"%20fill="%232088D1"/></svg>')
+    no-repeat 50% 50%;
+  margin-right: 12px;
+}
+.shortcode-media-rebelmouse-image {
+  padding: var(--spacing-8) var(--spacing-16);
+}
+.photo-credit,
+.media-caption,
+.media-photo-credit {
+  font-family: var(--font-family-font-secondary);
+  font-weight: var(--font-weight-regular);
+  font-style: var(--font-style-italic);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-14);
+  color: var(--colors-dark-600);
+  a {
+    color: var(--colors-primary-accent);
+    text-decoration: underline;
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+.photo-credit,
+.media-caption-wrapper {
+  padding: var(--spacing-8);
+  line-height: var(--line-height-14);
+}
+.media-caption-wrapper.media-caption-wrapper + p {
+  margin-top: 8px;
+}
+.media-caption + .media-photo-credit:before {
+  content: " / ";
+  font-style: normal;
+}
+.share-buttons i {
+  color: var(--cards-card-social-icon-background-color) !important;
+}
+.share-buttons .social-tab-i .share,
+.close-share-mobile,
+.show-share-mobile {
+  border: 1px solid var(--colors-primary-accent);
+  background-color: var(--colors-primary-accent);
+  color: var(--colors-white);
+}
+.post_body-container {
+  p:empty,
+  div:empty,
+  [class^="inline_slot_"]:has(.rm-slot:empty),
+  p:has(> br:first-child):has(> br:last-child) {
+    display: none;
+  }
+}
+/* slideshow */
+.listicle_slideshow {
+  transition: transform 1.3s ease;
+  position: relative;
+  &.loading {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    &::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto;
+      border: 2px solid rgba(0, 0, 0, 0.2);
+      border-top-color: var(--colors-primary-accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    * {
+      display: none;
+    }
+  }
+  &.fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    /* background: grey; */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    transform: scale(1.02);
+    .rm_listicle_viewer {
+      position: relative;
+      z-index: 100;
+    }
+  }
+  button {
+    outline: none;
+  }
+  .slideshow_item,
+  .close_fullscreen_btn {
+    display: none;
+  }
+  button,
+  .viewer_thumb {
+    transform: transform 0.5s ease;
+    &:hover {
+      transform: scale(0.95);
+    }
+  }
+  .rm_listicle_viewer {
+    display: grid;
+    gap: 24px;
+    .viewer_stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .viewer_image {
+      width: 100%;
+      min-height: 250px;
+      display: block;
+    }
+    .viewer_controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      background: white;
+      border-radius: 4px;
+      padding: 12px 16px;
+    }
+    .viewer_counter {
+      background: #fff;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .viewer_fullscreen {
+      background: transparent;
+      border: none;
+      border-left: 1px solid rgba(0, 0, 0, 0.4);
+      padding: 0;
+      padding-left: 8px;
+      align-self: start;
+      cursor: pointer;
+      display: none;
+      color: var(--colors-primary-accent);
+    }
+    .viewer_prev,
+    .viewer_next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      background: var(--colors-primary-accent);
+      color: var(--colors-white);
+    }
+    .viewer_prev {
+      left: 12px;
+    }
+    .viewer_next {
+      right: 12px;
+    }
+    .viewer_media {
+      overflow: hidden;
+    }
+    .viewer_thumbs {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 12px;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      .viewer_thumb {
+        flex: 0 0 100px;
+        height: 100px;
+        cursor: pointer;
+        opacity: 0.5;
+        border: 2px solid transparent;
+        transition: opacity 0.2s ease, border-color 0.2s ease;
+        object-fit: cover;
+        img {
+          width: 100%;
+          display: block;
+        }
+        &.active {
+          opacity: 1;
+          border: 4px solid var(--colors-primary-accent);
+          border-radius: 4px;
+        }
+      }
+    }
+    .viewer_content {
+      display: grid;
+      gap: 16px;
+      .viewer_title {
+        margin: 0;
+      }
+      .viewer_text {
+        line-height: 1.7;
+      }
+    }
+  }
+}
+@media (min-width: 768px) {
+  .listicle_slideshow {
+    &.fullscreen {
+      .close_fullscreen_btn {
+        display: block;
+        width: 32px;
+        height: 32px;
+        border-radius: 100%;
+        border: 1px solid var(--colors-primary-accent);
+        color: var(--colors-primary-accent);
+        position: absolute;
+        top: 60px;
+        right: 60px;
+        font-size: 16px;
+        font-family: serif;
+        cursor: pointer;
+        z-index: 100;
+      }
+      .rm_listicle_viewer {
+        max-width: 1440px;
+        grid-template-columns: 1fr 0.7fr;
+        height: 100%;
+        align-items: start;
+        place-content: center;
+        justify-self: center;
+        padding: 40px;
+      }
+    }
+    .rm_listicle_viewer {
+      .viewer_fullscreen {
+        display: block;
+      }
+      .viewer_image {
+        min-height: 450px;
+      }
+      .viewer_prev,
+      .viewer_next {
+        height: 100px;
+      }
+      .viewer_thumbs {
+        .viewer_thumb {
+          flex-basis: 140px;
+        }
+      }
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .current_post {
+    p,
+    blockquote,
+    .ee-ol li,
+    .ee-ul li {
+      font-size: var(--font-size-18);
+      line-height: var(--line-height-26);
+    }
+  }
+  h2 {
+    font-size: var(--font-size-28);
+    line-height: var(--line-height-34);
+  }
+  h3 {
+    font-size: var(--font-size-20);
+    line-height: var(--line-height-24);
+  }
+  .post_before_listicles,
+  .post_after_listicles {
+    gap: var(--spacing-24);
+  }
+  p,
+  blockquote {
+    font-size: var(--font-size-18);
+    line-height: var(--line-height-26);
+  }
+  .photo-credit,
+  .media-caption,
+  .media-photo-credit {
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-16);
+  }
+  .post-listicles .listicle_row {
+    display: grid;
+    &.columns_2 {
+      grid-template-columns: 1fr 1fr;
+      .share-buttons .social-tab-i .share {
+        width: 40px;
+        height: 40px;
+        line-height: 31px;
+      }
+    }
+    &.columns_3 {
+      grid-template-columns: 1fr 1fr 1fr;
+      .share-buttons .social-tab-i .share {
+        width: 40px;
+        height: 40px;
+        line-height: 31px;
+      }
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

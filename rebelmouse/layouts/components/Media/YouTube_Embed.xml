@@ -1,0 +1,133 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="YouTube_Embed" type="components_2" path="/Media/" previewUrl="https://assets.rbl.ms/66985350/origin.png">
+    <rm_component removable="false" type="YouTube Embed">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition name="video_url" friendly_name="Video URL" type="string" description="Specifies the YouTube video URL used to load and display the embedded video. Supports standard YouTube videos, shortened youtu.be links, and YouTube Shorts URLs." default_value="https://www.youtube.com/watch?v=KNL1likX138"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="YouTube Embed">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="6b0156cf-db7d-4e3e-a984-218216b41de3" data-rm-collapsed="false" data-rm-current-child-index="2" data-rm-created-by="27442860" data-rm-created-on="Tue Apr 21 2026 17:51:35 GMT-0300 (Argentina Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.video_url">
+                  <div id="yt-error" class="error hidden"/>
+                  <div id="yt-url" class="hidden">{{props.video_url}}</div>
+                  <div id="yt-wrapper" class="yt__wrapper"/>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const YT_PREFIXES = [
+  'https://www.youtube.com/watch?v=',
+  'http://www.youtube.com/watch?v=',
+  'https://youtube.com/watch?v=',
+  'http://youtube.com/watch?v=',
+  'https://www.youtu.be/',
+  'http://www.youtu.be/',
+  'https://youtu.be/',
+  'http://youtu.be/',
+  'https://www.youtube.com/shorts/',
+  'http://www.youtube.com/shorts/',
+  'https://youtube.com/shorts/',
+  'http://youtube.com/shorts/',
+];
+
+function extractVideoId(inputValue) {
+  const trimmed = inputValue.trim();
+
+  // youtu.be short links
+  const shortPrefixes = [
+    'https://www.youtu.be/',
+    'http://www.youtu.be/',
+    'https://youtu.be/',
+    'http://youtu.be/',
+  ];
+  for (var i = 0; i < shortPrefixes.length; i++) {
+    if (trimmed.indexOf(shortPrefixes[i]) === 0) {
+      var rest = trimmed.slice(shortPrefixes[i].length);
+      return rest.split('?')[0].split('&')[0].split('/')[0] || null;
+    }
+  }
+
+  // youtube.com/shorts/
+  const shortsPrefixes = [
+    'https://www.youtube.com/shorts/',
+    'http://www.youtube.com/shorts/',
+    'https://youtube.com/shorts/',
+    'http://youtube.com/shorts/',
+  ];
+  for (var j = 0; j < shortsPrefixes.length; j++) {
+    if (trimmed.indexOf(shortsPrefixes[j]) === 0) {
+      var rest = trimmed.slice(shortsPrefixes[j].length);
+      return rest.split('?')[0].split('&')[0].split('/')[0] || null;
+    }
+  }
+
+  // youtube.com/watch?v=
+  const watchPrefixes = [
+    'https://www.youtube.com/watch',
+    'http://www.youtube.com/watch',
+    'https://youtube.com/watch',
+    'http://youtube.com/watch',
+  ];
+  for (var k = 0; k < watchPrefixes.length; k++) {
+    if (trimmed.indexOf(watchPrefixes[k]) === 0) {
+      var match = trimmed.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+  }
+
+  return null;
+}
+
+var urlEl   = document.getElementById('yt-url');
+var wrapper = document.getElementById('yt-wrapper');
+var errorEl = document.getElementById('yt-error');
+
+if (urlEl && wrapper) {
+  var videoId = extractVideoId(urlEl.textContent);
+
+  if (!videoId) {
+    errorEl.textContent = 'Invalid URL. Use a YouTube video URL: youtube.com/watch?v=... or youtu.be/...';
+    errorEl.classList.remove('hidden');
+  } else {
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube.com/embed/' + videoId;
+    iframe.title = 'YouTube video player';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.className = 'yt__iframe';
+    wrapper.appendChild(iframe);
+  }
+}]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.yt__wrapper {
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  position: relative;
+}
+.yt__iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

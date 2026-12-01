@@ -1,0 +1,226 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Review_Card" type="components_2" path="/Cards/" previewUrl="https://assets.rbl.ms/66967076/origin.png">
+    <rm_component removable="false" type="Review Card">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <!-- Appearance -->
+          <prop_definition type="string" name="layout" friendly_name="Layout" description="Aligns the card's content using left-aligned or centered layouts." default_value="left">
+            <dropdown removable="false">
+              <dropdown_item caption="Left" value="left"/>
+              <dropdown_item caption="Centered" value="centered"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="color_scheme" friendly_name="Color Scheme" description="Applies a color scheme ranging from lightest to darkest, including the default scheme." default_value="default">
+            <dropdown removable="false">
+              <dropdown_item caption="Default" value="default"/>
+              <dropdown_item caption="Lightest" value="lightest"/>
+              <dropdown_item caption="Lighter" value="lighter"/>
+              <dropdown_item caption="Darker" value="darker"/>
+              <dropdown_item caption="Darkest" value="darkest"/>
+            </dropdown>
+            <preview_data value="darkest"/>
+          </prop_definition>
+          <prop_definition type="string" name="text_size" friendly_name="Text Size" description="Adjusts the size of text throughout the component, from small to extra large." default_value="text-regular">
+            <dropdown removable="false">
+              <dropdown_item caption="Small" value="text-small"/>
+              <dropdown_item caption="Regular" value="text-regular"/>
+              <dropdown_item caption="Large" value="text-large"/>
+              <dropdown_item caption="Extra Large" value="text-extra-large"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="boolean" name="transparent" friendly_name="Enable transparent background" description="Displays the card with a transparent or solid background." default_value="false"/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition name="card_header" type="html" description="Displays custom content that introduces or supplements the review in the card's header."/>
+          <slot_definition type="image" grid_placement="1, 2, 6, 1" name="logo" label="Logo" description="Displays a brand, company, or product logo associated with the review."/>
+          <slot_definition type="block_rich_text" grid_placement="1, 3, 6, 1" name="quote" label="Quote" description="Displays the main review, testimonial, or quoted feedback.">
+            <preview_data>
+              <slot_content>
+                <p>
+            I’m absolutely in love with this product. It has completely changed how I work and made everything feel much
+            more efficient.
+          </p>
+              </slot_content>
+            </preview_data>
+          </slot_definition>
+          <slot_definition type="inline_rich_text" grid_placement="1, 4, 6, 1" name="full_name" label="Full Name" description="Displays the name of the reviewer or testimonial author.">
+            <preview_data>
+              <slot_content>
+                <span>Andrew Jones</span>
+              </slot_content>
+            </preview_data>
+          </slot_definition>
+          <slot_definition type="inline_rich_text" grid_placement="1, 5, 6, 1" name="role" label="Role" description="Displays the reviewer's role, title, company, or other identifying information."/>
+          <slot_definition type="image" grid_placement="1, 6, 6, 1" name="avatar" label="Avatar" description="Displays the profile image of the reviewer or testimonial author."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins removable="false">
+        <skin name="outlined" description="Subtle skin." type="Review Card">
+          <abtests>
+            <abtest name="Final DS" query-param="v" query-value="final" id="ba3d8040-e104-472a-9fd7-ed112ada848e" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Tue May 26 2026 17:44:20 GMT+0100 (West Africa Time)" data-rm-abtest-source="css:test" data-rm-abtest-source-modified-date="Thu, 07 May 2026 06:34:22 GMT" data-rm-collapsed="false">
+              <component_file type="html" skl_unwrap="true">
+                <div class="review_card p-24 border-radius-md {{props.color_scheme}} {{props.layout}} {{'transparent' if props.transparent else ''}} font-primary {{props.text_size}}">
+                  <div class="review_card_body gap-32">
+                    <div class="logo">
+                      <slot name="logo">
+                        <image image_source="https://assets.rebelmouse.io/media-library/image.png?id=65573421" original_image_source="https://assets.rebelmouse.io/media-library/image.png?id=65573421" edits_image_source=""/>
+                      </slot>
+                    </div>
+                    <div class="quote_block">
+                      <div class="quote text-size-sm">
+                        <slot name="quote">
+                          <p>
+            I’m absolutely in love with this product. It has completely changed how I work and made everything feel much
+            more efficient.
+          </p>
+                        </slot>
+                      </div>
+                    </div>
+                    <div class="reviewer_block gap-16">
+                      <div class="avatar">
+                        <slot name="avatar">
+                          <image class="image" image_source="https://assets.rebelmouse.io/media-library/image.png?id=65445183" original_image_source="https://assets.rebelmouse.io/media-library/image.png?id=65445183" edits_image_source=""/>
+                        </slot>
+                      </div>
+                      <div class="reviewer_text_block gap-8">
+                        <div class="full_name m-none weight-bold text-size-md">
+                          <slot name="full_name">
+                            <div>Andrew Jones</div>
+                          </slot>
+                        </div>
+                        <div class="role font-secondary text-size-xs">
+                          <slot name="role">
+                            <div>Product Developer at Webflow</div>
+                          </slot>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.review_card {
+  border: 1px solid var(--colors-dark-200);
+  &.transparent {
+    background: transparent;
+    border: 0;
+  }
+  &.centered {
+    .logo {
+      justify-content: center;
+    }
+    .quote_block {
+      text-align: center;
+    }
+    .reviewer_block {
+      justify-content: center;
+    }
+  }
+  .review_card_body {
+    display: grid;
+    align-items: start;
+  }
+  .logo {
+    display: flex;
+  }
+  .quote_block {
+    display: grid;
+  }
+  .quote {
+    text-align: inherit;
+  }
+  .reviewer_block {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .avatar {
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 64px;
+    height: auto;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    overflow: hidden;
+    img {
+      width: 64px;
+      aspect-ratio: 1/1;
+      height: auto;
+      object-fit: cover;
+      object-position: center 10%;
+    }
+  }
+  .reviewer_text_block {
+    display: grid;
+  }
+  .headline {
+    u {
+      text-decoration: none;
+      color: var(--colors-primary-accent);
+    }
+  }
+}
+.review_card {
+  .full_name {
+    font-family: var(--font-family-font-primary);
+    font-style: normal;
+    font-weight: 700;
+    margin: 0;
+  }
+  .role {
+    font-family: var(--font-family-font-secondary);
+    font-style: normal;
+    font-weight: 400;
+    margin: 0;
+  }
+  .quote {
+    font-family: var(--font-family-font-secondary);
+    font-style: normal;
+    font-weight: 400;
+    margin: 0;
+    p {
+      margin: 0;
+    }
+  }
+  .quote,
+  .full_name,
+  .role {
+    a {
+      color: var(--colors-primary-accent);
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+.review_card {
+  &.text-large {
+    .avatar,
+    .avatar img {
+      width: 86px;
+    }
+  }
+  &.text-extra-large {
+    .avatar,
+    .avatar img {
+      width: 120px;
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

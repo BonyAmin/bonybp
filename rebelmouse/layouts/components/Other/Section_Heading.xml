@@ -1,0 +1,416 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Section_Heading" type="components_2" path="Other" previewUrl="https://assets.rbl.ms/66892798/origin.png">
+    <rm_component removable="false" type="Heading">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="url" friendly_name="URL" type="string" description="Makes the headline link to a destination URL when clicked."/>
+          <!-- Appearance -->
+          <prop_definition type="string" name="alignment" friendly_name="Alignment" description="Aligns the headline and supporting content to the left, center, or right." default_value="left">
+            <dropdown removable="false">
+              <dropdown_item caption="← Left" value="left"/>
+              <dropdown_item caption="Center" value="center"/>
+              <dropdown_item caption="Right →" value="right"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition name="headline_tag" friendly_name="Headline tag" type="string" description="Applies a semantic HTML heading level to the headline. H1 for page titles, H2 for sections, H3 for subsections." default_value="h2">
+            <dropdown>
+              <dropdown_item caption="H1" value="h1"/>
+              <dropdown_item caption="H2" value="h2"/>
+              <dropdown_item caption="H3" value="h3"/>
+            </dropdown>
+          </prop_definition>
+          <prop_definition type="string" name="color_scheme" friendly_name="Color Scheme" description="Applies a color scheme to the headline and content." default_value="text-color-primary">
+            <dropdown removable="false">
+              <dropdown_item caption="Primary" value="text-color-primary"/>
+              <dropdown_item caption="Secondary" value="text-color-accent-primary"/>
+              <dropdown_item caption="default" value="text-color-inverse"/>
+            </dropdown>
+          </prop_definition>
+          <!-- Behavior -->
+          <prop_definition name="show_breadcrumbs" friendly_name="Show breadcrumbs" type="boolean" description="Display breadcrumb navigation above the headline." default_value="false"/>
+          <prop_definition type="boolean" name="show_divider" friendly_name="Show Divider" description="Displays a horizontal divider below the heading content." default_value="true"/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition type="inline_rich_text" grid_placement="1, 1, 6, 1" name="headline" label="Headline" description="Displays the primary heading text for the section."/>
+          <slot_definition type="block_rich_text" grid_placement="1, 2, 6, 1" name="description" label="Description" description="Displays supporting text that expands on the headline."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Heading">
+          <abtests>
+            <abtest name="Structure Update" query-param="v" query-value="update" id="b24dbe50-a38e-4e27-b3b9-7b7e5821f8aa" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27424535" data-rm-created-on="Tue Jun 02 2026 19:38:42 GMT+0100 (West Africa Time)" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="Fri, 22 May 2026 10:13:10 GMT">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div class="header_component section-headline vertical-md {{props.alignment}} {{props.color_scheme}}">
+                  <if condition="props.show_breadcrumbs and '/tag/' in page.href">
+                    <breadcrumb all_element_order="home_page,section" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_section="show" layout_tag="show"/>
+                  </if>
+                  <elif condition="(props.show_breadcrumbs) and (page.section)">
+                    <div class="breadcrumb font-secondary {{'section-breadcrumb' if not post else ''}}">
+                      <breadcrumb all_element_order="home_page,section,subsection" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_section="show" layout_subsection="show"/>
+                    </div>
+                  </elif>
+                  <div class="section-headline heading {{'show_divider' if props.show_divider else ''}}">
+                    <dynamic_tag tag="{{props.headline_tag}}" class="headline font-primary headline-lg">
+                      <dynamic_tag tag="{{'a' if props.url else 'span'}}" href="{{props.url}}" class="{{'link-out-icon' if props.url else ''}}">
+                        <slot name="headline">
+                          <span>Headline</span>
+                        </slot>
+                      </dynamic_tag>
+                    </dynamic_tag>
+                  </div>
+                  <dangerously_set_inner_html>
+                    <div class="description font-secondary text-size-md">
+                      <slot name="description">
+                        <!-- <span data-rm-ld-id="rm11629">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin luctus felis nec tempor mollis. Nulla non lacus
+          gravida risus lacinia aliquam mattis a quam. Curabitur lorem est, varius ullamcorper gravida tincidunt,
+          lobortis ac libero. Aliquam quis consectetur elit. Sed laoreet lacus libero, eget dictum sem porttitor sit
+          amet.
+        </span> -->
+                      </slot>
+                    </div>
+                  </dangerously_set_inner_html>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.sidebar .rm-component.component_heading_element_Default > .module-headline {
+  margin-bottom: inherit;
+}
+.header_component {
+  &.section-headline {
+    display: grid;
+    width: 100%;
+    gap: var(--spacing-16);
+  }
+  &.center {
+    text-align: center;
+  }
+  &.left {
+    text-align: left;
+  }
+  &.right {
+    text-align: right;
+  }
+  .breadcrumb {
+    text-align: left;
+  }
+  .section-headline.heading {
+    font-weight: 700;
+    text-transform: none;
+    &.show_divider {
+      border-bottom-width: 2px;
+      border-bottom-style: solid;
+      border-bottom-color: var(--colors-primary-accent);
+      padding-bottom: var(--spacing-8);
+    }
+    &:hover {
+      .link-out-icon::after {
+        outline: 1px solid var(--colors-primary-accent);
+        border-radius: 50%;
+      }
+    }
+    .headline {
+      margin: 0;
+    }
+  }
+  .link-out-icon {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-16);
+  }
+  .link-out-icon::after {
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Cg clip-path='url(%23clip0_16320_7799)'%3E%3Cpath d='M16.6527 8.16735L15.3473 9.47278L20.9541 15.0796L8.43505 15.0796L8.43505 16.9202L20.9541 16.9202L15.3473 22.5271L16.6527 23.8325L24.4853 15.9999L16.6527 8.16735Z' fill='%230065C9'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_16320_7799'%3E%3Crect width='32' height='32' rx='16' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    width: 32px;
+    height: 32px;
+  }
+  .heading:has(.rm-slot:empty),
+  .description:has(.rm-slot:empty) {
+    display: none;
+  }
+  &.section-headline .description {
+    padding-bottom: var(--spacing-16);
+    a {
+      color: var(--colors-primary-accent);
+      text-decoration: underline;
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+  .rm-breadcrumb__list,
+  .rm-breadcrumb__item {
+    display: flex;
+  }
+  .rm-breadcrumb__list {
+    margin: 0;
+    padding: 0;
+  }
+  nav ul,
+  nav ol {
+    list-style: none;
+    list-style-image: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rm-breadcrumb__link {
+    color: var(--colors-primary-accent);
+  }
+  a.rm-breadcrumb__link:hover {
+    text-decoration: underline;
+  }
+  .section-breadcrumb {
+    .rm-breadcrumb__item:last-child .rm-breadcrumb__link {
+      /* color: var(--colors-dark-600); */
+      color: inherit;
+      pointer-events: none;
+    }
+  }
+  .rm-breadcrumb__separator {
+    /* color: var(--colors-dark-600); */
+    color: inherit;
+  }
+  .rm-breadcrumb__list,
+  .rm-breadcrumb__item {
+    display: inline-block;
+  }
+  .rm-breadcrumb__item,
+  .rm-breadcrumb__link,
+  .rm-breadcrumb__separator,
+  .text-breadcrumb {
+    font-family: var(--font-family-font-secondary);
+    font-size: var(--font-size-12);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-14);
+    text-transform: capitalize;
+  }
+  .rm-breadcrumb__separator {
+    display: inline-block;
+    margin: 0 4px 0 5px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="8" viewBox="0 0 4 8" fill="none"><path d="M0 0.820605L0.666667 0.120605L4 3.62061L0.666667 7.12061L0 6.42061L2.66667 3.62061L0 0.820605Z" fill="%23757575"/></svg>');
+    /* color: #0000; */
+    background-repeat: no-repeat;
+    background-position: center;
+    vertical-align: middle;
+  }
+  .rm-breadcrumb__item:last-child .rm-breadcrumb__separator {
+    display: none;
+  }
+  .headline-lg {
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-28);
+  }
+  .text-size-md {
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+  }
+  @media (min-width: 1024px) {
+    .headline-lg {
+      font-size: var(--font-size-28);
+      line-height: var(--line-height-34);
+    }
+    .text-size-md {
+      font-size: var(--font-size-18);
+      line-height: var(--line-height-26);
+    }
+    .rm-breadcrumb__item,
+    .rm-breadcrumb__link,
+    .rm-breadcrumb__separator,
+    .text-breadcrumb {
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-16);
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+            <abtest name="Primary" query-param="component" query-value="1" id="96c1a8b0-86db-48e5-aad4-a5ec4d033b22" data-rm-collapsed="true" data-rm-current-child-index="0" data-rm-created-by="27442573" data-rm-created-on="Fri May 22 2026 14:13:10 GMT+0400 (Samara Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <div class="header_component section-headline vertical-md">
+                  <if condition="props.show_breadcrumbs and '/tag/' in page.href">
+                    <breadcrumb all_element_order="home_page,section" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_section="show" layout_tag="show"/>
+                  </if>
+                  <elif condition="(props.show_breadcrumbs) and (page.section)">
+                    <div class="breadcrumb font-secondary {{'section-breadcrumb' if not post else ''}}">
+                      <breadcrumb all_element_order="home_page,section,subsection" anchor_text="Home" separator="&gt;" layout_home_page="show" layout_section="show" layout_subsection="show"/>
+                    </div>
+                  </elif>
+                  <div class="section-headline heading">
+                    <dynamic_tag tag="{{props.headline_tag}}" class="headline text-color-primary font-primary headline-lg">
+                      <dynamic_tag tag="{{'a' if props.url else 'span'}}" href="{{props.url}}" class="{{'link-out-icon' if props.url else ''}}">
+                        <slot name="headline">
+                          <span>Headline</span>
+                        </slot>
+                      </dynamic_tag>
+                    </dynamic_tag>
+                  </div>
+                  <dangerously_set_inner_html>
+                    <div class="description font-secondary text-size-md">
+                      <slot name="description">
+                        <!-- <span data-rm-ld-id="rm11629">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin luctus felis nec tempor mollis. Nulla non lacus
+          gravida risus lacinia aliquam mattis a quam. Curabitur lorem est, varius ullamcorper gravida tincidunt,
+          lobortis ac libero. Aliquam quis consectetur elit. Sed laoreet lacus libero, eget dictum sem porttitor sit
+          amet.
+        </span> -->
+                      </slot>
+                    </div>
+                  </dangerously_set_inner_html>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.sidebar .rm-component.component_heading_element_Default > .module-headline {
+  margin-bottom: inherit;
+}
+.header_component {
+  &.section-headline {
+    display: grid;
+    width: 100%;
+    gap: var(--spacing-16);
+  }
+  .section-headline.heading {
+    border-bottom-width: 2px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--colors-primary-accent);
+    padding-bottom: var(--spacing-8);
+    font-weight: 700;
+    &:hover {
+      .link-out-icon::after {
+        outline: 1px solid var(--colors-primary-accent);
+        border-radius: 50%;
+      }
+    }
+  }
+  .link-out-icon {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-16);
+  }
+  .link-out-icon::after {
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Cg clip-path='url(%23clip0_16320_7799)'%3E%3Cpath d='M16.6527 8.16735L15.3473 9.47278L20.9541 15.0796L8.43505 15.0796L8.43505 16.9202L20.9541 16.9202L15.3473 22.5271L16.6527 23.8325L24.4853 15.9999L16.6527 8.16735Z' fill='%230065C9'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_16320_7799'%3E%3Crect width='32' height='32' rx='16' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    width: 32px;
+    height: 32px;
+  }
+  .heading:has(.rm-slot:empty),
+  .description:has(.rm-slot:empty) {
+    display: none;
+  }
+  &.section-headline .description {
+    padding-bottom: var(--spacing-16);
+    a {
+      color: var(--colors-primary-accent);
+      text-decoration: underline;
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+  .rm-breadcrumb__list,
+  .rm-breadcrumb__item {
+    display: flex;
+  }
+  .rm-breadcrumb__list {
+    margin: 0;
+    padding: 0;
+  }
+  nav ul,
+  nav ol {
+    list-style: none;
+    list-style-image: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rm-breadcrumb__link {
+    color: var(--colors-primary-accent);
+  }
+  a.rm-breadcrumb__link:hover {
+    text-decoration: underline;
+  }
+  .section-breadcrumb {
+    .rm-breadcrumb__item:last-child .rm-breadcrumb__link {
+      color: var(--colors-dark-600);
+      pointer-events: none;
+    }
+  }
+  .rm-breadcrumb__separator {
+    color: var(--colors-dark-600);
+  }
+  .rm-breadcrumb__list,
+  .rm-breadcrumb__item {
+    display: inline-block;
+  }
+  .rm-breadcrumb__item,
+  .rm-breadcrumb__link,
+  .rm-breadcrumb__separator,
+  .text-breadcrumb {
+    font-family: var(--font-family-font-secondary);
+    font-size: var(--font-size-12);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-14);
+    text-transform: capitalize;
+  }
+  .rm-breadcrumb__separator {
+    display: inline-block;
+    margin: 0 4px 0 5px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="8" viewBox="0 0 4 8" fill="none"><path d="M0 0.820605L0.666667 0.120605L4 3.62061L0.666667 7.12061L0 6.42061L2.66667 3.62061L0 0.820605Z" fill="%23757575"/></svg>');
+    color: #0000;
+    background-repeat: no-repeat;
+    background-position: center;
+    vertical-align: middle;
+  }
+  .rm-breadcrumb__item:last-child .rm-breadcrumb__separator {
+    display: none;
+  }
+  .headline-lg {
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-28);
+  }
+  .text-size-md {
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+  }
+  @media (min-width: 1024px) {
+    .headline-lg {
+      font-size: var(--font-size-28);
+      line-height: var(--line-height-34);
+    }
+    .text-size-md {
+      font-size: var(--font-size-18);
+      line-height: var(--line-height-26);
+    }
+    .rm-breadcrumb__item,
+    .rm-breadcrumb__link,
+    .rm-breadcrumb__separator,
+    .text-breadcrumb {
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-16);
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

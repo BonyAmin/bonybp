@@ -1,0 +1,206 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="load_more" type="components_2" path="/Layout/">
+    <rm_component removable="false" type="load_more">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition name="label" friendly_name="Load More CTA Label" type="string" description="The label for the load more action trigger" default_value="Load More"/>
+          <prop_definition type="string" name="trigger" friendly_name="Load More Trigger" description="The type of element that triggers the load more" default_value="button">
+            <dropdown removable="false">
+              <dropdown_item caption="Button" value="button"/>
+              <dropdown_item caption="Entering Screen" value="scroll"/>
+            </dropdown>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition name="content" description="The content to be rendered" label="Content"/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="load_more">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="2304b9ce-76aa-4187-9be8-3763b9c09f0b" data-rm-collapsed="false" data-rm-current-child-index="2" data-rm-created-by="27385441" data-rm-created-on="Sat Feb 07 2026 02:01:52 GMT+0100 (West Africa Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <div class="load_more_wrapper">
+                  <slot name="content" class="load_more_wrapper" loading="lazy"/>
+                  <div class="load_more_anchor">
+                    <if condition="props.label and props.trigger == 'button' ">
+                      <create_element type="buttons" text="{{props.label}}"/>
+                    </if>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const componentId = instance?.getAttribute('data-node-id');
+const parentComponent = instance?.parentNode;
+let pageNumber = 1;
+let lastPostid = [...instance.querySelectorAll('article')].at(-1)?.getAttribute('elid');
+const excludedPostsids = [...instance.querySelectorAll('article')].map((article) => article.getAttribute('elid'));
+function updateLoadMoreParams(res) {
+  pageNumber += 1;
+  lastPostid = [...instance.querySelectorAll('article')].at(-1)?.getAttribute('elid');
+  res?.querySelectorAll('article')?.forEach((article) => {
+    excludedPostsids.push(article.getAttribute('elid'));
+  });
+}
+if (componentId) {
+
+  function toggleLoader() {
+    instance.querySelector('.load_more_wrapper')?.classList.toggle('loading');
+  }
+
+  function hideLoadMoreBtn(){
+    instance.querySelector('.load_more_wrapper')?.classList.add('last_page');
+  }
+
+  async function loadMore() {
+    try {
+      toggleLoader();
+      const res = await window.REBELMOUSE_STDLIB.components.loadNextPage(
+        componentId,
+        pageNumber,
+        excludedPostsids.join(),
+        lastPostid,
+      );
+
+      toggleLoader();
+      if (!res.querySelector('article')) {
+        hideLoadMoreBtn();
+        return;
+      }
+
+      const slotContent = instance.querySelector("[data-slot-name='content']");
+
+      if (slotContent) {
+        const newContent = res.querySelector("[data-slot-name='content']");
+
+        if (newContent) {
+          slotContent.innerHTML += newContent.innerHTML;
+        }
+
+        updateLoadMoreParams(res);
+      }
+    } catch (error) {
+      toggleLoader();
+      hideLoadMoreBtn();
+      console.error(error);
+    }
+  }
+
+  if (props.trigger == 'button') {
+    instance.querySelector('.load_more_anchor').addEventListener('click', async function () {
+      await loadMore();
+    });
+  } else {
+    window.REBELMOUSE_STDLIB.onElementInViewport({
+      selector: `div[data-node-id="${componentId}"] .load_more_anchor`,
+      threshold: 200,
+      oneTime: true,
+      onIntersect: async function (entry) {
+        await loadMore();
+      },
+    });
+  }
+}
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.load_more_wrapper {
+  display: contents;
+  &:not(:has(article)) .load_more_anchor,
+  &.last_page .load_more_anchor .buttons,
+  &.loading .load_more_anchor .buttons {
+    display: none;
+  }
+  &.loading .load_more_anchor {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-top-color: var(--buttons-primary-button-background-color-primary);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+  .load_more_anchor .buttons {
+    max-width: fit-content;
+    gap: 0;
+    margin: 0 auto;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+            <abtest name="Untitled Test" query-param="component" query-value="2" id="c9f3bd75-f40a-4976-9f1e-97142afcbf10" data-rm-collapsed="true" data-rm-current-child-index="1" data-rm-created-by="27385441" data-rm-created-on="Fri Feb 06 2026 20:54:41 GMT+0100 (West Africa Standard Time)" data-rm-show="true" data-rm-abtest-source="component:1" data-rm-abtest-source-modified-date="Fri, 06 Feb 2026 19:40:19 GMT">
+              <component_file type="html" skl_unwrap="true">
+                <slot name="content" loading="lazy"/>
+                <div class="load_action">
+                  <create_element type="buttons" text="{{props.label}}"/>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const componentId = instance?.getAttribute('data-node_id');
+const parentComponent = instance?.parentNode;
+let pageNumber = 1;
+let lastPostid = [...instance.querySelectorAll('article')].at(-1)?.getAttribute('elid');
+console.log('the load more instance parent', instance.parentNode);
+console.log('the load more instance', instance);
+console.log('the load more loading state', props.loading);
+function updateLoadMoreParams() {
+  pageNumber += 1;
+  lastPostid = [...instance.querySelectorAll('article')].at(-1)?.getAttribute('elid');
+}
+if (componentId) {
+  if (props.loading == 'lazy') {
+    window.REBELMOUSE_STDLIB?.components
+      ?.loadLazySlots(componentId)
+      .then((res) => {
+        const slot_content = instance.querySelector("[data-slot-name='content'] ");
+        if (slot_content) {
+          slot_content.innerHTML = res?.content?.innerHTML;
+          console.log('the instance of', res);
+        }
+      })
+      .catch(console.error);
+  }
+
+  function loadMore() {
+    window.REBELMOUSE_STDLIB.components
+      .loadNextPage(componentId, pageNumber, (excludedPostsids = ''), lastPostid)
+      .then((res) => {
+        console.log('the load_moree results', res);
+
+        // return;
+        const slot_content = instance.querySelector("[data-slot-name='content'] ");
+        if (slot_content) {
+          slot_content.innerHTML += res?.querySelector("[data-slot-name='content'] ")?.innerHTML;
+          updateLoadMoreParams();
+          console.log('the last loaded id', lastPostid);
+          console.log('the last loaded id instance', instance.querySelectorAll('article'));
+        }
+      })
+      .catch(console.error);
+  }
+
+  instance.querySelector('.load_action').addEventListener('click', function () {
+    loadMore();
+  });
+}
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles/>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

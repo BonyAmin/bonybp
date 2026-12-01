@@ -1,0 +1,85 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Post_Sections_and_Tags" type="components_2" path="/Posts/Fields" previewUrl="https://assets.rbl.ms/66943318/origin.png">
+    <rm_component removable="false" type="Post Sections and Tags">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <!-- Content -->
+          <prop_definition name="post" friendly_name="Post" type="data" datatype="post" description="Provides the post data used to retrieve and display tags and sections."/>
+          <!-- Behavior -->
+          <prop_definition name="show_tags" friendly_name="Show tags" type="boolean" description="Displays the post's tags as clickable links." default_value="false"/>
+          <prop_definition name="show_sections" friendly_name="Show sections" type="boolean" description="Displays the post's sections as clickable links." default_value="false"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Post Sections and Tags">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="5feac3e4-0411-4618-9eb4-94c414e98387" data-rm-collapsed="false" data-rm-current-child-index="2" data-rm-created-by="27424535" data-rm-created-on="Mon May 11 2026 14:24:46 GMT+0100 (West Africa Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.show_tags and props.post.tags_info and props.post.public_tags">
+                  <div class="card article-tags-wrapper">
+                    <p class="tags-title headline text-size-xs font-secondary text-color-primary">TAGS:</p>
+                    <div class="tags text-size-xs font-secondary text-color-inverse">
+                      <for_each in="props.post.tags_info" item="tag">
+                        <if condition="tag.is_public">
+                          <a class="article-tags border-radius-lg bg-accent-primary rm-stats-tracked" href="/tag/{{tag.slug}}">
+            {{tag.title}}
+          </a>
+                        </if>
+                      </for_each>
+                    </div>
+                  </div>
+                </if>
+                <if condition="props.show_sections and props.post.section and props.post.section.isPublic">
+                  <div class="card article-tags-wrapper">
+                    <p class="tags-title headline text-size-xs font-secondary text-color-primary">SECTIONS:</p>
+                    <div class="tags text-size-xs font-secondary text-color-inverse">
+                      <for_each in="props.post.sections_info" item="section">
+                        <if condition="section.visibility == 'LISTED' ">
+                          <a class="article-tags border-radius-lg bg-accent-primary rm-stats-tracked" href="{{section.path}}">
+            {{section.title}}
+          </a>
+                        </if>
+                      </for_each>
+                    </div>
+                  </div>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[a.article-tags {
+  padding: var(--spacing-4, 4px) var(--spacing-8, 8px);
+  font-style: normal;
+  font-weight: 700;
+}
+.article-tags-wrapper {
+  margin-top: var(--spacing-16);
+  display: flex;
+  gap: var(--spacing-8, 8px);
+  flex-direction: column;
+}
+.article-tags-wrapper .tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: var(--spacing-8, 8px);
+}
+.tags-title {
+  font-style: normal;
+  font-weight: 700;
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

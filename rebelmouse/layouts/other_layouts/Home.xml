@@ -1,0 +1,659 @@
+<blocks data-rm-device-mode="desktop" data-rm-mode="select">
+  <block name="Home" removable="false">
+    <abtests show_archives="true">
+      <abtest name="Untitled Test" query-param="v" query-value="3" data-rm-created-by="27443231" data-rm-created-on="2026-10-30T14:35:16.425Z" id="2767139d-6111-41ae-942e-3e2a0f2b7ece" utm_link="?home=nolazy" data-rm-abtest-source="v:3_backup" data-rm-abtest-source-modified-date="Sun, 28 Dec 2025 22:28:00 GMT" data-rm-collapsed="false" data-variant-id="1">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <h1 class="homepage-h1 content-hidden{{(libs.datetime.datetime.now() - libs.datetime.timedelta(days=60)).strftime('%Y-%m-%d')}}">{{global_settings.homepage_h1}}</h1>
+            <heading headline_text="homepage-h1 content-hidden{{(libs.datetime.datetime.now() - libs.datetime.timedelta(days=60)).strftime('%Y-%m-%d')}}"/>
+            <jinja><![CDATA[{{(libs.datetime.datetime.now() - libs.datetime.timedelta(days=60)).strftime('%Y-%m-%d')}}]]></jinja>
+            <posts source="filtered" use_tag_image_for_lead_media="true" limit="3" all_element_order="headline" published_after="" layout_headline="bottom" layout_all_show_video="true" period="" published_before_period=""/>
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="Grid" layout="grid-1" spacing="hero" color_scheme="default" alignment="full-bleed" bg="bg-full-bleed" custom_class="ai-hero-grid">
+                  <slot_content name="children">
+                    <create_element type="Section_Heading" alignment="left" headline_tag="h1" color_scheme="text-color-primary" show_breadcrumbs="false" show_divider="false">
+                      <slot_content name="headline">How AI Is Shaping the Industry</slot_content>
+                      <slot_content name="description">From automation and analytics to product development and customer experience, artificial intelligence is reshaping how modern organizations operate, compete, and grow.</slot_content>
+                    </create_element>
+                    <create_element type="Text_Block" text_align="left" vertical_align="top" text_size="large" color_scheme="default" uppercase="false">
+                      <slot_content name="text"><p>AI is no longer a future-facing experiment. It is already influencing strategy, workflows, and decision-making across nearly every major industry.</p></slot_content>
+                    </create_element>
+                  </slot_content>
+                </create_element>
+                <create_element type="Grid" layout="grid-2" spacing="has-padding" color_scheme="default" alignment="center-content" bg="bg-transparent" custom_class="ai-intro-grid">
+                  <slot_content name="children">
+                    <create_element type="Text_Card" icon="fa-line-chart" text_size="text-large" color_scheme="default" transparent="false" alignment="left">
+                      <slot_content name="tag">Momentum</slot_content>
+                      <slot_content name="headline">AI is accelerating decision-making</slot_content>
+                      <slot_content name="description"><p>Organizations are using AI to process large volumes of information faster, identify patterns earlier, and support better decisions across operations, marketing, finance, and editorial strategy.</p></slot_content>
+                    </create_element>
+                    <create_element type="Text_Card" icon="fa-cog" text_size="text-large" color_scheme="default" transparent="false" alignment="left">
+                      <slot_content name="tag">Workflow</slot_content>
+                      <slot_content name="headline">Teams are building more adaptive systems</slot_content>
+                      <slot_content name="description"><p>AI is helping reduce repetitive work, improve responsiveness, and free people to focus on higher-value tasks such as analysis, creativity, planning, and relationship building.</p></slot_content>
+                    </create_element>
+                  </slot_content>
+                </create_element>
+                <create_element type="Grid" layout="grid-1" spacing="has-padding" color_scheme="darkest" alignment="full-bleed" bg="bg-full-bleed" custom_class="ai-impact-grid">
+                  <slot_content name="children">
+                    <create_element type="Section_Heading" alignment="left" headline_tag="h2" color_scheme="default" show_breadcrumbs="false" show_divider="false">
+                      <slot_content name="headline">Where AI is making the biggest impact</slot_content>
+                      <slot_content name="description">The strongest results are appearing in the places where speed, pattern recognition, and scale create immediate advantages.</slot_content>
+                    </create_element>
+                    <create_element type="Grid" layout="grid-3" spacing="none" color_scheme="darkest" alignment="center-content" bg="bg-transparent" custom_class="ai-pillars-grid">
+                      <slot_content name="children">
+                        <create_element type="Text_Card" icon="fa-check-circle" text_size="text-regular" color_scheme="darkest" transparent="false" alignment="left">
+                          <slot_content name="tag">01</slot_content>
+                          <slot_content name="headline">Operations</slot_content>
+                          <slot_content name="description"><p>AI helps streamline logistics, forecasting, support systems, and internal processes with greater speed and consistency.</p></slot_content>
+                        </create_element>
+                        <create_element type="Text_Card" icon="fa-comment" text_size="text-regular" color_scheme="darkest" transparent="false" alignment="left">
+                          <slot_content name="tag">02</slot_content>
+                          <slot_content name="headline">Content and communication</slot_content>
+                          <slot_content name="description"><p>Brands and publishers are using AI to assist research, summarize information, personalize messaging, and improve audience engagement.</p></slot_content>
+                        </create_element>
+                        <create_element type="Text_Card" icon="fa-bar-chart" text_size="text-regular" color_scheme="darkest" transparent="false" alignment="left">
+                          <slot_content name="tag">03</slot_content>
+                          <slot_content name="headline">Product development</slot_content>
+                          <slot_content name="description"><p>Teams are shortening iteration cycles by using AI to analyze user behavior, prototype ideas, and uncover new opportunities faster.</p></slot_content>
+                        </create_element>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                </create_element>
+                <create_element type="Grid" layout="grid-3" spacing="has-padding" color_scheme="default" alignment="center-content" bg="bg-transparent" custom_class="ai-stats-grid">
+                  <slot_content name="children">
+                    <create_element type="CTA_Card" layout_type="left" color_scheme="lightest" transparent="false" tag_bg="true" text_size="text-large">
+                      <slot_content name="tag">Faster</slot_content>
+                      <slot_content name="headline">Analysis and response cycles</slot_content>
+                      <slot_content name="description"><p>AI is compressing the time between insight and action across departments.</p></slot_content>
+                    </create_element>
+                    <create_element type="CTA_Card" layout_type="left" color_scheme="lightest" transparent="false" tag_bg="true" text_size="text-large">
+                      <slot_content name="tag">Smarter</slot_content>
+                      <slot_content name="headline">Use of data and signals</slot_content>
+                      <slot_content name="description"><p>Businesses are using AI to surface patterns that improve planning, targeting, and performance.</p></slot_content>
+                    </create_element>
+                    <create_element type="CTA_Card" layout_type="left" color_scheme="lightest" transparent="false" tag_bg="true" text_size="text-large">
+                      <slot_content name="tag">Broader</slot_content>
+                      <slot_content name="headline">Adoption across teams</slot_content>
+                      <slot_content name="description"><p>AI is expanding beyond technical groups into creative, editorial, operational, and executive workflows.</p></slot_content>
+                    </create_element>
+                  </slot_content>
+                </create_element>
+                <create_element type="Grid" layout="grid-2" spacing="has-padding" color_scheme="default" alignment="center-content" bg="bg-transparent" custom_class="ai-future-grid">
+                  <slot_content name="children">
+                    <create_element type="Section_Heading" alignment="left" headline_tag="h2" color_scheme="text-color-primary" show_breadcrumbs="false" show_divider="false">
+                      <slot_content name="headline">The future belongs to teams that combine AI with human judgment</slot_content>
+                      <slot_content name="description">The most effective organizations are treating AI as a tool for amplification, not a substitute for expertise.</slot_content>
+                    </create_element>
+                    <create_element type="Text_Block" text_align="left" vertical_align="top" text_size="large" color_scheme="default" uppercase="false">
+                      <slot_content name="text"><p>As adoption grows, the conversation is shifting from whether AI matters to how responsibly and effectively it can be integrated into real business and editorial workflows.</p><p>That means building systems that improve speed and scale while preserving context, accountability, and human insight.</p></slot_content>
+                    </create_element>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true"/>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[
+.ai-hero-grid {
+  background: radial-gradient(circle at top left, rgba(218, 41, 28, 0.12), transparent 34%), linear-gradient(135deg, #ffffff 0%, #f4ede7 100%);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+.ai-hero-grid .section-heading,
+.ai-hero-grid .text-block {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.ai-hero-grid .section-heading {
+  margin-bottom: 20px;
+}
+
+.ai-hero-grid .section-heading h1,
+.ai-hero-grid .section-heading h2 {
+  max-width: 10ch;
+}
+
+.ai-intro-grid,
+.ai-stats-grid,
+.ai-future-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.ai-impact-grid {
+  margin-top: 24px;
+}
+
+.ai-impact-grid .section-heading {
+  max-width: 760px;
+  margin: 0 auto 32px;
+}
+
+.ai-pillars-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.ai-pillars-grid .text-card {
+  border-top: 3px solid var(--colors-primary-accent);
+}
+
+.ai-stats-grid .cta-card {
+  height: 100%;
+}
+
+.ai-future-grid {
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+@media (max-width: 767px) {
+  .ai-impact-grid {
+    margin-top: 0;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+      <abtest name="WIP Page" query-param="ai" query-value="25483047" data-rm-created-by="27443231" data-rm-created-on="2026-06-18T09:59:11.800Z" id="0213dc21-64f8-46a7-996e-612f22d68cfc" utm_link="?home=nolazy" data-rm-abtest-source="v:3" data-rm-abtest-source-modified-date="2025-12-28T22:28:00.000Z" data-rm-collapsed="false" data-variant-id="2">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <h1 class="homepage-h1 content-hidden">{{global_settings.homepage_h1}}</h1>
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="false" vertical_spacing="sm" title="" description="">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-extra-large" image_position="headline-top" posts="featured_post" show_share_icons="false"/>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar" posts="featured_post_sidebar" subheadline_size=""/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_2" theme="three-in-a-row" vertical_spacing="sm" headline_tag="h2"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="false" title="Test">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" post="recent_featured_post" headline_size="headline-extra-large" image_position="" show_share_icons="false" summary_size="" posts="module_3_posts_featured"/>
+                    <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-large" vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" show_author_date="true" posts="module_3_posts"/>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="sidebar" ad_provider="rm" mobile_ad_size="" ad_size="full_rightside" is_sticky="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_3" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_4" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="load_more" skin="outlined" label="Load more" loading="eager" trigger="button">
+                  <slot_content name="content">
+                    <create_element type="module_component" skin="default" width="">
+                      <slot_content name="main">
+                        <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_5" theme="three-in-a-row"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="module_component" skin="default" width="">
+                      <slot_content name="Content">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                      </slot_content>
+                      <slot_content name="main">
+                        <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_6" theme="three-in-a-row"/>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Top featured posts" rm-fetch-limit="4">
+              <fetch limit="4" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="editorial/featured" from_regular_sections_other_than="editorial/non-content" source_id="featured_posts"/>
+              <let name="featured_post" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:1:4" data-rm-post-count="3"/>
+            </data_source>
+            <data_source data-rm-friendly-name="3rd module posts" rm-fetch-limit="5">
+              <fetch limit="5" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id="module_3" from_regular_sections="demo-blog"/>
+              <let name="module_3_posts_featured" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="module_3_posts" value="temporary_source|slice:1:5" data-rm-post-count="4"/>
+            </data_source>
+            <data_source data-rm-friendly-name="Vertical modules" rm-fetch-limit="18">
+              <fetch limit="18" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id="vertical_modules"/>
+              <let name="vertical_module_2" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+              <let name="vertical_module_3" value="temporary_source|slice:3:6" data-rm-post-count="3"/>
+              <let name="vertical_module_4" value="temporary_source|slice:6:9" data-rm-post-count="3"/>
+              <let name="vertical_module_5" value="temporary_source|slice:9:15" data-rm-post-count="6"/>
+              <let name="vertical_module_6" value="temporary_source|slice:15:18" data-rm-post-count="3"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+      <abtest name="Untitled Test" query-param="v" query-value="5" data-rm-created-by="27385441" data-rm-created-on="Fri Feb 06 2026 13:39:35 GMT+0100 (West Africa Standard Time)" id="d540d566-f276-43e4-9593-fc0d1b33e90d" utm_link="?home=nolazy" data-rm-abtest-source="v:3" data-rm-abtest-source-modified-date="Fri, 06 Feb 2026 12:39:11 GMT" data-rm-collapsed="false" data-variant-id="3">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <h1 class="homepage-h1 content-hidden">{{global_settings.homepage_h1}}</h1>
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" hide_mobile_sidebar="true" vertical_spacing="sm" title="" description="">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-extra-large" image_position="headline-top" posts="featured_post" show_share_icons="false"/>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar" posts="featured_post_sidebar" subheadline_size=""/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_2" theme="three-in-a-row" vertical_spacing="sm" headline_tag="h2"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="false" title="Test">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" post="recent_featured_post" headline_size="headline-extra-large" image_position="" show_share_icons="false" summary_size="" posts="module_3_posts_featured"/>
+                    <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-large" vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" show_author_date="true" posts="module_3_posts"/>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="sidebar" ad_provider="rm" mobile_ad_size="" ad_size="full_rightside" is_sticky="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_3" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_4" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_5" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element loading="lazy" type="lazy_load" skin="outlined">
+                  <slot_content name="content">
+                    <heading headline_text="Lazy load   ---&gt; "/>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="module_component" skin="default" width="">
+                      <slot_content name="Content">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                      </slot_content>
+                      <slot_content name="main">
+                        <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                        <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_6" theme="three-in-a-row"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="load_more" skin="outlined" label="Load more">
+                      <slot_content name="content">
+                        <heading headline_text="Load more   ---&gt; "/>
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                        <create_element type="module_component" skin="default" width="">
+                          <slot_content name="Content">
+                            <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                          </slot_content>
+                          <slot_content name="main">
+                            <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                            <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_6" theme="three-in-a-row"/>
+                          </slot_content>
+                        </create_element>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Top featured posts" rm-fetch-limit="4">
+              <fetch limit="4" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="editorial/featured" from_regular_sections_other_than="editorial/non-content" source_id="featured_posts"/>
+              <let name="featured_post" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:1:4" data-rm-post-count="3"/>
+            </data_source>
+            <data_source data-rm-friendly-name="3rd module posts" rm-fetch-limit="5">
+              <fetch limit="5" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id="module_3" from_regular_sections="demo-blog"/>
+              <let name="module_3_posts_featured" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="module_3_posts" value="temporary_source|slice:1:5" data-rm-post-count="4"/>
+            </data_source>
+            <data_source data-rm-friendly-name="Vertical modules" rm-fetch-limit="18">
+              <fetch limit="18" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id="vertical_modules"/>
+              <let name="vertical_module_2" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+              <let name="vertical_module_3" value="temporary_source|slice:3:6" data-rm-post-count="3"/>
+              <let name="vertical_module_4" value="temporary_source|slice:6:9" data-rm-post-count="3"/>
+              <let name="vertical_module_5" value="temporary_source|slice:9:15" data-rm-post-count="6"/>
+              <let name="vertical_module_6" value="temporary_source|slice:15:18" data-rm-post-count="3"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+      <abtest name="Untitled Test" query-param="z" query-value="4" data-rm-created-by="27385441" data-rm-created-on="Fri Feb 06 2026 11:27:13 GMT+0100 (West Africa Standard Time)" id="2767139d-6111-41ae-942e-3e2a0f2b7ece" utm_link="?home=nolazy" data-rm-abtest-source="v:3_backup" data-rm-abtest-source-modified-date="Sun, 28 Dec 2025 22:28:00 GMT" data-rm-collapsed="false" data-variant-id="4">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <h1 class="homepage-h1 content-hidden">{{global_settings.homepage_h1}}</h1>
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" hide_mobile_sidebar="true" vertical_spacing="sm" title="" description="">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-extra-large" image_position="headline-top" posts="featured_post" show_share_icons="false"/>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" vertical_spacing="sm" horizontal_spacing="sm" theme="sidebar" posts="featured_post_sidebar" subheadline_size=""/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_2" theme="three-in-a-row" vertical_spacing="sm" headline_tag="h2"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="md" show_mobile_sidebar="false" title="Test">
+                  <slot_content name="main">
+                    <create_element type="vertical_card" skin="default" post="recent_featured_post" headline_size="headline-extra-large" image_position="" show_share_icons="false" summary_size="" posts="module_3_posts_featured"/>
+                    <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-large" vertical_spacing="md" horizontal_spacing="sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" show_author_date="true" posts="module_3_posts"/>
+                  </slot_content>
+                  <slot_content name="sidebar">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="sidebar" ad_provider="rm" mobile_ad_size="" ad_size="full_rightside" is_sticky="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_3" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_4" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="main">
+                    <create_element type="heading" skin="default" headline="Module Headline z" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_5" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element loading="lazy" type="lazy_load" skin="outlined">
+                  <slot_content name="content">
+                    <heading headline_text="Yooooooo ---&gt; "/>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="module_component" skin="default" width="">
+                      <slot_content name="Content">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                      </slot_content>
+                      <slot_content name="main">
+                        <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" url="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                        <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_6" theme="three-in-a-row"/>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Top featured posts" rm-fetch-limit="4">
+              <fetch limit="4" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="editorial/featured" from_regular_sections_other_than="editorial/non-content" source_id="featured_posts"/>
+              <let name="featured_post" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:1:4" data-rm-post-count="3"/>
+            </data_source>
+            <data_source data-rm-friendly-name="3rd module posts" rm-fetch-limit="5">
+              <fetch limit="5" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id="module_3" from_regular_sections="demo-blog"/>
+              <let name="module_3_posts_featured" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="module_3_posts" value="temporary_source|slice:1:5" data-rm-post-count="4"/>
+            </data_source>
+            <data_source data-rm-friendly-name="Vertical modules" rm-fetch-limit="18">
+              <fetch limit="18" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id="vertical_modules"/>
+              <let name="vertical_module_2" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+              <let name="vertical_module_3" value="temporary_source|slice:3:6" data-rm-post-count="3"/>
+              <let name="vertical_module_4" value="temporary_source|slice:6:9" data-rm-post-count="3"/>
+              <let name="vertical_module_5" value="temporary_source|slice:9:15" data-rm-post-count="6"/>
+              <let name="vertical_module_6" value="temporary_source|slice:15:18" data-rm-post-count="3"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+      <abtest name="Untitled Test" query-param="v" query-value="2" data-rm-created-by="27385441" data-rm-created-on="Wed Jan 28 2026 11:35:53 GMT+0100 (West Africa Standard Time)" id="ba6c043a-e2e5-400f-889b-94b58c26503f" utm_link="?home=nolazy" data-rm-abtest-source="v:3" data-rm-abtest-source-modified-date="Thu, 22 Jan 2026 11:11:34 GMT" data-rm-collapsed="false" data-variant-id="5">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <h1 class="homepage-h1 content-hidden">{{global_settings.homepage_h1}}</h1>
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="vertical-lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="horizontal-md" hide_mobile_sidebar="true" vertical_spacing="vertical-sm" title="" description="">
+                  <slot_content name="Content">
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="headline-top"/>
+                  </slot_content>
+                  <slot_content name="Sidebar content">
+                    <create_element type="module_component" skin="default" vertical_spacing="vertical-sm">
+                      <slot_content name="Content">
+                        <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" post_vertical_spacing="vertical-sm" horizontal_spacing="horizontal-sm" theme="sidebar-teaser"/>
+                        <call_block name="newsletter_block"/>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-extra-large" image_position="headline-top" posts="featured_post" show_share_icons="false"/>
+                  </slot_content>
+                  <slot_content name="Sidebar">
+                    <create_element type="horizontal_card" skin="Default" post="featured_post_sidebar" headline_size="headline-small" post_vertical_spacing="vertical-sm" horizontal_spacing="horizontal-sm" theme="sidebar-teaser" posts="featured_post_sidebar" subheadline_size=""/>
+                    <create_element type="newsletter" skin="default"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" href="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_2" theme="three-in-a-row" vertical_spacing="vertical-sm" headline_tag="h2"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_with_sidebar_component" skin="default" horizontal_spacing="horizontal-md" hide_mobile_sidebar="true" title="Test">
+                  <slot_content name="Content">
+                    <create_element type="vertical_card" skin="default" post="recent_featured_post" headline_size="headline-large" image_position="" show_share_icons="false" body_font_size=""/>
+                    <create_element type="module_component" skin="default" vertical_spacing="vertical-md">
+                      <slot_content name="Content">
+                        <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" use_author_date="true"/>
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class=""/>
+                        <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" use_author_date="true"/>
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class=""/>
+                        <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" use_author_date="true"/>
+                      </slot_content>
+                    </create_element>
+                    <element_wrapper load_more="button" load_more_button_text="LOAD MORE STORIES">
+                      <create_element type="module_component" skin="default" vertical_spacing="vertical-md">
+                        <slot_content name="Content">
+                          <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" use_author_date="true"/>
+                          <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class=""/>
+                          <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" use_author_date="true"/>
+                          <create_element type="AdWrapper" skin="Default" ad_suffix="infinite_small" ad_place_holder_class=""/>
+                          <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-medium" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" use_author_date="true"/>
+                        </slot_content>
+                      </create_element>
+                    </element_wrapper>
+                  </slot_content>
+                  <slot_content name="Sidebar content">
+                    <create_element type="module_component" skin="default" vertical_spacing="vertical-sm">
+                      <slot_content name="Content">
+                        <if test="is_mobile==False" data-test-structured="{&#10;  &quot;left&quot;: &quot;is_mobile&quot;,&#10;  &quot;operator&quot;: &quot;==&quot;,&#10;  &quot;right&quot;: &quot;False&quot;&#10;}">
+                          <element_wrapper element_classes="sticky-item" data-rm-friendly-name="sticky item">
+                            <create_element type="AdWrapper" skin="Default" ad_suffix="sidebar" ad_place_holder_class="sidebar-a sticky-sidebar-a"/>
+                          </element_wrapper>
+                        </if>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="vertical_card" skin="default" post="recent_featured_post" headline_size="headline-extra-large" image_position="" show_share_icons="false" body_font_size="" posts="module_3_posts_featured"/>
+                    <create_element type="horizontal_card" skin="Default" post="recent_posts_3" headline_size="headline-large" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-sm" theme="desktop-large-teaser custom-desktop-medium-large-post-headline" use_author_date="true" posts="module_3_posts"/>
+                  </slot_content>
+                  <slot_content name="Sidebar">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="sidebar" ad_provider="rm" mobile_ad_size="" ad_size="full_rightside" is_sticky="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" href="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_3" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" href="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_4" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" href="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_5" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="heading" skin="default" headline="Module Headline" sub_heading="" href="/" tag_type="h1" show_breadcrumbs="false" description="" headline_tag="h2"/>
+                    <create_element type="vertical_card" skin="default" post="featured_post" headline_size="headline-large" image_position="" posts="vertical_module_6" theme="three-in-a-row"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Top featured posts" rm-fetch-limit="4">
+              <fetch limit="4" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections="editorial/featured" from_regular_sections_other_than="editorial/non-content" source_id="featured_posts"/>
+              <let name="featured_post" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="featured_post_sidebar" value="temporary_source|slice:1:4" data-rm-post-count="3"/>
+            </data_source>
+            <data_source data-rm-friendly-name="3rd module posts" rm-fetch-limit="5">
+              <fetch limit="5" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id="module_3" from_regular_sections="demo-blog"/>
+              <let name="module_3_posts_featured" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="module_3_posts" value="temporary_source|slice:1:5" data-rm-post-count="4"/>
+            </data_source>
+            <data_source data-rm-friendly-name="Vertical modules" rm-fetch-limit="18">
+              <fetch limit="18" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id="vertical_modules"/>
+              <let name="vertical_module_2" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+              <let name="vertical_module_3" value="temporary_source|slice:3:6" data-rm-post-count="3"/>
+              <let name="vertical_module_4" value="temporary_source|slice:6:9" data-rm-post-count="3"/>
+              <let name="vertical_module_5" value="temporary_source|slice:9:15" data-rm-post-count="6"/>
+              <let name="vertical_module_6" value="temporary_source|slice:15:18" data-rm-post-count="3"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true"/>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

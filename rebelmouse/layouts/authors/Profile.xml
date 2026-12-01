@@ -1,0 +1,326 @@
+<blocks data-rm-device-mode="desktop" data-rm-mode="select" data-rm-mouseover="true">
+  <block name="Profile" removable="false">
+    <abtests>
+      <abtest name="Adjustments" query-param="version" query-value="adj" id="080a0827-4c05-4eb8-a640-fa892f6b13c5" data-rm-created-by="27385441" data-rm-created-on="Mon Feb 09 2026 12:10:47 GMT+0100 (West Africa Standard Time)" data-rm-abtest-source="v:3" data-rm-abtest-source-modified-date="Mon, 05 Jan 2026 14:40:39 GMT" data-rm-show="true" data-rm-collapsed="false">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="md" content_spacing="lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" width="" title="" vertical_spacing="lg">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="main">
+                    <div class="author-page">
+                      <div class="avatar">
+                        <img src="{{site.display_logo}}"/>
+                      </div>
+                      <div class="details">
+                        <div>
+                          <h1 class="author-name">{{site.title}}</h1>
+                        </div>
+                        <dangerously_set_inner_html>
+                          <div class="bio">{{site.about_html}}</div>
+                        </dangerously_set_inner_html>
+                        <div class="widget__shares share-panel">
+                          <!-- FACEBOOK -->
+                          <if condition="site.specific_data.fb_profile">
+                            <a class="social-links__link profilepage__social-link share-facebook" href="{{site.specific_data.fb_profile}}" target="_blank" aria-label="Facebook" title="Facebook profile"/>
+                          </if>
+                          <if condition="site.specific_data.fb_profile">
+                            <a class="social-links__link profilepage__social-link share-x" href="{{site.specific_data.tw_profile}}" target="_blank" aria-label="X" title="X profile"/>
+                          </if>
+                          <if condition="site.specific_data.linkedin_profile">
+                            <a class="social-links__link profilepage__social-link share-linkedin" href="{{site.specific_data.linkedin_profile}}" target="_blank" aria-label="LinkedIn" title="LinkedIn profile"/>
+                          </if>
+                          <if condition="site.specific_data.yt_profile">
+                            <a class="social-links__link profilepage__social-link share-youtube" href="{{site.specific_data.yt_profile}}" target="_blank" aria-label="Youtube" title="Youtube profile"/>
+                          </if>
+                          <if condition="site.specific_data.ig_profile">
+                            <a class="social-links__link profilepage__social-link share-instagram" href="{{site.specific_data.ig_profile}}" target="_blank" aria-label="Instagram" title="Instagram profile"/>
+                          </if>
+                          <if condition="site.specific_data.pinterest_profile">
+                            <a class="social-links__link profilepage__social-link share-pinterest" href="{{site.specific_data.pinterest_profile}}" target="_blank" aria-label="Pinterest" title="Pinterest profile"/>
+                          </if>
+                          <if condition="site.specific_data.email_address">
+                            <a class="social-links__link profilepage__social-link share-email" href="mailto:{{site.specific_data.email_address}}" target="_blank" aria-label="Email" title="Email profile"/>
+                          </if>
+                        </div>
+                      </div>
+                    </div>
+                    <create_element type="horizontal_card" skin="Default" posts="posts_1" headline_size="headline-large" subheadline_size="large" vertical_spacing="md" horizontal_spacing="md" show_author_date="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="load_more" skin="outlined" trigger="button" label="LOAD MORE">
+                  <slot_content name="content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="module_component" skin="default" width="">
+                      <slot_content name="Content">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                      </slot_content>
+                      <slot_content name="main">
+                        <create_element type="horizontal_card" skin="Default" posts="posts_2" headline_size="headline-large" subheadline_size="large" vertical_spacing="md" horizontal_spacing="md" show_author_date="true"/>
+                      </slot_content>
+                    </create_element>
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                    <create_element type="module_component" skin="default" width="">
+                      <slot_content name="Content">
+                        <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                      </slot_content>
+                      <slot_content name="main">
+                        <create_element type="horizontal_card" skin="Default" posts="posts_3" headline_size="headline-large" subheadline_size="large" vertical_spacing="md" horizontal_spacing="md" show_author_date="true"/>
+                      </slot_content>
+                    </create_element>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="8" data-rm-friendly-name="Author posts">
+              <fetch limit="8" resource="compat_posts" as="temporary_source" source="filtered" from_authors="{{page.author.name}}" from_regular_sections_other_than="editorial/non-content"/>
+              <let name="posts_1" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+              <let name="posts_2" value="temporary_source|slice:3:6" data-rm-post-count="3"/>
+              <let name="posts_3" value="temporary_source|slice:6:8" data-rm-post-count="2"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="sharing_texts.facebook_title" value="{{page.author.title}} | Author - {{page.author.title}} "/>
+            <title_skeleton><![CDATA[{{page.author.title}} | Author - {{page.author.title}}]]></title_skeleton>
+            <if model="{&quot;and&quot;:[{&quot;is_mobile&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(is_mobile)" data-test-structured="{&#10;  &quot;left&quot;: &quot;(is_mobile)&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+              <add_to_content name="sharing_texts.facebook_desc" value="Don't miss all {{page.author.title}}'s latest articles on  {{site.title}}"/>
+              <add_to_content name="currentpage_meta_description" value="Don't miss all {{page.author.title}} 's latest articles on {{site.title}}"/>
+            </if>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.author-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24, 24px);
+}
+.avatar {
+  text-align: center;
+}
+.avatar img {
+  width: 120px;
+  height: 120px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16, 16px);
+  justify-content: center;
+  max-width: 880px;
+}
+.widget__shares.share-panel {
+  margin-top: 20px;
+}
+a.social-links__link {
+  padding: 8px 17px;
+  width: fit-content;
+  border-radius: 20px;
+  background-color: black;
+  margin-right: 10px;
+}
+a.social-links__link.profilepage__social-link.share-facebook {
+  background-image: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="10"%20height="18"%20viewBox="0%200%2010%2018"%20fill="none"><path%20d="M0.787365%209.5542H2.74036V17.2258C2.74036%2017.3773%202.86898%2017.5%203.02772%2017.5H6.33909C6.49784%2017.5%206.62646%2017.3773%206.62646%2017.2258V9.59034H8.87159C9.01757%209.59034%209.14039%209.48582%209.15706%209.34746L9.49805%206.52315C9.50741%206.44545%209.48161%206.36763%209.42712%206.30934C9.37258%206.25099%209.29453%206.21759%209.21264%206.21759H6.62657V4.44718C6.62657%203.91349%206.92773%203.64286%207.52178%203.64286C7.60643%203.64286%209.21264%203.64286%209.21264%203.64286C9.37138%203.64286%209.5%203.52008%209.5%203.36867V0.776223C9.5%200.624758%209.37138%200.502029%209.21264%200.502029H6.88239C6.86595%200.501261%206.82945%200.5%206.77566%200.5C6.37134%200.5%204.96595%200.575732%203.8558%201.55022C2.62576%202.6301%202.79674%203.92309%202.8376%204.14727V6.21754H0.787365C0.628625%206.21754%200.5%206.34027%200.5%206.49173V9.27995C0.5%209.43142%200.628625%209.5542%200.787365%209.5542Z"%20fill="%23ffffff"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+a.social-links__link.profilepage__social-link.share-x {
+  background-image: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="18"%20height="14"%20viewBox="0%200%2018%2014"%20fill="none"><path%20d="M13.8885%200H16.4953L10.8002%205.93026L17.5%2014H12.2533L8.1446%209.10574L3.44326%2014H0.834909L6.92632%207.65692L0.5%200H5.87825L9.5922%204.47354L13.8869%200H13.8885ZM12.9736%2012.5785H14.418L5.09417%201.34687H3.54413L12.9736%2012.5785Z"%20fill="%23ffffff"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+a.social-links__link.profilepage__social-link.share-linkedin {
+  background-image: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="18"%20height="18"%20viewBox="0%200%2018%2018"%20fill="none"><path%20fill-rule="evenodd"%20clip-rule="evenodd"%20d="M2.16348%204.33318C0.967776%204.33318%200%203.36199%200%202.16598C0%200.97084%200.967776%200%202.16348%200C3.35604%200%204.32521%200.97084%204.32521%202.16598C4.32521%203.36199%203.35604%204.33318%202.16348%204.33318ZM18.0001%2018.0002H14.2722V12.1533C14.2722%2010.7583%2014.2467%208.96501%2012.3338%208.96501C10.3925%208.96501%2010.0952%2010.484%2010.0952%2012.0523V18.0002H6.36754V5.97691H9.94609V7.61959H9.99569C10.4935%206.67447%2011.7103%205.67773%2013.5252%205.67773C17.3027%205.67773%2018.0001%208.16791%2018.0001%2011.4051V18.0002ZM4.02796%2017.9998H0.297455V5.97656H4.02796V17.9998Z"%20fill="%23ffffff"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+a.social-links__link.profilepage__social-link.share-youtube {
+  background-image: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="18"%20height="14"%20viewBox="0%200%2018%2014"%20fill="none"><path%20fill-rule="evenodd"%20clip-rule="evenodd"%20d="M17.4526%202.75367C17.2497%201.99455%2016.652%201.39678%2015.8928%201.1939C14.517%200.825195%208.99995%200.825195%208.99995%200.825195C8.99995%200.825195%203.48289%200.825195%202.10706%201.1939C1.34802%201.39678%200.750173%201.99455%200.547282%202.75367C0.178589%204.12949%200.178589%207.00015%200.178589%207.00015C0.178589%207.00015%200.178589%209.8707%200.547282%2011.2467C0.750173%2012.0057%201.34802%2012.6035%202.10706%2012.8065C3.48289%2013.1751%208.99995%2013.1751%208.99995%2013.1751C8.99995%2013.1751%2014.517%2013.1751%2015.8928%2012.8065C16.652%2012.6035%2017.2497%2012.0057%2017.4526%2011.2467C17.8213%209.8707%2017.8213%207.00015%2017.8213%207.00015C17.8213%207.00015%2017.8213%204.12949%2017.4526%202.75367ZM7.1956%209.60635L11.8068%207.00012L7.1956%204.39369V9.60635Z"%20fill="%23ffffff"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+a.social-links__link.profilepage__social-link.share-instagram {
+  background-image: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="18"%20height="18"%20viewBox="0%200%2018%2018"%20fill="none"><path%20d="M8.99663%202.03165C11.2667%202.03165%2011.5331%202.04177%2012.4304%202.08226C13.2601%202.11937%2013.7087%202.25769%2014.0089%202.37577C14.4069%202.53096%2014.6903%202.71314%2014.9871%203.01002C15.2839%203.30691%2015.4694%203.5903%2015.6212%203.98839C15.7359%204.28865%2015.8776%204.73735%2015.9147%205.56728C15.9552%206.46468%2015.9653%206.7312%2015.9653%209.00169C15.9653%2011.2722%2015.9552%2011.5387%2015.9147%2012.4361C15.8776%2013.266%2015.7393%2013.7147%2015.6212%2014.015C15.4661%2014.4131%2015.2839%2014.6965%2014.9871%2014.9934C14.6903%2015.2902%2014.4069%2015.4758%2014.0089%2015.6276C13.7087%2015.7423%2013.2601%2015.884%2012.4304%2015.9211C11.5331%2015.9616%2011.2667%2015.9717%208.99663%2015.9717C6.72659%2015.9717%206.46012%2015.9616%205.5629%2015.9211C4.73314%2015.884%204.28452%2015.7457%203.98433%2015.6276C3.58631%2015.4724%203.30298%2015.2902%203.00615%2014.9934C2.70933%2014.6965%202.52381%2014.4131%202.37202%2014.015C2.25734%2013.7147%202.11567%2013.266%202.07857%2012.4361C2.0381%2011.5387%202.02798%2011.2722%202.02798%209.00169C2.02798%206.7312%202.0381%206.46468%202.07857%205.56728C2.11567%204.73735%202.25397%204.28865%202.37202%203.98839C2.52718%203.5903%202.70933%203.30691%203.00615%203.01002C3.30298%202.71314%203.58631%202.52758%203.98433%202.37577C4.28452%202.26106%204.73314%202.11937%205.5629%202.08226C6.46012%202.0384%206.72996%202.03165%208.99663%202.03165ZM8.99663%200.5C6.68948%200.5%206.39941%200.510121%205.49206%200.550605C4.5881%200.59109%203.97083%200.736158%203.43115%200.945326C2.87123%201.16124%202.39901%201.45475%201.92679%201.92707C1.45456%202.39938%201.16448%202.87507%200.945238%203.43173C0.736111%203.97152%200.591071%204.58891%200.550595%205.49643C0.510119%206.40058%200.5%206.69071%200.5%208.99831C0.5%2011.3059%200.510119%2011.5961%200.550595%2012.5036C0.591071%2013.4077%200.736111%2014.0251%200.945238%2014.5683C1.16111%2015.1283%201.45456%2015.6006%201.92679%2016.0729C2.39901%2016.5452%202.8746%2016.8354%203.43115%2017.0547C3.97083%2017.2638%204.5881%2017.4089%205.49544%2017.4494C6.40278%2017.4899%206.68948%2017.5%209%2017.5C11.3105%2017.5%2011.5972%2017.4899%2012.5046%2017.4494C13.4085%2017.4089%2014.0258%2017.2638%2014.5689%2017.0547C15.1288%2016.8388%2015.601%2016.5452%2016.0732%2016.0729C16.5454%2015.6006%2016.8355%2015.1249%2017.0548%2014.5683C17.2639%2014.0285%2017.4089%2013.4111%2017.4494%2012.5036C17.4899%2011.5961%2017.5%2011.3093%2017.5%208.99831C17.5%206.68734%2017.4899%206.40058%2017.4494%205.49305C17.4089%204.58891%2017.2639%203.97152%2017.0548%203.42836C16.8389%202.86833%2016.5454%202.39601%2016.0732%201.9237C15.601%201.45138%2015.1254%201.16124%2014.5689%200.941953C14.0292%200.732784%2013.4119%200.587716%2012.5046%200.547232C11.5938%200.510121%2011.3038%200.5%208.99663%200.5Z"%20fill="%23ffffff"/><path%20d="M8.99662%204.63614C6.58829%204.63614%204.63194%206.58951%204.63194%209.00169C4.63194%2011.4139%206.58491%2013.3672%208.99662%2013.3672C11.4083%2013.3672%2013.3613%2011.4139%2013.3613%209.00169C13.3613%206.58951%2011.4083%204.63614%208.99662%204.63614ZM8.99662%2011.8322C7.43154%2011.8322%206.16329%2010.5637%206.16329%208.99832C6.16329%207.43293%207.43154%206.16442%208.99662%206.16442C10.5617%206.16442%2011.8299%207.43293%2011.8299%208.99832C11.8299%2010.5637%2010.5617%2011.8322%208.99662%2011.8322Z"%20fill="%23ffffff"/><path%20d="M13.5333%205.47955C14.0959%205.47955%2014.552%205.0234%2014.552%204.4607C14.552%203.898%2014.0959%203.44185%2013.5333%203.44185C12.9707%203.44185%2012.5147%203.898%2012.5147%204.4607C12.5147%205.0234%2012.9707%205.47955%2013.5333%205.47955Z"%20fill="%23ffffff"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+a.social-links__link.profilepage__social-link.share-pinterest {
+  background-image: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="18"%20height="18"%20viewBox="0%200%2018%2018"%20fill="none"><path%20fill-rule="evenodd"%20clip-rule="evenodd"%20d="M0.681222%207.25691C-0.142512%2011.194%201.90263%2015.1702%205.58188%2016.7849C5.54517%2016.1295%205.59483%2015.4722%205.72957%2014.8299L6.82201%2010.1983C6.63734%209.77446%206.54475%209.3161%206.55039%208.85367C6.55039%207.59399%207.27953%206.65306%208.18778%206.65306C8.51593%206.64822%208.83016%206.78565%209.04962%207.03001C9.26908%207.27437%209.37234%207.60179%209.33285%207.92804C9.16898%208.95305%208.91823%209.96223%208.58333%2010.9446C8.48063%2011.3493%208.576%2011.7788%208.84027%2012.1018C9.10455%2012.4248%209.50632%2012.6029%209.92278%2012.5817C11.5356%2012.5817%2012.6144%2010.5137%2012.6144%208.06233C12.6144%206.20002%2011.3615%204.8052%209.08244%204.8052C7.98103%204.7613%206.90994%205.17221%206.11975%205.94178C5.32956%206.71135%204.88961%207.77206%204.90281%208.87577C4.87727%209.48189%205.07685%2010.076%205.46304%2010.5434C5.60289%2010.6575%205.65212%2010.8495%205.58442%2011.0169C5.54368%2011.1733%205.45031%2011.5498%205.41466%2011.6969C5.39967%2011.7898%205.34099%2011.87%205.25693%2011.9122C5.17287%2011.9545%205.07366%2011.9537%204.99024%2011.9102C3.80188%2011.4249%203.25184%2010.1252%203.25184%208.66242C3.25184%206.24847%205.28903%203.35258%209.31842%203.35258C12.5592%203.35258%2014.6923%205.70108%2014.6923%208.22213C14.6923%2011.5566%2012.8411%2014.0471%2010.1087%2014.0471C9.28276%2014.0693%208.50196%2013.6705%208.03499%2012.988C8.03499%2012.988%207.54267%2014.943%207.44081%2015.3246C7.24356%2015.969%206.95575%2016.582%206.58604%2017.1453C9.77737%2018.0982%2013.2304%2017.0943%2015.416%2014.5783C17.6016%2012.0623%2018.116%208.49887%2016.7315%205.46601C15.347%202.43315%2012.3193%200.491185%208.98907%200.50003C4.97199%200.500056%201.50496%203.31984%200.681222%207.25691Z"%20fill="%23ffffff"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+a.social-links__link.profilepage__social-link.share-email {
+  background-image: url('data:image/svg+xml,<svg%20xmlns="http://www.w3.org/2000/svg"%20width="20"%20height="14"%20viewBox="0%200%2020%2014"%20fill="none"><path%20fill-rule="evenodd"%20clip-rule="evenodd"%20d="M19.0722%200.0469622L9.99999%206.39753L0.927747%200.0469622C1.03055%200.0163273%201.13857%200%201.24999%200H18.75C18.8614%200%2018.9694%200.0163273%2019.0722%200.0469622ZM20%202.60247V12.6C20%2013.3732%2019.4404%2014%2018.75%2014H1.25C0.559644%2014%200%2013.3732%200%2012.6V2.60247L9.29562%209.1094C9.72216%209.40798%2010.2778%209.40798%2010.7044%209.1094L20%202.60247Z"%20fill="%23ffffff"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+@media (min-width: 1024px) {
+  .author-page {
+    flex-direction: row;
+    gap: var(--spacing-32, 32px);
+  }
+  .avatar img {
+    width: 200px;
+    height: 200px;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+      <abtest name="Version 3" query-param="v" query-value="3" id="827c2826-b507-4a3b-ae4d-730d5e3c9b41" data-rm-created-by="27385260" data-rm-created-on="Tue Feb 03 2026 16:30:20 GMT+0100 (Central European Standard Time)" data-rm-abtest-source="v:2" data-rm-abtest-source-modified-date="Mon, 28 Jul 2025 21:20:04 GMT" data-rm-collapsed="false">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <create_element type="page_layout_component" skin="outlined" data-rm-collapsed="false" vertical_spacing="vertical-md" content_spacing="horizontal-lg">
+              <slot_content name="topbar">
+                <call_block name="Top Bar"/>
+              </slot_content>
+              <slot_content name="page_content">
+                <create_element type="module_component" skin="default" width="" title="" vertical_spacing="vertical-lg">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="main" data-fullscreen="inline">
+                    <div class="author-page">
+                      <div class="avatar"><img src="{{site.display_logo}}"/>{{site.specific_data.jobTitle}}</div>
+                      <div class="details">
+                        <div>
+                          <h1 class="author-name">{{site.title}}</h1>
+                        </div>
+                        <dangerously_set_inner_html>
+                          <div class="bio">{{site.about_html}}</div>
+                        </dangerously_set_inner_html>
+                        <div>
+                          <div class="widget__shares share-panel">
+                            <!-- FACEBOOK -->
+                            <if condition="site.roar_specific_data and site.roar_specific_data.fb_profile">
+                              <a class="social-links__link profilepage__social-link share-facebook" href="{{site.roar_specific_data.fb_profile}}" target="_blank" aria-label="Facebook" title="Facebook profile"/>
+                            </if>
+                            <!-- TWITTER -->
+                            <if condition="site.roar_specific_data and site.roar_specific_data.tw_profile">
+                              <a class="social-links__link profilepage__social-link share-twitter" href="{{site.roar_specific_data.tw_profile}}" target="_blank" aria-label="Twitter" title="Twitter profile"/>
+                            </if>
+                            <!-- linkedin -->
+                            <if condition="site.roar_specific_data and site.roar_specific_data.linkedin_profile">
+                              <a class="social-links__link profilepage__social-link share-linkedin" href="{{site.roar_specific_data.linkedin_profile}}" target="_blank" aria-label="Linkedin" title="Linkedin profile"/>
+                            </if>
+                            <!-- Youtube -->
+                            <if condition="site.roar_specific_data and site.roar_specific_data.yt_profile">
+                              <a class="social-links__link profilepage__social-link share-youtube" href="{{site.roar_specific_data.yt_profile}}" target="_blank" aria-label="Youtube" title="Youtube page"/>
+                            </if>
+                            <!-- pinterest -->
+                            <if condition="site.roar_specific_data and site.roar_specific_data.pinterest_profile">
+                              <a class="social-links__link profilepage__social-link share-pinterest" href="{{site.roar_specific_data.pinterest_profile}}" target="_blank" aria-label="Pinterest" title="Pinterest profile"/>
+                            </if>
+                            <!-- instagram -->
+                            <if condition="site.roar_specific_data and site.roar_specific_data.pinterest_profile">
+                              <a class="social-links__link profilepage__social-link share-instagram" href="{{site.roar_specific_data.ig_profile}}" target="_blank" aria-label="Instagram" title="Instagram profile"/>
+                            </if>
+                            <!-- EMAIL -->
+                            <if condition="site.roar_specific_data and site.roar_specific_data.email_address">
+                              <a class="social-links__link profilepage__social-link share-email" href="mailto:{{site.roar_specific_data.email_address}}" target="_blank" aria-label="Email" title="Email Address"/>
+                            </if>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <create_element type="horizontal_card" skin="Default" posts="posts_1" headline_size="headline-large" subheadline_size="large" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-md" use_author_date="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="horizontal_card" skin="Default" posts="posts_2" headline_size="headline-large" subheadline_size="large" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-md" use_author_date="true"/>
+                  </slot_content>
+                </create_element>
+                <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="" ad_unit="infinite" ad_provider="rm" mobile_ad_size="" ad_size="full_width"/>
+                <create_element type="module_component" skin="default" width="">
+                  <slot_content name="Content">
+                    <create_element type="AdWrapper" skin="Default" ad_suffix="infinite" ad_place_holder_class="module"/>
+                  </slot_content>
+                  <slot_content name="Main">
+                    <create_element type="horizontal_card" skin="Default" posts="posts_3" headline_size="headline-large" subheadline_size="large" post_vertical_spacing="vertical-md" horizontal_spacing="horizontal-md" use_author_date="true"/>
+                  </slot_content>
+                </create_element>
+              </slot_content>
+              <slot_content name="footer">
+                <call_block name="Footer"/>
+              </slot_content>
+            </create_element>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source rm-fetch-limit="8" data-rm-friendly-name="Author posts">
+              <fetch limit="8" resource="compat_posts" as="temporary_source" source="filtered" from_authors="{{page.author.name}}" from_regular_sections_other_than="editorial/non-content"/>
+              <let name="posts_1" value="temporary_source|slice:0:3" data-rm-post-count="3"/>
+              <let name="posts_2" value="temporary_source|slice:3:6" data-rm-post-count="3"/>
+              <let name="posts_3" value="temporary_source|slice:6:8" data-rm-post-count="2"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="sharing_texts.facebook_title" value="{{page.author.title}} | Author - {{site.title}}"/>
+            <title_skeleton><![CDATA[{{page.author.title}} | Author - {{site.title}}]]></title_skeleton>
+            <if model="{&quot;and&quot;:[{&quot;is_mobile&quot;:{&quot;$true&quot;:&quot;&quot;}}]}" test="(is_mobile)" data-test-structured="{&#10;  &quot;left&quot;: &quot;(is_mobile)&quot;,&#10;  &quot;operator&quot;: null,&#10;  &quot;right&quot;: null&#10;}">
+              <add_to_content name="sharing_texts.facebook_desc" value="Don't miss all {{page.author.title}}'s latest articles on {{site.title}}"/>
+              <add_to_content name="currentpage_meta_description" value="Don't miss all {{page.author.title}}'s latest articles on {{site.title}}"/>
+            </if>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.author-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24, 24px);
+}
+.avatar {
+  text-align: center;
+}
+.avatar img {
+  width: 120px;
+  height: 120px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16, 16px);
+  justify-content: center;
+  max-width: 880px;
+}
+.author_share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8, 8px);
+}
+@media (min-width: 1024px) {
+  .author-page {
+    flex-direction: row;
+    gap: var(--spacing-32, 32px);
+  }
+  .avatar img {
+    width: 200px;
+    height: 200px;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

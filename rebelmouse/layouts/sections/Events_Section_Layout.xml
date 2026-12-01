@@ -1,0 +1,125 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Events_Section_Layout">
+    <abtests>
+      <abtest id="6f837dc8-ee95-416e-84c1-117515bf022a" name="Primary" query-param="test" query-value="1" data-rm-created-by="27385441" data-rm-created-on="Fri Dec 19 2025 00:16:59 GMT+0100 (West Africa Standard Time)" data-variant-id="1">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <choose data-rm-collapsed="false">
+              <when test="page.section.about_html"/>
+              <otherwise>
+                <add_to_content name="sharing_texts.facebook_desc" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+                <add_to_content name="currentpage_meta_description" value="Explore comprehensive coverage of {{page.section.title}} on {{site.title}}"/>
+              </otherwise>
+            </choose>
+            <call_block name="Top Bar"/>
+            <element_wrapper data-rm-friendly-name="Featured" element_classes="module">
+              <user_code><![CDATA[<div class="rblad-{{global_settings.ad_class_site_id}}_infinite"></div>
+]]></user_code>
+              <element_wrapper element_classes="container">
+                <create_element type="component_heading_element" skin="Default" headline="Featured" href=""/>
+                <posts source="filtered" use_tag_image_for_lead_media="true" limit="3" all_element_order="section,headline,snark_line" element_classes="three-in-a-row feautured-event-post" from_regular_sections="events" layout_snark_line="bottom" layout_all_image_crop="16x9" layout_headline="bottom" layout_section="bottom">
+                  <filters>
+                    <add_text as="homepage_coverline"><![CDATA[{%
+  set event_date =  libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime).astimezone(libs.pytz.timezone('US/Eastern'))
+%}
+
+{% if post.roar_specific_data.event_end_datetime %}
+{% set event_end_date =  libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_end_datetime).astimezone(libs.pytz.timezone('US/Eastern'))
+%}
+{% else %}
+{% set event_end_date =  libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime+3600).astimezone(libs.pytz.timezone('US/Eastern'))
+%}
+{% endif %}
+{% set location = post.roar_specific_data.event_location %}
+{% set headline = post.headline %}
+{% set category = post.roar_specific_data.event_category %}
+
+<div class="post-event-date">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <g clip-path="url(#clip0_10146_28027)">
+    <path d="M8 15.5002C6.51664 15.5002 5.0666 15.0604 3.83323 14.2363C2.59986 13.4122 1.63856 12.2408 1.07091 10.8704C0.50325 9.49993 0.354725 7.99193 0.644114 6.53707C0.933503 5.08221 1.64781 3.74584 2.6967 2.69695C3.7456 1.64805 5.08197 0.933747 6.53683 0.644358C7.99168 0.354969 9.49968 0.503494 10.8701 1.07115C12.2406 1.63881 13.4119 2.6001 14.236 3.83347C15.0601 5.06684 15.5 6.51689 15.5 8.00025C15.5 9.98937 14.7098 11.897 13.3033 13.3035C11.8968 14.7101 9.98913 15.5002 8 15.5002ZM8 1.50025C6.71442 1.50025 5.45772 1.88147 4.3888 2.5957C3.31988 3.30992 2.48676 4.32509 1.99479 5.5128C1.50282 6.70052 1.3741 8.00746 1.6249 9.26834C1.8757 10.5292 2.49477 11.6874 3.40381 12.5964C4.31285 13.5055 5.47104 14.1245 6.73192 14.3754C7.99279 14.6262 9.29973 14.4974 10.4874 14.0055C11.6752 13.5135 12.6903 12.6804 13.4046 11.6115C14.1188 10.5425 14.5 9.28583 14.5 8.00025C14.5 6.27634 13.8152 4.62304 12.5962 3.40405C11.3772 2.18507 9.72391 1.50025 8 1.50025Z" fill="#101820"/>
+    <path d="M10.12 10.8302L7.64501 8.35524C7.59867 8.30852 7.56201 8.25312 7.53712 8.1922C7.51224 8.13128 7.49963 8.06605 7.50001 8.00024V4.00024H8.50001V7.79524L10.83 10.1202L10.12 10.8302Z" fill="#101820"/>
+  </g>
+  <defs>
+    <clipPath id="clip0_10146_28027">
+      <rect width="16" height="16" fill="white" transform="translate(0 0.000244141)"/>
+    </clipPath>
+  </defs>
+</svg>{% if post.roar_specific_data.event_full_day%}
+All Day
+{% else%}
+{{libs.datetime.datetime.strftime(event_date, '%I:%M %p')}} to {{libs.datetime.datetime.strftime(event_end_date, '%I:%M %p')}} EST
+{% endif%}
+</div>
+{% if location%}
+<div class="post-event-location">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <g clip-path="url(#clip0_10146_28041)">
+    <path d="M7.99999 15.5002C7.79115 15.4984 7.58498 15.453 7.3947 15.3669C7.20442 15.2808 7.03422 15.1559 6.89499 15.0002C5.06999 13.0002 1.99999 9.19524 1.99999 6.68024C1.97728 5.06541 2.59639 3.50758 3.72136 2.34885C4.84633 1.19013 6.38519 0.525257 7.99999 0.500244C9.61479 0.525257 11.1537 1.19013 12.2786 2.34885C13.4036 3.50758 14.0227 5.06541 14 6.68024C14 9.18024 10.93 12.9752 9.10499 15.0052C8.96532 15.16 8.79492 15.284 8.60466 15.3692C8.4144 15.4544 8.20847 15.4991 7.99999 15.5002ZM7.99999 1.50024C6.65083 1.52653 5.36708 2.08645 4.42991 3.05735C3.49275 4.02825 2.97857 5.331 2.99999 6.68024C2.99999 8.25024 4.73499 11.1102 7.63999 14.3352C7.68664 14.3836 7.74255 14.4221 7.80441 14.4484C7.86626 14.4747 7.93278 14.4883 7.99999 14.4883C8.0672 14.4883 8.13372 14.4747 8.19558 14.4484C8.25743 14.4221 8.31335 14.3836 8.35999 14.3352C11.265 11.1102 13 8.25024 13 6.68024C13.0214 5.331 12.5072 4.02825 11.5701 3.05735C10.6329 2.08645 9.34915 1.52653 7.99999 1.50024Z" fill="#101820"/>
+    <path d="M8 9.50025C7.40666 9.50025 6.82664 9.3243 6.33329 8.99465C5.83994 8.66501 5.45543 8.19647 5.22836 7.6483C5.0013 7.10012 4.94189 6.49692 5.05765 5.91497C5.1734 5.33303 5.45912 4.79848 5.87868 4.37893C6.29824 3.95937 6.83279 3.67365 7.41473 3.55789C7.99667 3.44213 8.59987 3.50154 9.14805 3.72861C9.69623 3.95567 10.1648 4.34019 10.4944 4.83353C10.8241 5.32688 11 5.9069 11 6.50025C11 7.2959 10.6839 8.05896 10.1213 8.62157C9.55871 9.18418 8.79565 9.50025 8 9.50025ZM8 4.50025C7.60444 4.50025 7.21776 4.61754 6.88886 4.83731C6.55996 5.05707 6.30362 5.36943 6.15224 5.73488C6.00087 6.10033 5.96126 6.50246 6.03843 6.89043C6.1156 7.27839 6.30608 7.63475 6.58579 7.91446C6.86549 8.19416 7.22186 8.38465 7.60982 8.46182C7.99778 8.53899 8.39992 8.49938 8.76537 8.348C9.13082 8.19663 9.44318 7.94028 9.66294 7.61139C9.8827 7.28249 10 6.89581 10 6.50025C10 5.96981 9.78929 5.4611 9.41421 5.08603C9.03914 4.71096 8.53043 4.50025 8 4.50025Z" fill="#101820"/>
+  </g>
+  <defs>
+    <clipPath id="clip0_10146_28041">
+      <rect width="16" height="16" fill="white" transform="translate(0 0.000244141)"/>
+    </clipPath>
+  </defs>
+</svg>{{location}}
+</div>
+{% endif %}
+<div class="event-date">
+        <div class="month">{{ libs.datetime.datetime.strftime(libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime),'%b') }}</div>
+        <div class="day">{{libs.datetime.datetime.strftime(libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime),'%d') }}</div>
+        <div class="year">{{libs.datetime.datetime.strftime(libs.datetime.datetime.fromtimestamp(post.roar_specific_data.event_datetime),'%Y') }}</div>
+      </div>]]></add_text>
+                  </filters>
+                </posts>
+              </element_wrapper>
+            </element_wrapper>
+            <call_block name="Events Filtering Container"/>
+            <call_block name="Footer"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source>
+              <fetch limit="0" resource="compat_posts" as="temporary_source" source="filtered"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true">
+            <add_to_content name="currentpage_title" value="Events Section Layout | {{site_title}}"/>
+            <add_to_content name="currentpage_meta_description"/>
+            <add_to_content name="sharing_texts.facebook_title" value="Events Section Layout"/>
+            <add_to_content name="sharing_texts.facebook_desc"/>
+            <add_to_content name="og.image_url"/>
+          </rm_wrapper>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[.feautured-event-post .event-date {
+  background: #fff;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 14px 0;
+  width: 85px;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+.feautured-event-post .snark-line {
+  display: grid;
+  grid-gap: 16px;
+  margin-top: 16px;
+}
+.feautured-event-post .event-date .day {
+  font-size: 25px;
+}
+@media (min-width: 1024px) {
+  .feautured-event-post .event-date {
+    width: 85px;
+  }
+}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

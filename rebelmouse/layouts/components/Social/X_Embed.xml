@@ -1,0 +1,137 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="X_Embed" type="components_2" path="/Social/" previewUrl="https://assets.rbl.ms/67031492/origin.png">
+    <rm_component removable="false" type="X Embed">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition name="post_url" friendly_name="Post URL" type="string" description="URL of the X (Twitter) post to embed. Example: https://x.com/username/status/1234567890" default_value="https://x.com/RebelMouse/status/1866596364156907634?s=20">
+            <preview_data value="https://x.com/TendenciaDeX/status/2044848505559130179?s=20"/>
+          </prop_definition>
+          <prop_definition type="string" friendly_name="Color Scheme" name="color_scheme" description="Controls the visual theme of the embedded post. Light and Dark themes match the surrounding page design." default_value="light">
+            <dropdown removable="false">
+              <dropdown_item caption="Light" value="light"/>
+              <dropdown_item caption="Dark" value="dark"/>
+            </dropdown>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="X Embed">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="9e10f62f-83ce-406f-8134-39b5e65fe63e" data-rm-collapsed="false" data-rm-current-child-index="1" data-rm-created-by="27442860" data-rm-created-on="Fri Apr 17 2026 16:37:08 GMT-0300 (Argentina Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <if condition="props.post_url">
+                  <div id="error-msg" class="error hidden"/>
+                  <div id="x-url" class="hidden">{{props.post_url}}</div>
+                  <div id="x-theme" class="hidden">{{props.color_scheme}}</div>
+                  <div id="x-wrapper" class="x__wrapper"/>
+                </if>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const X_PREFIXES = [
+  'https://www.x.com/',
+  'http://www.x.com/',
+  'https://x.com/',
+  'http://x.com/',
+  'https://www.twitter.com/',
+  'http://www.twitter.com/',
+  'https://twitter.com/',
+  'http://twitter.com/',
+];
+
+function normalizeUrl(inputValue) {
+  const trimmed = inputValue.trim();
+
+  let path = null;
+  for (let i = 0; i < X_PREFIXES.length; i++) {
+    if (trimmed.indexOf(X_PREFIXES[i]) === 0) {
+      path = trimmed.slice(X_PREFIXES[i].length);
+      break;
+    }
+  }
+  if (!path) return null;
+
+  let end = path.length;
+  const q = path.indexOf('?');
+  if (q !== -1) end = q;
+  const h = path.indexOf('#');
+  if (h !== -1 && h < end) end = h;
+  path = path.slice(0, end);
+
+  const segments = path.split('/').filter(Boolean);
+  const username = segments[0];
+  const statusLabel = segments[1];
+  const statusId = segments[2];
+
+  if (!username || statusLabel !== 'status' || !statusId) return null;
+  if (!/^\d+$/.test(statusId)) return null;
+
+  return { url: 'https://x.com/' + username + '/status/' + statusId, id: statusId };
+}
+
+function normalizeTheme(value) {
+  if (value && value.trim().toLowerCase() === 'dark') return 'dark';
+  return 'light';
+}
+
+function renderTweet(tweetId, container, theme) {
+  window.twttr.widgets.createTweet(tweetId, container, {
+    theme: theme,
+    width: container.offsetWidth || 500,
+  });
+}
+
+const urlEl = document.getElementById('x-url');
+const themeEl = document.getElementById('x-theme');
+const wrapper = document.getElementById('x-wrapper');
+const errorMsg = document.getElementById('error-msg');
+
+if (urlEl && wrapper) {
+  const result = normalizeUrl(urlEl.textContent);
+  const theme = normalizeTheme(themeEl ? themeEl.textContent : '');
+
+  if (!result) {
+    errorMsg.textContent = 'Invalid URL. Use an X post URL with format: x.com/username/status/id';
+    errorMsg.classList.remove('hidden');
+  } else if (window.twttr && window.twttr.widgets) {
+    renderTweet(result.id, wrapper, theme);
+  } else {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://platform.twitter.com/widgets.js';
+    s.onload = function () {
+      renderTweet(result.id, wrapper, theme);
+    };
+    document.body.appendChild(s);
+  }
+}
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.x__wrapper {
+  width: 100%;
+  max-width: 550px;
+  min-height: 500px;
+}
+@media (min-width: 400px) {
+  .x__wrapper {
+    min-height: 550px;
+  }
+}
+@media (min-width: 550px) {
+  .x__wrapper {
+    min-height: 600px;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

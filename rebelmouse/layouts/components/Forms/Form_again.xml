@@ -1,0 +1,29 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Form_again" type="components_2" path="/Forms/">
+    <rm_component removable="false" type="Form again">
+      <interface removable="false">
+        <props_definitions removable="false" data-rm-collapsed="false">
+          <prop_definition name="title" friendly_name="Title" type="string" description="" default_value="Default Title"/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition name="card_header" type="html" description="The content to be rendered in the header of the card."/>
+        </slot_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin.">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1">
+              <component_file type="html" skl_unwrap="true"/>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript/>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles/>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

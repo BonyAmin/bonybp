@@ -1,0 +1,13 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Style_Guide" type="styleguide">
+    <abtests>
+      <abtest id="cdd86ef6-21cb-4cef-9ac4-294b7b6b64da" name="Primary" query-param="test" query-value="1" data-rm-created-by="26819884" data-rm-created-on="Thu Oct 24 2024 11:25:44 GMT+0600 (Bangladesh Standard Time)">
+        <group type="style_variables" name="">
+          <group type="style_variables_group" name="Color Palette"/>
+          <group type="style_variables_group" name="Line Height"/>
+        </group>
+        <group type="style_classes" name=""/>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>

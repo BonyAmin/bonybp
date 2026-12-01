@@ -1,0 +1,248 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="Carousel" type="components_2" path="/Layout/" previewUrl="https://assets.rbl.ms/66940686/origin.png">
+    <rm_component removable="false" type="Carousel">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Appearance -->
+          <prop_definition name="slides_to_show" friendly_name="Slides to show" type="int" description="Defines how many slides are visible at the same time on larger screens. Supports between 3 and 5 slides." default_value="3">
+            <numeric_stepper min="3" max="5" step="1"/>
+          </prop_definition>
+          <!-- Behavior -->
+          <prop_definition name="show_dots" friendly_name="Show navigation dots" type="boolean" description="Displays navigation dots that indicate the current slide position." default_value="true"/>
+        </props_definitions>
+        <slot_definitions removable="false">
+          <slot_definition name="slides" type="component" label="Slides" description="Displays carousel slides. Each direct child component becomes a separate slide." allowed_components="Posts_Vertical_Card"/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Carousel">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="9088c2df-55f7-43c7-838e-0a183f7e03af" data-rm-collapsed="false" data-rm-current-child-index="2" data-rm-created-by="27424535" data-rm-created-on="Thu May 28 2026 16:56:49 GMT+0100 (West Africa Time)">
+              <component_file type="html" skl_unwrap="true">
+                <div class="carousel_slider slides_{{props.slides_to_show}} {{'' if (props.show_dots) else 'dots-off'}}">
+                  <slot name="slides"/>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const conditions = ['window.REBELMOUSE_STDLIB.rebelSlider', '.carousel_slider .post_wrapper'];
+
+const RMScriptsOnPage = document.querySelectorAll('script.rm-i-script');
+let slideshowScriptAlreadyOnPage = false;
+
+for (script of RMScriptsOnPage) {
+  slideshowScriptAlreadyOnPage = conditions.every((text) => script.textContent.includes(text));
+  if (slideshowScriptAlreadyOnPage) break;
+}
+// if(!slideshowScriptAlreadyOnPage){
+window.REBELMOUSE_STDLIB.rebelSlider({
+  selector: '.carousel_slider .post_wrapper:has(article)',
+  infinite: false,
+  //dots: props.show_dots,
+  dots: true,
+  slidesToShow: props.slides_to_show,
+  slidesToScroll: 1,
+  initialSlide: 0,
+  autoplay: false,
+  autoplaySpeed: 3000,
+  prevArrow: '<div class="slick-prev fa fa-chevron-left buttons"></div>',
+  nextArrow: '<div class="slick-next fa fa-chevron-right buttons"></div>',
+  responsive: [
+    {
+      breakpoint: 767,
+      settings: {
+        slidesToShow: 1,
+        slidesToScroll: 1,
+      },
+    },
+    {
+      breakpoint: 1023,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 1,
+      },
+    },
+  ],
+});
+// }
+
+// console.log(
+//   'Is it in WYSIWYG ',
+//   instance.querySelector('button')?.textContent?.toLowerCase()?.includes('add slides'.toLowerCase()),
+// );
+// instance.querySelector('button')?.textContent?.toLowerCase()?.includes('add slides'.toLowerCase());
+
+// // check if we are in a WYSIWYG page builder and
+// function isInIframe() {
+//   try {
+//     return window.self !== window.top;
+//   } catch (e) {
+//     // Cross-origin error means we're in an iframe
+//     return true;
+//   }
+// }
+
+// if (isInIframe()) {
+//   console.log('Page is in an iframe');
+// } else {
+//   console.log('Page is NOT in an iframe');
+// }
+]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[.carousel_slider {
+  position: relative;
+  /* overflow: hidden; */
+  width: 100%;
+  margin: auto;
+  .slick-arrow {
+    position: absolute;
+    max-height: 60px;
+    top: 24%;
+    transform: translateY(-50%);
+    opacity: 1;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--border-radius-12);
+    z-index: 99;
+    text-align: center;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background: var(--colors-dark-900, #000);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none'%3E%3Cg clip-path='url(%23clip0_16644_369)'%3E%3Cpath d='M21.4751 41.475L32.9251 30L21.4751 18.525L25.0001 15L40.0001 30L25.0001 45L21.4751 41.475Z' fill='white'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_16644_369'%3E%3Crect width='60' height='60' fill='white'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E");
+    &::before {
+      content: none;
+    }
+  }
+  .slick-prev {
+    transform: rotate(180deg) translateY(50%);
+    left: -12px;
+  }
+  .slick-next {
+    right: -12px;
+  }
+  &:has(ul.slick-dots:empty) .slick-arrow,
+  .post_wrapper:has(.slick-dots li.slick-active:first-child) .slick-prev,
+  .post_wrapper:has(.slick-dots li.slick-active:last-child) .slick-next {
+    background-color: var(--colors-dark-200);
+    cursor: default !important;
+  }
+  .slick-track {
+    display: flex !important;
+    gap: 32px;
+    text-wrap: auto;
+  }
+  .post_wrapper {
+    grid-template-columns: 1fr !important;
+  }
+  div:has(> .post_article) {
+    flex-basis: auto;
+    flex-shrink: 0;
+    flex-grow: 0;
+  }
+  .post_article {
+    height: 100%;
+  }
+  .slick-dots {
+    display: flex !important;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+  &.dots-off .slick-dots {
+    display: none !important;
+  }
+  .slick-dots li {
+    list-style: none;
+  }
+  .slick-dots li button {
+    content-visibility: hidden;
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .slick-dots li.slick-active button {
+    background-color: var(--colors-primary-accent);
+  }
+  /* hide carousels without articles  */
+  &:not(:has(.post_wrapper article)) {
+    display: none;
+  }
+  &:not(:has(.slick-track)) {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    &::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto;
+      border: 2px solid rgba(0, 0, 0, 0.2);
+      border-top-color: var(--colors-primary-accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    .rm-slot {
+      display: block !important;
+      visibility: hidden;
+      position: absolute;
+    }
+  }
+  /* WYSIWYG overrides */
+  &:has(> .rm-slot > button),
+  &:has(.post_wrapper.vertical_teaser:empty) {
+    display: flex !important;
+    justify-content: center;
+    .rm-slot {
+      position: relative !important;
+      visibility: visible !important;
+    }
+    &::after {
+      content: none !important;
+    }
+  }
+}
+@media (min-width: 1024px) {
+  .carousel_slider {
+    .slick-arrow {
+      height: 60px;
+      width: 60px;
+    }
+    div:has(> .post_article) {
+      width: calc((100% / {{props.slides_to_show}}) - 25px) !important;
+    }
+    &.slides_3 div:has(> .post_article) {
+      width: calc((100% / {{props.slides_to_show}}) - 22px) !important;
+    }
+    &.slides_5 div:has(> .post_article) {
+      width: calc((100% / {{props.slides_to_show}}) - 26px) !important;
+    }
+    &:not(:has(.slick-track)) {
+      min-height: 515px;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .carousel_slider {
+    .slick-dots {
+      display: none !important;
+    }
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

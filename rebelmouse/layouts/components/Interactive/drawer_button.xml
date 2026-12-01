@@ -1,0 +1,205 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="drawer_button" type="components_2" path="/Interactive/" previewUrl="https://assets.rbl.ms/66957402/origin.png">
+    <rm_component removable="false" type="Drawer Button">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <!-- Appearance -->
+          <prop_definition name="icon" friendly_name="Icon" type="string" description="Displays a search or email icon alongside the button label." default_value="search">
+            <dropdown>
+              <dropdown_item caption="Search" value="search"/>
+              <dropdown_item caption="Email" value="email"/>
+            </dropdown>
+          </prop_definition>
+        </props_definitions>
+        <slot_definitions>
+          <slot_definition name="drawer_content" label="Drawer Content" description="Displays content revealed when the drawer is opened." grid_placement="5, 2, 2, 1"/>
+          <slot_definition type="inline_rich_text" grid_placement="1, 1, 6, 1" name="button_label" label="Label" description="Displays the text label of the drawer button."/>
+        </slot_definitions>
+        <skins_definitions>
+          <skin_definition name="outlined" description="Subtle skin."/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false">
+        <skin name="outlined" description="Subtle skin." type="Drawer Button">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" id="902b0423-f315-4798-b97c-506d87590ca7" data-rm-collapsed="false" data-rm-current-child-index="0" data-rm-created-by="27442573" data-rm-created-on="Wed May 20 2026 17:49:22 GMT+0400 (Samara Standard Time)">
+              <component_file type="html" skl_unwrap="true">
+                <!-- Your HTML -->
+                <span id="side_drawer" title="Side drawer button" class="buttons large text-color-inverse weight-bold border-color-primary-500 bg-accent-primary border-radius-button universal text-size-lg drawer_btn border-width-button font-secondary border-solid py-md px-xl button" role="button" data-rm-collapsed="false">
+                  <if condition="props.icon">
+                    <span class="icon icon-{{props.icon}} large"/>
+                  </if>
+                  <span class="btn_text">
+                    <slot name="button_label">
+                      <span>Drawer Button</span>
+                    </slot>
+                  </span>
+                </span>
+                <div class="side_drawer drawer">
+                  <button title="Close" aria-label="Close" class="btn side_drawer-close icon-close">
+                    <span>Close</span>
+                  </button>
+                  <slot name="drawer_content">
+                    <create_element type="newsletter" image="https://assets.rebelmouse.io/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbWFnZSI6Imh0dHBzOi8vYXNzZXRzLnJibC5tcy82MjYzOTgyMi9vcmlnaW4ucG5nIiwiZXhwaXJlc19hdCI6MTgyMDQ1NDg1Nn0.VQYRsz4NXHScUrMPoer-P41I-2s6MZAEer-6GNGlX2Y/img.png"/>
+                  </slot>
+                </div>
+                <div aria-label="overlay" class="side_drawer-overlay"/>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[const drawerOpenBtn = document.querySelector('#side_drawer');
+const closeBtn = document.querySelector('.side_drawer-close');
+const overlay = document.querySelector('.side_drawer-overlay');
+
+function closeDrawer() {
+  document.body.classList.remove('side_drawer-opened', 'modal-visible');
+  overlay?.classList.remove('opened');
+}
+
+drawerOpenBtn?.addEventListener('click', () => {
+  document.body.classList.add('side_drawer-opened');
+  overlay?.classList.add('opened');
+});
+
+closeBtn?.addEventListener('click', closeDrawer);
+overlay?.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDrawer();
+});]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+span.drawer_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-family: var(--font-family-font-primary);
+  padding: var(--spacing-16);
+  .icon-email {
+    width: 22px;
+    height: 22px;
+  }
+  /* .btn_text {
+    text-align: center;
+  } */
+}
+span.drawer_btn:has(.icon) {
+  gap: var(--spacing-8);
+}
+span.drawer_btn a {
+  width: 100%;
+  height: 100%;
+  align-content: center;
+  &:hover {
+    text-decoration: none;
+  }
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.side_drawer {
+  display: flex;
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: -37px 4px 29.1px 0px rgba(0, 0, 0, 0.25);
+  z-index: 999999;
+  overflow: auto;
+  padding-bottom: 30px;
+  align-items: center;
+  justify-content: center;
+  max-width: 344px;
+  padding: 40px 20px 20px;
+  transform: translateX(150%);
+  transition: all 0.3s ease;
+  .description {
+    color: var(--colors-dark-500);
+  }
+  .side_drawer-opened & {
+    transform: translateX(0);
+  }
+  /* Close Button */
+  .btn.icon-close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    opacity: 0.3;
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    outline: 0;
+    transition: all 0.3;
+    border: none;
+    background-clip: text;
+  }
+  .btn.icon-close:hover {
+    opacity: 1;
+  }
+  .btn.icon-close:before,
+  .btn.icon-close:after {
+    position: absolute;
+    left: 11px;
+    content: " ";
+    height: 100%;
+    width: 2px;
+    background-color: inherit;
+  }
+  .btn.icon-close:before {
+    transform: rotate(45deg);
+  }
+  .btn.icon-close:after {
+    transform: rotate(-45deg);
+  }
+  /*newsletter styles */
+  .newsletter_card.cta {
+    background-color: transparent;
+    padding: 0;
+    gap: var(--spacing-32);
+  }
+  .newsletter_card .cta-top {
+    display: grid;
+    gap: var(--spacing-32);
+  }
+  .newsletter_card .cta-top img {
+    justify-self: center;
+  }
+  .newsletter-modal .newsletter-element__form {
+    display: grid;
+    grid-gap: 16px;
+  }
+}
+.side_drawer-overlay {
+  background-color: #fff9;
+  z-index: 3;
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+  position: fixed;
+  inset: 0;
+}
+.side_drawer-overlay.opened {
+  transform: translateY(0);
+}
+@media (min-width: 768px) {
+  .side_drawer {
+    /* max-width: 428px; */
+    padding: 40px 32px;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

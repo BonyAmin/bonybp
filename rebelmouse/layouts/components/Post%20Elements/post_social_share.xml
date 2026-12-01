@@ -1,0 +1,182 @@
+<blocks data-rm-device-mode="desktop">
+  <block name="post_social_share" type="components_2" path="/Post Elements/">
+    <rm_component removable="false">
+      <interface removable="false">
+        <props_definitions>
+          <!-- Content -->
+          <prop_definition name="post" friendly_name="Post" type="data" datatype="post" description="Post object used to generate share URLs."/>
+          <!-- Behavior -->
+          <prop_definition name="share_facebook" friendly_name="Enable Facebook share" type="boolean" description="Show Facebook share button." default_value="false"/>
+          <prop_definition name="share_twitter" friendly_name="Enable X share" type="boolean" description="Show X (Twitter) share button." default_value="false"/>
+          <prop_definition name="share_linkedin" friendly_name="Enable LinkedIn share" type="boolean" description="Show LinkedIn share button." default_value="false"/>
+          <prop_definition name="share_bluesky" friendly_name="Enable Bluesky share" type="boolean" description="Show Bluesky share button." default_value="false"/>
+          <prop_definition name="share_reddit" friendly_name="Enable Reddit share" type="boolean" description="Show Reddit share button." default_value="false"/>
+          <prop_definition name="share_flipboard" friendly_name="Enable Flipboard share" type="boolean" description="Show Flipboard share button." default_value="false"/>
+          <prop_definition name="share_email" friendly_name="Enable email share" type="boolean" description="Show email share button." default_value="false"/>
+          <prop_definition name="share_copy_link" friendly_name="Enable copy link" type="boolean" description="Show copy link button." default_value="false"/>
+        </props_definitions>
+        <slot_definitions removable="false"/>
+        <skins_definitions>
+          <skin_definition name="default" description="Component for enabling post share functionality"/>
+        </skins_definitions>
+      </interface>
+      <skins data-rm-collapsed="false" removable="false" data-rm-current-child-index="0">
+        <skin name="default" description="Component for enabling post share functionality" type="post_social_share">
+          <abtests>
+            <abtest name="Primary" query-param="component" query-value="1" data-rm-created-by="27385260" data-rm-created-on="Mon Feb 02 2026 17:01:56 GMT+0100 (Central European Standard Time)" id="a5b9bcb3-4723-4219-aac8-b38c51f57e70" data-rm-collapsed="false" data-rm-current-child-index="0">
+              <component_file type="html" skl_unwrap="true" data-rm-collapsed="true">
+                <!-- Your HTML -->
+                <div class="widget__shares card share-panel share_component">
+                  <div class="share-sticky">
+                    <!-- FACEBOOK -->
+                    <p class="share-label">SHARE:</p>
+                    <if condition="props.share_facebook" data-rm-collapsed="true">
+                      <button data-href="https://www.facebook.com/sharer/sharer.php?u={{props.post.share_url}}" target="_blank" data-track-share="Facebook" class="share share-popup rm-stats-tracked" rel="noopener noreferrer" aria-label="Share on Facebook">
+                        <i aria-hidden="true" class="icons-share fb fa fa-facebook"/>
+                      </button>
+                    </if>
+                    <!-- TWITTER -->
+                    <if condition="props.share_twitter" data-rm-collapsed="true">
+                      <button data-href="https://twitter.com/intent/tweet?url={{props.post.post_url}}&amp;text={{props.post.twitter_headline or props.post.headline}}&amp;" target="_blank" data-track-share="Twitter" class="share share-popup rm-stats-tracked" rel="noopener noreferrer" aria-label="Share on Twitter">
+                        <i aria-hidden="true" class="icons-share tw fa fa-twitter"/>
+                      </button>
+                    </if>
+                    <!-- BLUESKY -->
+                    <if condition="props.share_bluesky" data-rm-collapsed="true">
+                      <button data-href="https://bsky.app/intent/compose?text={{props.post.share_headline}}%20{{props.post.share_url}}" rel="noopener noreferrer" aria-label="Share on Bluesky" class="share" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="33" viewBox="0 0 32 33" fill="none">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M16 32.917C24.8366 32.917 32 25.7535 32 16.917C32 8.08044 24.8366 0.916992 16 0.916992C7.16344 0.916992 0 8.08044 0 16.917C0 25.7535 7.16344 32.917 16 32.917Z" fill="#07282B"/>
+                          <g clip-path="url(#clip0_1070_5577)">
+                            <path d="M11.1185 10.0519C13.2967 11.7003 15.64 15.0421 16.5 16.8355V21.5722C16.5 21.4714 16.4614 21.5853 16.3783 21.8308C15.9294 23.1598 14.1761 28.3465 10.1668 24.2C8.05569 22.0169 9.033 19.8337 12.8758 19.1746C10.6774 19.5516 8.20591 18.9285 7.52784 16.4859C7.3325 15.7833 7 11.4551 7 10.8705C7 7.94237 9.54689 8.86276 11.1185 10.0519ZM21.8815 10.0519C19.7033 11.7003 17.36 15.0421 16.5 16.8355V21.5722C16.5 21.4714 16.5386 21.5853 16.6217 21.8308C17.0706 23.1598 18.8239 28.3465 22.8332 24.2C24.9443 22.0169 23.967 19.8337 20.1243 19.1746C22.3226 19.5516 24.7941 18.9285 25.4722 16.4859C25.6675 15.7833 26 11.4551 26 10.8705C26 7.94237 23.4534 8.86276 21.8815 10.0519Z" fill="white"/>
+                          </g>
+                          <defs>
+                            <clipPath id="clip0_1070_5577">
+                              <rect width="19" height="17" fill="white" transform="translate(7 8.91699)"/>
+                            </clipPath>
+                          </defs>
+                        </svg>
+                      </button>
+                    </if>
+                    <!-- EMAIL -->
+                    <if condition="props.share_email" data-rm-collapsed="true">
+                      <a href="mailto:?subject=Scalability&amp;body={{props.post.post_url}}" target="_blank" data-track-share="Email" class="share share-popup" rel="noopener noreferrer" aria-label="Share via Email">
+                        <i aria-hidden="true" class="icons-share em fa fa-envelope"/>
+                      </a>
+                    </if>
+                    <!-- Flipboard -->
+                    <if condition="props.share_flipboard">
+                      <button data-href="https://share.flipboard.com/bookmarklet/popout?v=2&amp;url={{props.post.post_url}}" class="share share-popup" aria-label="Share on Flipboard">
+                        <span class="hidden">Flipboard share</span>
+                        <!-- <svg aria-hidden="true" style="border-radius:45%" role="img" viewBox="15 40 430 430">
+     <path fill="currentColor" d="M0 32v448h448V32H0zm358.4 179.2h-89.6v89.6h-89.6v89.6H89.6V121.6h268.8v89.6z"/>
+    </svg> -->
+                      </button>
+                    </if>
+                    <!-- Reddit  -->
+                    <if condition="props.share_reddit">
+                      <button data-href="https://www.reddit.com/submit?url={{props.post.post_url}}" data-track-share="Reddit" class="share share-popup" aria-label="Share on Reddit">
+                        <i aria-hidden="true" class="icons-share rd fa fa-reddit-alien"/>
+                      </button>
+                    </if>
+                    <!-- COPY LINK -->
+                    <if condition="props.share_copy_link">
+                      <button data-clipboard-text="{{props.post.post_url}}" class="share" title="{{props.post.headline}}" fdprocessedid="lo7n18">
+                        <i class="icons-share" style="width: 60%">
+                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" data-prefix="far" data-icon="copy" class="svg-inline--fa fa-copy fa-w-14" role="img" viewBox="0 0 448 512">
+                            <path fill="currentColor" d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z"/>
+                          </svg>
+                        </i>
+                      </button>
+                    </if>
+                  </div>
+                </div>
+              </component_file>
+              <component_file type="javascript" skl_unwrap="true">
+                <component_javascript><![CDATA[
+                    /* Your Scripts */
+                  ]]></component_javascript>
+              </component_file>
+              <component_file type="css" skl_unwrap="true">
+                <styles><![CDATA[/* Your Styles */
+.widget__shares .share {
+  background-color: var(--cards-card-social-icon-background-color);
+  color: var(--cards-card-social-icon-text-color);
+  border: none;
+}
+.share-sticky {
+  position: sticky;
+  top: 71px;
+  display: grid;
+  gap: 8px;
+  padding: var(--spacing-8);
+}
+.share_component button {
+  cursor: pointer;
+}
+.share-panel {
+  /* display: flex; */
+  gap: 8px;
+  padding: var(--spacing-8);
+  flex-direction: column;
+}
+.widget__shares .share.share-bluesky svg > path {
+  fill: var(--cards-card-social-icon-background-color);
+}
+.widget__shares i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  height: 1em;
+}
+.fa {
+  font-family: FontAwesome, "fontawesome-mini" !important;
+}
+.widget__shares .share {
+  display: inline-block;
+  padding: 5px;
+  line-height: 0;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  margin: 0 10px;
+  font-size: 1.5rem;
+  text-align: center;
+  position: relative;
+  vertical-align: middle;
+  color: white;
+}
+.widget__shares .share {
+  border-radius: 50%;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  padding: 0;
+  margin: 0;
+  height: 32px;
+  width: 32px;
+}
+@media (max-width: 767px) {
+  .share-sticky {
+    position: sticky;
+    top: 71px;
+    display: flex;
+    gap: 8px;
+    padding: var(--spacing-8);
+    align-items: center;
+    padding-left: 0;
+  }
+  .share-panel {
+    padding-left: 0;
+  }
+}
+]]></styles>
+              </component_file>
+            </abtest>
+          </abtests>
+        </skin>
+      </skins>
+    </rm_component>
+  </block>
+</blocks>

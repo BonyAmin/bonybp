@@ -1,0 +1,10 @@
+<blocks data-rm-mode="select" data-rm-device-mode="desktop">
+  <block name="Post_AMP">
+    <abtests>
+      <abtest name="Base" query-param="base" query-value="1" data-rm-show="true" id="ea9bb53f-122b-42f2-aae6-c62aa80574d8" data-rm-created-by="25318160" data-rm-created-on="Thu Aug 11 2022 16:36:32 GMT+0300 (GMT+03:00)">
+        <css/>
+        <current_post use_tag_image_for_lead_media="true" layout_all_headline_tag="h1" layout_all_subheadline_tag="h2" all_element_order="headline,subheadline,section,author,community_name,date,date_modified,badges,badges_sponsored,photo_credit,photo_caption,body,snark_line,page_views,post_shares,follow_button,community_comments,like_button,source_link,collection_button,tags,primary_tag,main_author,all_sections,product_prices,product_vendor,product_buy_link,words_count,time_to_read,site_field_twitter,site_field_Facebook" layout_headline="bottom"/>
+      </abtest>
+    </abtests>
+  </block>
+</blocks>
