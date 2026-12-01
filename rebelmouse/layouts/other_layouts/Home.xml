@@ -658,6 +658,8 @@
         <rm_tabs skl_unwrap="true">
           <rm_wrapper name="HTML" skl_unwrap="true">
             <call_block name="Head"/>
+            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&amp;family=Overpass:wght@600;700&amp;display=swap"/>
             <div class="kks">
               <header class="kks-header">
                 <a class="kks-logo" href="/">Kick Kick Snare</a>
@@ -677,11 +679,11 @@
                       <article class="kks-hero">
                         <span class="kks-tag">Reviews</span>
                         <h3 class="kks-hero-headline"><a href="{{kks_hero.post_url}}">{{kks_hero.headline}}</a></h3>
-                        <a class="kks-img" href="{{kks_hero.post_url}}"><img src="{{kks_hero.image1245x700}}&amp;quality=68" alt="{{kks_hero.headline}}" width="1245" height="700"/></a>
+                        <a class="kks-img" href="{{kks_hero.post_url}}"><if condition="kks_hero.image1245x700 or kks_hero.image"><img src="{{kks_hero.image1245x700 or kks_hero.image}}" alt="{{kks_hero.headline}}" width="1245" height="700"/></if></a>
                       </article>
                       <for_each in="kks_reviews" item="p">
                         <article class="kks-card">
-                          <a class="kks-img" href="{{p.post_url}}"><img src="{{p.image1245x700}}&amp;quality=68" alt="{{p.headline}}" width="1245" height="700" loading="lazy"/></a>
+                          <a class="kks-img" href="{{p.post_url}}"><if condition="p.image1245x700 or p.image"><img src="{{p.image1245x700 or p.image}}" alt="{{p.headline}}" width="1245" height="700" loading="lazy"/></if></a>
                           <span class="kks-tag">Reviews</span>
                           <h3 class="kks-card-headline"><a href="{{p.post_url}}">{{p.headline}}</a></h3>
                         </article>
@@ -694,7 +696,7 @@
                   <div class="kks-features-grid">
                     <for_each in="kks_features" item="p">
                       <article class="kks-card kks-card--dark">
-                        <a class="kks-img" href="{{p.post_url}}"><img src="{{p.image1245x700}}&amp;quality=68" alt="{{p.headline}}" width="1245" height="700" loading="lazy"/></a>
+                        <a class="kks-img" href="{{p.post_url}}"><if condition="p.image1245x700 or p.image"><img src="{{p.image1245x700 or p.image}}" alt="{{p.headline}}" width="1245" height="700" loading="lazy"/></if></a>
                         <span class="kks-tag kks-tag--gold">Features</span>
                         <h3 class="kks-card-headline"><a href="{{p.post_url}}">{{p.headline}}</a></h3>
                       </article>
@@ -706,7 +708,7 @@
                   <div class="kks-playlists-grid">
                     <for_each in="kks_playlists" item="p">
                       <article class="kks-card">
-                        <a class="kks-img kks-img--square" href="{{p.post_url}}"><img src="{{p.image1245x700}}&amp;quality=68" alt="{{p.headline}}" width="1245" height="700" loading="lazy"/></a>
+                        <a class="kks-img kks-img--square" href="{{p.post_url}}"><if condition="p.image1245x700 or p.image"><img src="{{p.image1245x700 or p.image}}" alt="{{p.headline}}" width="1245" height="700" loading="lazy"/></if></a>
                         <span class="kks-tag">Playlists</span>
                         <h3 class="kks-card-headline"><a href="{{p.post_url}}">{{p.headline}}</a></h3>
                       </article>
@@ -730,7 +732,6 @@
           <rm_wrapper name="JS" skl_unwrap="true"/>
           <rm_wrapper name="CSS" skl_unwrap="true">
             <styles><![CDATA[
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Overpass:wght@600;700&display=swap');
 .kks{--kks-bg:#f4f0e8;--kks-ink:#0a0a18;--kks-gold:#b8963e;background:var(--kks-bg);color:var(--kks-ink);font-family:'Overpass',Arial,sans-serif}
 .kks *{box-sizing:border-box}
 .kks a{color:inherit;text-decoration:none}
