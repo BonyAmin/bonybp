@@ -654,6 +654,115 @@
           <rm_wrapper name="CSS" skl_unwrap="true"/>
         </rm_tabs>
       </abtest>
+      <abtest name="Kick Kick Snare" query-param="v" query-value="kks" id="5d1f7c0e-3b8a-4a52-9c1e-0f6a2b7d4e91" utm_link="?home=nolazy">
+        <rm_tabs skl_unwrap="true">
+          <rm_wrapper name="HTML" skl_unwrap="true">
+            <call_block name="Head"/>
+            <div class="kks">
+              <header class="kks-header">
+                <a class="kks-logo" href="/">Kick Kick Snare</a>
+                <nav class="kks-nav">
+                  <a href="/reviews">Reviews</a>
+                  <a href="/features">Features</a>
+                  <a href="/playlists">Playlists</a>
+                  <a href="/about">About</a>
+                </nav>
+                <a class="kks-newsletter" href="#newsletter">Newsletter</a>
+              </header>
+              <main class="kks-main">
+                <section class="kks-section kks-reviews">
+                  <h2 class="kks-title">Reviews</h2>
+                  <if condition="kks_hero">
+                    <div class="kks-reviews-grid">
+                      <article class="kks-hero">
+                        <span class="kks-tag">Reviews</span>
+                        <h3 class="kks-hero-headline"><a href="{{kks_hero.post_url}}">{{kks_hero.headline}}</a></h3>
+                        <a class="kks-img" href="{{kks_hero.post_url}}"><img src="{{kks_hero.image1245x700}}&amp;quality=68" alt="{{kks_hero.headline}}" width="1245" height="700"/></a>
+                      </article>
+                      <for_each in="kks_reviews" item="p">
+                        <article class="kks-card">
+                          <a class="kks-img" href="{{p.post_url}}"><img src="{{p.image1245x700}}&amp;quality=68" alt="{{p.headline}}" width="1245" height="700" loading="lazy"/></a>
+                          <span class="kks-tag">Reviews</span>
+                          <h3 class="kks-card-headline"><a href="{{p.post_url}}">{{p.headline}}</a></h3>
+                        </article>
+                      </for_each>
+                    </div>
+                  </if>
+                </section>
+                <section class="kks-section kks-features">
+                  <h2 class="kks-title kks-title--light">Features</h2>
+                  <div class="kks-features-grid">
+                    <for_each in="kks_features" item="p">
+                      <article class="kks-card kks-card--dark">
+                        <a class="kks-img" href="{{p.post_url}}"><img src="{{p.image1245x700}}&amp;quality=68" alt="{{p.headline}}" width="1245" height="700" loading="lazy"/></a>
+                        <span class="kks-tag kks-tag--gold">Features</span>
+                        <h3 class="kks-card-headline"><a href="{{p.post_url}}">{{p.headline}}</a></h3>
+                      </article>
+                    </for_each>
+                  </div>
+                </section>
+                <section class="kks-section kks-playlists">
+                  <h2 class="kks-title">Playlists</h2>
+                  <div class="kks-playlists-grid">
+                    <for_each in="kks_playlists" item="p">
+                      <article class="kks-card">
+                        <a class="kks-img kks-img--square" href="{{p.post_url}}"><img src="{{p.image1245x700}}&amp;quality=68" alt="{{p.headline}}" width="1245" height="700" loading="lazy"/></a>
+                        <span class="kks-tag">Playlists</span>
+                        <h3 class="kks-card-headline"><a href="{{p.post_url}}">{{p.headline}}</a></h3>
+                      </article>
+                    </for_each>
+                  </div>
+                </section>
+              </main>
+            </div>
+            <call_block name="Footer"/>
+          </rm_wrapper>
+          <rm_wrapper name="Data Sources" skl_unwrap="true">
+            <data_source data-rm-friendly-name="Kick Kick Snare posts" rm-fetch-limit="18">
+              <fetch limit="18" resource="compat_posts" as="temporary_source" source="filtered" from_regular_sections_other_than="editorial/non-content" source_id="kks_posts" from_regular_sections="demo-blog"/>
+              <let name="kks_hero" value="temporary_source[0]" data-rm-post-count="1"/>
+              <let name="kks_reviews" value="temporary_source|slice:1:7" data-rm-post-count="6"/>
+              <let name="kks_features" value="temporary_source|slice:7:11" data-rm-post-count="4"/>
+              <let name="kks_playlists" value="temporary_source|slice:11:15" data-rm-post-count="4"/>
+            </data_source>
+          </rm_wrapper>
+          <rm_wrapper name="Meta &amp; Others" skl_unwrap="true"/>
+          <rm_wrapper name="JS" skl_unwrap="true"/>
+          <rm_wrapper name="CSS" skl_unwrap="true">
+            <styles><![CDATA[
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Overpass:wght@600;700&display=swap');
+.kks{--kks-bg:#f4f0e8;--kks-ink:#0a0a18;--kks-gold:#b8963e;background:var(--kks-bg);color:var(--kks-ink);font-family:'Overpass',Arial,sans-serif}
+.kks *{box-sizing:border-box}
+.kks a{color:inherit;text-decoration:none}
+.kks img{display:block;width:100%;height:100%;object-fit:cover}
+.kks-header{background:var(--kks-ink);color:#fff;display:flex;align-items:center;gap:32px;padding:0 24px;height:64px}
+.kks-logo{font-family:'Fraunces',serif;font-weight:900;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:-.5px;color:#fff!important}
+.kks-nav{display:flex;gap:24px;flex:1}
+.kks-nav a{color:#fff;text-transform:uppercase;font-weight:600;font-size:14px;letter-spacing:.64px}
+.kks-newsletter{background:var(--kks-gold);color:var(--kks-ink)!important;text-transform:uppercase;font-weight:700;font-size:14px;letter-spacing:1px;padding:12px 22px}
+.kks-main{max-width:1440px;margin:0 auto;padding:0 24px 64px}
+.kks-section{padding-top:32px}
+.kks-title{font-family:'Fraunces',serif;font-weight:900;text-transform:uppercase;font-size:clamp(44px,7vw,84px);line-height:1;margin:0 0 32px;padding-bottom:16px;border-bottom:6px solid var(--kks-ink);display:inline-block}
+.kks-tag{display:inline-block;background:var(--kks-ink);color:#fff;text-transform:uppercase;font-weight:700;font-size:13px;letter-spacing:1.28px;padding:4px 8px;margin:14px 0 10px}
+.kks-tag--gold{background:var(--kks-gold);color:var(--kks-ink)}
+.kks-hero-headline,.kks-card-headline{font-family:'Fraunces',serif;font-weight:700;text-transform:uppercase;margin:0}
+.kks-hero-headline{font-size:clamp(28px,3.4vw,46px);line-height:1.12;margin-bottom:20px}
+.kks-card-headline{font-size:clamp(20px,2vw,28px);line-height:1.2}
+.kks-img{display:block;aspect-ratio:4/3;overflow:hidden;background:#d8d3c8}
+.kks-img--square{aspect-ratio:1/1}
+.kks-reviews-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:32px 28px}
+.kks-hero{grid-row:span 2}
+.kks-hero .kks-tag{margin-top:0}
+.kks-features{background:var(--kks-ink);color:#fff;margin:56px -24px 0;padding:48px 24px 56px}
+.kks-title--light{border-bottom-color:var(--kks-gold)}
+.kks-features-grid,.kks-playlists-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.kks-playlists{padding-top:56px}
+@media (max-width:1023px){.kks-reviews-grid{grid-template-columns:1fr 1fr}.kks-hero{grid-column:1/-1;grid-row:auto}.kks-features-grid,.kks-playlists-grid{grid-template-columns:repeat(2,1fr)}.kks-nav{display:none}.kks-header{justify-content:space-between}}
+@media (max-width:599px){.kks-header{padding:0 16px;height:56px}.kks-logo{font-size:24px}.kks-main{padding:0 16px 40px}.kks-features{margin:40px -16px 0;padding:32px 16px 40px}.kks-reviews-grid,.kks-features-grid,.kks-playlists-grid{grid-template-columns:1fr}.kks-newsletter{padding:10px 14px;font-size:12px}}
+]]></styles>
+          </rm_wrapper>
+        </rm_tabs>
+      </abtest>
     </abtests>
   </block>
 </blocks>
